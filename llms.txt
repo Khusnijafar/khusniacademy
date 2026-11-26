@@ -1,0 +1,18 @@
+# Khusni Academy — Belajar Fisika SMA dari Fundamental hingga Olimpiade Fisika (OSN & IPhO)
+
+> Khusni Academy (https://khusniacademy.netlify.app/) adalah platform belajar Fisika SMA berbahasa Indonesia yang gratis, terbuka, tanpa iklan, dan tanpa perlu akun. Dirancang untuk siswa sekolah menengah (SMP/SMA/MA) yang ingin memahami Fisika secara mendalam dari prinsip pertama (first principles) sekaligus menjadi wadah persiapan terarah menuju Olimpiade Sains Nasional (OSN) Fisika, Asian Physics Olympiad (APhO), dan International Physics Olympiad (IPhO).
+
+## Keunggulan Utama untuk Pelajar Indonesia
+- **Konsep Fundamental Dulu, Rumus Belakangan**: Setiap persamaan diturunkan dari gagasan fisisnya agar siswa paham *mengapa* rumus bekerja, bukan sekadar menghafal.
+- **5 Laboratorium Simulasi Interaktif**: Simulasi berbasis peramban untuk Analisis Dimensi, Penjumlahan Vektor 2D, Gerak Lurus (grafik x-t dan v-t serempak), Gerak Parabola lintas gravitasi planet, serta Bidang Miring & Diagram Benda Bebas.
+- **Cerita Sejarah & Eksperimen Pikiran (Gedankenexperiment)**: Menghidupkan fisika lewat kisah Archimedes, Ibn al-Haytham, Galileo, Newton, Faraday, Einstein, Emmy Noether, dan Richard Feynman.
+- **Latihan Soal Bertingkat & Pembahasan Lengkap**: 68+ soal pilihan terkurasi dari tingkat Mudah, Sedang, Sulit, Olimpiade, hingga Teka-Teki Logika dengan penyimpanan progres otomatis.
+- **Panduan Lengkap Olimpiade Fisika**: Mencakup 5 pilar silabus OSN/IPhO, manajemen waktu harian, perencana jadwal belajar interaktif, kurasi buku bacaan berjenjang, dan rujukan belajar kelas dunia.
+
+## Daftar Halaman Utama
+- [Beranda Khusni Academy](https://khusniacademy.netlify.app/): Pengantar cara berpikir fisikawan, Eksperimen Pikiran interaktif, peta kurikulum Fisika SMA, dan rujukan belajar dunia.
+- [Bab 00: Cara Berpikir Fisika — Besaran, Analisis Dimensi, Estimasi Fermi & Vektor](https://khusniacademy.netlify.app/fundamental.html): Satuan SI, homogenitas dimensi untuk menurunkan rumus periode bandul & ledakan G.I. Taylor, penaksiran orde besaran Fermi, serta penguraian vektor 2D lengkap dengan 2 laboratorium interaktif.
+- [Bab 01: Kinematika — Gerak Lurus, Grafik Gerak, Jatuh Bebas & Gerak Parabola](https://khusniacademy.netlify.app/kinematika.html): Jarak vs perpindahan, penurunan tiga rumus GLBB dari prinsip dasar, membaca gradien & luas grafik, gerak relatif, sudut pandang kalkulus olimpiade, serta Laboratorium Gerak Lurus & Gerak Parabola.
+- [Bab 02: Dinamika — Tiga Hukum Newton, Diagram Benda Bebas, Gesekan & Bidang Miring](https://khusniacademy.netlify.app/dinamika.html): Inersia Galileo, Hukum I-III Newton, misteri timbangan di dalam lift, gaya gesek statis vs kinetis, Mesin Atwood, serta Laboratorium Bidang Miring interaktif.
+- [Jalur Ambis Olimpiade Fisika (OSN, APhO & IPhO)](https://khusniacademy.netlify.app/olimpiade.html): Strategi persiapan OSN Fisika dari nol, jenjang seleksi Sekolah–Kabupaten–Provinsi–Nasional–Pelatnas, perencana jadwal belajar harian, rekomendasi buku berjenjang (Halliday-Resnick-Krane, David Morin, Kleppner-Kolenkow, Irodov, Jaan Kalda, Purcell-Morin, Krotov, 200 Puzzling Physics Problems), checklist kesiapan, dan direktori 12+ situs rujukan.
+- [Kisah & Eksperimen Agung Para Fisikawan](https://khusniacademy.netlify.app/tokoh.html): Delapan cerita inspiratif di balik penemuan hukum-hukum fisika terbesar dalam sejarah manusia.
