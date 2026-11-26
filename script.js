@@ -70,6 +70,12 @@ document.addEventListener('DOMContentLoaded', () => {
   initTransformLab();
   initModelLab();
   initGerakLurus();
+  initGedanken();
+  initParabolaFisika();
+  initDimensiLab();
+  initVektorFisika();
+  initBidangMiring();
+  initOlimpiadePlanner();
   initExam();
   initKemajuan();
   initTema();
@@ -4398,6 +4404,952 @@ function initGerakLurus() {
     if (balik !== null) n += ' Perhatikan titik emas: di t = ' + gnum(balik) + ' s kecepatan nol, benda berhenti sesaat lalu berbalik arah — di situ grafik x–t mencapai puncak/lembah, dan setelahnya jarak tempuh terus bertambah meski perpindahan mengecil.';
     else if (a === 0) n += ' Karena a = 0, grafik x–t berupa garis lurus (kemiringan tetap) dan grafik v–t mendatar.';
     note.textContent = n;
+  }
+
+  render();
+}
+
+/* ==========================================================================
+   EKSPERIMEN PIKIRAN INTERAKTIF (Gedankenexperiment di Beranda)
+   ========================================================================== */
+function initGedanken() {
+  document.querySelectorAll('[data-gedanken-group]').forEach(group => {
+    const tabs = group.querySelectorAll('.gedanken-tab');
+    const panels = group.querySelectorAll('.gedanken-panel');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.target;
+        tabs.forEach(t => t.classList.toggle('active', t === tab));
+        panels.forEach(p => p.classList.toggle('active', p.dataset.panel === target));
+      });
+    });
+    group.querySelectorAll('.gedanken-reveal-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ans = btn.parentElement.querySelector('.gedanken-answer');
+        if (!ans) return;
+        const willShow = ans.hidden;
+        ans.hidden = !willShow;
+        btn.textContent = willShow ? 'Sembunyikan Penjelasan' : 'Ungkap Jawaban Fisikawan \u2192';
+      });
+    });
+  });
+}
+
+/* ==========================================================================
+   SIMULASI FISIKA 2 — Laboratorium Gerak Parabola & Gravitasi Planet
+   (kinematika.html)
+   ========================================================================== */
+function initParabolaFisika() {
+  const host = document.getElementById('widget-parabola-fisika');
+  if (!host) return;
+  const mount = host.querySelector('.widget-mount');
+  if (!mount) return;
+
+  const W = 420, H = 265, PL = 42, PR = 18, PT = 22, PB = 34;
+  let v0 = 20, deg = 45, g = 9.8, uProg = 0.45, showGhost = true;
+  let animId = null;
+
+  const gfmt = (v, dec = 2) => {
+    const m = Math.pow(10, dec);
+    const r = Math.round(v * m) / m;
+    return String(Object.is(r, -0) ? 0 : r).replace('-', '\u2212').replace('.', ',');
+  };
+
+  const svg = svgEl('svg', {
+    viewBox: '0 0 ' + W + ' ' + H,
+    class: 'gl-svg',
+    role: 'img',
+    'aria-label': 'Simulasi lintasan gerak parabola dengan vektor kecepatan mendatar dan vertikal'
+  });
+
+  const defs = svgEl('defs', {}, svg);
+  const mkArrow = (id, color) => {
+    const m = svgEl('marker', {
+      id, viewBox: '0 0 10 10', refX: '8', refY: '5',
+      markerWidth: '5.5', markerHeight: '5.5', orient: 'auto-start-reverse'
+    }, defs);
+    svgEl('path', { d: 'M 0 1.5 L 9 5 L 0 8.5 z', fill: color }, m);
+  };
+  mkArrow('pj-arr-vx', '#1c7448');
+  mkArrow('pj-arr-vy', '#9a7118');
+
+  const gGrid = svgEl('g', {}, svg);
+  const ghostPath = svgEl('path', { d: '', class: 'pj-ghost' }, svg);
+  const mainPath = svgEl('path', { d: '', class: 'pj-curve' }, svg);
+  const apexDot = svgEl('circle', { r: 4.5, class: 'pj-apex' }, svg);
+  const vxVec = svgEl('line', { class: 'pj-vx', 'marker-end': 'url(#pj-arr-vx)' }, svg);
+  const vyVec = svgEl('line', { class: 'pj-vy', 'marker-end': 'url(#pj-arr-vy)' }, svg);
+  const ball = svgEl('circle', { r: 6, class: 'pj-ball' }, svg);
+
+  const controls = elDiv('widget-controls');
+  const sl = {};
+  [['v0', 'Kelajuan awal v\u2080 (m/s)', 8, 30, 1, 20],
+   ['deg', 'Sudut elevasi \u03b8 (\u00b0)', 15, 80, 5, 45]].forEach(cfg => {
+    const row = elDiv('ctrl-row');
+    const l = document.createElement('label'); l.textContent = cfg[1];
+    const out = document.createElement('output');
+    row.appendChild(l); row.appendChild(out); controls.appendChild(row);
+    const s = document.createElement('input');
+    s.type = 'range'; s.min = String(cfg[2]); s.max = String(cfg[3]); s.step = String(cfg[4]); s.value = String(cfg[5]);
+    s.setAttribute('aria-label', cfg[1]);
+    controls.appendChild(s);
+    sl[cfg[0]] = { input: s, out };
+    s.addEventListener('input', () => { stopAnim(); render(); });
+  });
+
+  const planetChips = elDiv('chips');
+  const planets = [['Bumi (9,8)', 9.8], ['Soal SMA (10)', 10], ['Mars (3,7)', 3.71], ['Bulan (1,6)', 1.62]];
+  planets.forEach((p, idx) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (idx === 0 ? ' active' : '');
+    b.textContent = p[0];
+    b.addEventListener('click', () => {
+      stopAnim();
+      g = p[1];
+      planetChips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === b));
+      render();
+    });
+    planetChips.appendChild(b);
+  });
+  controls.appendChild(planetChips);
+
+  const probeRow = elDiv('ctrl-row');
+  probeRow.innerHTML = '<label>Posisi waktu di udara</label><output data-r="tp"></output>';
+  controls.appendChild(probeRow);
+  const probe = document.createElement('input');
+  probe.type = 'range'; probe.min = '0'; probe.max = '1'; probe.step = '0.01'; probe.value = '0.45';
+  probe.setAttribute('aria-label', 'Penanda waktu peluru di udara');
+  probe.addEventListener('input', () => { stopAnim(); uProg = parseFloat(probe.value); render(); });
+  controls.appendChild(probe);
+
+  const btnRow = elDiv('sim-btn-row');
+  const playBtn = document.createElement('button');
+  playBtn.type = 'button';
+  playBtn.className = 'sim-action-btn';
+  playBtn.textContent = '\u25b6 Putar Peluncuran';
+  const ghostBtn = document.createElement('button');
+  ghostBtn.type = 'button';
+  ghostBtn.className = 'sim-action-btn gold active';
+  ghostBtn.textContent = 'Bandingkan (90\u00b0\u2212\u03b8)';
+  btnRow.appendChild(playBtn);
+  btnRow.appendChild(ghostBtn);
+  controls.appendChild(btnRow);
+
+  ghostBtn.addEventListener('click', () => {
+    showGhost = !showGhost;
+    ghostBtn.classList.toggle('active', showGhost);
+    render();
+  });
+
+  function stopAnim() {
+    if (animId) { cancelAnimationFrame(animId); animId = null; }
+    playBtn.textContent = '\u25b6 Putar Peluncuran';
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (animId) { stopAnim(); return; }
+    uProg = 0;
+    probe.value = '0';
+    playBtn.textContent = '\u23f8 Jeda';
+    let last = performance.now();
+    const rad = deg * Math.PI / 180;
+    const tTot = Math.max(0.6, (2 * v0 * Math.sin(rad)) / g);
+    const durMs = Math.min(4200, Math.max(1500, tTot * 520));
+    const tick = now => {
+      const dt = now - last; last = now;
+      uProg = Math.min(1, uProg + dt / durMs);
+      probe.value = String(uProg);
+      render();
+      if (uProg < 1) animId = requestAnimationFrame(tick);
+      else stopAnim();
+    };
+    animId = requestAnimationFrame(tick);
+  });
+
+  const readout = elDiv('readout',
+    '<div><span>Jangkauan R</span><b data-r="range"></b></div>' +
+    '<div><span>Tinggi maks h</span><b data-r="hmaks"></b></div>' +
+    '<div><span>Waktu udara</span><b data-r="ttot"></b></div>' +
+    '<div><span>(v\u2080\u2093 , v\u2080\u1d67)</span><b data-r="vcomp"></b></div>' +
+    '<div><span>Posisi saat t</span><b data-r="pos"></b></div>' +
+    '<div><span>Kelajuan |v(t)|</span><b data-r="spd"></b></div>');
+  controls.appendChild(readout);
+
+  const legend = elDiv('legend',
+    '<span><i class="dot" style="background:var(--tier-mudah)"></i>v\u2093 tetap (GLB)</span>' +
+    '<span><i class="dot" style="background:var(--medal)"></i>v\u1d67 berubah &amp; sudut 90\u00b0\u2212\u03b8</span>');
+  controls.appendChild(legend);
+
+  const note = elDiv('w-note');
+  controls.appendChild(note);
+
+  const body = elDiv('widget-body');
+  const canvas = elDiv('widget-canvas');
+  canvas.appendChild(svg);
+  body.appendChild(canvas);
+  body.appendChild(controls);
+  mount.innerHTML = '';
+  mount.appendChild(body);
+
+  const q = sel => controls.querySelector(sel);
+  const niceStep = range => {
+    const raw = Math.max(1, range / 4);
+    const pow = Math.pow(10, Math.floor(Math.log10(raw)));
+    const b = raw / pow;
+    return (b < 1.6 ? 1 : b < 3.5 ? 2 : b < 7.5 ? 5 : 10) * pow;
+  };
+
+  function render() {
+    v0 = parseFloat(sl.v0.input.value);
+    deg = parseFloat(sl.deg.input.value);
+    sl.v0.out.textContent = gfmt(v0, 0) + ' m/s';
+    sl.deg.out.textContent = gfmt(deg, 0) + '\u00b0';
+
+    const rad = deg * Math.PI / 180;
+    const vx = v0 * Math.cos(rad);
+    const vy0 = v0 * Math.sin(rad);
+    const tTot = (2 * vy0) / g;
+    const R = vx * tTot;
+    const hMax = (vy0 * vy0) / (2 * g);
+
+    const degG = 90 - deg;
+    const radG = degG * Math.PI / 180;
+    const vxG = v0 * Math.cos(radG);
+    const vy0G = v0 * Math.sin(radG);
+    const tTotG = (2 * vy0G) / g;
+    const RG = vxG * tTotG;
+    const hMaxG = (vy0G * vy0G) / (2 * g);
+
+    const maxX = Math.max(30, R, showGhost ? RG : 0) * 1.08;
+    const maxY = Math.max(15, hMax, showGhost ? hMaxG : 0) * 1.18;
+    const GW = W - PL - PR, GH = H - PT - PB;
+    const sx = x => PL + (x / maxX) * GW;
+    const sy = y => (PT + GH) - (y / maxY) * GH;
+
+    gGrid.innerHTML = '';
+    const stX = niceStep(maxX), stY = niceStep(maxY);
+    for (let x = 0; x <= maxX; x += stX) {
+      svgEl('line', { x1: sx(x), y1: PT, x2: sx(x), y2: PT + GH, class: 'pj-grid' }, gGrid);
+      svgEl('text', { x: sx(x), y: PT + GH + 15, class: 'gl-tick', 'text-anchor': 'middle' }, gGrid).textContent = gfmt(x, 0);
+    }
+    for (let y = 0; y <= maxY; y += stY) {
+      svgEl('line', { x1: PL, y1: sy(y), x2: PL + GW, y2: sy(y), class: y === 0 ? 'pj-ground' : 'pj-grid' }, gGrid);
+      svgEl('text', { x: PL - 6, y: sy(y) + 3, class: 'gl-tick', 'text-anchor': 'end' }, gGrid).textContent = gfmt(y, 0);
+    }
+    svgEl('text', { x: PL, y: PT - 7, class: 'gl-axislbl' }, gGrid).textContent = 'y (m)';
+    svgEl('text', { x: PL + GW, y: PT + GH + 28, class: 'gl-tick', 'text-anchor': 'end' }, gGrid).textContent = 'x (m)';
+
+    let dMain = '';
+    for (let i = 0; i <= 90; i++) {
+      const t = tTot * (i / 90);
+      const px = vx * t, py = Math.max(0, vy0 * t - 0.5 * g * t * t);
+      dMain += (i ? ' L ' : 'M ') + sx(px).toFixed(1) + ' ' + sy(py).toFixed(1);
+    }
+    mainPath.setAttribute('d', dMain);
+
+    if (showGhost && Math.abs(deg - 45) > 0.5) {
+      let dG = '';
+      for (let i = 0; i <= 90; i++) {
+        const t = tTotG * (i / 90);
+        const px = vxG * t, py = Math.max(0, vy0G * t - 0.5 * g * t * t);
+        dG += (i ? ' L ' : 'M ') + sx(px).toFixed(1) + ' ' + sy(py).toFixed(1);
+      }
+      ghostPath.setAttribute('d', dG);
+      ghostPath.setAttribute('display', '');
+    } else {
+      ghostPath.setAttribute('display', 'none');
+    }
+
+    apexDot.setAttribute('cx', sx(R / 2).toFixed(1));
+    apexDot.setAttribute('cy', sy(hMax).toFixed(1));
+
+    const tNow = uProg * tTot;
+    const xNow = vx * tNow;
+    const yNow = Math.max(0, vy0 * tNow - 0.5 * g * tNow * tNow);
+    const vyNow = vy0 - g * tNow;
+    const spdNow = Math.hypot(vx, vyNow);
+
+    const bx = sx(xNow), by = sy(yNow);
+    ball.setAttribute('cx', bx.toFixed(1));
+    ball.setAttribute('cy', by.toFixed(1));
+
+    const vScale = 1.65;
+    vxVec.setAttribute('x1', bx.toFixed(1));
+    vxVec.setAttribute('y1', by.toFixed(1));
+    vxVec.setAttribute('x2', (bx + vx * vScale).toFixed(1));
+    vxVec.setAttribute('y2', by.toFixed(1));
+    vxVec.setAttribute('display', vx > 0.4 ? '' : 'none');
+
+    if (Math.abs(vyNow) > 0.6) {
+      vyVec.setAttribute('display', '');
+      vyVec.setAttribute('x1', bx.toFixed(1));
+      vyVec.setAttribute('y1', by.toFixed(1));
+      vyVec.setAttribute('x2', bx.toFixed(1));
+      vyVec.setAttribute('y2', (by - vyNow * vScale).toFixed(1));
+    } else {
+      vyVec.setAttribute('display', 'none');
+    }
+
+    q('[data-r="tp"]').textContent = 't = ' + gfmt(tNow, 2) + ' s';
+    q('[data-r="range"]').textContent = gfmt(R, 1) + ' m';
+    q('[data-r="hmaks"]').textContent = gfmt(hMax, 1) + ' m';
+    q('[data-r="ttot"]').textContent = gfmt(tTot, 2) + ' s';
+    q('[data-r="vcomp"]').textContent = gfmt(vx, 1) + ' ; ' + gfmt(vy0, 1);
+    q('[data-r="pos"]').textContent = '(' + gfmt(xNow, 1) + ', ' + gfmt(yNow, 1) + ') m';
+    q('[data-r="spd"]').textContent = gfmt(spdNow, 1) + ' m/s';
+
+    note.textContent = showGhost && Math.abs(deg - 45) > 0.5
+      ? 'Perhatikan panah hijau mendatar v\u2093 yang panjangnya tidak pernah berubah, sementara v\u1d67 menyusut menjadi nol di puncak emas lalu berbalik ke bawah. Kurva putus-putus emas adalah sudut komplemen ' + degG + '\u00b0 — mendarat di jangkauan R = ' + gfmt(R, 1) + ' m yang persis sama!'
+      : 'Pada sudut 45\u00b0, jangkauan mendatar mencapai nilai maksimum R = v\u2080\u00b2/g = ' + gfmt(R, 1) + ' m untuk permukaan datar.';
+  }
+
+  render();
+}
+
+/* ==========================================================================
+   SIMULASI FISIKA 3 — Mesin Penebak Rumus via Analisis Dimensi
+   (fundamental.html)
+   ========================================================================== */
+function initDimensiLab() {
+  const host = document.getElementById('widget-dimensi');
+  if (!host) return;
+  const mount = host.querySelector('.widget-mount');
+  if (!mount) return;
+
+  const CASES = [
+    {
+      name: 'Bandul Sederhana (Periode T)',
+      sym: 'T',
+      target: [0, 0, 1],
+      step: 0.5, min: -1, max: 1,
+      init: [1, 0.5, -0.5],
+      ans: [0.5, 0, -0.5],
+      vars: [
+        { sym: 'L', label: 'Pangkat panjang tali L [L\u00b9]', dim: [0, 1, 0] },
+        { sym: 'm', label: 'Pangkat massa beban m [M\u00b9]', dim: [1, 0, 0] },
+        { sym: 'g', label: 'Pangkat gravitasi g [L\u00b9 T\u207b\u00b2]', dim: [0, 1, -2] }
+      ],
+      insight: 'T \u221d \u221a(L/g). Kejutan besar: pangkat massa m harus 0 karena target [T] sama sekali tidak memuat [M]! Tanpa menyentuh Hukum Newton, kamu baru saja membuktikan bahwa ayunan bandul tidak bergantung pada massa bebannya.'
+    },
+    {
+      name: 'Gelombang Dawai Gitar (Kelajuan v)',
+      sym: 'v',
+      target: [0, 1, -1],
+      step: 0.5, min: -1, max: 1,
+      init: [1, -1, 0.5],
+      ans: [0.5, -0.5, 0],
+      vars: [
+        { sym: 'F', label: 'Pangkat gaya tegang F [M\u00b9 L\u00b9 T\u207b\u00b2]', dim: [1, 1, -2] },
+        { sym: '\u03bc', label: 'Pangkat rapat massa \u03bc=m/L [M\u00b9 L\u207b\u00b9]', dim: [1, -1, 0] },
+        { sym: 'L', label: 'Pangkat panjang senar L [L\u00b9]', dim: [0, 1, 0] }
+      ],
+      insight: 'v = \u221a(F/\u03bc). Itulah sebabnya saat menyetem gitar menjadi nada lebih tinggi (mempercepat gelombang), kamu mengencangkan putaran senar (memperbesar F) dan senar nada rendah dibuat lebih tebal (\u03bc besar).'
+    },
+    {
+      name: 'Ledakan G.I. Taylor (Jari-jari R)',
+      sym: 'R',
+      target: [0, 1, 0],
+      step: 0.2, min: -0.6, max: 0.6,
+      init: [0.4, 0.2, -0.2],
+      ans: [0.2, 0.4, -0.2],
+      vars: [
+        { sym: 'E', label: 'Pangkat energi E [M\u00b9 L\u00b2 T\u207b\u00b2]', dim: [1, 2, -2] },
+        { sym: 't', label: 'Pangkat waktu t [T\u00b9]', dim: [0, 0, 1] },
+        { sym: '\u03c1', label: 'Pangkat rapat udara \u03c1 [M\u00b9 L\u207b\u00b3]', dim: [1, -3, 0] }
+      ],
+      insight: 'R \u221d (E\u00b7t\u00b2/\u03c1)^(1/5). Hanya berbekal foto majalah yang mencantumkan ukuran bola api R dan waktu milidetik t, fisikawan Inggris G.I. Taylor berhasil menaksir energi rahasia bom atom Trinity pada 1947!'
+    }
+  ];
+
+  let idx = 0;
+  let pwr = CASES[0].init.slice();
+
+  const fmtP = x => {
+    const r = Math.round(x * 100) / 100;
+    return String(Object.is(r, -0) ? 0 : r).replace('-', '\u2212').replace('.', ',');
+  };
+
+  const wrap = elDiv('dim-lab-wrap');
+  const chips = elDiv('chips');
+  const stageBox = elDiv('dim-formula-box');
+  const statusBox = elDiv('dim-status');
+  const slWrap = elDiv('widget-controls');
+  const btnRow = elDiv('sim-btn-row');
+  const solveBtn = document.createElement('button');
+  solveBtn.type = 'button';
+  solveBtn.className = 'sim-action-btn gold';
+  solveBtn.textContent = '\ud83d\udca1 Cocokkan Pangkat yang Tepat';
+  btnRow.appendChild(solveBtn);
+
+  CASES.forEach((c, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (i === 0 ? ' active' : '');
+    b.textContent = c.name;
+    b.addEventListener('click', () => {
+      idx = i;
+      pwr = CASES[i].init.slice();
+      chips.querySelectorAll('.chip').forEach((el, k) => el.classList.toggle('active', k === i));
+      buildSliders();
+      render();
+    });
+    chips.appendChild(b);
+  });
+
+  solveBtn.addEventListener('click', () => {
+    pwr = CASES[idx].ans.slice();
+    buildSliders();
+    render();
+  });
+
+  function buildSliders() {
+    slWrap.innerHTML = '';
+    const c = CASES[idx];
+    c.vars.forEach((v, k) => {
+      const row = elDiv('ctrl-row');
+      const l = document.createElement('label'); l.textContent = v.label;
+      const out = document.createElement('output'); out.textContent = fmtP(pwr[k]);
+      row.appendChild(l); row.appendChild(out);
+      slWrap.appendChild(row);
+      const s = document.createElement('input');
+      s.type = 'range';
+      s.min = String(c.min); s.max = String(c.max); s.step = String(c.step);
+      s.value = String(pwr[k]);
+      s.setAttribute('aria-label', v.label);
+      s.addEventListener('input', () => {
+        pwr[k] = parseFloat(s.value);
+        out.textContent = fmtP(pwr[k]);
+        render();
+      });
+      slWrap.appendChild(s);
+    });
+  }
+
+  function fmtDim(arr) {
+    return ['M', 'L', 'T'].map((s, i) => s + '^(' + fmtP(arr[i]) + ')').join(' \u00b7 ');
+  }
+
+  function render() {
+    const c = CASES[idx];
+    const got = [0, 0, 0];
+    c.vars.forEach((v, k) => {
+      got[0] += v.dim[0] * pwr[k];
+      got[1] += v.dim[1] * pwr[k];
+      got[2] += v.dim[2] * pwr[k];
+    });
+    const expr = c.vars.map((v, k) => v.sym + '^(' + fmtP(pwr[k]) + ')').join(' \u00b7 ');
+    stageBox.innerHTML =
+      '<div class="dim-formula-big">' + c.sym + ' \u221d ' + expr + '</div>' +
+      '<div class="dim-target-row">Dimensi hasilmu: <strong>[' + fmtDim(got) + ']</strong> &nbsp;|&nbsp; Target ' + c.sym + ': <strong>[' + fmtDim(c.target) + ']</strong></div>';
+
+    const ok = Math.abs(got[0] - c.target[0]) < 1e-6 &&
+               Math.abs(got[1] - c.target[1]) < 1e-6 &&
+               Math.abs(got[2] - c.target[2]) < 1e-6;
+    statusBox.classList.toggle('match', ok);
+    statusBox.innerHTML = ok
+      ? '<strong>\u2713 DIMENSI SEIMBANG!</strong> ' + c.insight
+      : 'Belum seimbang — sesuaikan ketiga penggeser agar pangkat M, L, dan T hasilmu sama persis dengan target.';
+  }
+
+  wrap.appendChild(chips);
+  wrap.appendChild(stageBox);
+  wrap.appendChild(statusBox);
+  wrap.appendChild(slWrap);
+  wrap.appendChild(btnRow);
+  mount.innerHTML = '';
+  mount.appendChild(wrap);
+
+  buildSliders();
+  render();
+}
+
+/* ==========================================================================
+   SIMULASI FISIKA 4 — Meja Penjumlahan Vektor 2D (fundamental.html)
+   ========================================================================== */
+function initVektorFisika() {
+  const host = document.getElementById('widget-vektor-fisika');
+  if (!host) return;
+  const mount = host.querySelector('.widget-mount');
+  if (!mount) return;
+
+  const SIZE = 330, C = 165, SCALE = 12.5;
+  let magA = 5, degA = 0, magB = 5, degB = 90;
+
+  const vfmt = v => {
+    const r = Math.round(v * 100) / 100;
+    return String(Object.is(r, -0) ? 0 : r).replace('-', '\u2212').replace('.', ',');
+  };
+
+  const svg = svgEl('svg', {
+    viewBox: '0 0 ' + SIZE + ' ' + SIZE,
+    class: 'gl-svg',
+    role: 'img',
+    'aria-label': 'Penjumlahan vektor A dan B menggunakan metode jajaran genjang'
+  });
+  const defs = svgEl('defs', {}, svg);
+  [['vf-a', '#123f2b'], ['vf-b', '#9a7118'], ['vf-r', '#1c7448']].forEach(m => {
+    const mk = svgEl('marker', {
+      id: m[0], viewBox: '0 0 10 10', refX: '8', refY: '5',
+      markerWidth: '5.5', markerHeight: '5.5', orient: 'auto-start-reverse'
+    }, defs);
+    svgEl('path', { d: 'M 0 1.5 L 9 5 L 0 8.5 z', fill: m[1] }, mk);
+  });
+
+  for (let i = -10; i <= 10; i += 2) {
+    const p = C + i * SCALE;
+    svgEl('line', { x1: p, y1: 15, x2: p, y2: SIZE - 15, class: i === 0 ? 'gl-axis' : 'gl-grid' }, svg);
+    svgEl('line', { x1: 15, y1: p, x2: SIZE - 15, y2: p, class: i === 0 ? 'gl-axis' : 'gl-grid' }, svg);
+  }
+  const gGuide1 = svgEl('line', { class: 'vx-guide' }, svg);
+  const gGuide2 = svgEl('line', { class: 'vx-guide' }, svg);
+  const lineA = svgEl('line', { x1: C, y1: C, class: 'vx-u', 'marker-end': 'url(#vf-a)' }, svg);
+  const lineB = svgEl('line', { x1: C, y1: C, class: 'vx-v', 'marker-end': 'url(#vf-b)' }, svg);
+  const lineR = svgEl('line', { x1: C, y1: C, class: 'vx-res', 'marker-end': 'url(#vf-r)' }, svg);
+  const lblA = svgEl('text', { class: 'vx-lbl u' }, svg); lblA.textContent = 'A';
+  const lblB = svgEl('text', { class: 'vx-lbl v' }, svg); lblB.textContent = 'B';
+  const lblR = svgEl('text', { class: 'vx-lbl r' }, svg); lblR.textContent = 'R';
+
+  const controls = elDiv('widget-controls');
+  const sl = {};
+  [['magA', 'Besar vektor |A|', 1, 8, 0.5, 5],
+   ['degA', 'Arah sudut \u03b8_A (\u00b0)', 0, 360, 15, 0],
+   ['magB', 'Besar vektor |B|', 1, 8, 0.5, 5],
+   ['degB', 'Arah sudut \u03b8_B (\u00b0)', 0, 360, 15, 90]].forEach(cfg => {
+    const row = elDiv('ctrl-row');
+    const l = document.createElement('label'); l.textContent = cfg[1];
+    const out = document.createElement('output');
+    row.appendChild(l); row.appendChild(out); controls.appendChild(row);
+    const s = document.createElement('input');
+    s.type = 'range'; s.min = String(cfg[2]); s.max = String(cfg[3]); s.step = String(cfg[4]); s.value = String(cfg[5]);
+    s.setAttribute('aria-label', cfg[1]);
+    controls.appendChild(s);
+    sl[cfg[0]] = { input: s, out };
+    s.addEventListener('input', render);
+  });
+
+  const chips = elDiv('chips');
+  [['3-4-5 Tegak Lurus', 3, 0, 4, 90],
+   ['Searah', 5, 30, 4, 30],
+   ['Sudut 120\u00b0 Istimewa', 6, 0, 6, 120],
+   ['Saling Meniadakan', 5, 45, 5, 225]].forEach(p => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = p[0];
+    b.addEventListener('click', () => {
+      sl.magA.input.value = String(p[1]); sl.degA.input.value = String(p[2]);
+      sl.magB.input.value = String(p[3]); sl.degB.input.value = String(p[4]);
+      render();
+    });
+    chips.appendChild(b);
+  });
+  controls.appendChild(chips);
+
+  const readout = elDiv('readout',
+    '<div><span>Resultan |R|</span><b data-r="rmag"></b></div>' +
+    '<div><span>Sudut \u03b8_R</span><b data-r="rdeg"></b></div>' +
+    '<div><span>Komponen R\u2093</span><b data-r="rx"></b></div>' +
+    '<div><span>Komponen R\u1d67</span><b data-r="ry"></b></div>');
+  controls.appendChild(readout);
+
+  const note = elDiv('w-note');
+  note.textContent = 'Coba klik "Sudut 120\u00b0 Istimewa": dua vektor sama besar yang mengapit 120\u00b0 menghasilkan resultan yang besarnya persis sama dengan masing-masing vektor!';
+  controls.appendChild(note);
+
+  const body = elDiv('widget-body');
+  const canvas = elDiv('widget-canvas');
+  canvas.appendChild(svg);
+  body.appendChild(canvas);
+  body.appendChild(controls);
+  mount.innerHTML = '';
+  mount.appendChild(body);
+
+  const q = sel => controls.querySelector(sel);
+
+  function render() {
+    magA = parseFloat(sl.magA.input.value); degA = parseFloat(sl.degA.input.value);
+    magB = parseFloat(sl.magB.input.value); degB = parseFloat(sl.degB.input.value);
+    sl.magA.out.textContent = vfmt(magA); sl.degA.out.textContent = vfmt(degA) + '\u00b0';
+    sl.magB.out.textContent = vfmt(magB); sl.degB.out.textContent = vfmt(degB) + '\u00b0';
+
+    const ax = magA * Math.cos(degA * Math.PI / 180), ay = magA * Math.sin(degA * Math.PI / 180);
+    const bx = magB * Math.cos(degB * Math.PI / 180), by = magB * Math.sin(degB * Math.PI / 180);
+    const rx = ax + bx, ry = ay + by;
+    const rmag = Math.hypot(rx, ry);
+    const rdeg = ((Math.atan2(ry, rx) * 180 / Math.PI) + 360) % 360;
+
+    const pxA = C + ax * SCALE, pyA = C - ay * SCALE;
+    const pxB = C + bx * SCALE, pyB = C - by * SCALE;
+    const pxR = C + rx * SCALE, pyR = C - ry * SCALE;
+
+    lineA.setAttribute('x2', pxA.toFixed(1)); lineA.setAttribute('y2', pyA.toFixed(1));
+    lineB.setAttribute('x2', pxB.toFixed(1)); lineB.setAttribute('y2', pyB.toFixed(1));
+    gGuide1.setAttribute('x1', pxA.toFixed(1)); gGuide1.setAttribute('y1', pyA.toFixed(1));
+    gGuide1.setAttribute('x2', pxR.toFixed(1)); gGuide1.setAttribute('y2', pyR.toFixed(1));
+    gGuide2.setAttribute('x1', pxB.toFixed(1)); gGuide2.setAttribute('y1', pyB.toFixed(1));
+    gGuide2.setAttribute('x2', pxR.toFixed(1)); gGuide2.setAttribute('y2', pyR.toFixed(1));
+
+    if (rmag > 0.15) {
+      lineR.setAttribute('display', '');
+      lblR.setAttribute('display', '');
+      lineR.setAttribute('x2', pxR.toFixed(1)); lineR.setAttribute('y2', pyR.toFixed(1));
+      lblR.setAttribute('x', (pxR + 6).toFixed(1)); lblR.setAttribute('y', (pyR - 6).toFixed(1));
+    } else {
+      lineR.setAttribute('display', 'none');
+      lblR.setAttribute('display', 'none');
+    }
+    lblA.setAttribute('x', (pxA + 6).toFixed(1)); lblA.setAttribute('y', (pyA - 5).toFixed(1));
+    lblB.setAttribute('x', (pxB + 6).toFixed(1)); lblB.setAttribute('y', (pyB - 5).toFixed(1));
+
+    q('[data-r="rmag"]').textContent = vfmt(rmag) + ' satuan';
+    q('[data-r="rdeg"]').textContent = rmag < 0.05 ? '—' : vfmt(rdeg) + '\u00b0';
+    q('[data-r="rx"]').textContent = vfmt(rx);
+    q('[data-r="ry"]').textContent = vfmt(ry);
+  }
+
+  render();
+}
+
+/* ==========================================================================
+   SIMULASI FISIKA 5 — Laboratorium Bidang Miring & Diagram Benda Bebas
+   (dinamika.html)
+   ========================================================================== */
+function initBidangMiring() {
+  const host = document.getElementById('widget-bidang-miring');
+  if (!host) return;
+  const mount = host.querySelector('.widget-mount');
+  if (!mount) return;
+
+  const W = 390, H = 275, G = 10;
+  let deg = 20, mus = 0.45, mass = 4, slideOffset = 0, animId = null;
+
+  const nfmt = (v, d = 1) => {
+    const p = Math.pow(10, d);
+    const r = Math.round(v * p) / p;
+    return String(Object.is(r, -0) ? 0 : r).replace('-', '\u2212').replace('.', ',');
+  };
+
+  const svg = svgEl('svg', {
+    viewBox: '0 0 ' + W + ' ' + H,
+    class: 'gl-svg',
+    role: 'img',
+    'aria-label': 'Diagram benda bebas balok pada bidang miring dengan vektor gaya berat, normal, dan gesek'
+  });
+  const defs = svgEl('defs', {}, svg);
+  [['ip-arr-mg', '#6a726c'], ['ip-arr-n', '#123f2b'], ['ip-arr-f', '#9a7118']].forEach(m => {
+    const mk = svgEl('marker', {
+      id: m[0], viewBox: '0 0 10 10', refX: '8', refY: '5',
+      markerWidth: '5.5', markerHeight: '5.5', orient: 'auto-start-reverse'
+    }, defs);
+    svgEl('path', { d: 'M 0 1.5 L 9 5 L 0 8.5 z', fill: m[1] }, mk);
+  });
+
+  const scene = svgEl('g', {}, svg);
+
+  const controls = elDiv('widget-controls');
+  const sl = {};
+  [['deg', 'Sudut kemiringan \u03b8 (\u00b0)', 0, 55, 1, 20],
+   ['mus', 'Koefisien gesek statis \u03bc\u209b', 0, 0.8, 0.05, 0.45],
+   ['mass', 'Massa balok m (kg)', 1, 10, 1, 4]].forEach(cfg => {
+    const row = elDiv('ctrl-row');
+    const l = document.createElement('label'); l.textContent = cfg[1];
+    const out = document.createElement('output');
+    row.appendChild(l); row.appendChild(out); controls.appendChild(row);
+    const s = document.createElement('input');
+    s.type = 'range'; s.min = String(cfg[2]); s.max = String(cfg[3]); s.step = String(cfg[4]); s.value = String(cfg[5]);
+    s.setAttribute('aria-label', cfg[1]);
+    controls.appendChild(s);
+    sl[cfg[0]] = { input: s, out };
+    s.addEventListener('input', () => { stopSlide(); slideOffset = 0; render(); });
+  });
+
+  const chips = elDiv('chips');
+  [['Diam Tertahan', 18, 0.45],
+   ['Ambang Gerak', 25, 0.45],
+   ['Meluncur Kasar', 38, 0.35],
+   ['Es Licin (\u03bc=0)', 30, 0]].forEach(p => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = p[0];
+    b.addEventListener('click', () => {
+      stopSlide(); slideOffset = 0;
+      sl.deg.input.value = String(p[1]); sl.mus.input.value = String(p[2]);
+      render();
+    });
+    chips.appendChild(b);
+  });
+  controls.appendChild(chips);
+
+  const btnRow = elDiv('sim-btn-row');
+  const dropBtn = document.createElement('button');
+  dropBtn.type = 'button';
+  dropBtn.className = 'sim-action-btn';
+  dropBtn.textContent = '\u25b6 Uji Lepaskan Balok';
+  btnRow.appendChild(dropBtn);
+  controls.appendChild(btnRow);
+
+  const statusPill = elDiv('disc-badge pos');
+  statusPill.style.marginBottom = '0.9rem';
+  controls.appendChild(statusPill);
+
+  const readout = elDiv('readout',
+    '<div><span>Tarikan mg sin \u03b8</span><b data-r="mgsin"></b></div>' +
+    '<div><span>Batas f\u209b,maks</span><b data-r="fsmaks"></b></div>' +
+    '<div><span>Gaya gesek f</span><b data-r="fnow"></b></div>' +
+    '<div><span>Gaya Normal N</span><b data-r="norm"></b></div>' +
+    '<div><span>Sudut kritis \u03b8\u2096</span><b data-r="crit"></b></div>' +
+    '<div><span>Percepatan a</span><b data-r="acc"></b></div>');
+  controls.appendChild(readout);
+
+  const legend = elDiv('legend',
+    '<span><i class="dot" style="background:var(--signal)"></i>Normal N</span>' +
+    '<span><i class="dot" style="background:var(--medal)"></i>Gesekan f</span>' +
+    '<span><i class="dot" style="background:var(--chalk-mute)"></i>Berat mg &amp; komponen</span>');
+  controls.appendChild(legend);
+
+  const note = elDiv('w-note');
+  controls.appendChild(note);
+
+  const body = elDiv('widget-body');
+  const canvas = elDiv('widget-canvas');
+  canvas.appendChild(svg);
+  body.appendChild(canvas);
+  body.appendChild(controls);
+  mount.innerHTML = '';
+  mount.appendChild(body);
+
+  const q = sel => controls.querySelector(sel);
+
+  function stopSlide() {
+    if (animId) { cancelAnimationFrame(animId); animId = null; }
+    dropBtn.textContent = '\u25b6 Uji Lepaskan Balok';
+  }
+
+  function calcPhysics() {
+    const rad = deg * Math.PI / 180;
+    const muk = +(mus * 0.75).toFixed(3);
+    const Wg = mass * G;
+    const mgsin = Wg * Math.sin(rad);
+    const mgcos = Wg * Math.cos(rad);
+    const N = mgcos;
+    const fsMax = mus * N;
+    const sliding = mgsin > fsMax + 1e-6 && deg > 0;
+    const f = sliding ? muk * N : mgsin;
+    const acc = sliding ? (mgsin - f) / mass : 0;
+    const crit = Math.atan(mus) * 180 / Math.PI;
+    return { rad, muk, Wg, mgsin, mgcos, N, fsMax, sliding, f, acc, crit };
+  }
+
+  dropBtn.addEventListener('click', () => {
+    if (animId) { stopSlide(); slideOffset = 0; render(); return; }
+    const p = calcPhysics();
+    slideOffset = 0;
+    if (!p.sliding) {
+      dropBtn.textContent = 'Balok Tetap Diam (a = 0)';
+      setTimeout(() => { if (!animId) dropBtn.textContent = '\u25b6 Uji Lepaskan Balok'; }, 1200);
+      return;
+    }
+    dropBtn.textContent = '\u21bb Reset Posisi';
+    const t0 = performance.now();
+    const tick = now => {
+      const t = (now - t0) / 1000;
+      slideOffset = Math.min(115, 0.5 * p.acc * 18 * t * t);
+      render();
+      if (slideOffset < 115) animId = requestAnimationFrame(tick);
+      else animId = null;
+    };
+    animId = requestAnimationFrame(tick);
+  });
+
+  function render() {
+    deg = parseFloat(sl.deg.input.value);
+    mus = parseFloat(sl.mus.input.value);
+    mass = parseFloat(sl.mass.input.value);
+    sl.deg.out.textContent = nfmt(deg, 0) + '\u00b0';
+    sl.mus.out.textContent = nfmt(mus, 2);
+    sl.mass.out.textContent = nfmt(mass, 0) + ' kg';
+
+    const p = calcPhysics();
+    scene.innerHTML = '';
+
+    const bxR = 345, byB = 232, slopeLen = 275;
+    const txL = bxR - slopeLen * Math.cos(p.rad);
+    const tyT = byB - slopeLen * Math.sin(p.rad);
+
+    svgEl('line', { x1: 24, y1: byB, x2: W - 20, y2: byB, class: 'pj-ground' }, scene);
+    if (deg > 0) {
+      svgEl('polygon', {
+        points: txL.toFixed(1) + ',' + tyT.toFixed(1) + ' ' + bxR + ',' + byB + ' ' + txL.toFixed(1) + ',' + byB,
+        class: 'ip-wedge'
+      }, scene);
+      svgEl('text', { x: bxR - 42, y: byB - 7, class: 'gl-tick' }, scene).textContent = nfmt(deg, 0) + '\u00b0';
+    }
+
+    const distAlong = 95 + slideOffset;
+    const ux = Math.cos(p.rad), uy = Math.sin(p.rad);
+    const nx = Math.sin(p.rad), ny = -Math.cos(p.rad);
+    const footX = txL + distAlong * ux;
+    const footY = tyT + distAlong * uy;
+    const bw = 46, bh = 30;
+    const cx = footX + (bh / 2) * nx;
+    const cy = footY + (bh / 2) * ny;
+
+    const gBlk = svgEl('g', {
+      transform: 'translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ') rotate(' + deg + ')'
+    }, scene);
+    svgEl('rect', { x: -bw / 2, y: -bh / 2, width: bw, height: bh, rx: 4, class: 'ip-block' }, gBlk);
+
+    const fScale = 58 / (mass * G);
+    const mgLen = p.Wg * fScale;
+    svgEl('line', {
+      x1: cx, y1: cy, x2: cx, y2: cy + mgLen,
+      class: 'ip-mg', 'marker-end': 'url(#ip-arr-mg)'
+    }, scene);
+    svgEl('text', { x: cx + 6, y: cy + mgLen + 4, class: 'gl-tick' }, scene).textContent = 'mg';
+
+    if (deg > 2) {
+      const cosX = cx - p.mgcos * fScale * nx, cosY = cy - p.mgcos * fScale * ny;
+      svgEl('line', { x1: cx, y1: cy, x2: cosX, y2: cosY, class: 'ip-comp' }, scene);
+      svgEl('line', { x1: cosX, y1: cosY, x2: cx, y2: cy + mgLen, class: 'ip-comp' }, scene);
+    }
+
+    const nLen = p.N * fScale;
+    svgEl('line', {
+      x1: cx, y1: cy, x2: cx + nLen * nx, y2: cy + nLen * ny,
+      class: 'ip-norm', 'marker-end': 'url(#ip-arr-n)'
+    }, scene);
+    svgEl('text', { x: cx + (nLen + 10) * nx, y: cy + (nLen + 10) * ny, class: 'gl-axislbl' }, scene).textContent = 'N';
+
+    if (p.f > 0.3) {
+      const fLen = Math.max(14, p.f * fScale);
+      svgEl('line', {
+        x1: cx, y1: cy, x2: cx - fLen * ux, y2: cy - fLen * uy,
+        class: 'ip-fric', 'marker-end': 'url(#ip-arr-f)'
+      }, scene);
+      svgEl('text', { x: cx - (fLen + 12) * ux, y: cy - (fLen + 10) * uy, class: 'gl-tick' }, scene).textContent = 'f';
+    }
+
+    statusPill.className = 'disc-badge ' + (p.sliding ? 'zero' : 'pos');
+    statusPill.textContent = p.sliding
+      ? 'MELUNCUR — mg sin \u03b8 melampaui f\u209b,maks (gesek kinetis \u03bc\u2096 = ' + nfmt(p.muk, 2) + ')'
+      : 'DIAM SETIMBANG — gaya gesek statis tepat menahan mg sin \u03b8 (a = 0)';
+
+    q('[data-r="mgsin"]').textContent = nfmt(p.mgsin, 1) + ' N';
+    q('[data-r="fsmaks"]').textContent = nfmt(p.fsMax, 1) + ' N';
+    q('[data-r="fnow"]').textContent = nfmt(p.f, 1) + ' N';
+    q('[data-r="norm"]').textContent = nfmt(p.N, 1) + ' N';
+    q('[data-r="crit"]').textContent = nfmt(p.crit, 1) + '\u00b0';
+    q('[data-r="acc"]').textContent = nfmt(p.acc, 2) + ' m/s\u00b2';
+
+    note.textContent = 'Coba ubah-ubah massa balok m: perhatikan bahwa sudut kritis mulai tergelincir (\u03b8\u2096 = arctan \u03bc\u209b = ' + nfmt(p.crit, 1) + '\u00b0) sama sekali TIDAK berubah! Karena baik mg sin \u03b8 maupun \u03bc\u209b mg cos \u03b8 sama-sama sebanding dengan m.';
+  }
+
+  render();
+}
+
+/* ==========================================================================
+   PERENCANA BELAJAR OLIMPIADE FISIKA INTERAKTIF (olimpiade.html)
+   ========================================================================== */
+function initOlimpiadePlanner() {
+  const host = document.getElementById('olim-planner');
+  if (!host) return;
+
+  const PLANS = {
+    pemula: {
+      ratio: [50, 35, 15],
+      topics: 'Vektor, Kalkulus Dasar (turunan &amp; integral polinomial/trigonometri), Kinematika, dan Hukum Newton dengan Diagram Benda Bebas.',
+      books: [
+        '<strong>Halliday, Resnick &amp; Krane</strong> (Jilid 1 — baca penurunan konsepnya, bukan cuma ringkasan bab)',
+        '<strong>Kalkulus Dasar</strong> (Purcell Bab 1–4 atau seri video <em>Essence of Calculus</em> 3Blue1Brown)'
+      ],
+      trap: 'Jangan langsung terjun ke buku soal Rusia (Irodov/Krotov) sebelum kalkulus dasar dan uraian gaya Hukum Newton benar-benar lancar — itu cara tercepat kehilangan semangat.'
+    },
+    osnk: {
+      ratio: [30, 50, 20],
+      topics: 'Mekanika Klasik menyeluruh: Kinematika Ikatan (katrol bergerak), Usaha-Energi, Tumbukan 2D, Rotasi Benda Tegar, Osilasi &amp; Gravitasi Kepler.',
+      books: [
+        '<strong>David Morin</strong> — <em>Problems and Solutions in Introductory Mechanics</em> (sangat ramah untuk transisi ke OSN-K)',
+        '<strong>Arsip Soal OSN-K Fisika</strong> 7 tahun terakhir (kerjakan dengan batas waktu jujur)'
+      ],
+      trap: 'OSN-K Fisika hampir selalu didominasi Mekanika. Kuasai Mekanika sampai tajam ketimbang menghafal rumus Fisika Modern setengah-setengah.'
+    },
+    osnp: {
+      ratio: [20, 55, 25],
+      topics: 'Benda Tegar Lanjut (menggelinding + selip, tumbukan eksentrik), Kerangka Non-Inersial, Osilasi Terkopel, Elektrostatika &amp; Rangkaian RC/RL.',
+      books: [
+        '<strong>David Morin</strong> — <em>Introduction to Classical Mechanics</em> (kerjakan soal bintang 1 &amp; 2)',
+        '<strong>Jaan Kalda</strong> — <em>Mechanics &amp; Kinematics Study Guides</em> + <strong>I.E. Irodov</strong> bab Mekanika pilihan'
+      ],
+      trap: 'Di OSN-P soal berbentuk isian/uraian bertahap. Biasakan memeriksa dimensi jawaban akhir (apakah satuannya benar?) dan kasus batas (misal m₁ ≫ m₂).'
+    },
+    medalis: {
+      ratio: [15, 60, 25],
+      topics: 'Elektromagnetisme penuh (Gauss, Ampere, Induksi Faraday), Termodinamika &amp; Fisika Statistik dasar, Optik Gelombang, Relativitas Khusus, dan Linearisasi Data Eksperimen.',
+      books: [
+        '<strong>Purcell &amp; Morin</strong> (Listrik-Magnet) + <strong>Kevin Zhou</strong> <em>Olympiad Handouts</em>',
+        '<strong>S.S. Krotov</strong> / <strong>Savchenko</strong> / <strong>200 Puzzling Physics Problems</strong> + Arsip APhO &amp; IPhO'
+      ],
+      trap: 'Jangan abaikan babak Eksperimen dan analisis regresi linear — di OSN Nasional dan IPhO, nilai praktikum sering menjadi penentu antara Perak dan Emas.'
+    }
+  };
+
+  let stage = 'osnk', mins = 150;
+  const out = host.querySelector('[data-planner-out]');
+  if (!out) return;
+
+  host.querySelectorAll('[data-stage]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      stage = btn.dataset.stage;
+      host.querySelectorAll('[data-stage]').forEach(b => b.classList.toggle('active', b === btn));
+      render();
+    });
+  });
+  host.querySelectorAll('[data-mins]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      mins = parseInt(btn.dataset.mins, 10) || 150;
+      host.querySelectorAll('[data-mins]').forEach(b => b.classList.toggle('active', b === btn));
+      render();
+    });
+  });
+
+  function render() {
+    const p = PLANS[stage] || PLANS.osnk;
+    const mKonsep = Math.round(mins * p.ratio[0] / 100);
+    const mSoal = Math.round(mins * p.ratio[1] / 100);
+    const mJurnal = mins - mKonsep - mSoal;
+    const wkSim = mins >= 200 ? '4 jam penuh' : mins >= 140 ? '3 jam' : '2 jam';
+
+    out.innerHTML =
+      '<div class="planner-ratio-bar" aria-hidden="true">' +
+        '<i style="width:' + p.ratio[0] + '%;background:var(--signal)"></i>' +
+        '<i style="width:' + p.ratio[1] + '%;background:var(--medal)"></i>' +
+        '<i style="width:' + p.ratio[2] + '%;background:var(--tier-sulit)"></i>' +
+      '</div>' +
+      '<div class="planner-ratio-legend">' +
+        '<span><strong style="color:var(--signal)">' + p.ratio[0] + '% Konsep &amp; Penurunan</strong> (~' + mKonsep + ' mnt/hari)</span>' +
+        '<span><strong style="color:var(--medal)">' + p.ratio[1] + '% Bergulat Soal Mandiri</strong> (~' + mSoal + ' mnt/hari)</span>' +
+        '<span><strong style="color:var(--tier-sulit)">' + p.ratio[2] + '% Problem Journal &amp; Evaluasi</strong> (~' + mJurnal + ' mnt/hari)</span>' +
+      '</div>' +
+      '<div class="planner-grid">' +
+        '<div class="planner-box">' +
+          '<span class="pl-tag">Fokus Materi Saat Ini</span>' +
+          '<h4>Prioritas Topik</h4>' +
+          '<p>' + p.topics + '</p>' +
+        '</div>' +
+        '<div class="planner-box">' +
+          '<span class="pl-tag">Ritme Pekanan (' + (mins / 60).toFixed(1).replace('.', ',') + ' jam/hari)</span>' +
+          '<h4>Pola Eksekusi</h4>' +
+          '<ul>' +
+            '<li><strong>Sen–Jum:</strong> ' + mKonsep + ' mnt baca aktif sambil menurunkan ulang rumus di kertas kosong, lanjut ' + mSoal + ' mnt mengerjakan 2–4 soal tanpa melirik kunci (aturan tahan minimal 30–45 mnt per soal buntu).</li>' +
+            '<li><strong>Sabtu:</strong> Simulasi berwaktu ' + wkSim + ' tanpa gangguan gawai.</li>' +
+            '<li><strong>Minggu:</strong> Tulis ulang soal yang gagal ke <em>Problem Journal</em> + istirahat cukup.</li>' +
+          '</ul>' +
+        '</div>' +
+        '<div class="planner-box">' +
+          '<span class="pl-tag">Pegangan Utama &amp; Catatan</span>' +
+          '<h4>Kombinasi Buku Wajib</h4>' +
+          '<ul>' + p.books.map(b => '<li>' + b + '</li>').join('') + '</ul>' +
+          '<p style="margin-top:0.65rem;font-size:0.82rem;color:var(--medal)"><strong>Hindari jebakan ini:</strong> ' + p.trap + '</p>' +
+        '</div>' +
+      '</div>';
   }
 
   render();

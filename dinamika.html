@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 02: Dinamika &amp; Hukum Newton — Mengapa Benda Bergerak | Khusni Academy</title>
+<meta name="description" content="Materi lengkap Dinamika Fisika SMA: koreksi Galileo atas Aristoteles, Tiga Hukum Newton, Diagram Benda Bebas, timbangan di dalam lift, gaya gesek statis vs kinetis, dan Laboratorium Bidang Miring interaktif.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#faf9f5">
+<link rel="canonical" href="https://khusniacademy.netlify.app/dinamika.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bab 02: Dinamika & Hukum Newton — Khusni Academy">
+<meta property="og:description" content="Bongkar penyebab gerak lewat Tiga Hukum Newton, Diagram Benda Bebas, misteri lift, dan Laboratorium Bidang Miring interaktif.">
+<meta property="og:url" content="https://khusniacademy.netlify.app/dinamika.html">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bab 02: Dinamika & Hukum Newton — Khusni Academy">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23123f2b'/%3E%3Ctext x='50' y='69' font-size='56' font-family='Georgia, serif' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem("ka-tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap");}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body>
+
+<a class="skip-link" href="#konten">Langsung ke konten</a>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="brand-mark">K</span>Khusni Academy<span class="brand-sub">Fisika</span></a>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <div class="nav-drop">
+        <button class="nav-drop-btn active" type="button" aria-expanded="false" aria-haspopup="true"><span>Materi</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-drop-menu">
+          <span class="nav-drop-label">Tersedia &mdash; Fondasi &amp; Mekanika</span>
+          <div class="nav-drop-group">
+            <a href="fundamental.html"><strong>00 &middot; Cara Berpikir Fisika</strong><em>Besaran, analisis dimensi, estimasi Fermi &amp; vektor</em></a>
+            <a href="kinematika.html"><strong>01 &middot; Kinematika</strong><em>Gerak lurus, grafik, jatuh bebas &amp; gerak parabola</em></a>
+            <a href="dinamika.html" class="active"><strong>02 &middot; Dinamika Newton</strong><em>Inersia, hukum gerak, diagram benda bebas &amp; gesekan</em></a>
+          </div>
+          <div class="nav-drop-sep"></div>
+          <span class="nav-drop-label">Segera Menyusul</span>
+          <span class="nav-drop-soon">03 &middot; Usaha, Energi &amp; Kekekalan <i>Segera</i></span>
+          <span class="nav-drop-soon">04 &middot; Momentum &amp; Tumbukan <i>Segera</i></span>
+          <span class="nav-drop-soon">05 &middot; Rotasi Benda Tegar &amp; Gravitasi <i>Segera</i></span>
+          <span class="nav-drop-soon">06 &middot; Gelombang, Termodinamika &amp; Listrik <i>Segera</i></span>
+        </div>
+      </div>
+      <a href="olimpiade.html">Jalur Olimpiade</a>
+      <a href="tokoh.html">Kisah &amp; Tokoh</a>
+      <a href="index.html#rujukan">Rujukan Luar</a>
+    </div>
+    <div class="nav-cta">
+      <a href="olimpiade.html" class="nav-cta-olim">&#9733; Ambis OSN</a>
+      <div class="nav-tools">
+        <button class="tool-btn tema-btn" type="button" aria-pressed="false" aria-label="Aktifkan tema gelap">
+          <svg class="ikon-gelap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="ikon-terang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>
+        </button>
+      </div>
+      <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero" id="konten">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Beranda</a><span>/</span><a href="index.html#materi">Materi</a><span>/</span><span>Bab 02 &middot; Dinamika</span></div>
+    <span class="eyebrow">Bab 02 &middot; Mekanika Klasik</span>
+    <h1>Dinamika: Hukum Newton &amp; Rahasia Gerak</h1>
+    <p class="hero-sub">Jika Kinematika melukiskan <em>bagaimana</em> suatu benda bergerak, Dinamika menjawab <em>mengapa</em> gerak itu berubah. Tiga kalimat yang ditulis Isaac Newton pada tahun 1687 sanggup menata gerak sebutir kelereng di lantai hingga orbit planet mengelilingi Matahari.</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container lesson-layout">
+    <aside class="lesson-nav">
+      <div class="lesson-nav-title">Isi Bab 02</div>
+      <a href="#aristoteles">Ilusi 2.000 Tahun</a>
+      <a href="#newton1">Hukum I &amp; Inersia</a>
+      <a href="#newton2">Hukum II (&Sigma;F = ma)</a>
+      <a href="#newton3">Hukum III &amp; Aksi-Reaksi</a>
+      <a href="#dbb">Diagram Benda Bebas</a>
+      <a href="#lift">Misteri Timbangan di Lift</a>
+      <a href="#gesek">Gesekan Statis vs Kinetis</a>
+      <a href="#lab-miring">Lab Bidang Miring</a>
+      <a href="#jembatan">Jembatan Olimpiade</a>
+      <a href="#bedah-soal">Bedah Soal Atwood</a>
+      <a href="#latihan">Latihan Soal</a>
+      <a href="#teka-teki">Teka-Teki Newton</a>
+      <a href="#rujukan-bab">Rujukan Lanjut</a>
+    </aside>
+
+    <div class="lesson">
+
+      <div class="lesson-section" id="aristoteles">
+        <div class="epigraph">
+          <blockquote>&ldquo;Jika aku mampu melihat lebih jauh daripada orang lain, itu karena aku berdiri di atas bahu para raksasa.&rdquo;</blockquote>
+          <cite>Isaac Newton &middot; Surat kepada Robert Hooke (5 Februari 1675)</cite>
+        </div>
+
+        <h2>Ilusi 2.000 Tahun yang Mengecoh Intuisi Kita</h2>
+        <p class="drop-cap">Dorong sebuah buku tebal di atas meja, lalu lepaskan tanganmu. Dalam sekejap buku itu berhenti. Selama hampir dua ribu tahun sejak zaman Aristoteles di Yunani Kuno, umat manusia menyimpulkan hal yang tampak &ldquo;sangat masuk akal&rdquo;: <em>keadaan alami setiap benda adalah diam, dan agar benda terus bergerak dengan kecepatan tetap, harus ada gaya yang terus-menerus mendorongnya</em>.</p>
+        <p>Kesimpulan itu terdengar meyakinkan &mdash; dan <strong>keliru seratus persen</strong>. Mengapa buku berhenti? Bukan karena gerak membutuhkan gaya untuk bertahan, melainkan karena meja diam-diam mengerjakan gaya gesek yang <em>melawan</em> geraknya!</p>
+
+        <div class="story-box">
+          <span class="story-kicker">&#9883; Eksperimen Pikiran &middot; Mangkuk Licin Galileo</span>
+          <h4>Bagaimana Galileo Menemukan Hukum Inersia?</h4>
+          <p>Galileo mengajak kita membayangkan sebutir bola yang dilepas dari ketinggian $h$ menuruni bidang miring kiri yang sangat licin, lalu menaiki bidang miring kanan. Berapa pun kemiringan papan kanan dibuat semakin landai, bola seolah &ldquo;mengingat&rdquo; ketinggian awalnya dan terus menggelinding jauh demi mencapai ketinggian $h$ yang sama.</p>
+          <p>Lalu Galileo mengajukan pertanyaan pamungkas: <strong>bagaimana jika papan kanan direbahkan mendatar sempurna dan licin tanpa gesekan sedikit pun?</strong> Karena bola tak akan pernah bisa mencapai ketinggian $h$, ia tak punya alasan untuk berhenti &mdash; ia akan terus meluncur lurus dengan kecepatan tetap <em>selamanya</em> tanpa didorong siapa pun! Wahana <em>Voyager 1</em> yang kini melesat $17\text{ km/detik}$ di ruang antarbintang dengan mesin mati adalah bukti nyatanya.</p>
+        </div>
+      </div>
+
+      <div class="lesson-section" id="newton1">
+        <h2>Hukum I Newton: Kelembaman &amp; Kerangka Inersial</h2>
+        <p>Isaac Newton memformalkan temuan Galileo menjadi <strong>Hukum Pertama</strong>: <em>bila resultan seluruh gaya pada benda bernilai nol ($\sum\vec{F} = \vec{0}$), maka benda yang diam akan tetap diam, dan benda yang bergerak akan terus bergerak lurus dengan kecepatan tetap ($\vec{v} = \text{konstan}$)</em>.</p>
+        <div class="box formula"><span class="box-label">Syarat Kesetimbangan Translasi</span>$$\sum \vec{F} = \vec{0} \quad\Longleftrightarrow\quad \vec{a} = \vec{0} \;\text{ (diam ATAU GLB)}$$</div>
+        <p>Kecenderungan materi mempertahankan keadaannya disebut <strong>inersia (kelembaman)</strong>, dan ukuran kuantitatif dari inersia itulah yang kita sebut <strong>massa ($m$)</strong>. Truk kontainer bermassa $20.000\text{ kg}$ jauh lebih sukar dipercepat &mdash; sekaligus jauh lebih sukar dihentikan &mdash; dibandingkan sepeda $10\text{ kg}$, bahkan di ruang hampa tanpa gravitasi sekali pun.</p>
+        <p>Perhatikan satu peran tersembunyi Hukum I: ia bukan sekadar kasus khusus $a = 0$ dari Hukum II, melainkan <strong>pendefinisi Kerangka Acuan Inersial</strong> &mdash; yakni kerangka pengamat yang tidak sedang dipercepat atau berputar. Hukum Newton dalam bentuk aslinya hanya sah dipakai dari kerangka inersial!</p>
+      </div>
+
+      <div class="lesson-section" id="newton2">
+        <h2>Hukum II Newton: Gaya Menyebabkan Percepatan</h2>
+        <p>Gaya tidak diperlukan untuk menjaga kecepatan; <strong>gaya adalah penyebab perubahan kecepatan (percepatan)</strong>. Jika ada gaya total tak nol $\sum\vec{F}$ bekerja pada benda bermassa konstan $m$, benda mengalami percepatan $\vec{a}$ yang searah dengan resultan gaya tersebut dan berbanding terbalik dengan massanya:</p>
+        <div class="box formula"><span class="box-label">Hukum II Newton</span>$$\sum \vec{F} = m\,\vec{a}$$</div>
+        <p>Karena persamaan ini adalah persamaan <strong>vektor</strong>, di soal dua dimensi kita selalu memecahnya menjadi dua persamaan skalar yang saling mandiri:</p>
+        <div class="box formula">$$\sum F_x = m\,a_x \qquad \text{dan} \qquad \sum F_y = m\,a_y$$</div>
+        <div class="box warn">
+          <span class="box-label">Jangan Tertukar: Massa ($m$) vs Berat ($W$)</span>
+          <ul>
+            <li><strong>Massa ($m$, satuan $\text{kg}$)</strong> adalah sifat intrinsik jumlah kelembaman benda &mdash; nilainya tetap di Bumi, di Bulan, maupun di luar angkasa.</li>
+            <li><strong>Gaya Berat ($W = m\vec{g}$, satuan $\text{N}$)</strong> adalah gaya tarik gravitasi planet pada benda itu &mdash; nilainya berubah mengikuti $g$ setempat!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lesson-section" id="newton3">
+        <h2>Hukum III Newton: Interaksi Selalu Berpasangan</h2>
+        <p>Gaya tidak pernah muncul sendirian di alam; ia selalu lahir dari interaksi <em>dua benda</em>. Bila benda A mengerjakan gaya $\vec{F}_{A\to B}$ pada benda B, maka pada saat yang persis sama benda B membalas gaya $\vec{F}_{B\to A}$ pada benda A yang <strong>sama besar tetapi berlawanan arah</strong>:</p>
+        <div class="box formula"><span class="box-label">Pasangan Aksi–Reaksi</span>$$\vec{F}_{A\to B} = -\vec{F}_{B\to A}$$</div>
+        <p>Saat kamu berenang, tanganmu mendorong air ke belakang (aksi), sehingga air mendorong tubuhmu maju ke depan (reaksi). Saat roket menyemburkan gas panas ke bawah, gas mendorong roket melesat ke atas &mdash; itulah sebabnya roket justru bekerja sempurna di ruang hampa tanpa udara untuk &ldquo;dipijak&rdquo;!</p>
+        <div class="box recap">
+          <span class="box-label">Empat Syarat Sah Pasangan Aksi–Reaksi (Sering Menjebak!)</span>
+          <ul>
+            <li>Sama besar, berlawanan arah, dan sejenis (sama-sama gaya kontak normal, atau sama-sama gravitasi).</li>
+            <li><strong>Bekerja pada DUA BENDA YANG BERBEDA!</strong> Karena bekerja pada benda berbeda, aksi dan reaksi <strong>tidak pernah saling meniadakan</strong> di dalam satu Diagram Benda Bebas.</li>
+            <li><strong>Contoh jebakan paling terkenal:</strong> Buku diam di atas meja. Gaya berat buku $W$ (tarikan Bumi pada buku) dan gaya normal meja $N$ (dorongan meja pada buku) <em>bukan</em> pasangan aksi-reaksi karena keduanya bekerja pada buku yang sama! Reaksi sejati dari $W$ (Bumi menarik buku) adalah <strong>buku menarik Bumi ke atas</strong> sebesar $W$ juga.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lesson-section" id="dbb">
+        <h2>Seni Menggambar Diagram Benda Bebas (DBB)</h2>
+        <p>Sembilan dari sepuluh kesalahan siswa di bab Dinamika terjadi karena langsung menebak rumus tanpa menggambar <strong>Diagram Benda Bebas (<em>Free-Body Diagram</em>)</strong>. Aturannya tegas: <strong>isolasi satu benda saja</strong>, lalu gambar <em>hanya</em> gaya-gaya luar yang bekerja <em>pada</em> benda tersebut (bukan gaya yang dikerjakan benda itu ke benda lain!).</p>
+
+        <figure class="figure-card">
+          <div class="figure-stage">
+            <svg viewBox="0 0 600 205" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tiga contoh diagram benda bebas: balok ditarik miring, beban tergantung dua tali, dan balok di bidang miring">
+              <!-- Panel 1: Balok ditarik gaya miring -->
+              <line x1="22" y1="145" x2="182" y2="145" stroke="var(--garis-kuat)" stroke-width="1.8"/>
+              <rect x="72" y="101" width="56" height="44" rx="5" fill="var(--signal-soft)" stroke="var(--signal)" stroke-width="2"/>
+              <circle cx="100" cy="123" r="3.5" fill="var(--chalk)"/>
+              <!-- mg, N, F, f -->
+              <line x1="100" y1="123" x2="100" y2="180" stroke="var(--chalk-mute)" stroke-width="2.2"/><polygon points="100,185 96,177 104,177" fill="var(--chalk-mute)"/>
+              <line x1="100" y1="123" x2="100" y2="62" stroke="var(--signal)" stroke-width="2.2"/><polygon points="100,56 96,65 104,65" fill="var(--signal)"/>
+              <line x1="100" y1="123" x2="164" y2="86" stroke="var(--tier-mudah)" stroke-width="2.4"/><polygon points="169,83 159,84 164,91" fill="var(--tier-mudah)"/>
+              <line x1="100" y1="123" x2="46" y2="123" stroke="var(--medal)" stroke-width="2.2"/><polygon points="40,123 49,119 49,127" fill="var(--medal)"/>
+              <text x="107" y="64" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--signal)">N &lt; mg</text>
+              <text x="155" y="76" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--tier-mudah)">F</text>
+              <text x="38" y="114" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--medal)">f</text>
+              <text x="108" y="185" font-family="var(--font-mono)" font-size="11" fill="var(--chalk-mute)">mg</text>
+
+              <!-- Panel 2: Simpul tali menggantung -->
+              <line x1="224" y1="36" x2="376" y2="36" stroke="var(--garis-kuat)" stroke-width="2"/>
+              <line x1="300" y1="112" x2="246" y2="36" stroke="var(--signal)" stroke-width="2.2"/>
+              <line x1="300" y1="112" x2="354" y2="36" stroke="var(--signal)" stroke-width="2.2"/>
+              <line x1="300" y1="112" x2="300" y2="174" stroke="var(--medal)" stroke-width="2.4"/><polygon points="300,180 296,171 304,171" fill="var(--medal)"/>
+              <circle cx="300" cy="112" r="5" fill="var(--signal)"/>
+              <text x="242" y="85" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--signal)">T₁</text>
+              <text x="344" y="85" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--signal)">T₂</text>
+              <text x="308" y="176" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--medal)">W</text>
+              <text x="300" y="198" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--chalk-mute)">Setimbang: &Sigma;F_x=0, &Sigma;F_y=0</text>
+
+              <!-- Panel 3: Sumbu diputar pada bidang miring -->
+              <polygon points="432,162 574,162 432,76" fill="var(--ink-parchment)" stroke="var(--garis-kuat)" stroke-width="1.6"/>
+              <g transform="translate(495,108) rotate(31)">
+                <rect x="-22" y="-15" width="44" height="30" rx="4" fill="var(--signal-soft)" stroke="var(--signal)" stroke-width="2"/>
+                <line x1="0" y1="0" x2="54" y2="0" stroke="var(--tier-mudah)" stroke-width="1.4" stroke-dasharray="4 3"/>
+                <line x1="0" y1="0" x2="0" y2="-48" stroke="var(--signal)" stroke-width="2.3"/>
+                <text x="48" y="-5" font-family="var(--font-mono)" font-size="9.5" fill="var(--tier-mudah)">+x'</text>
+              </g>
+              <line x1="495" y1="108" x2="495" y2="164" stroke="var(--chalk-mute)" stroke-width="2.1"/>
+              <text x="502" y="156" font-family="var(--font-mono)" font-size="10.5" fill="var(--chalk-mute)">mg</text>
+              <text x="500" y="198" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--chalk-mute)">Miringkan sumbu ikut lereng!</text>
+            </svg>
+          </div>
+          <figcaption><strong>Gambar 2.1</strong> Tiga kebiasaan emas DBB: (1) Gaya normal $N$ <strong>tidak selalu sama</strong> dengan $mg$ &mdash; bila ada tarikan miring ke atas, $N = mg - F\sin\theta$; (2) Pilih simpul tali untuk kesetimbangan gantung; (3) Putar sumbu koordinat sejajar lereng agar percepatan hanya ada di satu sumbu.</figcaption>
+        </figure>
+      </div>
+
+      <div class="lesson-section" id="lift">
+        <h2>Misteri Timbangan di Dalam Lift</h2>
+        <p>Pernahkah kamu memperhatikan perutmu terasa &ldquo;ditekan ke bawah&rdquo; sesaat ketika lift mulai bergerak naik, dan terasa &ldquo;melayang ringan&rdquo; ketika lift mulai bergerak turun? Jika kamu berdiri di atas timbangan badan di dalam lift, angkanya benar-benar berubah! Apakah massa tubuhmu berubah?</p>
+        <p>Sama sekali tidak! Rahasianya sederhana: <strong>timbangan tidak pernah mengukur gaya berat $mg$, melainkan mengukur Gaya Normal $N$</strong> (seberapa keras kakimu dan permukaan timbangan saling menekan). Terapkan Hukum II Newton pada tubuhmu (ambil arah atas positif):</p>
+        <div class="box formula">
+          <span class="box-label">Bacaan Timbangan (Berat Semu) di Lift</span>
+          $$N - m g = m a \quad\Longrightarrow\quad N = m(g + a)$$
+        </div>
+        <ul>
+          <li><strong>Lift diam atau bergerak dengan kecepatan tetap ($a = 0$):</strong> $N = mg$ (timbangan normal &mdash; perhatikan bahwa melaju kencang dengan <em>kecepatan tetap</em> tidak mengubah bacaan timbangan!).</li>
+          <li><strong>Percepatan mengarah ke atas ($a > 0$, mulai naik ATAU sedang turun tapi mengerem):</strong> $N = m(g + a) > mg$ &mdash; kamu terasa lebih berat.</li>
+          <li><strong>Percepatan mengarah ke bawah ($a < 0$, mulai turun ATAU sedang naik tapi mengerem):</strong> $N = m(g - |a|) < mg$ &mdash; kamu terasa lebih ringan.</li>
+          <li><strong>Tali lift putus / jatuh bebas ($a = -g$):</strong> $N = m(g - g) = 0$! Kamu dan timbangan jatuh bersama, tak lagi saling menekan &mdash; persis kondisi <em>tanpa bobot</em> para astronaut di Stasiun Luar Angkasa Internasional (ISS) yang sesungguhnya sedang &ldquo;jatuh bebas mengelilingi Bumi&rdquo;!</li>
+        </ul>
+      </div>
+
+      <div class="lesson-section" id="gesek">
+        <h2>Gaya Gesek: Statis yang Pintar vs Kinetis yang Konstan</h2>
+        <p>Ketika dua permukaan kasar bersentuhan, tonjolan-tonjolan mikroskopis keduanya saling mengait dan menghasilkan <strong>gaya gesek</strong> yang sejajar bidang sentuh. Ada perbedaan krusial antara saat benda <em>belum bergeser</em> dan saat benda <em>sudah meluncur</em>:</p>
+        <ul>
+          <li><strong>Gaya Gesek Statis ($f_s$):</strong> Bekerja saat tidak ada gerak relatif antarpermukaan. Nilainya <strong>fleksibel menyesuaikan gaya dorong</strong> dari $0$ hingga batas maksimumnya:
+          $$0 \le f_s \le \mu_s N$$
+          Jika batas maksimum $\mu_s N = 20\text{ N}$ namun kamu baru mendorong peti sebesar $12\text{ N}$, maka gaya gesek statis bernilai <strong>$12\text{ N}$</strong> (bukan $20\text{ N}$! Kalau gesekannya $20\text{ N}$, peti malah jalan mundur sendiri!).</li>
+          <li><strong>Gaya Gesek Kinetis ($f_k$):</strong> Begitu dorongan melampaui $\mu_s N$ dan benda mulai meluncur, kaitan mikroskopis terlepas sebagian dan gaya gesek turun sedikit menjadi nilai tetap:
+          $$f_k = \mu_k N \qquad (\text{umumnya } \mu_k < \mu_s)$$
+          Itulah sebabnya menggeser lemari berat dari keadaan diam selalu terasa jauh lebih berat ketimbang menjaganya tetap meluncur setelah bergerak!</li>
+        </ul>
+      </div>
+
+      <div class="lesson-section" id="lab-miring">
+        <h2>Laboratorium Bidang Miring &amp; Diagram Benda Bebas</h2>
+        <p>Uji langsung pertarungan antara komponen gravitasi penarik $mg\sin\theta$ melawan batas gesekan statis $\mu_s mg\cos\theta$. Geser sudut kemiringan $\theta$, koefisien gesek $\mu_s$, serta massa balok $m$, lalu tekan <strong>Uji Lepaskan Balok</strong>.</p>
+        <div class="widget-card reveal" id="widget-bidang-miring">
+          <div class="widget-head">
+            <span class="widget-tag">Simulasi Interaktif &middot; Hukum II Newton</span>
+            <h3>Laboratorium Bidang Miring &amp; Ambang Gesekan</h3>
+            <p>Amati bagaimana gaya gesek $f$ tumbuh mengikuti $mg\sin\theta$ saat balok masih diam, lalu anjlok menjadi $\mu_k N$ begitu sudut melampaui sudut kritis $\theta_k = \arctan(\mu_s)$.</p>
+          </div>
+          <div class="widget-mount">
+            <p class="w-fallback">Aktifkan JavaScript untuk memainkan laboratorium bidang miring ini.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson-section" id="jembatan">
+        <h2>Jembatan ke Olimpiade</h2>
+        <div class="box olympiad">
+          <span class="box-label">&#9733; Wawasan Olimpiade &middot; Kekekalan Panjang Tali &amp; Gaya Fiktif Inersial</span>
+          <p>Dua senjata andalan yang membedakan peserta OSN di soal Dinamika:</p>
+          <ul>
+            <li><strong>Hubungan Kinematika Ikatan Katrol ($\sum T_i\,a_i = 0$):</strong> Pada sistem katrol bergerak yang rumit, panjang total tali tak mulur selalu tetap ($L = \text{konstan}$). Jika diturunkan dua kali terhadap waktu, jumlah aljabar percepatan tiap balok dikalikan jumlah tali penopangnya (atau lewat usaha virtual tegangan tali ringan $\sum \vec{T}_i \cdot \vec{a}_i = 0$) langsung mengikat percepatan $a_1, a_2, a_3$ tanpa pusing geometri! Contoh: katrol bebas yang ditopang 2 utas tali vertikal bergerak setengah kali perpindahan ujung tali bebasnya ($a_{\text{katrol}} = \tfrac12 a_{\text{ujung}}$).</li>
+            <li><strong>Kerangka Non-Inersial &amp; Gaya Fiktif ($-m\vec{a}_0$):</strong> Saat menganalisis bandul di dalam kereta yang dipercepat $\vec{a}_0$ atau balok di atas baji miring yang ikut bergerak bebas (soal klasik OSN!), kamu boleh ikut duduk di atas baji yang dipercepat itu asalkan menambahkan satu <strong>gaya inersial fiktif $\vec{F}_{\text{fiktif}} = -m\vec{a}_0$</strong> yang berlawanan arah percepatan kerangka!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lesson-section" id="bedah-soal">
+        <h2>Bedah Soal: Mesin Atwood</h2>
+        <div class="box">
+          <span class="box-label">Soal Klasik</span>
+          <p style="margin-bottom:0;">Dua balok bermassa $m_1 = 3\text{ kg}$ dan $m_2 = 5\text{ kg}$ dihubungkan seutas tali ringan tak mulur melalui katrol licin tak bermassa (Mesin Atwood). Dengan $g = 10\text{ m/s}^2$, tentukan besar percepatan sistem dan tegangan tali $T$!</p>
+        </div>
+        <p><strong>Cara Cepat Pandangan Sistem Utuh:</strong> Bayangkan tali &ldquo;diluruskan&rdquo; menjadi satu kereta gandeng bermassa total $m_1 + m_2 = 8\text{ kg}$. Berat $m_2$ ($50\text{ N}$) menarik searah jarum jam, sedangkan berat $m_1$ ($30\text{ N}$) menahan berlawanan arah (tegangan $T$ adalah gaya dalam yang saling hapus!). Maka:</p>
+        <div class="box formula">$$a = \frac{m_2 - m_1}{m_1 + m_2}\,g = \frac{5 - 3}{5 + 3}\times 10 = \frac{20}{8} = 2{,}5\text{ m/s}^2$$</div>
+        <p><strong>Mencari Tegangan Tali $T$:</strong> Sekarang isolasi <em>hanya</em> balok $m_1$ yang dipercepat naik ($a = 2{,}5\text{ m/s}^2$):</p>
+        <div class="box formula">$$T - m_1 g = m_1 a \quad\Longrightarrow\quad T = 3(10 + 2{,}5) = 37{,}5\text{ N}$$</div>
+        <p><strong>Uji kewajaran ala fisikawan:</strong> Perhatikan $30\text{ N} < T < 50\text{ N}$! Agar $m_1$ bisa ditarik naik, $T$ wajib lebih besar dari $30\text{ N}$; dan agar $m_2$ tetap bisa turun dipercepat, $T$ wajib lebih kecil dari $50\text{ N}$. Jawaban $37{,}5\text{ N}$ lolos uji logika dengan sempurna.</p>
+      </div>
+
+      <div class="lesson-section" id="latihan">
+        <h2>Latihan Soal Bertingkat</h2>
+        <p>Gunakan $g = 10\text{ m/s}^2$ kecuali disebutkan lain. Gambarlah sketsa gaya singkat di kepalamu sebelum memilih jawaban!</p>
+        <p class="quiz-note">Progresmu tersimpan otomatis di peramban perangkat ini.</p>
+
+        <div data-tier-group>
+          <div class="tier-tabs">
+            <button class="tier-tab active" data-tier="mudah"><span class="dot"></span>Mudah</button>
+            <button class="tier-tab" data-tier="sedang"><span class="dot"></span>Sedang</button>
+            <button class="tier-tab" data-tier="sulit"><span class="dot"></span>Sulit</button>
+            <button class="tier-tab" data-tier="olimpiade"><span class="dot"></span>Olimpiade</button>
+          </div>
+
+          <!-- MUDAH -->
+          <div class="tier-panel active" data-tier="mudah">
+            <div class="tier-meta">
+              <div class="tier-score">Skor <strong>0/4</strong></div>
+              <div class="tier-progress" aria-hidden="true"><i></i></div>
+              <button class="tier-reset" type="button">&#8635; Ulangi</button>
+            </div>
+            <div class="quiz-card" data-answer="C" data-qid="din-m1">
+              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question">Sebuah koper meluncur lurus di lantai es dengan kecepatan tetap $4\text{ m/s}$. Besar resultan gaya yang bekerja pada koper tersebut adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">Sebanding dengan $4\text{ m/s}$</button>
+                <button class="quiz-option" data-option="B">Sama dengan berat koper</button>
+                <button class="quiz-option" data-option="C">$0\text{ N}$</button>
+                <button class="quiz-option" data-option="D">Bergantung pada massa koper</button>
+              </div>
+              <div class="quiz-feedback" hidden><strong></strong>Kecepatan tetap berarti percepatan $\vec{a} = \vec{0}$. Berdasarkan Hukum I &amp; II Newton, resultan gaya pasti $\sum\vec{F} = \vec{0}$ (gaya berat ke bawah diimbangi gaya normal es ke atas).</div>
+            </div>
+            <div class="quiz-card" data-answer="B" data-qid="din-m2">
+              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question">Gaya mendatar $24\text{ N}$ mendorong balok $6\text{ kg}$ di atas lantai licin. Percepatan balok adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$2\text{ m/s}^2$</button>
+                <button class="quiz-option" data-option="B">$4\text{ m/s}^2$</button>
+                <button class="quiz-option" data-option="C">$18\text{ m/s}^2$</button>
+                <button class="quiz-option" data-option="D">$0{,}25\text{ m/s}^2$</button>
+              </div>
+              <div class="quiz-feedback" hidden><strong></strong>$a = \dfrac{F}{m} = \dfrac{24}{6} = 4\text{ m/s}^2$.</div>
+            </div>
+            <div class="quiz-card" data-answer="D" data-qid="din-m3">
+              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question">Nyamuk bermassa $1\text{ mg}$ menabrak kaca depan bus bermassa $8.000\text{ kg}$ yang sedang melaju kencang. Manakah pernyataan yang benar mengenai besar gaya tumbukan keduanya?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">Gaya bus pada nyamuk jutaan kali lebih besar</button>
+                <button class="quiz-option" data-option="B">Gaya nyamuk pada bus nol</button>
+                <button class="quiz-option" data-option="C">Bergantung kelajuan bus</button>
+                <button class="quiz-option" data-option="D">Besar gaya bus pada nyamuk sama persis dengan gaya nyamuk pada bus</button>
+              </div>
+              <div class="quiz-feedback" hidden><strong></strong>Hukum III Newton tak pernah pandang bulu! $|\vec{F}_{\text{bus}\to\text{nyamuk}}| = |\vec{F}_{\text{nyamuk}\to\text{bus}}|$. Yang berbeda jutaan kali lipat adalah <em>percepatan</em> dampaknya ($a = F/m$) karena massa nyamuk amat kecil!</div>
+            </div>
+            <div class="quiz-card" data-answer="A" data-qid="din-m4">
+              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question">Peti $10\text{ kg}$ diam di lantai kasar dengan $\mu_s = 0{,}5$ dan $\mu_k = 0{,}3$. Jika peti didorong gaya mendatar $35\text{ N}$, besar gaya gesek yang bekerja pada peti adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$35\text{ N}$</button>
+                <button class="quiz-option" data-option="B">$50\text{ N}$</button>
+                <button class="quiz-option" data-option="C">$30\text{ N}$</button>
+                <button class="quiz-option" data-option="D">$15\text{ N}$</button>
+              </div>
+              <div class="quiz-feedback" hidden><strong></strong>Hitung dulu batas gesek statis maksimum: $f_{s,\text{maks}} = \mu_s N = 0{,}5 \times 100 = 50\text{ N}$. Karena dorongan $35\text{ N}$ belum sanggup melampaui $50\text{ N}$, peti tetap diam dan gaya gesek statis tepat menyesuaikan diri sebesar $35\text{ N}$!</div>
+            </div>
+            <div class="tier-complete" hidden><strong>Tingkat Mudah selesai!</strong> Kamu menjawab benar <span data-final>0 dari 4</span> soal.</div>
+          </div>
+
+          <!-- SEDANG -->
+          <div class="tier-panel" data-tier="sedang">
+            <div class="tier-meta">
+              <div class="tier-score">Skor <strong>0/4</strong></div>
+              <div class="tier-progress" aria-hidden="true"><i></i></div>
+              <button class="tier-reset" type="button">&#8635; Ulangi</button>
+            </div>
+            <div class="quiz-card" data-answer="B" data-qid="din-s1">
+              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question">Siswa bermassa $50\text{ kg}$ berdiri di atas timbangan dalam lift yang sedang bergerak turun dan <strong>diperlambat</strong> sebesar $2\text{ m/s}^2$ menjelang berhenti. Angka yang ditunjuk timbangan adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$400\text{ N}$</button>
+                <button class="quiz-option" data-option="B">$600\text{ N}$</button>
+                <button class="quiz-option" data-option="C">$500\text{ N}$</button>
+                <button class="quiz-option" data-option="D">$100\text{ N}$</button>
+              </div>
+              <div class="quiz-feedback" hidden><strong></strong>Hati-hati arah percepatan! Bergerak turun tetapi <em>diperlambat</em> berarti vektor percepatan $\vec{a}$ mengarah ke <strong>atas</strong> ($a = +2\text{ m/s}^2$). Maka $N = m(g + a) = 50(10 + 2) = 600\text{ N}$.</div>
+            </div>
+            <div class="quiz-card" data-answer="C" data-qid="din-s2">
+              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question">Balok $5\text{ kg}$ ditarik di lantai licin oleh gaya $F = 20\text{ N}$ yang membentuk sudut $37^\circ$ ke atas terhadap mendatar ($\cos 37^\circ = 0{,}8$; $\sin 37^\circ = 0{,}6$). Besar gaya normal lantai pada balok adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$50\text{ N}$</button>
+                <button class="quiz-option" data-option="B">$62\text{ N}$</button>
+                <button class="quiz-option" data-option="C">$38\text{ N}$</button>
+                <button class="quiz-option" data-option="D">$34\text{ N}$</button>
+              </div>
+              <div class="quiz-feedback" hidden><strong></strong>Di arah vertikal balok tidak terbang ($a_y = 0$): $N + F\sin 37^\circ - mg = 0 \implies N = 50 - 20(0{,}6) = 50 - 12 = 38\text{ N}$. Komponen vertikal tarikan meringankan beban lantai!</div>
+            </div>
+            <div class="quiz-card" data-answer="A" data-qid="din-s3">
+              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question">Balok meluncur menuruni bidang miring kasar bersudut $37^\circ$ ($\sin 37^\circ = 0{,}6$; $\cos 37^\circ = 0{,}8$) dengan koefisien gesek kinetis $\mu_k = 0{,}25$. Percepatan balok adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$4\text{ m/s}^2$</button>
+                <button class="quiz-option" data-option="B">$6\text{ m/s}^2$</button>
+                <button class="quiz-option" data-option="C">$2\text{ m/s}^2$</button>
+                <button class="quiz-option" data-option="D">$8\text{ m/s}^2$</button>
+              </div>
+              <div class="quiz-feedback" hidden><strong></strong>$a = \dfrac{mg\sin 37^\circ - \mu_k mg\cos 37^\circ}{m} = g(\sin 37^\circ - \mu_k\cos 37^\circ) = 10(0{,}6 - 0{,}25 \times 0{,}8) = 10(0{,}6 - 0{,}2) = 4\text{ m/s}^2$.</div>
+            </div>
+            <div class="quiz-card" data-answer="D" data-qid="din-s4">
+              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question">Dua balok bersentuhan di lantai licin: $m_A = 2\text{ kg}$ di kiri dan $m_B = 3\text{ kg}$ di kanan. Gaya mendatar $15\text{ N}$ mendorong $m_A$ ke kanan. Besar gaya kontak yang dikerjakan $m_A$ pada $m_B$ adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$15\text{ N}$</button>
+                <button class="quiz-option" data-option="B">$6\text{ N}$</button>
+                <button class="quiz-option" data-option="C">$7{,}5\text{ N}$</button>
+                <button class="quiz-option" data-option="D">$9\text{ N}$</button>
+              </div>
+              <div class="quiz-feedback" hidden><strong></strong>Percepatan gabungan sistem: $a = \dfrac{15}{2 + 3} = 3\text{ m/s}^2$. Satu-satunya gaya mendatar yang mempercepat $m_B$ adalah dorongan kontak dari $m_A$: $N_{AB} = m_B a = 3 \times 3 = 9\text{ N}$.</div>
+            </div>
+            <div class="tier-complete" hidden><strong>Tingkat Sedang selesai!</strong> Kamu menjawab benar <span data-final>0 dari 4</span> soal.</div>
+          </div>
+
+          <!-- SULIT -->
+          <div class="tier-panel" data-tier="sulit">
+            <div class="tier-meta">
+              <div class="tier-score">Skor <strong>0/4</strong></div>
+              <div class="tier-progress" aria-hidden="true"><i></i></div>
+              <button class="tier-reset" type="button">&#8635; Ulangi</button>
+            </div>
+            <div class="quiz-card" data-answer="C" data-qid="din-x1">
+              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question">Balok $m_1 = 4\text{ kg}$ di atas meja kasar ($\mu_k = 0{,}25$) dihubungkan tali lewat katrol tepi meja ke beban gantung $m_2 = 6\text{ kg}$. Besar tegangan tali saat sistem bergerak adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$20\text{ N}$</button>
+                <button class="quiz-option" data-option="B">$24\text{ N}$</button>
+                <button class="quiz-option" data-option="C">$30\text{ N}$</button>
+                <button class="quiz-option" data-option="D">$36\text{ N}$</button>
+              </div>
+              <div class="quiz-feedback" hidden><strong></strong>Gaya gesek meja $f_k = 0{,}25 \times 40 = 10\text{ N}$. Percepatan sistem: $a = \dfrac{m_2 g - f_k}{m_1 + m_2} = \dfrac{60 - 10}{4 + 6} = 5\text{ m/s}^2$. Isolasi $m_2$: $m_2 g - T = m_2 a \implies T = 60 - 6(5) = 30\text{ N}$.</div>
+            </div>
+            <div class="quiz-card" data-answer="B" data-qid="din-x2">
+              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question">Sebuah bandul digantung di langit-langit gerbong kereta yang sedang dipercepat mendatar konstan $a_0$. Dalam keadaan tunak, tali bandul menyimpang membentuk sudut tetap $\theta$ dari vertikal. Nilai $\tan\theta$ adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$g / a_0$</button>
+                <button class="quiz-option" data-option="B">$a_0 / g$</button>
+                <button class="quiz-option" data-option="C">$\sqrt{a_0^2 + g^2}/g$</button>
+                <button class="quiz-option" data-option="D">$a_0 / (a_0 + g)$</button>
+              </div>
+              <div class="quiz-feedback" hidden><strong></strong>Vertikal: $T\cos\theta = mg$. Mendatar: komponen $T\sin\theta$ yang mempercepat bandul bersama kereta sebesar $ma_0$. Bagi persamaan kedua dengan pertama: $\tan\theta = a_0 / g$. Bandul berfungsi sebagai <em>akselerometer</em> alami!</div>
+            </div>
+            <div class="quiz-card" data-answer="A" data-qid="din-x3">
+              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question">Balok kecil $m = 2\text{ kg}$ diletakkan di atas balok besar $M = 6\text{ kg}$ yang berada di lantai licin. Koefisien gesek statis antara keduanya $\mu_s = 0{,}4$. Gaya mendatar maksimum $F$ yang boleh dikerjakan pada balok <strong>bawah ($M$)</strong> agar $m$ tidak selip adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$32\text{ N}$</button>
+                <button class="quiz-option" data-option="B">$24\text{ N}$</button>
+                <button class="quiz-option" data-option="C">$8\text{ N}$</button>
+                <button class="quiz-option" data-option="D">$40\text{ N}$</button>
+              </div>
+              <div class="quiz-feedback" hidden><strong></strong>Siapa yang mempercepat balok atas $m$? Hanya gaya gesek statis dari $M$! Maka percepatan maksimum $m$ tanpa selip adalah $a_{\text{maks}} = \dfrac{\mu_s m g}{m} = \mu_s g = 0{,}4 \times 10 = 4\text{ m/s}^2$. Agar kedua balok bergerak bersama dengan $a_{\text{maks}}$ itu, gaya pada sistem adalah $F_{\text{maks}} = (M + m)a_{\text{maks}} = (6 + 2)(4) = 32\text{ N}$.</div>
+            </div>
+            <div class="quiz-card" data-answer="D" data-qid="din-x4">
+              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question">Sebuah buku $2\text{ kg}$ ditekan tegak lurus ke dinding vertikal kasar ($\mu_s = 0{,}5$) menggunakan gaya mendatar $F$. Berapa nilai minimum $F$ agar buku tidak merosot jatuh?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$10\text{ N}$</button>
+                <button class="quiz-option" data-option="B">$20\text{ N}$</button>
+                <button class="quiz-option" data-option="C">$30\text{ N}$</button>
+                <button class="quiz-option" data-option="D">$40\text{ N}$</button>
+              </div>
+              <div class="quiz-feedback" hidden><strong></strong>Di dinding vertikal, gaya normal dihasilkan oleh dorongan mendatar kita: $N = F$! Agar buku tertahan di arah vertikal, batas gesek statis ke atas harus sanggup menahan berat buku: $\mu_s N \ge mg \implies 0{,}5\,F \ge 20 \implies F \ge 40\text{ N}$.</div>
+            </div>
+            <div class="tier-complete" hidden><strong>Tingkat Sulit selesai!</strong> Kamu menjawab benar <span data-final>0 dari 4</span> soal.</div>
+          </div>
+
+          <!-- OLIMPIADE -->
+          <div class="tier-panel" data-tier="olimpiade">
+            <div class="tier-meta">
+              <div class="tier-score">Skor <strong>0/4</strong></div>
+              <div class="tier-progress" aria-hidden="true"><i></i></div>
+              <button class="tier-reset" type="button">&#8635; Ulangi</button>
+            </div>
+            <div class="quiz-card" data-answer="B" data-qid="din-o1">
+              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question">Sebuah baji miring licin bersudut $\theta$ didorong mendatar dengan percepatan $a_0$ ke kanan sedemikian rupa sehingga sebuah balok kecil bermassa $m$ di atas lerengnya <strong>tetap diam relatif terhadap baji</strong>. Besar percepatan $a_0$ yang diperlukan adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$g\sin\theta$</button>
+                <button class="quiz-option" data-option="B">$g\tan\theta$</button>
+                <button class="quiz-option" data-option="C">$g\cot\theta$</button>
+                <button class="quiz-option" data-option="D">$g / \cos\theta$</button>
+              </div>
+              <div class="quiz-feedback" hidden><strong></strong>Pindah ke kerangka baji! Tambahkan gaya inersial fiktif $ma_0$ mendatar ke kiri. Agar balok tak bergeser sepanjang lereng, komponen gaya sejajar lereng harus seimbang: $ma_0\cos\theta = mg\sin\theta \implies a_0 = g\tan\theta$. (Cek kasus batas: jika $\theta \to 0^\circ$ baji datar, tak perlu dipercepat $a_0 \to 0$; jika $\theta \to 90^\circ$ dinding tegak licin, butuh $a_0 \to \infty$. Sangat masuk akal!)</div>
+            </div>
+            <div class="quiz-card" data-answer="C" data-qid="din-o2">
+              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question">Pada katrol tetap licin tergantung beban $m_1 = 4\text{ kg}$ di sisi kiri, dan di sisi kanan tergantung sebuah <strong>katrol bergerak ringan</strong> yang membawa dua beban $m_2 = 1\text{ kg}$ dan $m_3 = 3\text{ kg}$ (Mesin Atwood Ganda). Berapa percepatan beban $m_1$? ($g = 10\text{ m/s}^2$)</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$0\text{ m/s}^2$ (karena $4\text{ kg} = 1\text{ kg} + 3\text{ kg}$)</button>
+                <button class="quiz-option" data-option="B">$\dfrac{10}{7}\text{ m/s}^2$ ke atas</button>
+                <button class="quiz-option" data-option="C">$\dfrac{10}{7}\text{ m/s}^2$ ke bawah</button>
+                <button class="quiz-option" data-option="D">$2{,}5\text{ m/s}^2$ ke bawah</button>
+              </div>
+              <div class="quiz-feedback" hidden><strong></strong>Jebakan klasik olimpiade: walau massa kanan $m_2 + m_3 = 4\text{ kg}$ sama persis dengan $m_1$, sistem <strong>tidak setimbang</strong> karena $m_2$ dan $m_3$ selip di katrol bawah! Massa efektif katrol Atwood bawah adalah $M_{\text{ef}} = \dfrac{4 m_2 m_3}{m_2 + m_3} = \dfrac{4(1)(3)}{1 + 3} = 3\text{ kg} < 4\text{ kg}$. Karena $m_1 > M_{\text{ef}}$, maka $m_1$ bergerak <strong>turun</strong> dengan percepatan $a_1 = \dfrac{m_1 - M_{\text{ef}}}{m_1 + M_{\text{ef}}}\,g = \dfrac{4 - 3}{4 + 3}\times 10 = \dfrac{10}{7}\text{ m/s}^2$!</div>
+            </div>
+            <div class="quiz-card" data-answer="A" data-qid="din-o3">
+              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question">Sebuah rantai homogen sepanjang $L$ dan bermassa $M$ diletakkan di atas meja licin dengan bagian sepanjang $x_0$ menjuntai keluar tepi meja, lalu dilepas dari diam. Percepatan sesaat rantai tepat ketika panjang bagian yang menjuntai menjadi $x$ ($x < L$) adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$\dfrac{x}{L}\,g$</button>
+                <button class="quiz-option" data-option="B">$\dfrac{L - x}{L}\,g$</button>
+                <button class="quiz-option" data-option="C">$g$</button>
+                <button class="quiz-option" data-option="D">$\dfrac{x}{L - x}\,g$</button>
+              </div>
+              <div class="quiz-feedback" hidden><strong></strong>Massa bagian yang menjuntai dan ditarik gravitasi adalah $m_{\text{gantung}} = \dfrac{x}{L}M$, namun ia harus mempercepat <strong>seluruh rantai</strong> bermassa $M$! Maka $a(x) = \dfrac{F_{\text{tarik}}}{M} = \dfrac{(x/L)Mg}{M} = \dfrac{x}{L}g$. (Ketika $x = L$ seluruh rantai lepas dari meja dan $a = g$, cocok!)</div>
+            </div>
+            <div class="quiz-card" data-answer="D" data-qid="din-o4">
+              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question">Balok di lantai datar kasar memiliki koefisien gesek $\mu$. Kamu ingin menariknya menggunakan seutas tali dengan gaya <strong>sekecil mungkin</strong> agar balok mulai bergerak. Pada sudut elevasi $\theta$ berapakah tali harus ditarik?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$\theta = 0^\circ$ (mendatar murni)</button>
+                <button class="quiz-option" data-option="B">$\theta = 45^\circ$</button>
+                <button class="quiz-option" data-option="C">$\theta = \arctan(1/\mu)$</button>
+                <button class="quiz-option" data-option="D">$\theta = \arctan(\mu)$</button>
+              </div>
+              <div class="quiz-feedback" hidden><strong></strong>Soal favorit olimpiade! Syarat tepat bergerak: $F\cos\theta = \mu N = \mu(mg - F\sin\theta) \implies F(\cos\theta + \mu\sin\theta) = \mu mg \implies F = \dfrac{\mu mg}{\cos\theta + \mu\sin\theta}$. Agar $F$ minimum, penyebut harus maksimum! Dengan identitas $\cos\theta + \mu\sin\theta = \sqrt{1+\mu^2}\cos(\theta - \alpha)$ di mana $\tan\alpha = \mu$, nilai maksimum tercapai saat $\theta = \arctan(\mu)$, dengan gaya minimum $F_{\text{min}} = \dfrac{\mu mg}{\sqrt{1+\mu^2}} < \mu mg$! Menarik sedikit ke atas mengurangi gaya normal sekaligus gesekan.</div>
+            </div>
+            <div class="tier-complete" hidden><strong>Tingkat Olimpiade selesai!</strong> Kamu menjawab benar <span data-final>0 dari 4</span> soal.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson-section" id="teka-teki">
+        <h2>Teka-Teki Logika Newton</h2>
+        <p>Tiga paradoks klasik yang pernah mengecoh banyak mahasiswa fisika tahun pertama.</p>
+        <div data-tier-group>
+          <div class="tier-tabs">
+            <button class="tier-tab active" data-tier="teka-teki"><span class="dot"></span>Teka-Teki</button>
+          </div>
+          <div class="tier-panel active" data-tier="teka-teki">
+            <div class="tier-meta">
+              <div class="tier-score">Skor <strong>0/3</strong></div>
+              <div class="tier-progress" aria-hidden="true"><i></i></div>
+              <button class="tier-reset" type="button">&#8635; Ulangi</button>
+            </div>
+            <div class="quiz-card" data-answer="B" data-qid="din-tt1">
+              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question"><strong>Paradoks Kuda Pemalas:</strong> Seekor kuda menolak menarik gerobak dengan alasan: &ldquo;Menurut Hukum III Newton, sekuat apa pun aku menarik gerobak ke depan, gerobak pasti menarikku kembali ke belakang dengan gaya yang sama besar! Hasilnya nol, jadi percuma aku menarik.&rdquo; Di mana letak kekeliruan argumen si kuda?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">Hukum III Newton tidak berlaku saat benda dipercepat</button>
+                <button class="quiz-option" data-option="B">Kedua gaya bekerja pada benda berbeda; kuda maju karena tapak kakinya mendorong tanah ke belakang lebih kuat dari tarikan gerobak</button>
+                <button class="quiz-option" data-option="C">Gaya tarik kuda sedikit lebih besar daripada gaya balas gerobak</button>
+                <button class="quiz-option" data-option="D">Massa kuda lebih besar dari gerobak</button>
+              </div>
+              <div class="quiz-feedback" hidden><strong></strong>Tarik-menarik kuda dan gerobak bekerja pada <em>dua benda terpisah</em>! Untuk mengetahui apakah kuda maju, lihat gaya pada kuda saja: tanah mendorong kuda ke depan ($f_{\text{tanah}}$) dan tali gerobak menarik kuda ke belakang ($T$). Selama $f_{\text{tanah}} > T$, kuda tetap melaju gagah ke depan!</div>
+            </div>
+            <div class="quiz-card" data-answer="A" data-qid="din-tt2">
+              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question">Sebuah bola besi berat digantung pada benang atas $A$, dan dari bawah bola besi digantungkan pula benang identik $B$. Jika kamu menarik benang bawah $B$ secara <strong>perlahan-lahan</strong> benang mana yang putus? Bagaimana jika kamu menyentaknya <strong>sangat mendadak</strong>?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">Ditarik pelan: benang atas A putus; disentak mendadak: benang bawah B putus</button>
+                <button class="quiz-option" data-option="B">Keduanya selalu memutus benang atas A</button>
+                <button class="quiz-option" data-option="C">Keduanya selalu memutus benang bawah B</button>
+                <button class="quiz-option" data-option="D">Keduanya putus bersamaan</button>
+              </div>
+              <div class="quiz-feedback" hidden><strong></strong>Eksperimen demonstrasi paling dramatis untuk <strong>Inersia vs Kesetimbangan</strong>! Saat ditarik pelan ($a \approx 0$), $T_A = T_B + Mg$, sehingga benang atas menanggung beban tambahan berat bola dan putus duluan. Namun saat disentak kilat, massa besar $M$ punya inersia tinggi dan &ldquo;belum sempat bergerak turun&rdquo; untuk meregangkan benang atas &mdash; sehingga benang bawah $B$ langsung putus sendirian!</div>
+            </div>
+            <div class="quiz-card" data-answer="C" data-qid="din-tt3">
+              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question">Seekor burung kakaktua berada di dalam kotak kurungan kaca yang <strong>tertutup rapat kedap udara</strong> di atas timbangan sensitif. Ketika burung yang tadinya bertengger lalu melayang diam di tengah udara dalam kotak tertutup itu, bagaimana bacaan timbangan rata-ratanya?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">Berkurang tepat sebesar berat burung</button>
+                <button class="quiz-option" data-option="B">Bertambah dua kali berat burung</button>
+                <button class="quiz-option" data-option="C">Tetap sama persis (berat kotak + udara + burung)</button>
+                <button class="quiz-option" data-option="D">Menjadi nol</button>
+              </div>
+              <div class="quiz-feedback" hidden><strong></strong>Agar burung melayang diam ($a = 0$), sayapnya harus mendorong udara ke bawah sebesar beratnya $W_{\text{burung}}$. Karena kotak tertutup rapat, aliran udara itu menumbuk dasar kotak dan menekan lantai kotak ke bawah tepat sebesar $W_{\text{burung}}$! (Lain cerita bila sangkarnya berkawat bolong-bolong tempat udara bocor keluar!)</div>
+            </div>
+            <div class="tier-complete" hidden><strong>Semua teka-teki Newton tuntas!</strong> Kamu menjawab benar <span data-final>0 dari 3</span>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson-section" id="rujukan-bab">
+        <h2>Jelajahi Lebih Lanjut</h2>
+        <div class="further-grid">
+          <a class="ext-card" href="https://phet.colorado.edu/in/simulations/forces-and-motion-basics" target="_blank" rel="noopener noreferrer">
+            <div class="ext-head"><span class="ext-domain">phet.colorado.edu</span><span class="ext-arrow">&#8599;</span></div>
+            <h4>PhET: Gaya dan Gerak Dasar</h4>
+            <p>Eksperimen interaktif mendorong peti, kulkas, dan kombinasi benda dengan pengukur gaya gesek real-time.</p>
+            <span class="ext-meta">Simulasi Lab Virtual</span>
+          </a>
+          <a class="ext-card" href="https://www.feynmanlectures.caltech.edu/I_09.html" target="_blank" rel="noopener noreferrer">
+            <div class="ext-head"><span class="ext-domain gold">feynmanlectures.caltech.edu</span><span class="ext-arrow">&#8599;</span></div>
+            <h4>Feynman Lectures Vol. I Bab 9: Newton&rsquo;s Laws of Dynamics</h4>
+            <p>Bagaimana Feynman menunjukkan cara menghitung orbit planet langkah demi langkah hanya dari persamaan $\vec{F} = m\vec{a}$.</p>
+            <span class="ext-meta">Kuliah Klasik Caltech</span>
+          </a>
+        </div>
+      </div>
+
+      <nav class="lesson-pager" aria-label="Navigasi antar bab">
+        <a href="kinematika.html" class="pager-card">
+          <span>&larr; Bab Sebelumnya</span>
+          <strong>Bab 01 &middot; Kinematika Gerak</strong>
+        </a>
+        <a href="olimpiade.html" class="pager-card next">
+          <span>Langkah Lanjut &rarr;</span>
+          <strong>Jalur Ambis Olimpiade Fisika</strong>
+        </a>
+      </nav>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="brand"><span class="brand-mark">K</span>Khusni Academy<span class="brand-sub">Fisika</span></a>
+        <p>Ruang belajar Fisika SMA dari prinsip fundamental hingga persiapan Olimpiade Sains &mdash; dirancang dengan ketelitian konsep, cerita sejarah, dan visualisasi interaktif.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Materi Tersedia</h4>
+          <a href="fundamental.html">00 &middot; Cara Berpikir Fisika</a>
+          <a href="kinematika.html">01 &middot; Kinematika</a>
+          <a href="dinamika.html">02 &middot; Dinamika Newton</a>
+          <span>03 &middot; Usaha &amp; Energi (Segera)</span>
+        </div>
+        <div class="footer-col">
+          <h4>Pengayaan &amp; Olimpiade</h4>
+          <a href="olimpiade.html">Jalur Olimpiade (OSN–IPhO)</a>
+          <a href="olimpiade.html#rak-buku">Rekomendasi Buku Olimpiade</a>
+          <a href="tokoh.html">Kisah &amp; Eksperimen Agung</a>
+          <a href="index.html#rujukan">Rujukan Belajar Dunia</a>
+        </div>
+        <div class="footer-col">
+          <h4>Tentang</h4>
+          <span>Khusni Academy</span>
+          <span>Gratis untuk pelajar Indonesia</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Khusni Academy.</span>
+      <span>Memahami alam semesta, satu gagasan jernih dalam satu waktu.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" aria-label="Kembali ke atas">&uarr;</button>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
