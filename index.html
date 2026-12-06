@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <script>try{if(localStorage.getItem("ka-tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap");var _p=new URLSearchParams(location.search).get("lang"),_b=_p==="en"||_p==="id"?_p:localStorage.getItem("ka-bahasa");if(_b==="en"){document.documentElement.lang="en";document.documentElement.setAttribute("data-bahasa","en");document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending");},450);}}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=20261207">
+<link rel="stylesheet" href="style.css?v=20261207b">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script type="application/ld+json">
 {
@@ -473,63 +473,136 @@
   </div>
 </section>
 
-<!-- PETA KURIKULUM FISIKA -->
+<!-- PETA KURIKULUM FISIKA BERDASARKAN KELAS -->
 <section class="section" id="materi" style="padding-top:0;">
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow" data-i18n="idx.map.eye">Kurikulum Merdeka &times; Cambridge 0625 / 9702</span>
-      <h2 data-i18n="idx.map.h2">Peta Perjalanan Fisika SMA (Fase E &amp; Fase F)</h2>
-      <p data-i18n="idx.map.p">Setiap bab dipetakan langsung ke <strong>Kurikulum Nasional (Fase E Kelas X &amp; Fase F Kelas XI&ndash;XII)</strong> sekaligus kode topik <strong>Cambridge IGCSE (0625) &amp; AS/A Level (9702)</strong> agar siswa menguasai standar nasional dan internasional dalam satu alur utuh.</p>
+      <h2 data-i18n="idx.map.h2">Peta Perjalanan Fisika SMA Berdasarkan Kelas</h2>
+      <p data-i18n="idx.map.p">Dikelompokkan per jenjang kelas sesuai <strong>Kurikulum Nasional (Kelas X Fase E &amp; Kelas XI&ndash;XII Fase F)</strong> sekaligus dipetakan ke silabus <strong>Cambridge IGCSE (0625) &amp; AS/A Level (9702)</strong>. Pilih kelasmu di bawah ini untuk langsung fokus pada materi yang sedang dipelajari.</p>
     </div>
 
-    <div class="grid-3">
-      <div class="card subject-card gold-accent reveal">
-        <div class="subject-top">
-          <span class="subject-num" data-i18n="idx.m0.num">BAB 00 &middot; FASE E &amp; F</span>
-          <span class="badge live" data-i18n="idx.m0.badge">Tersedia + 2 Lab</span>
-        </div>
-        <h3 data-i18n="idx.m0.h">Cara Berpikir Fisika</h3>
-        <span class="subject-curr" data-i18n="idx.m0.curr">Merdeka Fase E/F &middot; Cambridge 0625 §1.1 &amp; 9702 §1</span>
-        <p data-i18n="idx.m0.p">Pengukuran alat presisi (jangka sorong &amp; mikrometer), <strong>ketidakpastian &amp; angka penting</strong>, <strong>Analisis Dimensi</strong>, estimasi Fermi, serta penguraian <strong>Vektor 2D</strong> plus soal terstruktur Paper 2.</p>
-        <a href="fundamental.html" class="subject-link" data-i18n="idx.m0.link">Pelajari Bab 00 &rarr;</a>
-      </div>
+    <div class="grade-tabs reveal" role="tablist" data-grade-tabs>
+      <button type="button" class="grade-tab active" role="tab" aria-selected="true" data-grade-filter="all" data-i18n="idx.gt.all">Semua Kelas (X&ndash;XII)</button>
+      <button type="button" class="grade-tab" role="tab" aria-selected="false" data-grade-filter="10" data-i18n="idx.gt.10">Kelas X &middot; Fase E</button>
+      <button type="button" class="grade-tab" role="tab" aria-selected="false" data-grade-filter="11" data-i18n="idx.gt.11">Kelas XI &middot; Fase F</button>
+      <button type="button" class="grade-tab" role="tab" aria-selected="false" data-grade-filter="12" data-i18n="idx.gt.12">Kelas XII &middot; Fase F</button>
+    </div>
 
-      <div class="card subject-card reveal">
-        <div class="subject-top">
-          <span class="subject-num" data-i18n="idx.m1.num">BAB 01 &middot; FASE F (XI)</span>
-          <span class="badge live" data-i18n="idx.m1.badge">Tersedia + 2 Lab</span>
+    <!-- KELAS X (FASE E) -->
+    <div class="grade-group reveal" data-grade="10">
+      <div class="grade-head">
+        <div class="grade-head-main">
+          <span class="grade-badge" data-i18n="idx.g10.badge">Kelas X &middot; Fase E</span>
+          <h3 data-i18n="idx.g10.h">Fondasi Kerja Ilmiah, Pengukuran, Vektor &amp; Energi</h3>
         </div>
-        <h3 data-i18n="idx.m1.h">Kinematika</h3>
-        <span class="subject-curr" data-i18n="idx.m1.curr">Merdeka Fase F &middot; Cambridge 0625 §1.2 &amp; 9702 §2</span>
-        <p data-i18n="idx.m1.p">Kerangka acuan, jembatan <strong>GLBB &harr; SUVAT</strong> dari prinsip dasar, analisis grafik &amp; <em>ticker-timer</em>, jatuh bebas &amp; kecepatan terminal, gerak relatif, hingga <strong>Lab Gerak Parabola</strong>.</p>
-        <a href="kinematika.html" class="subject-link" data-i18n="idx.m1.link">Pelajari Bab 01 &rarr;</a>
+        <p class="grade-sub" data-i18n="idx.g10.p">Fokus IPA Fisika Kelas X Kurikulum Merdeka &middot; Cambridge 0625 §1.1, §1.7 &amp; 9702 §1</p>
       </div>
-
-      <div class="card subject-card reveal">
-        <div class="subject-top">
-          <span class="subject-num" data-i18n="idx.m2.num">BAB 02 &middot; FASE F (XI)</span>
-          <span class="badge live" data-i18n="idx.m2.badge">Tersedia + Lab</span>
+      <div class="grid-3">
+        <div class="card subject-card gold-accent">
+          <div class="subject-top">
+            <span class="subject-num" data-i18n="idx.m0.num">BAB 00 &middot; KELAS X</span>
+            <span class="badge live" data-i18n="idx.m0.badge">Tersedia + Lab</span>
+          </div>
+          <h3 data-i18n="idx.m0.h">Pengukuran, Ketidakpastian &amp; Dimensi</h3>
+          <span class="subject-curr" data-i18n="idx.m0.curr">Merdeka Fase E (X) &middot; Cambridge 0625 §1.1 &amp; 9702 §1.1–1.3</span>
+          <p data-i18n="idx.m0.p">Satuan SI, jangka sorong &amp; mikrometer sekrup, akurasi vs presisi, <strong>angka penting &amp; rambat ketidakpastian</strong>, <strong>Analisis Dimensi</strong>, estimasi Fermi, dan soal Paper 2.</p>
+          <a href="fundamental.html" class="subject-link" data-i18n="idx.m0.link">Pelajari Bab 00 &rarr;</a>
         </div>
-        <h3 data-i18n="idx.m2.h">Dinamika &amp; Hukum Newton</h3>
-        <span class="subject-curr" data-i18n="idx.m2.curr">Merdeka Fase F &middot; Cambridge 0625 §1.5 &amp; 9702 §3</span>
-        <p data-i18n="idx.m2.p">Hukum Newton berbasis laju momentum, <strong>Diagram Benda Bebas</strong>, gaya hambat &amp; kecepatan terminal, desain investigasi gesekan, lift, hingga <strong>Lab Bidang Miring</strong> &amp; soal Paper 2.</p>
-        <a href="dinamika.html" class="subject-link" data-i18n="idx.m2.link">Pelajari Bab 02 &rarr;</a>
-      </div>
 
-      <div class="card subject-card disabled reveal"><div class="subject-top"><span class="subject-num" data-i18n="idx.m3.num">BAB 03 &middot; FASE F</span><span class="badge soon" data-i18n="idx.soon.badge">Segera</span></div><h3 data-i18n="idx.m3.h">Usaha &amp; Energi</h3><span class="subject-curr" data-i18n="idx.m3.curr">Merdeka Fase E/F &middot; Cambridge 0625 §1.7 &amp; 9702 §5</span><p data-i18n="idx.m3.p">Perkalian titik usaha, teorema usaha-energi kinetik, efisiensi energi terbarukan, kurva energi potensial, dan kekekalan energi mekanik.</p><span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span></div>
-      <div class="card subject-card disabled reveal"><div class="subject-top"><span class="subject-num" data-i18n="idx.m4.num">BAB 04 &middot; FASE F</span><span class="badge soon" data-i18n="idx.soon.badge">Segera</span></div><h3 data-i18n="idx.m4.h">Momentum &amp; Tumbukan</h3><span class="subject-curr" data-i18n="idx.m4.curr">Merdeka Fase F &middot; Cambridge 0625 §1.6 &amp; 9702 §3.3</span><p data-i18n="idx.m4.p">Impuls sebagai luas grafik gaya-waktu, kekekalan momentum linear, tumbukan elastis vs tak elastis, dan prinsip propulsi roket.</p><span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span></div>
-      <div class="card subject-card disabled reveal"><div class="subject-top"><span class="subject-num" data-i18n="idx.m5.num">BAB 05 &middot; FASE F</span><span class="badge soon" data-i18n="idx.soon.badge">Segera</span></div><h3 data-i18n="idx.m5.h">Gerak Melingkar &amp; Rotasi</h3><span class="subject-curr" data-i18n="idx.m5.curr">Merdeka Fase F &middot; Cambridge 9702 §4, §12 &amp; §13</span><p data-i18n="idx.m5.p">Percepatan sentripetal, torsi &amp; momen gaya, kesetimbangan benda tegar, momentum sudut, dan Hukum Gravitasi Kepler.</p><span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span></div>
-      <div class="card subject-card disabled reveal"><div class="subject-top"><span class="subject-num" data-i18n="idx.m6.num">BAB 06 &middot; FASE F</span><span class="badge soon" data-i18n="idx.soon.badge">Segera</span></div><h3 data-i18n="idx.m6.h">Fluida Statis &amp; Dinamis</h3><span class="subject-curr" data-i18n="idx.m6.curr">Merdeka Fase F &middot; Cambridge 0625 §1.8 &amp; 9702 §4.3</span><p data-i18n="idx.m6.p">Tekanan hidrostatis, paradoks Pascal, gaya apung Archimedes, persamaan kontinuitas, dan asas Bernoulli pada aliran fluida.</p><span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span></div>
-      <div class="card subject-card disabled reveal"><div class="subject-top"><span class="subject-num" data-i18n="idx.m7.num">BAB 07 &middot; FASE F</span><span class="badge soon" data-i18n="idx.soon.badge">Segera</span></div><h3 data-i18n="idx.m7.h">Suhu, Kalor &amp; Termodinamika</h3><span class="subject-curr" data-i18n="idx.m7.curr">Merdeka Fase F &middot; Cambridge 0625 §2 &amp; 9702 §14–16</span><p data-i18n="idx.m7.p">Teori kinetik gas ideal, kapasitas kalor &amp; perubahan wujud, Hukum Pertama &amp; Kedua Termodinamika, mesin Carnot, dan entropi.</p><span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span></div>
-      <div class="card subject-card disabled reveal"><div class="subject-top"><span class="subject-num" data-i18n="idx.m8.num">BAB 08 &middot; FASE F</span><span class="badge soon" data-i18n="idx.soon.badge">Segera</span></div><h3 data-i18n="idx.m8.h">Getaran, Gelombang &amp; Optik</h3><span class="subject-curr" data-i18n="idx.m8.curr">Merdeka Fase F &middot; Cambridge 0625 §3 &amp; 9702 §7–8, §17</span><p data-i18n="idx.m8.p">Gerak harmonik sederhana, superposisi &amp; gelombang stasioner, efek Doppler, pembiasan Snellius, dan interferensi celah ganda.</p><span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span></div>
-      <div class="card subject-card disabled reveal"><div class="subject-top"><span class="subject-num" data-i18n="idx.m9.num">BAB 09 &middot; FASE F (XII)</span><span class="badge soon" data-i18n="idx.soon.badge">Segera</span></div><h3 data-i18n="idx.m9.h">Listrik &amp; Magnet</h3><span class="subject-curr" data-i18n="idx.m9.curr">Merdeka Fase F &middot; Cambridge 0625 §4 &amp; 9702 §9–10, §18–20</span><p data-i18n="idx.m9.p">Medan elektrostatik &amp; Hukum Kirchhoff, rangkaian arus searah &amp; kapasitor, gaya Lorentz, hingga induksi elektromagnetik Faraday.</p><span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span></div>
-      <div class="card subject-card disabled reveal"><div class="subject-top"><span class="subject-num" data-i18n="idx.m10.num">BAB 10 &middot; FASE F (XII)</span><span class="badge soon" data-i18n="idx.soon.badge">Segera</span></div><h3 data-i18n="idx.m10.h">Relativitas &amp; Fisika Kuantum</h3><span class="subject-curr" data-i18n="idx.m10.curr">Merdeka Fase F &middot; Cambridge 0625 §5 &amp; 9702 §11, §22–23</span><p data-i18n="idx.m10.p">Dilatasi waktu Einstein, efek fotolistrik, dualisme gelombang-partikel de Broglie, peluruhan radioaktif, dan fisika inti modern.</p><span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span></div>
-      <div class="card subject-card gold-accent reveal" style="background:var(--ink-parchment);">
-        <div class="subject-top"><span class="subject-num" style="color:var(--medal)" data-i18n="idx.mol.num">JALUR KHUSUS</span><span class="badge" style="border-color:var(--medal-soft);color:var(--medal);background:var(--medal-soft);" data-i18n="idx.mol.badge">Panduan Penuh</span></div>
-        <h3 data-i18n="idx.mol.h">Persiapan Olimpiade Fisika</h3>
-        <p data-i18n="idx.mol.p">Strategi menembus OSN-K hingga IPhO, perencana jadwal belajar interaktif, rak buku wajib para medalis, dan checklist kesiapan mandiri.</p>
-        <a href="olimpiade.html" class="subject-link" style="color:var(--medal);" data-i18n="idx.mol.link">Buka Panduan Olimpiade &rarr;</a>
+        <div class="card subject-card gold-accent">
+          <div class="subject-top">
+            <span class="subject-num" data-i18n="idx.m0b.num">BAB 00B &middot; JEMBATAN X&rarr;XI</span>
+            <span class="badge live" data-i18n="idx.m0b.badge">Tersedia + Lab Vektor</span>
+          </div>
+          <h3 data-i18n="idx.m0b.h">Skalar, Vektor 2D &amp; Penguraian</h3>
+          <span class="subject-curr" data-i18n="idx.m0b.curr">Merdeka Fase E&rarr;F &middot; Cambridge 9702 §1.4</span>
+          <p data-i18n="idx.m0b.p">Membedakan besaran skalar &amp; vektor, penguraian komponen $F_x, F_y$, aturan jajaran genjang, <strong>Lab Vektor 2D</strong>, serta pengantar perkalian titik &amp; silang untuk Mekanika.</p>
+          <a href="fundamental.html#vektor" class="subject-link" data-i18n="idx.m0b.link">Pelajari Vektor 2D &rarr;</a>
+        </div>
+
+        <div class="card subject-card disabled">
+          <div class="subject-top">
+            <span class="subject-num" data-i18n="idx.mx.num">TOPIK X &middot; KELAS X</span>
+            <span class="badge soon" data-i18n="idx.soon.badge">Segera</span>
+          </div>
+          <h3 data-i18n="idx.mx.h">Energi Terbarukan &amp; Pemanasan Global</h3>
+          <span class="subject-curr" data-i18n="idx.mx.curr">Merdeka Fase E (X) &middot; Cambridge 0625 §1.7 &amp; §2.3</span>
+          <p data-i18n="idx.mx.p">Bentuk &amp; transformasi energi, efisiensi sumber energi terbarukan (surya, angin, hidro), fisika efek rumah kaca, dan strategi mitigasi perubahan iklim.</p>
+          <span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span>
+        </div>
       </div>
+    </div>
+
+    <!-- KELAS XI (FASE F) -->
+    <div class="grade-group reveal" data-grade="11">
+      <div class="grade-head">
+        <div class="grade-head-main">
+          <span class="grade-badge" data-i18n="idx.g11.badge">Kelas XI &middot; Fase F</span>
+          <h3 data-i18n="idx.g11.h">Mekanika Klasik, Fluida, Termodinamika, Gelombang &amp; Optik</h3>
+        </div>
+        <p class="grade-sub" data-i18n="idx.g11.p">Fisika Lanjutan Kelas XI Kurikulum Merdeka &middot; Cambridge 0625 §1–3 &amp; 9702 §2–8, §12–17</p>
+      </div>
+      <div class="grid-3">
+        <div class="card subject-card">
+          <div class="subject-top">
+            <span class="subject-num" data-i18n="idx.m1.num">BAB 01 &middot; KELAS XI</span>
+            <span class="badge live" data-i18n="idx.m1.badge">Tersedia + 2 Lab</span>
+          </div>
+          <h3 data-i18n="idx.m1.h">Kinematika</h3>
+          <span class="subject-curr" data-i18n="idx.m1.curr">Merdeka Fase F (XI) &middot; Cambridge 0625 §1.2 &amp; 9702 §2</span>
+          <p data-i18n="idx.m1.p">Kerangka acuan, jembatan <strong>GLBB &harr; SUVAT</strong> dari prinsip dasar, analisis grafik &amp; <em>ticker-timer</em>, jatuh bebas &amp; kecepatan terminal, gerak relatif, hingga <strong>Lab Gerak Parabola</strong>.</p>
+          <a href="kinematika.html" class="subject-link" data-i18n="idx.m1.link">Pelajari Bab 01 &rarr;</a>
+        </div>
+
+        <div class="card subject-card">
+          <div class="subject-top">
+            <span class="subject-num" data-i18n="idx.m2.num">BAB 02 &middot; KELAS XI</span>
+            <span class="badge live" data-i18n="idx.m2.badge">Tersedia + Lab</span>
+          </div>
+          <h3 data-i18n="idx.m2.h">Dinamika &amp; Hukum Newton</h3>
+          <span class="subject-curr" data-i18n="idx.m2.curr">Merdeka Fase F (XI) &middot; Cambridge 0625 §1.5 &amp; 9702 §3</span>
+          <p data-i18n="idx.m2.p">Hukum Newton berbasis laju momentum, <strong>Diagram Benda Bebas</strong>, gaya hambat &amp; kecepatan terminal, desain investigasi gesekan, lift, hingga <strong>Lab Bidang Miring</strong> &amp; soal Paper 2.</p>
+          <a href="dinamika.html" class="subject-link" data-i18n="idx.m2.link">Pelajari Bab 02 &rarr;</a>
+        </div>
+
+        <div class="card subject-card disabled"><div class="subject-top"><span class="subject-num" data-i18n="idx.m3.num">BAB 03 &middot; KELAS XI</span><span class="badge soon" data-i18n="idx.soon.badge">Segera</span></div><h3 data-i18n="idx.m3.h">Usaha &amp; Energi Mekanik</h3><span class="subject-curr" data-i18n="idx.m3.curr">Merdeka Fase F (XI) &middot; Cambridge 0625 §1.7 &amp; 9702 §5</span><p data-i18n="idx.m3.p">Perkalian titik usaha, teorema usaha-energi kinetik, gaya konservatif, daya &amp; efisiensi, kurva energi potensial, dan kekekalan energi mekanik.</p><span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span></div>
+        <div class="card subject-card disabled"><div class="subject-top"><span class="subject-num" data-i18n="idx.m4.num">BAB 04 &middot; KELAS XI</span><span class="badge soon" data-i18n="idx.soon.badge">Segera</span></div><h3 data-i18n="idx.m4.h">Momentum &amp; Tumbukan</h3><span class="subject-curr" data-i18n="idx.m4.curr">Merdeka Fase F (XI) &middot; Cambridge 0625 §1.6 &amp; 9702 §3.3</span><p data-i18n="idx.m4.p">Impuls sebagai luas grafik gaya-waktu, kekekalan momentum linear, tumbukan elastis vs tak elastis, pusat massa, dan prinsip propulsi roket.</p><span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span></div>
+        <div class="card subject-card disabled"><div class="subject-top"><span class="subject-num" data-i18n="idx.m5.num">BAB 05 &middot; KELAS XI</span><span class="badge soon" data-i18n="idx.soon.badge">Segera</span></div><h3 data-i18n="idx.m5.h">Gerak Melingkar, Rotasi &amp; Gravitasi</h3><span class="subject-curr" data-i18n="idx.m5.curr">Merdeka Fase F (XI) &middot; Cambridge 9702 §4, §12 &amp; §13</span><p data-i18n="idx.m5.p">Percepatan sentripetal, torsi &amp; momen gaya, kesetimbangan benda tegar, momentum sudut, dan Hukum Gravitasi Kepler.</p><span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span></div>
+        <div class="card subject-card disabled"><div class="subject-top"><span class="subject-num" data-i18n="idx.m6.num">BAB 06 &middot; KELAS XI</span><span class="badge soon" data-i18n="idx.soon.badge">Segera</span></div><h3 data-i18n="idx.m6.h">Fluida Statis &amp; Dinamis</h3><span class="subject-curr" data-i18n="idx.m6.curr">Merdeka Fase F (XI) &middot; Cambridge 0625 §1.8 &amp; 9702 §4.3</span><p data-i18n="idx.m6.p">Tekanan hidrostatis, paradoks Pascal, gaya apung Archimedes, persamaan kontinuitas, dan asas Bernoulli pada aliran fluida.</p><span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span></div>
+        <div class="card subject-card disabled"><div class="subject-top"><span class="subject-num" data-i18n="idx.m7.num">BAB 07 &middot; KELAS XI</span><span class="badge soon" data-i18n="idx.soon.badge">Segera</span></div><h3 data-i18n="idx.m7.h">Suhu, Kalor &amp; Termodinamika</h3><span class="subject-curr" data-i18n="idx.m7.curr">Merdeka Fase F (XI) &middot; Cambridge 0625 §2 &amp; 9702 §14–16</span><p data-i18n="idx.m7.p">Teori kinetik gas ideal, kapasitas kalor &amp; perubahan wujud, Hukum Pertama &amp; Kedua Termodinamika, mesin Carnot, dan entropi.</p><span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span></div>
+        <div class="card subject-card disabled"><div class="subject-top"><span class="subject-num" data-i18n="idx.m8.num">BAB 08 &middot; KELAS XI</span><span class="badge soon" data-i18n="idx.soon.badge">Segera</span></div><h3 data-i18n="idx.m8.h">Getaran, Gelombang &amp; Bunyi</h3><span class="subject-curr" data-i18n="idx.m8.curr">Merdeka Fase F (XI) &middot; Cambridge 0625 §3.1, §3.4 &amp; 9702 §7, §17</span><p data-i18n="idx.m8.p">Gerak harmonik sederhana, gelombang berjalan &amp; stasioner, resonansi dawai/pipa organa, intensitas bunyi, dan efek Doppler.</p><span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span></div>
+        <div class="card subject-card disabled"><div class="subject-top"><span class="subject-num" data-i18n="idx.m8b.num">BAB 09 &middot; KELAS XI</span><span class="badge soon" data-i18n="idx.soon.badge">Segera</span></div><h3 data-i18n="idx.m8b.h">Cahaya &amp; Optik Geometri&ndash;Fisis</h3><span class="subject-curr" data-i18n="idx.m8b.curr">Merdeka Fase F (XI) &middot; Cambridge 0625 §3.2 &amp; 9702 §8</span><p data-i18n="idx.m8b.p">Pemantulan &amp; pembiasan Snellius, cermin dan lensa tipis, superposisi, interferensi celah ganda Young, serta difraksi kisi.</p><span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span></div>
+      </div>
+    </div>
+
+    <!-- KELAS XII (FASE F) -->
+    <div class="grade-group reveal" data-grade="12">
+      <div class="grade-head">
+        <div class="grade-head-main">
+          <span class="grade-badge" data-i18n="idx.g12.badge">Kelas XII &middot; Fase F</span>
+          <h3 data-i18n="idx.g12.h">Listrik, Elektromagnetisme, Relativitas &amp; Fisika Modern</h3>
+        </div>
+        <p class="grade-sub" data-i18n="idx.g12.p">Fisika Lanjutan Kelas XII Kurikulum Merdeka &middot; Cambridge 0625 §4–5 &amp; 9702 §9–11, §18–23</p>
+      </div>
+      <div class="grid-3">
+        <div class="card subject-card disabled"><div class="subject-top"><span class="subject-num" data-i18n="idx.m9.num">BAB 10 &middot; KELAS XII</span><span class="badge soon" data-i18n="idx.soon.badge">Segera</span></div><h3 data-i18n="idx.m9.h">Listrik Statis &amp; Rangkaian DC</h3><span class="subject-curr" data-i18n="idx.m9.curr">Merdeka Fase F (XII) &middot; Cambridge 0625 §4.1–4.3 &amp; 9702 §9–10, §18</span><p data-i18n="idx.m9.p">Hukum Coulomb, medan &amp; potensial listrik, kapasitor &amp; dielektrik, Hukum Ohm, Hukum Kirchhoff, serta analisis rangkaian arus searah.</p><span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span></div>
+        <div class="card subject-card disabled"><div class="subject-top"><span class="subject-num" data-i18n="idx.m9b.num">BAB 11 &middot; KELAS XII</span><span class="badge soon" data-i18n="idx.soon.badge">Segera</span></div><h3 data-i18n="idx.m9b.h">Kemagnetan, Induksi &amp; Arus AC</h3><span class="subject-curr" data-i18n="idx.m9b.curr">Merdeka Fase F (XII) &middot; Cambridge 0625 §4.5 &amp; 9702 §20–21</span><p data-i18n="idx.m9b.p">Medan magnet kawat berarus, gaya Lorentz, induksi elektromagnetik Faraday&ndash;Lenz, transformator, rangkaian RLC arus bolak-balik, dan gelombang EM.</p><span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span></div>
+        <div class="card subject-card disabled"><div class="subject-top"><span class="subject-num" data-i18n="idx.m10.num">BAB 12 &middot; KELAS XII</span><span class="badge soon" data-i18n="idx.soon.badge">Segera</span></div><h3 data-i18n="idx.m10.h">Relativitas, Kuantum &amp; Fisika Inti</h3><span class="subject-curr" data-i18n="idx.m10.curr">Merdeka Fase F (XII) &middot; Cambridge 0625 §5 &amp; 9702 §11, §22–23</span><p data-i18n="idx.m10.p">Dilatasi waktu Einstein, efek fotolistrik, dualisme gelombang-partikel de Broglie, peluruhan radioaktif, energi ikat inti, dan pengantar teknologi digital.</p><span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span></div>
+      </div>
+    </div>
+
+    <!-- JALUR KHUSUS LINTAS KELAS X-XII -->
+    <div class="card subject-card gold-accent olim-strip-card reveal">
+      <div class="olim-strip-text">
+        <div class="subject-top" style="margin-bottom:0.45rem;">
+          <span class="subject-num" style="color:var(--medal)" data-i18n="idx.mol.num">JALUR KHUSUS &middot; LINTAS KELAS X&ndash;XII</span>
+          <span class="badge" style="border-color:var(--medal-soft);color:var(--medal);background:var(--medal-soft);" data-i18n="idx.mol.badge">Panduan Penuh</span>
+        </div>
+        <h3 data-i18n="idx.mol.h">Persiapan Olimpiade Fisika (OSN, APhO &amp; IPhO)</h3>
+        <p style="margin-bottom:0;" data-i18n="idx.mol.p">Dapat diikuti mulai Kelas X hingga XII: strategi menembus OSN-K hingga IPhO, perencana jadwal belajar interaktif, rak buku wajib para medalis, dan checklist kesiapan mandiri.</p>
+      </div>
+      <a href="olimpiade.html" class="btn btn-gold" style="flex-shrink:0;" data-i18n="idx.mol.link">Buka Panduan Olimpiade &rarr;</a>
     </div>
   </div>
 </section>
@@ -708,8 +781,8 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-<script src="i18n/common.js?v=20261207"></script>
-<script src="i18n/index.js?v=20261207"></script>
-<script src="script.js?v=20261207"></script>
+<script src="i18n/common.js?v=20261207b"></script>
+<script src="i18n/index.js?v=20261207b"></script>
+<script src="script.js?v=20261207b"></script>
 </body>
 </html>

@@ -3851,3 +3851,107 @@ html.i18n-pending body { opacity: 0; }
   .lo-box { padding: 1.05rem 1.1rem; }
   .lo-list li { flex-direction: column; gap: 0.25rem; }
 }
+
+/* --- Pengelompokan Peta Kurikulum per Kelas (X, XI, XII) --- */
+.grade-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 2.1rem;
+}
+.grade-tab {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.52rem 1rem;
+  border-radius: var(--r-full);
+  border: 1px solid var(--ink-line);
+  background: var(--ink-raised);
+  color: var(--chalk-dim);
+  transition: all 0.18s ease;
+}
+.grade-tab:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+.grade-tab.active {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--di-atas-aksen);
+  box-shadow: 0 6px 18px rgba(18, 63, 43, 0.16);
+}
+
+.grade-group {
+  margin-bottom: 2.5rem;
+}
+.grade-group[hidden] { display: none; }
+.grade-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.45rem 1.5rem;
+  padding: 0 0 0.85rem 1rem;
+  margin-bottom: 1.25rem;
+  border-left: 3.5px solid var(--signal);
+  border-bottom: 1px solid var(--ink-line-soft);
+}
+.grade-group[data-grade="10"] .grade-head { border-left-color: var(--medal); }
+.grade-group[data-grade="12"] .grade-head { border-left-color: var(--signal-dim); }
+.grade-head-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.grade-badge {
+  display: inline-block;
+  width: fit-content;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  padding: 0.16rem 0.56rem;
+  border-radius: var(--r-full);
+  background: var(--signal-soft);
+  color: var(--signal);
+}
+.grade-group[data-grade="10"] .grade-badge {
+  background: var(--medal-soft);
+  color: var(--medal);
+}
+.grade-head h3 {
+  font-size: 1.22rem;
+  line-height: 1.28;
+  margin: 0;
+}
+.grade-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--chalk-mute);
+  margin: 0;
+}
+
+.olim-strip-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  background: var(--ink-parchment);
+  padding: 1.55rem 1.75rem;
+  margin-top: 0.4rem;
+}
+.olim-strip-text {
+  max-width: 68ch;
+}
+@media (max-width: 760px) {
+  .olim-strip-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.1rem;
+    padding: 1.35rem 1.25rem;
+  }
+  .grade-tabs { gap: 0.42rem; }
+  .grade-tab { font-size: 0.72rem; padding: 0.44rem 0.82rem; }
+}

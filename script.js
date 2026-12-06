@@ -77,6 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initVektorFisika();
   initBidangMiring();
   initOlimpiadePlanner();
+  initGradeFilter();
   initExam();
   initKemajuan();
   initTema();
@@ -5801,4 +5802,30 @@ function initOlimpiadePlanner() {
 
   render();
   window.addEventListener('ka:langchange', render);
+}
+
+/* ==========================================================================
+   FILTER KELAS PETA KURIKULUM (index.html — Kelas X, XI, XII)
+   ========================================================================== */
+function initGradeFilter() {
+  const bar = document.querySelector('[data-grade-tabs]');
+  if (!bar) return;
+  const tabs = Array.from(bar.querySelectorAll('[data-grade-filter]'));
+  const groups = Array.from(document.querySelectorAll('.grade-group[data-grade]'));
+  if (!tabs.length || !groups.length) return;
+
+  function apply(grade) {
+    tabs.forEach(t => {
+      const on = t.dataset.gradeFilter === grade;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    groups.forEach(g => {
+      const show = grade === 'all' || g.dataset.grade === grade;
+      g.hidden = !show;
+      if (show) g.classList.add('in-view');
+    });
+  }
+
+  tabs.forEach(t => t.addEventListener('click', () => apply(t.dataset.gradeFilter)));
 }
