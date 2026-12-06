@@ -43,6 +43,7 @@ const REDUCE_MOTION = !!(window.matchMedia &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 document.addEventListener('DOMContentLoaded', () => {
+  initBahasa();
   initNavToggle();
   initNavMenu();
   initNavScrolled();
@@ -79,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initExam();
   initKemajuan();
   initTema();
-  initBahasa();
+  initGlosarium();
   initTokoh();
   initKatex();
 });
@@ -303,7 +304,8 @@ function showFeedback(card, isCorrect) {
   feedback.classList.remove('is-correct', 'is-incorrect');
   feedback.classList.add(isCorrect ? 'is-correct' : 'is-incorrect');
   const label = feedback.querySelector('strong');
-  if (label) label.textContent = isCorrect ? 'Benar!' : 'Belum tepat';
+  const en = window.KA_getLang && window.KA_getLang() === 'en';
+  if (label) label.textContent = isCorrect ? (en ? 'Correct!' : 'Benar!') : (en ? 'Not quite' : 'Belum tepat');
 }
 
 function answerSet(card) {
@@ -417,7 +419,8 @@ function refreshPanel(panel) {
   if (done) {
     if (cards.length > 0 && answered.length === cards.length) {
       const s = done.querySelector('[data-final]');
-      if (s) s.textContent = correctCount + ' dari ' + cards.length;
+      const en = window.KA_getLang && window.KA_getLang() === 'en';
+      if (s) s.textContent = correctCount + (en ? ' of ' : ' dari ') + cards.length;
       done.hidden = false;
     } else {
       done.hidden = true;
@@ -1081,20 +1084,24 @@ function initParabola() {
 }
 
 /* ---------- Render KaTeX ---------- */
+const KA_KATEX_OPTS = {
+  delimiters: [
+    { left: '$$', right: '$$', display: true },
+    { left: '$', right: '$', display: false }
+  ],
+  throwOnError: false
+};
+
+window.KA_renderMath = function (root) {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(root || document.body, KA_KATEX_OPTS);
+    return true;
+  }
+  return false;
+};
+
 function initKatex() {
-  const render = () => {
-    if (typeof renderMathInElement === 'function') {
-      renderMathInElement(document.body, {
-        delimiters: [
-          { left: '$$', right: '$$', display: true },
-          { left: '$', right: '$', display: false }
-        ],
-        throwOnError: false
-      });
-      return true;
-    }
-    return false;
-  };
+  const render = () => window.KA_renderMath(document.body);
   if (!render()) window.addEventListener('load', render);
 }
 
@@ -3760,10 +3767,13 @@ function initTema() {
     if (t === 'gelap') akar.setAttribute('data-tema', 'gelap');
     else akar.removeAttribute('data-tema');
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', t === 'gelap' ? '#0f1613' : '#ffffff');
+    if (meta) meta.setAttribute('content', t === 'gelap' ? '#0f1613' : '#faf9f5');
+    const en = window.KA_getLang && window.KA_getLang() === 'en';
     tombol.forEach(b => {
       b.setAttribute('aria-pressed', String(t === 'gelap'));
-      b.setAttribute('aria-label', t === 'gelap' ? 'Aktifkan tema terang' : 'Aktifkan tema gelap');
+      b.setAttribute('aria-label', t === 'gelap'
+        ? (en ? 'Enable light theme' : 'Aktifkan tema terang')
+        : (en ? 'Enable dark theme' : 'Aktifkan tema gelap'));
     });
   }
 
@@ -3773,142 +3783,355 @@ function initTema() {
     terapkan(baru);
     simpan(baru);
   }));
+  window.addEventListener('ka:langchange', () => {
+    terapkan(akar.getAttribute('data-tema') === 'gelap' ? 'gelap' : 'terang');
+  });
 }
 
 /* ==========================================================================
-   DUA BAHASA — Indonesia & Inggris
-   Antarmuka (navigasi, footer, simulasi) diterjemahkan penuh. Isi materi
-   masih berbahasa Indonesia, dan itu dinyatakan terus terang lewat pemberitahuan
-   agar pembaca tak merasa tertipu.
+   SISTEM BILINGUAL PENUH — Bahasa Indonesia (ID) & English (EN)
+   Menyimpan snapshot HTML asli Indonesia sebelum KaTeX berjalan, lalu menukar
+   seluruh materi, kuis, diagram SVG, judul halaman, dan merender ulang KaTeX
+   secara mulus tanpa kehilangan progres latihan maupun posisi simulasi.
    ========================================================================== */
-window.KA_TEKS = {
-  id: {
-    'nav.beranda': 'Beranda', 'nav.materi': 'Materi', 'nav.tka': 'TKA', 'nav.utbk': 'UTBK',
-    'nav.simulasi': 'Simulasi', 'nav.olimpiade': 'Olimpiade',
-    'nav.tersedia': 'Tersedia', 'nav.segeraHadir': 'Segera Hadir', 'nav.segera': 'Segera',
-    'nav.persiapanTka': 'Persiapan TKA', 'nav.persiapanUtbk': 'Persiapan UTBK',
-    'nav.tokoh': 'Tokoh', 'foot.tokoh': 'Tokoh Matematika',
-    'nav.bukaMenu': 'Buka menu',
-    'm.aljabar': 'Aljabar', 'm.aljabar.d': 'Persamaan &amp; pertidaksamaan, kuadrat, suku banyak, program linear',
-    'm.trigonometri': 'Trigonometri', 'm.trigonometri.d': 'Identitas, aturan sinus &amp; cosinus, sudut rangkap, persamaan',
-    'm.geometri': 'Geometri', 'm.geometri.d': 'Kesebangunan, lingkaran, kuasa titik, transformasi geometri',
-    'm.prakalkulus': 'Prakalkulus', 'm.prakalkulus.d': 'Fungsi, logaritma, barisan &amp; deret, model fungsi, limit',
-    'm.limit': 'Limit', 'm.limit.d': 'Konsep &amp; sifat, aljabar, trigonometri, tak hingga &amp; asimtot',
-    'm.matriks': 'Matriks', 'm.matriks.d': 'Operasi, determinan &amp; invers, SPLDV, Cayley-Hamilton',
-    'm.vektor': 'Vektor', 'm.vektor.d': 'Komponen, resultan, dot product, proyeksi &amp; perbandingan',
-    'm.statistika': 'Statistika &amp; Peluang', 'm.statistika.d': 'Data, pemusatan &amp; penyebaran, pencacahan, peluang',
-    'm.kalkulus': 'Kalkulus', 'm.kalkulus.d': 'Turunan, aplikasi, integral, luas &amp; volume benda putar',
-    'tka.umum': 'Matematika Umum', 'tka.umum.d': 'Tentang, kisi-kisi, format, strategi, bedah soal, 25 latihan',
-    'tka.lanjut': 'Matematika Lanjut', 'tka.lanjut.d': 'Kisi-kisi, peta materi, strategi, bedah soal, 25 latihan',
-    'utbk.pm': 'Penalaran Matematika (PM)', 'utbk.pk': 'Penalaran Kuantitatif (PK)',
-    'foot.materi': 'Materi', 'foot.latihan': 'Latihan &amp; Pengayaan', 'foot.tentang': 'Tentang',
-    'foot.untuk': 'Dibuat untuk pelajar Indonesia',
-    'sim.judul': 'Susun Paketmu', 'sim.sumber': 'Sumber soal', 'sim.tingkat': 'Tingkat kesulitan',
-    'sim.jumlah': 'Banyak soal', 'sim.waktu': 'Pewaktu', 'sim.mulai': 'Mulai Simulasi',
-    'sim.selesai': 'Selesai', 'sim.sebelum': '← Sebelumnya', 'sim.berikut': 'Berikutnya →',
-    'sim.ragu': 'Tandai Ragu', 'sim.peta': 'Peta Soal', 'sim.ulang': 'Susun Paket Baru',
-    'sim.review': 'Pembahasan Lengkap',
-    'sim.lg.terjawab': 'terjawab', 'sim.lg.ragu': 'ragu', 'sim.lg.kosong': 'kosong',
-    'nav.kemajuan': 'Kemajuan', 'foot.kemajuan': 'Kemajuan Belajar',
-    'kem.judul': 'Kemajuan Belajarmu', 'kem.lead': 'Tiap simulasi yang kamu selesaikan tersimpan di perangkat ini — jadi kamu bisa melihat ke mana arahnya, bukan sekadar nilai hari ini.',
-    'kem.kosong': 'Belum ada yang terekam. Kerjakan kuis di halaman materi atau selesaikan satu Simulasi Ujian, lalu kemajuanmu akan muncul di sini.',
-    'kem.mulai': 'Mulai Simulasi Pertama →',
-    'kem.jumlahUji': 'Simulasi selesai', 'kem.terbaik': 'Nilai terbaik', 'kem.rerata': 'Rata-rata', 'kem.totalSoal': 'Total soal dikerjakan',
-    'kem.grafikJudul': 'Nilai dari Waktu ke Waktu', 'kem.grafikKet': 'Persentase tiap simulasi, dari yang terlama ke terbaru (paling banyak 20 terakhir).',
-    'kem.mapelJudul': 'Perkembangan Tiap Mapel', 'kem.mapelKet': 'Membandingkan capaian pertama dan terakhir tiap mapel, diurutkan dari yang paling perlu perhatian.',
-    'kem.mapel': 'Mapel', 'kem.pertama': 'Awal', 'kem.terakhir': 'Terakhir', 'kem.arah': 'Arah', 'kem.dilatih': 'Dilatih', 'kem.soalSingkat': 'soal',
-    'kem.daftarJudul': 'Riwayat Percobaan', 'kem.hapus': 'Hapus Riwayat',
-    'kem.campuran': 'Campuran', 'kem.dasar': 'Dasar', 'kem.lanjut': 'Lanjut', 'kem.semuaTingkat': 'Semua Tingkat',
-    'kem.lihat': 'Lihat kemajuan belajarmu →',
-    'kem.latihanJudul': 'Peta Latihan', 'kem.latihanKet': 'Kemajuan kuis di halaman materi — berapa tingkat yang sudah kamu tuntaskan sempurna di tiap mapel.',
-    'kem.tingkatTuntas': 'tingkat dituntaskan sempurna', 'kem.mapelDisentuh': 'mapel telah dilatih',
-    'kem.tingkatTuntasSingkat': 'Tuntas', 'kem.skorTerbaik': 'Skor terbaik',
-    'notis.isi': 'Materi pelajaran masih berbahasa Indonesia. Antarmuka, navigasi, dan Simulasi Ujian sudah tersedia dalam bahasa Inggris.'
-  },
-  en: {
-    'nav.beranda': 'Home', 'nav.materi': 'Subjects', 'nav.tka': 'TKA', 'nav.utbk': 'UTBK',
-    'nav.simulasi': 'Mock Exam', 'nav.olimpiade': 'Olympiad',
-    'nav.tersedia': 'Available', 'nav.segeraHadir': 'Coming Soon', 'nav.segera': 'Soon',
-    'nav.persiapanTka': 'TKA Preparation', 'nav.persiapanUtbk': 'UTBK Preparation',
-    'nav.tokoh': 'Mathematicians', 'foot.tokoh': 'Great Mathematicians',
-    'nav.bukaMenu': 'Open menu',
-    'm.aljabar': 'Algebra', 'm.aljabar.d': 'Equations &amp; inequalities, quadratics, polynomials, linear programming',
-    'm.trigonometri': 'Trigonometry', 'm.trigonometri.d': 'Identities, sine &amp; cosine rules, double angles, equations',
-    'm.geometri': 'Geometry', 'm.geometri.d': 'Similarity, circles, power of a point, transformations',
-    'm.prakalkulus': 'Precalculus', 'm.prakalkulus.d': 'Functions, logarithms, sequences &amp; series, modelling, limits',
-    'm.limit': 'Limits', 'm.limit.d': 'Concepts &amp; laws, algebraic, trigonometric, infinity &amp; asymptotes',
-    'm.matriks': 'Matrices', 'm.matriks.d': 'Operations, determinant &amp; inverse, linear systems, Cayley-Hamilton',
-    'm.vektor': 'Vectors', 'm.vektor.d': 'Components, resultants, dot product, projection &amp; ratios',
-    'm.statistika': 'Statistics &amp; Probability', 'm.statistika.d': 'Data, centre &amp; spread, counting, probability',
-    'm.kalkulus': 'Calculus', 'm.kalkulus.d': 'Derivatives, applications, integrals, area &amp; solids of revolution',
-    'tka.umum': 'General Mathematics', 'tka.umum.d': 'Overview, blueprint, formats, strategy, worked problems, 25 drills',
-    'tka.lanjut': 'Advanced Mathematics', 'tka.lanjut.d': 'Blueprint, subject map, strategy, worked problems, 25 drills',
-    'utbk.pm': 'Mathematical Reasoning (PM)', 'utbk.pk': 'Quantitative Reasoning (PK)',
-    'foot.materi': 'Subjects', 'foot.latihan': 'Practice &amp; Enrichment', 'foot.tentang': 'About',
-    'foot.untuk': 'Built for Indonesian students',
-    'sim.judul': 'Build Your Set', 'sim.sumber': 'Question source', 'sim.tingkat': 'Difficulty',
-    'sim.jumlah': 'Number of questions', 'sim.waktu': 'Timer', 'sim.mulai': 'Start Mock Exam',
-    'sim.selesai': 'Finish', 'sim.sebelum': '← Previous', 'sim.berikut': 'Next →',
-    'sim.ragu': 'Flag for Review', 'sim.peta': 'Question Map', 'sim.ulang': 'Build a New Set',
-    'sim.review': 'Full Solutions',
-    'sim.lg.terjawab': 'answered', 'sim.lg.ragu': 'flagged', 'sim.lg.kosong': 'blank',
-    'nav.kemajuan': 'Progress', 'foot.kemajuan': 'Learning Progress',
-    'kem.judul': 'Your Progress', 'kem.lead': 'Every mock exam you finish is saved on this device — so you can see where you are heading, not just today\u2019s score.',
-    'kem.kosong': 'Nothing recorded yet. Take a quiz on any lesson page or finish one Mock Exam, and your progress will show up here.',
-    'kem.mulai': 'Start Your First Mock Exam →',
-    'kem.jumlahUji': 'Mock exams done', 'kem.terbaik': 'Best score', 'kem.rerata': 'Average', 'kem.totalSoal': 'Questions attempted',
-    'kem.grafikJudul': 'Scores Over Time', 'kem.grafikKet': 'Percentage of each mock exam, oldest to newest (last 20 at most).',
-    'kem.mapelJudul': 'Progress by Subject', 'kem.mapelKet': 'Comparing your first and latest result in each subject, weakest first.',
-    'kem.mapel': 'Subject', 'kem.pertama': 'First', 'kem.terakhir': 'Latest', 'kem.arah': 'Trend', 'kem.dilatih': 'Practiced', 'kem.soalSingkat': 'questions',
-    'kem.daftarJudul': 'Attempt History', 'kem.hapus': 'Clear History',
-    'kem.campuran': 'Mixed', 'kem.dasar': 'Basic', 'kem.lanjut': 'Advanced', 'kem.semuaTingkat': 'All Levels',
-    'kem.lihat': 'See your learning progress →',
-    'kem.latihanJudul': 'Practice Map', 'kem.latihanKet': 'Your quiz progress on the lesson pages — how many tiers you have fully cleared in each subject.',
-    'kem.tingkatTuntas': 'tiers fully cleared', 'kem.mapelDisentuh': 'subjects practiced',
-    'kem.tingkatTuntasSingkat': 'Cleared', 'kem.skorTerbaik': 'Best score',
-    'notis.isi': 'Lesson content is still in Indonesian. The interface, navigation and Mock Exam are available in English.'
-  }
-};
-
 function initBahasa() {
   const KUNCI = 'ka-bahasa';
   const akar = document.documentElement;
   const tombol = document.querySelectorAll('.lang-btn');
-  const ambil = () => { try { return localStorage.getItem(KUNCI); } catch (e) { return null; } };
 
-  function terapkan(b) {
-    const kamus = window.KA_TEKS[b] || window.KA_TEKS.id;
-    akar.lang = b;
+  const ORIG_HTML = new WeakMap();
+  const ORIG_TEXT = new WeakMap();
+  const ORIG_ARIA = new WeakMap();
+  const ORIG_ALT = new WeakMap();
+  const ORIG_HREF = new WeakMap();
+  const ORIG_PH = new WeakMap();
+
+  const origTitle = document.title;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  const origDesc = metaDesc ? metaDesc.getAttribute('content') : '';
+
+  // Snapshot konten asli Bahasa Indonesia sebelum KaTeX merender DOM
+  document.querySelectorAll('[data-i18n]').forEach(el => ORIG_HTML.set(el, el.innerHTML));
+  document.querySelectorAll('[data-i18n-text]').forEach(el => ORIG_TEXT.set(el, el.textContent));
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => ORIG_ARIA.set(el, el.getAttribute('aria-label') || ''));
+  document.querySelectorAll('[data-i18n-alt]').forEach(el => ORIG_ALT.set(el, el.getAttribute('alt') || ''));
+  document.querySelectorAll('[data-i18n-href]').forEach(el => ORIG_HREF.set(el, el.getAttribute('href') || ''));
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => ORIG_PH.set(el, el.getAttribute('placeholder') || ''));
+
+  const bacaParam = () => {
+    try {
+      const p = new URLSearchParams(window.location.search).get('lang');
+      return (p === 'en' || p === 'id') ? p : null;
+    } catch (e) { return null; }
+  };
+  const ambilSimpanan = () => {
+    try {
+      const v = localStorage.getItem(KUNCI);
+      return (v === 'en' || v === 'id') ? v : null;
+    } catch (e) { return null; }
+  };
+
+  let bahasaAktif = 'id';
+  window.KA_getLang = () => bahasaAktif;
+
+  function terapkan(b, reRenderMath) {
+    const lang = b === 'en' ? 'en' : 'id';
+    bahasaAktif = lang;
+    const enMap = window.KA_I18N_EN || {};
+    akar.lang = lang;
+    akar.setAttribute('data-bahasa', lang);
+
+    // Judul halaman & deskripsi meta
+    const pageId = (document.body && document.body.dataset.page) || '';
+    const pageMetaEn = window.KA_PAGE_META_EN && window.KA_PAGE_META_EN[pageId];
+    if (lang === 'en' && pageMetaEn) {
+      if (pageMetaEn.title) document.title = pageMetaEn.title;
+      if (metaDesc && pageMetaEn.desc) metaDesc.setAttribute('content', pageMetaEn.desc);
+    } else {
+      document.title = origTitle;
+      if (metaDesc) metaDesc.setAttribute('content', origDesc);
+    }
+
+    // Tukar HTML elemen [data-i18n]
     document.querySelectorAll('[data-i18n]').forEach(el => {
-      const t = kamus[el.dataset.i18n];
-      if (t !== undefined) el.innerHTML = t;
+      const key = el.dataset.i18n;
+      const val = lang === 'en' ? enMap[key] : ORIG_HTML.get(el);
+      if (val !== undefined && el.innerHTML !== val) {
+        el.innerHTML = val;
+        if (reRenderMath && val.indexOf('$') !== -1 && window.KA_renderMath) {
+          window.KA_renderMath(el);
+        }
+      }
     });
+
+    // Tukar teks polos / SVG <text> [data-i18n-text]
+    document.querySelectorAll('[data-i18n-text]').forEach(el => {
+      const key = el.dataset.i18nText;
+      const val = lang === 'en' ? enMap[key] : ORIG_TEXT.get(el);
+      if (val !== undefined) el.textContent = val;
+    });
+
+    // Tukar atribut aksesibilitas, alt, tautan PhET, placeholder
     document.querySelectorAll('[data-i18n-aria]').forEach(el => {
-      const t = kamus[el.dataset.i18nAria];
-      if (t !== undefined) el.setAttribute('aria-label', t);
+      const key = el.dataset.i18nAria;
+      const val = lang === 'en' ? enMap[key] : ORIG_ARIA.get(el);
+      if (val !== undefined) el.setAttribute('aria-label', val);
     });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+      const key = el.dataset.i18nAlt;
+      const val = lang === 'en' ? enMap[key] : ORIG_ALT.get(el);
+      if (val !== undefined) el.setAttribute('alt', val);
+    });
+    document.querySelectorAll('[data-i18n-href]').forEach(el => {
+      const key = el.dataset.i18nHref;
+      const val = lang === 'en' ? enMap[key] : ORIG_HREF.get(el);
+      if (val !== undefined) el.setAttribute('href', val);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.dataset.i18nPlaceholder;
+      const val = lang === 'en' ? enMap[key] : ORIG_PH.get(el);
+      if (val !== undefined) el.setAttribute('placeholder', val);
+    });
+
+    // Pertahankan status kuis yang sudah dijawab saat bahasa diganti
+    document.querySelectorAll('.quiz-card[data-answered="true"]').forEach(card => {
+      const fb = card.querySelector('.quiz-feedback');
+      const lbl = fb && fb.querySelector('strong');
+      if (lbl) {
+        const ok = card.dataset.correct === 'true';
+        lbl.textContent = ok ? (lang === 'en' ? 'Correct!' : 'Benar!') : (lang === 'en' ? 'Not quite' : 'Belum tepat');
+      }
+    });
+    document.querySelectorAll('.tier-panel').forEach(panel => {
+      const done = panel.querySelector('.tier-complete');
+      const s = done && done.querySelector('[data-final]');
+      if (s) {
+        const cards = panel.querySelectorAll('.quiz-card');
+        const okCount = panel.querySelectorAll('.quiz-card[data-correct="true"]').length;
+        s.textContent = okCount + (lang === 'en' ? ' of ' : ' dari ') + cards.length;
+      }
+    });
+
+    // Perbarui tombol penukar bahasa
     tombol.forEach(btn => {
-      btn.querySelectorAll('span').forEach(s => s.classList.toggle('aktif', s.dataset.bahasa === b));
-      btn.setAttribute('aria-label', b === 'en' ? 'Ganti ke bahasa Indonesia' : 'Switch to English');
+      btn.querySelectorAll('span[data-bahasa]').forEach(s => s.classList.toggle('aktif', s.dataset.bahasa === lang));
+      btn.setAttribute('aria-label', lang === 'en' ? 'Ganti ke Bahasa Indonesia' : 'Switch to English');
     });
-    const notis = document.querySelector('.lang-notis');
-    if (notis) {
-      notis.hidden = b !== 'en';
-      notis.textContent = kamus['notis.isi'];
+
+    akar.classList.remove('i18n-pending');
+
+    if (reRenderMath) {
+      window.dispatchEvent(new CustomEvent('ka:langchange', { detail: { lang } }));
     }
   }
 
-  // Dibuka agar konten yang dibuat belakangan (mis. halaman Kemajuan)
-  // bisa ikut diterjemahkan ulang tanpa menunggu tombol ditekan.
-  window.KA_terapkanBahasa = terapkan;
-
-  const awal = ambil() || 'id';
-  terapkan(awal);
-  tombol.forEach(btn => btn.addEventListener('click', () => {
-    const baru = akar.lang === 'en' ? 'id' : 'en';
-    terapkan(baru);
+  window.KA_terapkanBahasa = b => terapkan(b, true);
+  window.KA_setLang = b => {
+    const baru = b === 'en' ? 'en' : 'id';
     try { localStorage.setItem(KUNCI, baru); } catch (e) {}
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('lang')) {
+        url.searchParams.set('lang', baru);
+        window.history.replaceState({}, '', url.toString());
+      }
+    } catch (e) {}
+    terapkan(baru, true);
+  };
+
+  const param = bacaParam();
+  if (param) {
+    try { localStorage.setItem(KUNCI, param); } catch (e) {}
+  }
+  const awal = param || ambilSimpanan() || 'id';
+  terapkan(awal, false);
+
+  tombol.forEach(btn => btn.addEventListener('click', () => {
+    window.KA_setLang(bahasaAktif === 'en' ? 'id' : 'en');
   }));
+}
+
+/* ==========================================================================
+   KAMUS ISTILAH FISIKA BILINGUAL (ID <-> EN Glossary Drawer)
+   Membantu siswa yang belajar Fisika dalam bahasa Indonesia dan Inggris
+   sekaligus untuk memetakan istilah-istilah inti lintas kurikulum.
+   ========================================================================== */
+function initGlosarium() {
+  const btns = document.querySelectorAll('.glos-btn, [data-open-glossary]');
+  const data = window.KA_GLOSSARY;
+  const uiAll = window.KA_GLOS_UI;
+  if (!btns.length || !Array.isArray(data) || !uiAll) return;
+
+  let activeCat = 'all';
+  let query = '';
+  let lastTrigger = null;
+
+  const backdrop = document.createElement('div');
+  backdrop.className = 'glos-backdrop';
+  backdrop.hidden = true;
+
+  const drawer = document.createElement('aside');
+  drawer.className = 'glos-drawer';
+  drawer.setAttribute('role', 'dialog');
+  drawer.setAttribute('aria-modal', 'true');
+  drawer.setAttribute('aria-labelledby', 'glos-title');
+  drawer.hidden = true;
+
+  drawer.innerHTML =
+    '<div class="glos-head">' +
+      '<div>' +
+        '<span class="glos-kicker" data-g="kicker"></span>' +
+        '<h2 id="glos-title" data-g="title"></h2>' +
+      '</div>' +
+      '<div class="glos-head-actions">' +
+        '<button type="button" class="glos-switch-btn" data-g="switchBtn"></button>' +
+        '<button type="button" class="glos-close" data-g="closeBtn">&times;</button>' +
+      '</div>' +
+    '</div>' +
+    '<p class="glos-sub" data-g="sub"></p>' +
+    '<div class="glos-search-wrap">' +
+      '<svg class="glos-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+      '<input type="search" class="glos-search" data-g="search" autocomplete="off">' +
+    '</div>' +
+    '<div class="glos-cats" data-g="cats"></div>' +
+    '<div class="glos-meta" data-g="count"></div>' +
+    '<div class="glos-list" data-g="list"></div>';
+
+  document.body.appendChild(backdrop);
+  document.body.appendChild(drawer);
+
+  const g = k => drawer.querySelector('[data-g="' + k + '"]');
+  const searchInput = g('search');
+  const catsWrap = g('cats');
+  const listWrap = g('list');
+  const switchBtn = g('switchBtn');
+  const closeBtn = g('closeBtn');
+
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const formatSym = s => esc(s)
+    .replace(/([A-Za-z])\u20d7/g, '<span class="glos-vec">$1</span>')
+    .replace(/([A-Za-z])\u0302/g, '<span class="glos-hat">$1</span>')
+    .replace(/(<\/span>|[A-Za-z0-9\u0370-\u03ff])_([A-Za-z0-9]+)/g, '$1<sub>$2</sub>');
+  const getUI = () => uiAll[window.KA_getLang && window.KA_getLang() === 'en' ? 'en' : 'id'];
+  const syncTriggerTitle = () => {
+    const en = window.KA_getLang && window.KA_getLang() === 'en';
+    btns.forEach(b => {
+      if (b.classList.contains('glos-btn')) {
+        b.setAttribute('title', en ? 'Physics Glossary (ID \u2194 EN)' : 'Kamus Fisika (ID \u2194 EN)');
+      }
+    });
+  };
+
+  function renderUI() {
+    const en = window.KA_getLang && window.KA_getLang() === 'en';
+    const u = getUI();
+    g('kicker').textContent = u.kicker;
+    g('title').textContent = u.title;
+    g('sub').textContent = u.sub;
+    searchInput.placeholder = u.searchPh;
+    searchInput.setAttribute('aria-label', u.searchPh);
+    switchBtn.textContent = u.switchTo;
+    closeBtn.setAttribute('aria-label', u.closeAria);
+
+    const cats = [
+      ['all', u.all],
+      ['fundamental', u.fundamental],
+      ['kinematika', u.kinematika],
+      ['dinamika', u.dinamika],
+      ['olimpiade', u.olimpiade]
+    ];
+    catsWrap.innerHTML = cats.map(c =>
+      '<button type="button" class="glos-cat' + (activeCat === c[0] ? ' active' : '') + '" data-cat="' + c[0] + '">' + esc(c[1]) + '</button>'
+    ).join('');
+
+    catsWrap.querySelectorAll('.glos-cat').forEach(b => {
+      b.addEventListener('click', () => {
+        activeCat = b.dataset.cat;
+        renderUI();
+      });
+    });
+
+    const q = query.trim().toLowerCase();
+    const filtered = data.filter(item => {
+      if (activeCat !== 'all' && item.cat !== activeCat) return false;
+      if (!q) return true;
+      return item.id.toLowerCase().includes(q) ||
+             item.en.toLowerCase().includes(q) ||
+             item.sym.toLowerCase().includes(q) ||
+             item.noteId.toLowerCase().includes(q) ||
+             item.noteEn.toLowerCase().includes(q);
+    });
+
+    g('count').textContent = u.count.replace('{n}', String(filtered.length));
+
+    if (!filtered.length) {
+      listWrap.innerHTML = '<div class="glos-empty">' + esc(u.empty) + '</div>';
+      return;
+    }
+
+    listWrap.innerHTML = filtered.map(item => {
+      const primary = en ? item.en : item.id;
+      const secondary = en ? item.id : item.en;
+      const primaryTag = en ? 'EN' : 'ID';
+      const secondaryTag = en ? 'ID' : 'EN';
+      const note = en ? item.noteEn : item.noteId;
+      return '<div class="glos-item">' +
+        '<div class="glos-pair">' +
+          '<div class="glos-term"><span class="glos-badge">' + primaryTag + '</span><strong>' + esc(primary) + '</strong></div>' +
+          '<div class="glos-term alt"><span class="glos-badge alt">' + secondaryTag + '</span><span>' + esc(secondary) + '</span></div>' +
+        '</div>' +
+        '<div class="glos-foot">' +
+          '<span class="glos-note">' + esc(note) + '</span>' +
+          '<code class="glos-sym">' + formatSym(item.sym) + '</code>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function open(trigger) {
+    lastTrigger = trigger || null;
+    renderUI();
+    backdrop.hidden = false;
+    drawer.hidden = false;
+    requestAnimationFrame(() => {
+      backdrop.classList.add('open');
+      drawer.classList.add('open');
+    });
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => searchInput.focus(), 60);
+  }
+
+  function close() {
+    backdrop.classList.remove('open');
+    drawer.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(() => {
+      if (!drawer.classList.contains('open')) {
+        backdrop.hidden = true;
+        drawer.hidden = true;
+      }
+    }, 220);
+    if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+  }
+
+  btns.forEach(b => b.addEventListener('click', () => open(b)));
+  backdrop.addEventListener('click', close);
+  closeBtn.addEventListener('click', close);
+  switchBtn.addEventListener('click', () => {
+    if (window.KA_setLang) window.KA_setLang(window.KA_getLang() === 'en' ? 'id' : 'en');
+  });
+  searchInput.addEventListener('input', () => {
+    query = searchInput.value;
+    renderUI();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !drawer.hidden) close();
+  });
+  syncTriggerTitle();
+  window.addEventListener('ka:langchange', () => {
+    syncTriggerTitle();
+    if (!drawer.hidden) renderUI();
+  });
 }
 
 /* ==========================================================================
@@ -4193,6 +4416,7 @@ function initGerakLurus() {
   const mount = host.querySelector('.widget-mount');
   if (!mount) return;
 
+  const isEn = () => window.KA_getLang && window.KA_getLang() === 'en';
   const T = 8;                 // jendela waktu tampak (detik)
   const W = 360, H = 430;
   const PL = 38, PR = 14;
@@ -4201,8 +4425,8 @@ function initGerakLurus() {
 
   const gnum = v => {
     const r = Math.round(v * 100) / 100;
-    let s = String(Object.is(r, -0) ? 0 : r);
-    return s.replace('-', '−').replace('.', ',');
+    const s = String(Object.is(r, -0) ? 0 : r).replace('-', '\u2212');
+    return isEn() ? s : s.replace('.', ',');
   };
   const sx = t => PL + (t / T) * (W - PL - PR);
 
@@ -4217,65 +4441,68 @@ function initGerakLurus() {
   });
   const gGrid = svgEl('g', {}, svg);
   const nowLine = svgEl('line', { class: 'gl-now' }, svg);
-  // kurva + penanda
   const xCurve = svgEl('path', { d: '', class: 'gl-curve' }, svg);
   const vLine = svgEl('line', { class: 'gl-curve' }, svg);
   const xBalik = svgEl('circle', { r: 4.5, class: 'gl-balik', display: 'none' }, svg);
   const vZero = svgEl('circle', { r: 4.5, class: 'gl-balik', display: 'none' }, svg);
   const xDot = svgEl('circle', { r: 5, class: 'gl-dot' }, svg);
   const vDot = svgEl('circle', { r: 5, class: 'gl-dot' }, svg);
-  const lbl = (t, x, y, cls) => { const e = svgEl('text', { x: x, y: y, class: cls || 'w-lbl' }, svg); e.textContent = t; return e; };
 
   /* --- Kontrol --- */
   const controls = elDiv('widget-controls');
   const sl = {};
-  [['v0', 'Kecepatan awal v₀ (m/s)', -12, 12, 1, 6],
-   ['a', 'Percepatan a (m/s²)', -4, 4, 0.5, 0]].forEach(cfg => {
+  const slCfgs = [
+    ['v0', 'Kecepatan awal v\u2080 (m/s)', 'Initial velocity v\u2080 (m/s)', -12, 12, 1, 6],
+    ['a', 'Percepatan a (m/s\u00b2)', 'Acceleration a (m/s\u00b2)', -4, 4, 0.5, 0]
+  ];
+  slCfgs.forEach(cfg => {
     const row = elDiv('ctrl-row');
-    const l = document.createElement('label'); l.textContent = cfg[1];
+    const l = document.createElement('label');
     const out = document.createElement('output');
     row.appendChild(l); row.appendChild(out); controls.appendChild(row);
     const s = document.createElement('input');
-    s.type = 'range'; s.min = String(cfg[2]); s.max = String(cfg[3]); s.step = String(cfg[4]); s.value = String(cfg[5]);
-    s.setAttribute('aria-label', cfg[1]);
+    s.type = 'range'; s.min = String(cfg[3]); s.max = String(cfg[4]); s.step = String(cfg[5]); s.value = String(cfg[6]);
     controls.appendChild(s);
-    sl[cfg[0]] = { input: s, out: out };
+    sl[cfg[0]] = { input: s, out: out, label: l, idTxt: cfg[1], enTxt: cfg[2] };
     s.addEventListener('input', render);
   });
 
   const chips = elDiv('chips');
-  [['GLB', 6, 0], ['Dipercepat', 0, 2], ['Diperlambat', 12, -2], ['Berbalik arah', 9, -3]].forEach(p => {
+  const chipCfgs = [
+    ['GLB', 'Uniform (a = 0)', 6, 0],
+    ['Dipercepat', 'Accelerating', 0, 2],
+    ['Diperlambat', 'Decelerating', 12, -2],
+    ['Berbalik arah', 'Turning around', 9, -3]
+  ];
+  const chipBtns = chipCfgs.map(p => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip'; b.textContent = p[0];
+    b.type = 'button'; b.className = 'chip';
     b.addEventListener('click', () => {
-      sl.v0.input.value = String(p[1]); sl.a.input.value = String(p[2]); render();
+      sl.v0.input.value = String(p[2]); sl.a.input.value = String(p[3]); render();
     });
     chips.appendChild(b);
+    return { btn: b, idTxt: p[0], enTxt: p[1] };
   });
   controls.appendChild(chips);
 
   const probeRow = elDiv('ctrl-row');
-  probeRow.innerHTML = '<label>Penanda waktu t (s)</label><output data-r="tp"></output>';
+  probeRow.innerHTML = '<label data-r="tplbl"></label><output data-r="tp"></output>';
   controls.appendChild(probeRow);
   const probe = document.createElement('input');
   probe.type = 'range'; probe.min = '0'; probe.max = String(T); probe.step = '0.2'; probe.value = '0';
-  probe.setAttribute('aria-label', 'Penanda waktu t detik');
   probe.addEventListener('input', () => { tp = parseFloat(probe.value); render(); });
   controls.appendChild(probe);
 
   const readout = elDiv('readout',
-    '<div><span>Jenis gerak</span><b data-r="jenis"></b></div>' +
-    '<div><span>Perpindahan 0→t</span><b data-r="disp"></b></div>' +
-    '<div class="full"><span>Posisi x(t)</span><b data-r="xeq"></b></div>' +
-    '<div class="full"><span>Kecepatan v(t)</span><b data-r="veq"></b></div>' +
-    '<div><span data-r="atlabel">Pada t</span><b data-r="xat"></b></div>' +
-    '<div><span>Kecepatan saat itu</span><b data-r="vat"></b></div>');
+    '<div><span data-r="l_jenis"></span><b data-r="jenis"></b></div>' +
+    '<div><span data-r="l_disp"></span><b data-r="disp"></b></div>' +
+    '<div class="full"><span data-r="l_xeq"></span><b data-r="xeq"></b></div>' +
+    '<div class="full"><span data-r="l_veq"></span><b data-r="veq"></b></div>' +
+    '<div><span data-r="atlabel"></span><b data-r="xat"></b></div>' +
+    '<div><span data-r="l_vat"></span><b data-r="vat"></b></div>');
   controls.appendChild(readout);
 
-  const legend = elDiv('legend',
-    '<span><i class="dot" style="background:var(--signal)"></i>x–t &amp; v–t</span>' +
-    '<span><i class="dot" style="background:var(--medal)"></i>titik balik (v = 0)</span>' +
-    '<span><i class="dot" style="background:var(--chalk)"></i>penanda t</span>');
+  const legend = elDiv('legend');
   controls.appendChild(legend);
 
   const note = elDiv('w-note');
@@ -4291,6 +4518,34 @@ function initGerakLurus() {
 
   const q = sel => controls.querySelector(sel);
 
+  function syncLabels() {
+    const en = isEn();
+    svg.setAttribute('aria-label', en
+      ? 'Position-time and velocity-time graphs for an object in linear motion'
+      : 'Grafik posisi-waktu dan kecepatan-waktu benda yang bergerak lurus');
+    Object.values(sl).forEach(item => {
+      const txt = en ? item.enTxt : item.idTxt;
+      item.label.textContent = txt;
+      item.input.setAttribute('aria-label', txt);
+    });
+    chipBtns.forEach(c => { c.btn.textContent = en ? c.enTxt : c.idTxt; });
+    const tpLbl = en ? 'Time probe t (s)' : 'Penanda waktu t (s)';
+    q('[data-r="tplbl"]').textContent = tpLbl;
+    probe.setAttribute('aria-label', tpLbl);
+    q('[data-r="l_jenis"]').textContent = en ? 'Motion type' : 'Jenis gerak';
+    q('[data-r="l_disp"]').textContent = en ? 'Displacement 0\u2192t' : 'Perpindahan 0\u2192t';
+    q('[data-r="l_xeq"]').textContent = en ? 'Position x(t)' : 'Posisi x(t)';
+    q('[data-r="l_veq"]').textContent = en ? 'Velocity v(t)' : 'Kecepatan v(t)';
+    q('[data-r="l_vat"]').textContent = en ? 'Velocity at t' : 'Kecepatan saat itu';
+    legend.innerHTML = en
+      ? '<span><i class="dot" style="background:var(--signal)"></i>x\u2013t &amp; v\u2013t</span>' +
+        '<span><i class="dot" style="background:var(--medal)"></i>turning point (v = 0)</span>' +
+        '<span><i class="dot" style="background:var(--chalk)"></i>time probe t</span>'
+      : '<span><i class="dot" style="background:var(--signal)"></i>x\u2013t &amp; v\u2013t</span>' +
+        '<span><i class="dot" style="background:var(--medal)"></i>titik balik (v = 0)</span>' +
+        '<span><i class="dot" style="background:var(--chalk)"></i>penanda t</span>';
+  }
+
   /* skala & gridline "bagus" */
   function nice(range) {
     const raw = range / 4;
@@ -4301,6 +4556,7 @@ function initGerakLurus() {
   }
 
   function render() {
+    const en = isEn();
     v0 = parseFloat(sl.v0.input.value);
     a = parseFloat(sl.a.input.value);
     sl.v0.out.textContent = gnum(v0);
@@ -4308,7 +4564,7 @@ function initGerakLurus() {
     q('[data-r="tp"]').textContent = gnum(tp);
 
     /* rentang nilai */
-    const tb = a !== 0 ? -v0 / a : null;          // waktu v = 0
+    const tb = a !== 0 ? -v0 / a : null;
     const balik = (tb !== null && tb > 0 && tb < T) ? tb : null;
     const xsamp = [0, xOf(T)];
     if (balik !== null) xsamp.push(xOf(balik));
@@ -4323,14 +4579,12 @@ function initGerakLurus() {
     /* grid + sumbu */
     gGrid.innerHTML = '';
     const frameX = (x1, y1, x2, y2, cls) => svgEl('line', { x1, y1, x2, y2, class: cls }, gGrid);
-    // garis waktu vertikal (gridlines) tiap 2 s
     for (let t = 0; t <= T; t += 2) {
       frameX(sx(t), TY, sx(t), TY + GH, 'gl-grid');
       frameX(sx(t), BY, sx(t), BY + GH, 'gl-grid');
       const tl1 = svgEl('text', { x: sx(t), y: TY + GH + 14, class: 'gl-tick', 'text-anchor': 'middle' }, gGrid); tl1.textContent = t;
       const tl2 = svgEl('text', { x: sx(t), y: BY + GH + 14, class: 'gl-tick', 'text-anchor': 'middle' }, gGrid); tl2.textContent = t;
     }
-    // gridlines nilai + angka (x-t)
     const stepX = nice(xmax - xmin);
     for (let g = Math.ceil(xmin / stepX) * stepX; g <= xmax + 1e-9; g += stepX) {
       frameX(PL, pyX(g), W - PR, pyX(g), Math.abs(g) < 1e-9 ? 'gl-axis' : 'gl-grid');
@@ -4341,78 +4595,84 @@ function initGerakLurus() {
       frameX(PL, pyV(g), W - PR, pyV(g), Math.abs(g) < 1e-9 ? 'gl-axis' : 'gl-grid');
       const tt = svgEl('text', { x: PL - 5, y: pyV(g) + 3, class: 'gl-tick', 'text-anchor': 'end' }, gGrid); tt.textContent = gnum(g);
     }
-    // label sumbu
     svgEl('text', { x: PL - 2, y: TY - 7, class: 'gl-axislbl' }, gGrid).textContent = 'x (m)';
     svgEl('text', { x: PL - 2, y: BY - 7, class: 'gl-axislbl' }, gGrid).textContent = 'v (m/s)';
     svgEl('text', { x: W - PR, y: TY + GH + 28, class: 'gl-tick', 'text-anchor': 'end' }, gGrid).textContent = 't (s)';
     svgEl('text', { x: W - PR, y: BY + GH + 28, class: 'gl-tick', 'text-anchor': 'end' }, gGrid).textContent = 't (s)';
 
-    /* kurva x-t (parabola/garis) */
     let d = '';
     for (let i = 0; i <= 160; i++) { const t = T * i / 160; d += (i ? ' L ' : 'M ') + sx(t).toFixed(1) + ' ' + pyX(xOf(t)).toFixed(1); }
     xCurve.setAttribute('d', d);
-    /* garis v-t (lurus) */
     vLine.setAttribute('x1', sx(0)); vLine.setAttribute('y1', pyV(vOf(0)));
     vLine.setAttribute('x2', sx(T)); vLine.setAttribute('y2', pyV(vOf(T)));
 
-    /* titik balik */
     if (balik !== null) {
       xBalik.setAttribute('display', ''); vZero.setAttribute('display', '');
       xBalik.setAttribute('cx', sx(balik)); xBalik.setAttribute('cy', pyX(xOf(balik)));
       vZero.setAttribute('cx', sx(balik)); vZero.setAttribute('cy', pyV(0));
     } else { xBalik.setAttribute('display', 'none'); vZero.setAttribute('display', 'none'); }
 
-    /* garis "sekarang" + penanda */
     nowLine.setAttribute('x1', sx(tp)); nowLine.setAttribute('y1', TY);
     nowLine.setAttribute('x2', sx(tp)); nowLine.setAttribute('y2', BY + GH);
     xDot.setAttribute('cx', sx(tp)); xDot.setAttribute('cy', pyX(xOf(tp)));
     vDot.setAttribute('cx', sx(tp)); vDot.setAttribute('cy', pyV(vOf(tp)));
 
-    /* jenis gerak */
     let jenis;
-    if (v0 === 0 && a === 0) jenis = 'Diam';
-    else if (a === 0) jenis = 'GLB (v tetap)';
-    else if (v0 === 0 || v0 * a > 0) jenis = 'GLBB dipercepat';
-    else jenis = 'GLBB diperlambat';
+    if (v0 === 0 && a === 0) jenis = en ? 'At rest' : 'Diam';
+    else if (a === 0) jenis = en ? 'Uniform (constant v)' : 'GLB (v tetap)';
+    else if (v0 === 0 || v0 * a > 0) jenis = en ? 'UAM (accelerating)' : 'GLBB dipercepat';
+    else jenis = en ? 'UAM (decelerating)' : 'GLBB diperlambat';
 
-    /* persamaan */
     const xeq = (() => {
       const t1 = v0 === 0 ? '' : gnum(v0) + 't';
       const half = a / 2;
-      const t2 = a === 0 ? '' : (half === 1 ? '' : half === -1 ? '−' : gnum(half)) + 't²';
+      const t2 = a === 0 ? '' : (half === 1 ? '' : half === -1 ? '\u2212' : gnum(half)) + 't\u00b2';
       if (!t1 && !t2) return '0';
-      if (t1 && t2) return t1 + (half < 0 ? ' − ' : ' + ') + t2.replace('−', '');
+      if (t1 && t2) return t1 + (half < 0 ? ' \u2212 ' : ' + ') + t2.replace('\u2212', '');
       return (t1 || t2);
     })();
     const veq = (() => {
       if (a === 0) return gnum(v0);
-      const t2 = (a === 1 ? '' : a === -1 ? '−' : gnum(a)) + 't';
+      const t2 = (a === 1 ? '' : a === -1 ? '\u2212' : gnum(a)) + 't';
       if (v0 === 0) return t2;
-      return gnum(v0) + (a < 0 ? ' − ' : ' + ') + t2.replace('−', '');
+      return gnum(v0) + (a < 0 ? ' \u2212 ' : ' + ') + t2.replace('\u2212', '');
     })();
 
     q('[data-r="jenis"]').textContent = jenis;
     q('[data-r="xeq"]').textContent = 'x = ' + xeq;
     q('[data-r="veq"]').textContent = 'v = ' + veq;
     q('[data-r="disp"]').textContent = gnum(xOf(tp)) + ' m';
-    q('[data-r="atlabel"]').textContent = 'Posisi di t = ' + gnum(tp) + ' s';
+    q('[data-r="atlabel"]').textContent = (en ? 'Position at t = ' : 'Posisi di t = ') + gnum(tp) + ' s';
     q('[data-r="xat"]').textContent = gnum(xOf(tp)) + ' m';
     q('[data-r="vat"]').textContent = gnum(vOf(tp)) + ' m/s';
 
-    /* catatan */
-    let n = 'Kemiringan grafik x–t di suatu titik sama dengan kecepatan v di saat itu; kemiringan grafik v–t sama dengan percepatan a (' + gnum(a) + ' m/s², tetap). Luas di bawah grafik v–t sampai t sama dengan perpindahannya.';
-    if (balik !== null) n += ' Perhatikan titik emas: di t = ' + gnum(balik) + ' s kecepatan nol, benda berhenti sesaat lalu berbalik arah — di situ grafik x–t mencapai puncak/lembah, dan setelahnya jarak tempuh terus bertambah meski perpindahan mengecil.';
-    else if (a === 0) n += ' Karena a = 0, grafik x–t berupa garis lurus (kemiringan tetap) dan grafik v–t mendatar.';
+    let n;
+    if (en) {
+      n = 'The slope of the x\u2013t graph at any instant equals velocity v; the slope of the v\u2013t graph equals acceleration a (' + gnum(a) + ' m/s\u00b2, constant). The area under v\u2013t up to t equals the displacement.';
+      if (balik !== null) n += ' Notice the gold dot: at t = ' + gnum(balik) + ' s velocity hits zero and the object reverses direction \u2014 the x\u2013t curve reaches its peak/valley there, after which distance keeps growing while displacement shrinks.';
+      else if (a === 0) n += ' Because a = 0, the x\u2013t graph is a straight line (constant slope) and the v\u2013t graph is horizontal.';
+    } else {
+      n = 'Kemiringan grafik x\u2013t di suatu titik sama dengan kecepatan v di saat itu; kemiringan grafik v\u2013t sama dengan percepatan a (' + gnum(a) + ' m/s\u00b2, tetap). Luas di bawah grafik v\u2013t sampai t sama dengan perpindahannya.';
+      if (balik !== null) n += ' Perhatikan titik emas: di t = ' + gnum(balik) + ' s kecepatan nol, benda berhenti sesaat lalu berbalik arah \u2014 di situ grafik x\u2013t mencapai puncak/lembah, dan setelahnya jarak tempuh terus bertambah meski perpindahan mengecil.';
+      else if (a === 0) n += ' Karena a = 0, grafik x\u2013t berupa garis lurus (kemiringan tetap) dan grafik v\u2013t mendatar.';
+    }
     note.textContent = n;
   }
 
+  syncLabels();
   render();
+  window.addEventListener('ka:langchange', () => { syncLabels(); render(); });
 }
 
 /* ==========================================================================
    EKSPERIMEN PIKIRAN INTERAKTIF (Gedankenexperiment di Beranda)
    ========================================================================== */
 function initGedanken() {
+  const isEn = () => window.KA_getLang && window.KA_getLang() === 'en';
+  const btnText = shown => isEn()
+    ? (shown ? 'Hide Explanation' : 'Reveal Physicist\u2019s Answer \u2192')
+    : (shown ? 'Sembunyikan Penjelasan' : 'Ungkap Jawaban Fisikawan \u2192');
+
   document.querySelectorAll('[data-gedanken-group]').forEach(group => {
     const tabs = group.querySelectorAll('.gedanken-tab');
     const panels = group.querySelectorAll('.gedanken-panel');
@@ -4423,15 +4683,23 @@ function initGedanken() {
         panels.forEach(p => p.classList.toggle('active', p.dataset.panel === target));
       });
     });
+    const syncBtns = () => {
+      group.querySelectorAll('.gedanken-reveal-btn').forEach(btn => {
+        const ans = btn.parentElement.querySelector('.gedanken-answer');
+        if (ans) btn.textContent = btnText(!ans.hidden);
+      });
+    };
     group.querySelectorAll('.gedanken-reveal-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const ans = btn.parentElement.querySelector('.gedanken-answer');
         if (!ans) return;
         const willShow = ans.hidden;
         ans.hidden = !willShow;
-        btn.textContent = willShow ? 'Sembunyikan Penjelasan' : 'Ungkap Jawaban Fisikawan \u2192';
+        btn.textContent = btnText(willShow);
       });
     });
+    syncBtns();
+    window.addEventListener('ka:langchange', syncBtns);
   });
 }
 
@@ -4445,6 +4713,7 @@ function initParabolaFisika() {
   const mount = host.querySelector('.widget-mount');
   if (!mount) return;
 
+  const isEn = () => window.KA_getLang && window.KA_getLang() === 'en';
   const W = 420, H = 265, PL = 42, PR = 18, PT = 22, PB = 34;
   let v0 = 20, deg = 45, g = 9.8, uProg = 0.45, showGhost = true;
   let animId = null;
@@ -4452,7 +4721,8 @@ function initParabolaFisika() {
   const gfmt = (v, dec = 2) => {
     const m = Math.pow(10, dec);
     const r = Math.round(v * m) / m;
-    return String(Object.is(r, -0) ? 0 : r).replace('-', '\u2212').replace('.', ',');
+    const s = String(Object.is(r, -0) ? 0 : r).replace('-', '\u2212');
+    return isEn() ? s : s.replace('.', ',');
   };
 
   const svg = svgEl('svg', {
@@ -4483,43 +4753,46 @@ function initParabolaFisika() {
 
   const controls = elDiv('widget-controls');
   const sl = {};
-  [['v0', 'Kelajuan awal v\u2080 (m/s)', 8, 30, 1, 20],
-   ['deg', 'Sudut elevasi \u03b8 (\u00b0)', 15, 80, 5, 45]].forEach(cfg => {
+  [['v0', 'Kelajuan awal v\u2080 (m/s)', 'Initial speed v\u2080 (m/s)', 8, 30, 1, 20],
+   ['deg', 'Sudut elevasi \u03b8 (\u00b0)', 'Launch angle \u03b8 (\u00b0)', 15, 80, 5, 45]].forEach(cfg => {
     const row = elDiv('ctrl-row');
-    const l = document.createElement('label'); l.textContent = cfg[1];
+    const l = document.createElement('label');
     const out = document.createElement('output');
     row.appendChild(l); row.appendChild(out); controls.appendChild(row);
     const s = document.createElement('input');
-    s.type = 'range'; s.min = String(cfg[2]); s.max = String(cfg[3]); s.step = String(cfg[4]); s.value = String(cfg[5]);
-    s.setAttribute('aria-label', cfg[1]);
+    s.type = 'range'; s.min = String(cfg[3]); s.max = String(cfg[4]); s.step = String(cfg[5]); s.value = String(cfg[6]);
     controls.appendChild(s);
-    sl[cfg[0]] = { input: s, out };
+    sl[cfg[0]] = { input: s, out, label: l, idTxt: cfg[1], enTxt: cfg[2] };
     s.addEventListener('input', () => { stopAnim(); render(); });
   });
 
   const planetChips = elDiv('chips');
-  const planets = [['Bumi (9,8)', 9.8], ['Soal SMA (10)', 10], ['Mars (3,7)', 3.71], ['Bulan (1,6)', 1.62]];
-  planets.forEach((p, idx) => {
+  const planets = [
+    ['Bumi (9,8)', 'Earth (9.8)', 9.8],
+    ['Soal SMA (10)', 'Exam g = 10', 10],
+    ['Mars (3,7)', 'Mars (3.7)', 3.71],
+    ['Bulan (1,6)', 'Moon (1.6)', 1.62]
+  ];
+  const planetBtns = planets.map((p, idx) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'chip' + (idx === 0 ? ' active' : '');
-    b.textContent = p[0];
     b.addEventListener('click', () => {
       stopAnim();
-      g = p[1];
+      g = p[2];
       planetChips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === b));
       render();
     });
     planetChips.appendChild(b);
+    return { btn: b, idTxt: p[0], enTxt: p[1] };
   });
   controls.appendChild(planetChips);
 
   const probeRow = elDiv('ctrl-row');
-  probeRow.innerHTML = '<label>Posisi waktu di udara</label><output data-r="tp"></output>';
+  probeRow.innerHTML = '<label data-r="tplbl"></label><output data-r="tp"></output>';
   controls.appendChild(probeRow);
   const probe = document.createElement('input');
   probe.type = 'range'; probe.min = '0'; probe.max = '1'; probe.step = '0.01'; probe.value = '0.45';
-  probe.setAttribute('aria-label', 'Penanda waktu peluru di udara');
   probe.addEventListener('input', () => { stopAnim(); uProg = parseFloat(probe.value); render(); });
   controls.appendChild(probe);
 
@@ -4527,11 +4800,9 @@ function initParabolaFisika() {
   const playBtn = document.createElement('button');
   playBtn.type = 'button';
   playBtn.className = 'sim-action-btn';
-  playBtn.textContent = '\u25b6 Putar Peluncuran';
   const ghostBtn = document.createElement('button');
   ghostBtn.type = 'button';
   ghostBtn.className = 'sim-action-btn gold active';
-  ghostBtn.textContent = 'Bandingkan (90\u00b0\u2212\u03b8)';
   btnRow.appendChild(playBtn);
   btnRow.appendChild(ghostBtn);
   controls.appendChild(btnRow);
@@ -4542,16 +4813,22 @@ function initParabolaFisika() {
     render();
   });
 
+  function syncPlayLabel() {
+    const en = isEn();
+    playBtn.textContent = animId
+      ? (en ? '\u23f8 Pause' : '\u23f8 Jeda')
+      : (en ? '\u25b6 Launch' : '\u25b6 Putar Peluncuran');
+  }
+
   function stopAnim() {
     if (animId) { cancelAnimationFrame(animId); animId = null; }
-    playBtn.textContent = '\u25b6 Putar Peluncuran';
+    syncPlayLabel();
   }
 
   playBtn.addEventListener('click', () => {
     if (animId) { stopAnim(); return; }
     uProg = 0;
     probe.value = '0';
-    playBtn.textContent = '\u23f8 Jeda';
     let last = performance.now();
     const rad = deg * Math.PI / 180;
     const tTot = Math.max(0.6, (2 * v0 * Math.sin(rad)) / g);
@@ -4565,20 +4842,19 @@ function initParabolaFisika() {
       else stopAnim();
     };
     animId = requestAnimationFrame(tick);
+    syncPlayLabel();
   });
 
   const readout = elDiv('readout',
-    '<div><span>Jangkauan R</span><b data-r="range"></b></div>' +
-    '<div><span>Tinggi maks h</span><b data-r="hmaks"></b></div>' +
-    '<div><span>Waktu udara</span><b data-r="ttot"></b></div>' +
+    '<div><span data-r="l_range"></span><b data-r="range"></b></div>' +
+    '<div><span data-r="l_hmaks"></span><b data-r="hmaks"></b></div>' +
+    '<div><span data-r="l_ttot"></span><b data-r="ttot"></b></div>' +
     '<div><span>(v\u2080\u2093 , v\u2080\u1d67)</span><b data-r="vcomp"></b></div>' +
-    '<div><span>Posisi saat t</span><b data-r="pos"></b></div>' +
-    '<div><span>Kelajuan |v(t)|</span><b data-r="spd"></b></div>');
+    '<div><span data-r="l_pos"></span><b data-r="pos"></b></div>' +
+    '<div><span data-r="l_spd"></span><b data-r="spd"></b></div>');
   controls.appendChild(readout);
 
-  const legend = elDiv('legend',
-    '<span><i class="dot" style="background:var(--tier-mudah)"></i>v\u2093 tetap (GLB)</span>' +
-    '<span><i class="dot" style="background:var(--medal)"></i>v\u1d67 berubah &amp; sudut 90\u00b0\u2212\u03b8</span>');
+  const legend = elDiv('legend');
   controls.appendChild(legend);
 
   const note = elDiv('w-note');
@@ -4593,6 +4869,35 @@ function initParabolaFisika() {
   mount.appendChild(body);
 
   const q = sel => controls.querySelector(sel);
+
+  function syncLabels() {
+    const en = isEn();
+    svg.setAttribute('aria-label', en
+      ? 'Projectile trajectory simulation with horizontal and vertical velocity vectors'
+      : 'Simulasi lintasan gerak parabola dengan vektor kecepatan mendatar dan vertikal');
+    Object.values(sl).forEach(item => {
+      const txt = en ? item.enTxt : item.idTxt;
+      item.label.textContent = txt;
+      item.input.setAttribute('aria-label', txt);
+    });
+    planetBtns.forEach(p => { p.btn.textContent = en ? p.enTxt : p.idTxt; });
+    const tpLbl = en ? 'Time in flight' : 'Posisi waktu di udara';
+    q('[data-r="tplbl"]').textContent = tpLbl;
+    probe.setAttribute('aria-label', tpLbl);
+    syncPlayLabel();
+    ghostBtn.textContent = en ? 'Compare (90\u00b0\u2212\u03b8)' : 'Bandingkan (90\u00b0\u2212\u03b8)';
+    q('[data-r="l_range"]').textContent = en ? 'Range R' : 'Jangkauan R';
+    q('[data-r="l_hmaks"]').textContent = en ? 'Max height h' : 'Tinggi maks h';
+    q('[data-r="l_ttot"]').textContent = en ? 'Flight time' : 'Waktu udara';
+    q('[data-r="l_pos"]').textContent = en ? 'Position at t' : 'Posisi saat t';
+    q('[data-r="l_spd"]').textContent = en ? 'Speed |v(t)|' : 'Kelajuan |v(t)|';
+    legend.innerHTML = en
+      ? '<span><i class="dot" style="background:var(--tier-mudah)"></i>constant v\u2093 (uniform)</span>' +
+        '<span><i class="dot" style="background:var(--medal)"></i>changing v\u1d67 &amp; angle 90\u00b0\u2212\u03b8</span>'
+      : '<span><i class="dot" style="background:var(--tier-mudah)"></i>v\u2093 tetap (GLB)</span>' +
+        '<span><i class="dot" style="background:var(--medal)"></i>v\u1d67 berubah &amp; sudut 90\u00b0\u2212\u03b8</span>';
+  }
+
   const niceStep = range => {
     const raw = Math.max(1, range / 4);
     const pow = Math.pow(10, Math.floor(Math.log10(raw)));
@@ -4601,6 +4906,7 @@ function initParabolaFisika() {
   };
 
   function render() {
+    const en = isEn();
     v0 = parseFloat(sl.v0.input.value);
     deg = parseFloat(sl.deg.input.value);
     sl.v0.out.textContent = gfmt(v0, 0) + ' m/s';
@@ -4699,12 +5005,20 @@ function initParabolaFisika() {
     q('[data-r="pos"]').textContent = '(' + gfmt(xNow, 1) + ', ' + gfmt(yNow, 1) + ') m';
     q('[data-r="spd"]').textContent = gfmt(spdNow, 1) + ' m/s';
 
-    note.textContent = showGhost && Math.abs(deg - 45) > 0.5
-      ? 'Perhatikan panah hijau mendatar v\u2093 yang panjangnya tidak pernah berubah, sementara v\u1d67 menyusut menjadi nol di puncak emas lalu berbalik ke bawah. Kurva putus-putus emas adalah sudut komplemen ' + degG + '\u00b0 — mendarat di jangkauan R = ' + gfmt(R, 1) + ' m yang persis sama!'
-      : 'Pada sudut 45\u00b0, jangkauan mendatar mencapai nilai maksimum R = v\u2080\u00b2/g = ' + gfmt(R, 1) + ' m untuk permukaan datar.';
+    if (en) {
+      note.textContent = showGhost && Math.abs(deg - 45) > 0.5
+        ? 'Watch the green horizontal arrow v\u2093 stay constant in length while v\u1d67 shrinks to zero at the gold apex and then flips downward. The dashed gold arc shows the complementary angle ' + degG + '\u00b0 \u2014 landing at the exact same range R = ' + gfmt(R, 1) + ' m!'
+        : 'At 45\u00b0, the horizontal range reaches its maximum R = v\u2080\u00b2/g = ' + gfmt(R, 1) + ' m on level ground.';
+    } else {
+      note.textContent = showGhost && Math.abs(deg - 45) > 0.5
+        ? 'Perhatikan panah hijau mendatar v\u2093 yang panjangnya tidak pernah berubah, sementara v\u1d67 menyusut menjadi nol di puncak emas lalu berbalik ke bawah. Kurva putus-putus emas adalah sudut komplemen ' + degG + '\u00b0 \u2014 mendarat di jangkauan R = ' + gfmt(R, 1) + ' m yang persis sama!'
+        : 'Pada sudut 45\u00b0, jangkauan mendatar mencapai nilai maksimum R = v\u2080\u00b2/g = ' + gfmt(R, 1) + ' m untuk permukaan datar.';
+    }
   }
 
+  syncLabels();
   render();
+  window.addEventListener('ka:langchange', () => { syncLabels(); render(); });
 }
 
 /* ==========================================================================
@@ -4717,48 +5031,56 @@ function initDimensiLab() {
   const mount = host.querySelector('.widget-mount');
   if (!mount) return;
 
+  const isEn = () => window.KA_getLang && window.KA_getLang() === 'en';
+
   const CASES = [
     {
-      name: 'Bandul Sederhana (Periode T)',
+      nameId: 'Bandul Sederhana (Periode T)',
+      nameEn: 'Simple Pendulum (Period T)',
       sym: 'T',
       target: [0, 0, 1],
       step: 0.5, min: -1, max: 1,
       init: [1, 0.5, -0.5],
       ans: [0.5, 0, -0.5],
       vars: [
-        { sym: 'L', label: 'Pangkat panjang tali L [L\u00b9]', dim: [0, 1, 0] },
-        { sym: 'm', label: 'Pangkat massa beban m [M\u00b9]', dim: [1, 0, 0] },
-        { sym: 'g', label: 'Pangkat gravitasi g [L\u00b9 T\u207b\u00b2]', dim: [0, 1, -2] }
+        { sym: 'L', id: 'Pangkat panjang tali L [L\u00b9]', en: 'Exponent of length L [L\u00b9]', dim: [0, 1, 0] },
+        { sym: 'm', id: 'Pangkat massa beban m [M\u00b9]', en: 'Exponent of bob mass m [M\u00b9]', dim: [1, 0, 0] },
+        { sym: 'g', id: 'Pangkat gravitasi g [L\u00b9 T\u207b\u00b2]', en: 'Exponent of gravity g [L\u00b9 T\u207b\u00b2]', dim: [0, 1, -2] }
       ],
-      insight: 'T \u221d \u221a(L/g). Kejutan besar: pangkat massa m harus 0 karena target [T] sama sekali tidak memuat [M]! Tanpa menyentuh Hukum Newton, kamu baru saja membuktikan bahwa ayunan bandul tidak bergantung pada massa bebannya.'
+      insightId: 'T \u221d \u221a(L/g). Kejutan besar: pangkat massa m harus 0 karena target [T] sama sekali tidak memuat [M]! Tanpa menyentuh Hukum Newton, kamu baru saja membuktikan bahwa ayunan bandul tidak bergantung pada massa bebannya.',
+      insightEn: 'T \u221d \u221a(L/g). Huge surprise: the exponent of mass m must be 0 because target [T] contains no [M]! Without touching Newton’s Laws, you just proved that a pendulum’s period does not depend on its bob mass.'
     },
     {
-      name: 'Gelombang Dawai Gitar (Kelajuan v)',
+      nameId: 'Gelombang Dawai Gitar (Kelajuan v)',
+      nameEn: 'Guitar String Wave (Speed v)',
       sym: 'v',
       target: [0, 1, -1],
       step: 0.5, min: -1, max: 1,
       init: [1, -1, 0.5],
       ans: [0.5, -0.5, 0],
       vars: [
-        { sym: 'F', label: 'Pangkat gaya tegang F [M\u00b9 L\u00b9 T\u207b\u00b2]', dim: [1, 1, -2] },
-        { sym: '\u03bc', label: 'Pangkat rapat massa \u03bc=m/L [M\u00b9 L\u207b\u00b9]', dim: [1, -1, 0] },
-        { sym: 'L', label: 'Pangkat panjang senar L [L\u00b9]', dim: [0, 1, 0] }
+        { sym: 'F', id: 'Pangkat gaya tegang F [M\u00b9 L\u00b9 T\u207b\u00b2]', en: 'Exponent of tension F [M\u00b9 L\u00b9 T\u207b\u00b2]', dim: [1, 1, -2] },
+        { sym: '\u03bc', id: 'Pangkat rapat massa \u03bc=m/L [M\u00b9 L\u207b\u00b9]', en: 'Exponent of linear density \u03bc=m/L [M\u00b9 L\u207b\u00b9]', dim: [1, -1, 0] },
+        { sym: 'L', id: 'Pangkat panjang senar L [L\u00b9]', en: 'Exponent of string length L [L\u00b9]', dim: [0, 1, 0] }
       ],
-      insight: 'v = \u221a(F/\u03bc). Itulah sebabnya saat menyetem gitar menjadi nada lebih tinggi (mempercepat gelombang), kamu mengencangkan putaran senar (memperbesar F) dan senar nada rendah dibuat lebih tebal (\u03bc besar).'
+      insightId: 'v = \u221a(F/\u03bc). Itulah sebabnya saat menyetem gitar menjadi nada lebih tinggi (mempercepat gelombang), kamu mengencangkan putaran senar (memperbesar F) dan senar nada rendah dibuat lebih tebal (\u03bc besar).',
+      insightEn: 'v = \u221a(F/\u03bc). That is why tuning a guitar string to a higher pitch (faster wave speed) means tightening its tension F, while bass strings are wound thicker (larger \u03bc).'
     },
     {
-      name: 'Ledakan G.I. Taylor (Jari-jari R)',
+      nameId: 'Ledakan G.I. Taylor (Jari-jari R)',
+      nameEn: 'G.I. Taylor Blast Wave (Radius R)',
       sym: 'R',
       target: [0, 1, 0],
       step: 0.2, min: -0.6, max: 0.6,
       init: [0.4, 0.2, -0.2],
       ans: [0.2, 0.4, -0.2],
       vars: [
-        { sym: 'E', label: 'Pangkat energi E [M\u00b9 L\u00b2 T\u207b\u00b2]', dim: [1, 2, -2] },
-        { sym: 't', label: 'Pangkat waktu t [T\u00b9]', dim: [0, 0, 1] },
-        { sym: '\u03c1', label: 'Pangkat rapat udara \u03c1 [M\u00b9 L\u207b\u00b3]', dim: [1, -3, 0] }
+        { sym: 'E', id: 'Pangkat energi E [M\u00b9 L\u00b2 T\u207b\u00b2]', en: 'Exponent of energy E [M\u00b9 L\u00b2 T\u207b\u00b2]', dim: [1, 2, -2] },
+        { sym: 't', id: 'Pangkat waktu t [T\u00b9]', en: 'Exponent of time t [T\u00b9]', dim: [0, 0, 1] },
+        { sym: '\u03c1', id: 'Pangkat rapat udara \u03c1 [M\u00b9 L\u207b\u00b3]', en: 'Exponent of air density \u03c1 [M\u00b9 L\u207b\u00b3]', dim: [1, -3, 0] }
       ],
-      insight: 'R \u221d (E\u00b7t\u00b2/\u03c1)^(1/5). Hanya berbekal foto majalah yang mencantumkan ukuran bola api R dan waktu milidetik t, fisikawan Inggris G.I. Taylor berhasil menaksir energi rahasia bom atom Trinity pada 1947!'
+      insightId: 'R \u221d (E\u00b7t\u00b2/\u03c1)^(1/5). Hanya berbekal foto majalah yang mencantumkan ukuran bola api R dan waktu milidetik t, fisikawan Inggris G.I. Taylor berhasil menaksir energi rahasia bom atom Trinity pada 1947!',
+      insightEn: 'R \u221d (E\u00b7t\u00b2/\u03c1)^(1/5). Using only magazine photographs showing fireball radius R and millisecond timestamps t, British physicist G.I. Taylor deduced the classified energy yield of the 1945 Trinity test!'
     }
   ];
 
@@ -4767,7 +5089,8 @@ function initDimensiLab() {
 
   const fmtP = x => {
     const r = Math.round(x * 100) / 100;
-    return String(Object.is(r, -0) ? 0 : r).replace('-', '\u2212').replace('.', ',');
+    const s = String(Object.is(r, -0) ? 0 : r).replace('-', '\u2212');
+    return isEn() ? s : s.replace('.', ',');
   };
 
   const wrap = elDiv('dim-lab-wrap');
@@ -4779,14 +5102,12 @@ function initDimensiLab() {
   const solveBtn = document.createElement('button');
   solveBtn.type = 'button';
   solveBtn.className = 'sim-action-btn gold';
-  solveBtn.textContent = '\ud83d\udca1 Cocokkan Pangkat yang Tepat';
   btnRow.appendChild(solveBtn);
 
-  CASES.forEach((c, i) => {
+  const chipBtns = CASES.map((c, i) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'chip' + (i === 0 ? ' active' : '');
-    b.textContent = c.name;
     b.addEventListener('click', () => {
       idx = i;
       pwr = CASES[i].init.slice();
@@ -4795,6 +5116,7 @@ function initDimensiLab() {
       render();
     });
     chips.appendChild(b);
+    return b;
   });
 
   solveBtn.addEventListener('click', () => {
@@ -4803,12 +5125,20 @@ function initDimensiLab() {
     render();
   });
 
+  function syncChrome() {
+    const en = isEn();
+    solveBtn.textContent = en ? '\ud83d\udca1 Match Exact Exponents' : '\ud83d\udca1 Cocokkan Pangkat yang Tepat';
+    chipBtns.forEach((b, i) => { b.textContent = en ? CASES[i].nameEn : CASES[i].nameId; });
+  }
+
   function buildSliders() {
+    const en = isEn();
     slWrap.innerHTML = '';
     const c = CASES[idx];
     c.vars.forEach((v, k) => {
+      const txt = en ? v.en : v.id;
       const row = elDiv('ctrl-row');
-      const l = document.createElement('label'); l.textContent = v.label;
+      const l = document.createElement('label'); l.textContent = txt;
       const out = document.createElement('output'); out.textContent = fmtP(pwr[k]);
       row.appendChild(l); row.appendChild(out);
       slWrap.appendChild(row);
@@ -4816,7 +5146,7 @@ function initDimensiLab() {
       s.type = 'range';
       s.min = String(c.min); s.max = String(c.max); s.step = String(c.step);
       s.value = String(pwr[k]);
-      s.setAttribute('aria-label', v.label);
+      s.setAttribute('aria-label', txt);
       s.addEventListener('input', () => {
         pwr[k] = parseFloat(s.value);
         out.textContent = fmtP(pwr[k]);
@@ -4831,6 +5161,7 @@ function initDimensiLab() {
   }
 
   function render() {
+    const en = isEn();
     const c = CASES[idx];
     const got = [0, 0, 0];
     c.vars.forEach((v, k) => {
@@ -4841,15 +5172,18 @@ function initDimensiLab() {
     const expr = c.vars.map((v, k) => v.sym + '^(' + fmtP(pwr[k]) + ')').join(' \u00b7 ');
     stageBox.innerHTML =
       '<div class="dim-formula-big">' + c.sym + ' \u221d ' + expr + '</div>' +
-      '<div class="dim-target-row">Dimensi hasilmu: <strong>[' + fmtDim(got) + ']</strong> &nbsp;|&nbsp; Target ' + c.sym + ': <strong>[' + fmtDim(c.target) + ']</strong></div>';
+      '<div class="dim-target-row">' + (en ? 'Your dimensions: ' : 'Dimensi hasilmu: ') +
+      '<strong>[' + fmtDim(got) + ']</strong> &nbsp;|&nbsp; Target ' + c.sym + ': <strong>[' + fmtDim(c.target) + ']</strong></div>';
 
     const ok = Math.abs(got[0] - c.target[0]) < 1e-6 &&
                Math.abs(got[1] - c.target[1]) < 1e-6 &&
                Math.abs(got[2] - c.target[2]) < 1e-6;
     statusBox.classList.toggle('match', ok);
     statusBox.innerHTML = ok
-      ? '<strong>\u2713 DIMENSI SEIMBANG!</strong> ' + c.insight
-      : 'Belum seimbang — sesuaikan ketiga penggeser agar pangkat M, L, dan T hasilmu sama persis dengan target.';
+      ? '<strong>\u2713 ' + (en ? 'DIMENSIONS BALANCED!' : 'DIMENSI SEIMBANG!') + '</strong> ' + (en ? c.insightEn : c.insightId)
+      : (en
+          ? 'Not balanced yet \u2014 adjust all three sliders until your M, L, and T exponents match the target exactly.'
+          : 'Belum seimbang \u2014 sesuaikan ketiga penggeser agar pangkat M, L, dan T hasilmu sama persis dengan target.');
   }
 
   wrap.appendChild(chips);
@@ -4860,8 +5194,10 @@ function initDimensiLab() {
   mount.innerHTML = '';
   mount.appendChild(wrap);
 
+  syncChrome();
   buildSliders();
   render();
+  window.addEventListener('ka:langchange', () => { syncChrome(); buildSliders(); render(); });
 }
 
 /* ==========================================================================
@@ -4873,12 +5209,14 @@ function initVektorFisika() {
   const mount = host.querySelector('.widget-mount');
   if (!mount) return;
 
+  const isEn = () => window.KA_getLang && window.KA_getLang() === 'en';
   const SIZE = 330, C = 165, SCALE = 12.5;
   let magA = 5, degA = 0, magB = 5, degB = 90;
 
   const vfmt = v => {
     const r = Math.round(v * 100) / 100;
-    return String(Object.is(r, -0) ? 0 : r).replace('-', '\u2212').replace('.', ',');
+    const s = String(Object.is(r, -0) ? 0 : r).replace('-', '\u2212');
+    return isEn() ? s : s.replace('.', ',');
   };
 
   const svg = svgEl('svg', {
@@ -4912,47 +5250,48 @@ function initVektorFisika() {
 
   const controls = elDiv('widget-controls');
   const sl = {};
-  [['magA', 'Besar vektor |A|', 1, 8, 0.5, 5],
-   ['degA', 'Arah sudut \u03b8_A (\u00b0)', 0, 360, 15, 0],
-   ['magB', 'Besar vektor |B|', 1, 8, 0.5, 5],
-   ['degB', 'Arah sudut \u03b8_B (\u00b0)', 0, 360, 15, 90]].forEach(cfg => {
+  [['magA', 'Besar vektor |A|', 'Magnitude |A|', 1, 8, 0.5, 5],
+   ['degA', 'Arah sudut \u03b8_A (\u00b0)', 'Angle \u03b8_A (\u00b0)', 0, 360, 15, 0],
+   ['magB', 'Besar vektor |B|', 'Magnitude |B|', 1, 8, 0.5, 5],
+   ['degB', 'Arah sudut \u03b8_B (\u00b0)', 'Angle \u03b8_B (\u00b0)', 0, 360, 15, 90]].forEach(cfg => {
     const row = elDiv('ctrl-row');
-    const l = document.createElement('label'); l.textContent = cfg[1];
+    const l = document.createElement('label');
     const out = document.createElement('output');
     row.appendChild(l); row.appendChild(out); controls.appendChild(row);
     const s = document.createElement('input');
-    s.type = 'range'; s.min = String(cfg[2]); s.max = String(cfg[3]); s.step = String(cfg[4]); s.value = String(cfg[5]);
-    s.setAttribute('aria-label', cfg[1]);
+    s.type = 'range'; s.min = String(cfg[3]); s.max = String(cfg[4]); s.step = String(cfg[5]); s.value = String(cfg[6]);
     controls.appendChild(s);
-    sl[cfg[0]] = { input: s, out };
+    sl[cfg[0]] = { input: s, out, label: l, idTxt: cfg[1], enTxt: cfg[2] };
     s.addEventListener('input', render);
   });
 
   const chips = elDiv('chips');
-  [['3-4-5 Tegak Lurus', 3, 0, 4, 90],
-   ['Searah', 5, 30, 4, 30],
-   ['Sudut 120\u00b0 Istimewa', 6, 0, 6, 120],
-   ['Saling Meniadakan', 5, 45, 5, 225]].forEach(p => {
+  const chipBtns = [
+    ['3-4-5 Tegak Lurus', '3-4-5 Perpendicular', 3, 0, 4, 90],
+    ['Searah', 'Same Direction', 5, 30, 4, 30],
+    ['Sudut 120\u00b0 Istimewa', 'Special 120\u00b0 Symmetry', 6, 0, 6, 120],
+    ['Saling Meniadakan', 'Cancel Out', 5, 45, 5, 225]
+  ].map(p => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip'; b.textContent = p[0];
+    b.type = 'button'; b.className = 'chip';
     b.addEventListener('click', () => {
-      sl.magA.input.value = String(p[1]); sl.degA.input.value = String(p[2]);
-      sl.magB.input.value = String(p[3]); sl.degB.input.value = String(p[4]);
+      sl.magA.input.value = String(p[2]); sl.degA.input.value = String(p[3]);
+      sl.magB.input.value = String(p[4]); sl.degB.input.value = String(p[5]);
       render();
     });
     chips.appendChild(b);
+    return { btn: b, idTxt: p[0], enTxt: p[1] };
   });
   controls.appendChild(chips);
 
   const readout = elDiv('readout',
-    '<div><span>Resultan |R|</span><b data-r="rmag"></b></div>' +
-    '<div><span>Sudut \u03b8_R</span><b data-r="rdeg"></b></div>' +
-    '<div><span>Komponen R\u2093</span><b data-r="rx"></b></div>' +
-    '<div><span>Komponen R\u1d67</span><b data-r="ry"></b></div>');
+    '<div><span data-r="l_rmag"></span><b data-r="rmag"></b></div>' +
+    '<div><span data-r="l_rdeg"></span><b data-r="rdeg"></b></div>' +
+    '<div><span data-r="l_rx"></span><b data-r="rx"></b></div>' +
+    '<div><span data-r="l_ry"></span><b data-r="ry"></b></div>');
   controls.appendChild(readout);
 
   const note = elDiv('w-note');
-  note.textContent = 'Coba klik "Sudut 120\u00b0 Istimewa": dua vektor sama besar yang mengapit 120\u00b0 menghasilkan resultan yang besarnya persis sama dengan masing-masing vektor!';
   controls.appendChild(note);
 
   const body = elDiv('widget-body');
@@ -4965,7 +5304,28 @@ function initVektorFisika() {
 
   const q = sel => controls.querySelector(sel);
 
+  function syncLabels() {
+    const en = isEn();
+    svg.setAttribute('aria-label', en
+      ? 'Addition of vectors A and B using the parallelogram law'
+      : 'Penjumlahan vektor A dan B menggunakan metode jajaran genjang');
+    Object.values(sl).forEach(item => {
+      const txt = en ? item.enTxt : item.idTxt;
+      item.label.textContent = txt;
+      item.input.setAttribute('aria-label', txt);
+    });
+    chipBtns.forEach(c => { c.btn.textContent = en ? c.enTxt : c.idTxt; });
+    q('[data-r="l_rmag"]').textContent = en ? 'Resultant |R|' : 'Resultan |R|';
+    q('[data-r="l_rdeg"]').textContent = en ? 'Angle \u03b8_R' : 'Sudut \u03b8_R';
+    q('[data-r="l_rx"]').textContent = en ? 'Component R\u2093' : 'Komponen R\u2093';
+    q('[data-r="l_ry"]').textContent = en ? 'Component R\u1d67' : 'Komponen R\u1d67';
+    note.textContent = en
+      ? 'Try clicking "Special 120\u00b0 Symmetry": two equal-magnitude vectors separated by 120\u00b0 produce a resultant whose magnitude equals each individual vector!'
+      : 'Coba klik "Sudut 120\u00b0 Istimewa": dua vektor sama besar yang mengapit 120\u00b0 menghasilkan resultan yang besarnya persis sama dengan masing-masing vektor!';
+  }
+
   function render() {
+    const en = isEn();
     magA = parseFloat(sl.magA.input.value); degA = parseFloat(sl.degA.input.value);
     magB = parseFloat(sl.magB.input.value); degB = parseFloat(sl.degB.input.value);
     sl.magA.out.textContent = vfmt(magA); sl.degA.out.textContent = vfmt(degA) + '\u00b0';
@@ -5000,13 +5360,15 @@ function initVektorFisika() {
     lblA.setAttribute('x', (pxA + 6).toFixed(1)); lblA.setAttribute('y', (pyA - 5).toFixed(1));
     lblB.setAttribute('x', (pxB + 6).toFixed(1)); lblB.setAttribute('y', (pyB - 5).toFixed(1));
 
-    q('[data-r="rmag"]').textContent = vfmt(rmag) + ' satuan';
-    q('[data-r="rdeg"]').textContent = rmag < 0.05 ? '—' : vfmt(rdeg) + '\u00b0';
+    q('[data-r="rmag"]').textContent = vfmt(rmag) + (en ? ' units' : ' satuan');
+    q('[data-r="rdeg"]').textContent = rmag < 0.05 ? '\u2014' : vfmt(rdeg) + '\u00b0';
     q('[data-r="rx"]').textContent = vfmt(rx);
     q('[data-r="ry"]').textContent = vfmt(ry);
   }
 
+  syncLabels();
   render();
+  window.addEventListener('ka:langchange', () => { syncLabels(); render(); });
 }
 
 /* ==========================================================================
@@ -5019,13 +5381,15 @@ function initBidangMiring() {
   const mount = host.querySelector('.widget-mount');
   if (!mount) return;
 
+  const isEn = () => window.KA_getLang && window.KA_getLang() === 'en';
   const W = 390, H = 275, G = 10;
-  let deg = 20, mus = 0.45, mass = 4, slideOffset = 0, animId = null;
+  let deg = 20, mus = 0.45, mass = 4, slideOffset = 0, animId = null, btnMode = 'idle';
 
   const nfmt = (v, d = 1) => {
     const p = Math.pow(10, d);
     const r = Math.round(v * p) / p;
-    return String(Object.is(r, -0) ? 0 : r).replace('-', '\u2212').replace('.', ',');
+    const s = String(Object.is(r, -0) ? 0 : r).replace('-', '\u2212');
+    return isEn() ? s : s.replace('.', ',');
   };
 
   const svg = svgEl('svg', {
@@ -5047,34 +5411,36 @@ function initBidangMiring() {
 
   const controls = elDiv('widget-controls');
   const sl = {};
-  [['deg', 'Sudut kemiringan \u03b8 (\u00b0)', 0, 55, 1, 20],
-   ['mus', 'Koefisien gesek statis \u03bc\u209b', 0, 0.8, 0.05, 0.45],
-   ['mass', 'Massa balok m (kg)', 1, 10, 1, 4]].forEach(cfg => {
+  [['deg', 'Sudut kemiringan \u03b8 (\u00b0)', 'Incline angle \u03b8 (\u00b0)', 0, 55, 1, 20],
+   ['mus', 'Koefisien gesek statis \u03bc\u209b', 'Static friction coeff. \u03bc\u209b', 0, 0.8, 0.05, 0.45],
+   ['mass', 'Massa balok m (kg)', 'Block mass m (kg)', 1, 10, 1, 4]].forEach(cfg => {
     const row = elDiv('ctrl-row');
-    const l = document.createElement('label'); l.textContent = cfg[1];
+    const l = document.createElement('label');
     const out = document.createElement('output');
     row.appendChild(l); row.appendChild(out); controls.appendChild(row);
     const s = document.createElement('input');
-    s.type = 'range'; s.min = String(cfg[2]); s.max = String(cfg[3]); s.step = String(cfg[4]); s.value = String(cfg[5]);
-    s.setAttribute('aria-label', cfg[1]);
+    s.type = 'range'; s.min = String(cfg[3]); s.max = String(cfg[4]); s.step = String(cfg[5]); s.value = String(cfg[6]);
     controls.appendChild(s);
-    sl[cfg[0]] = { input: s, out };
+    sl[cfg[0]] = { input: s, out, label: l, idTxt: cfg[1], enTxt: cfg[2] };
     s.addEventListener('input', () => { stopSlide(); slideOffset = 0; render(); });
   });
 
   const chips = elDiv('chips');
-  [['Diam Tertahan', 18, 0.45],
-   ['Ambang Gerak', 25, 0.45],
-   ['Meluncur Kasar', 38, 0.35],
-   ['Es Licin (\u03bc=0)', 30, 0]].forEach(p => {
+  const chipBtns = [
+    ['Diam Tertahan', 'Held at Rest', 18, 0.45],
+    ['Ambang Gerak', 'Impending Slip', 25, 0.45],
+    ['Meluncur Kasar', 'Rough Slide', 38, 0.35],
+    ['Es Licin (\u03bc=0)', 'Smooth Ice (\u03bc=0)', 30, 0]
+  ].map(p => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip'; b.textContent = p[0];
+    b.type = 'button'; b.className = 'chip';
     b.addEventListener('click', () => {
       stopSlide(); slideOffset = 0;
-      sl.deg.input.value = String(p[1]); sl.mus.input.value = String(p[2]);
+      sl.deg.input.value = String(p[2]); sl.mus.input.value = String(p[3]);
       render();
     });
     chips.appendChild(b);
+    return { btn: b, idTxt: p[0], enTxt: p[1] };
   });
   controls.appendChild(chips);
 
@@ -5082,7 +5448,6 @@ function initBidangMiring() {
   const dropBtn = document.createElement('button');
   dropBtn.type = 'button';
   dropBtn.className = 'sim-action-btn';
-  dropBtn.textContent = '\u25b6 Uji Lepaskan Balok';
   btnRow.appendChild(dropBtn);
   controls.appendChild(btnRow);
 
@@ -5091,18 +5456,15 @@ function initBidangMiring() {
   controls.appendChild(statusPill);
 
   const readout = elDiv('readout',
-    '<div><span>Tarikan mg sin \u03b8</span><b data-r="mgsin"></b></div>' +
-    '<div><span>Batas f\u209b,maks</span><b data-r="fsmaks"></b></div>' +
-    '<div><span>Gaya gesek f</span><b data-r="fnow"></b></div>' +
-    '<div><span>Gaya Normal N</span><b data-r="norm"></b></div>' +
-    '<div><span>Sudut kritis \u03b8\u2096</span><b data-r="crit"></b></div>' +
-    '<div><span>Percepatan a</span><b data-r="acc"></b></div>');
+    '<div><span data-r="l_mgsin"></span><b data-r="mgsin"></b></div>' +
+    '<div><span data-r="l_fsmaks"></span><b data-r="fsmaks"></b></div>' +
+    '<div><span data-r="l_fnow"></span><b data-r="fnow"></b></div>' +
+    '<div><span data-r="l_norm"></span><b data-r="norm"></b></div>' +
+    '<div><span data-r="l_crit"></span><b data-r="crit"></b></div>' +
+    '<div><span data-r="l_acc"></span><b data-r="acc"></b></div>');
   controls.appendChild(readout);
 
-  const legend = elDiv('legend',
-    '<span><i class="dot" style="background:var(--signal)"></i>Normal N</span>' +
-    '<span><i class="dot" style="background:var(--medal)"></i>Gesekan f</span>' +
-    '<span><i class="dot" style="background:var(--chalk-mute)"></i>Berat mg &amp; komponen</span>');
+  const legend = elDiv('legend');
   controls.appendChild(legend);
 
   const note = elDiv('w-note');
@@ -5118,9 +5480,44 @@ function initBidangMiring() {
 
   const q = sel => controls.querySelector(sel);
 
+  function syncBtnText() {
+    const en = isEn();
+    if (btnMode === 'rest') dropBtn.textContent = en ? 'Block Stays at Rest (a = 0)' : 'Balok Tetap Diam (a = 0)';
+    else if (btnMode === 'reset') dropBtn.textContent = en ? '\u21bb Reset Position' : '\u21bb Reset Posisi';
+    else dropBtn.textContent = en ? '\u25b6 Release Block' : '\u25b6 Uji Lepaskan Balok';
+  }
+
+  function syncLabels() {
+    const en = isEn();
+    svg.setAttribute('aria-label', en
+      ? 'Free-body diagram of a block on an inclined plane with weight, normal, and friction vectors'
+      : 'Diagram benda bebas balok pada bidang miring dengan vektor gaya berat, normal, dan gesek');
+    Object.values(sl).forEach(item => {
+      const txt = en ? item.enTxt : item.idTxt;
+      item.label.textContent = txt;
+      item.input.setAttribute('aria-label', txt);
+    });
+    chipBtns.forEach(c => { c.btn.textContent = en ? c.enTxt : c.idTxt; });
+    syncBtnText();
+    q('[data-r="l_mgsin"]').textContent = en ? 'Pull mg sin \u03b8' : 'Tarikan mg sin \u03b8';
+    q('[data-r="l_fsmaks"]').textContent = en ? 'Limit f\u209b,max' : 'Batas f\u209b,maks';
+    q('[data-r="l_fnow"]').textContent = en ? 'Friction f' : 'Gaya gesek f';
+    q('[data-r="l_norm"]').textContent = en ? 'Normal Force N' : 'Gaya Normal N';
+    q('[data-r="l_crit"]').textContent = en ? 'Critical angle \u03b8_c' : 'Sudut kritis \u03b8\u2096';
+    q('[data-r="l_acc"]').textContent = en ? 'Acceleration a' : 'Percepatan a';
+    legend.innerHTML = en
+      ? '<span><i class="dot" style="background:var(--signal)"></i>Normal N</span>' +
+        '<span><i class="dot" style="background:var(--medal)"></i>Friction f</span>' +
+        '<span><i class="dot" style="background:var(--chalk-mute)"></i>Weight mg &amp; components</span>'
+      : '<span><i class="dot" style="background:var(--signal)"></i>Normal N</span>' +
+        '<span><i class="dot" style="background:var(--medal)"></i>Gesekan f</span>' +
+        '<span><i class="dot" style="background:var(--chalk-mute)"></i>Berat mg &amp; komponen</span>';
+  }
+
   function stopSlide() {
     if (animId) { cancelAnimationFrame(animId); animId = null; }
-    dropBtn.textContent = '\u25b6 Uji Lepaskan Balok';
+    btnMode = 'idle';
+    syncBtnText();
   }
 
   function calcPhysics() {
@@ -5139,15 +5536,17 @@ function initBidangMiring() {
   }
 
   dropBtn.addEventListener('click', () => {
-    if (animId) { stopSlide(); slideOffset = 0; render(); return; }
+    if (animId || slideOffset > 0) { stopSlide(); slideOffset = 0; render(); return; }
     const p = calcPhysics();
     slideOffset = 0;
     if (!p.sliding) {
-      dropBtn.textContent = 'Balok Tetap Diam (a = 0)';
-      setTimeout(() => { if (!animId) dropBtn.textContent = '\u25b6 Uji Lepaskan Balok'; }, 1200);
+      btnMode = 'rest';
+      syncBtnText();
+      setTimeout(() => { if (!animId && slideOffset === 0) { btnMode = 'idle'; syncBtnText(); } }, 1200);
       return;
     }
-    dropBtn.textContent = '\u21bb Reset Posisi';
+    btnMode = 'reset';
+    syncBtnText();
     const t0 = performance.now();
     const tick = now => {
       const t = (now - t0) / 1000;
@@ -5160,6 +5559,7 @@ function initBidangMiring() {
   });
 
   function render() {
+    const en = isEn();
     deg = parseFloat(sl.deg.input.value);
     mus = parseFloat(sl.mus.input.value);
     mass = parseFloat(sl.mass.input.value);
@@ -5228,9 +5628,15 @@ function initBidangMiring() {
     }
 
     statusPill.className = 'disc-badge ' + (p.sliding ? 'zero' : 'pos');
-    statusPill.textContent = p.sliding
-      ? 'MELUNCUR — mg sin \u03b8 melampaui f\u209b,maks (gesek kinetis \u03bc\u2096 = ' + nfmt(p.muk, 2) + ')'
-      : 'DIAM SETIMBANG — gaya gesek statis tepat menahan mg sin \u03b8 (a = 0)';
+    if (en) {
+      statusPill.textContent = p.sliding
+        ? 'SLIDING \u2014 mg sin \u03b8 exceeds f\u209b,max (kinetic friction \u03bc\u2096 = ' + nfmt(p.muk, 2) + ')'
+        : 'AT REST \u2014 static friction balances mg sin \u03b8 exactly (a = 0)';
+    } else {
+      statusPill.textContent = p.sliding
+        ? 'MELUNCUR \u2014 mg sin \u03b8 melampaui f\u209b,maks (gesek kinetis \u03bc\u2096 = ' + nfmt(p.muk, 2) + ')'
+        : 'DIAM SETIMBANG \u2014 gaya gesek statis tepat menahan mg sin \u03b8 (a = 0)';
+    }
 
     q('[data-r="mgsin"]').textContent = nfmt(p.mgsin, 1) + ' N';
     q('[data-r="fsmaks"]').textContent = nfmt(p.fsMax, 1) + ' N';
@@ -5239,10 +5645,14 @@ function initBidangMiring() {
     q('[data-r="crit"]').textContent = nfmt(p.crit, 1) + '\u00b0';
     q('[data-r="acc"]').textContent = nfmt(p.acc, 2) + ' m/s\u00b2';
 
-    note.textContent = 'Coba ubah-ubah massa balok m: perhatikan bahwa sudut kritis mulai tergelincir (\u03b8\u2096 = arctan \u03bc\u209b = ' + nfmt(p.crit, 1) + '\u00b0) sama sekali TIDAK berubah! Karena baik mg sin \u03b8 maupun \u03bc\u209b mg cos \u03b8 sama-sama sebanding dengan m.';
+    note.textContent = en
+      ? 'Try changing block mass m: notice that the critical slip angle (\u03b8_c = arctan \u03bc\u209b = ' + nfmt(p.crit, 1) + '\u00b0) NEVER changes! Both mg sin \u03b8 and \u03bc\u209b mg cos \u03b8 scale with m, so mass cancels out.'
+      : 'Coba ubah-ubah massa balok m: perhatikan bahwa sudut kritis mulai tergelincir (\u03b8\u2096 = arctan \u03bc\u209b = ' + nfmt(p.crit, 1) + '\u00b0) sama sekali TIDAK berubah! Karena baik mg sin \u03b8 maupun \u03bc\u209b mg cos \u03b8 sama-sama sebanding dengan m.';
   }
 
+  syncLabels();
   render();
+  window.addEventListener('ka:langchange', () => { syncLabels(); render(); });
 }
 
 /* ==========================================================================
@@ -5252,42 +5662,68 @@ function initOlimpiadePlanner() {
   const host = document.getElementById('olim-planner');
   if (!host) return;
 
+  const isEn = () => window.KA_getLang && window.KA_getLang() === 'en';
+
   const PLANS = {
     pemula: {
       ratio: [50, 35, 15],
-      topics: 'Vektor, Kalkulus Dasar (turunan &amp; integral polinomial/trigonometri), Kinematika, dan Hukum Newton dengan Diagram Benda Bebas.',
-      books: [
-        '<strong>Halliday, Resnick &amp; Krane</strong> (Jilid 1 — baca penurunan konsepnya, bukan cuma ringkasan bab)',
-        '<strong>Kalkulus Dasar</strong> (Purcell Bab 1–4 atau seri video <em>Essence of Calculus</em> 3Blue1Brown)'
+      topicsId: 'Vektor, Kalkulus Dasar (turunan &amp; integral polinomial/trigonometri), Kinematika, dan Hukum Newton dengan Diagram Benda Bebas.',
+      topicsEn: 'Vectors, Single-Variable Calculus (derivatives &amp; integrals of polynomials/trig), Kinematics, and Newton’s Laws with Free-Body Diagrams.',
+      booksId: [
+        '<strong>Halliday, Resnick &amp; Krane</strong> (Jilid 1 \u2014 baca penurunan konsepnya, bukan cuma ringkasan bab)',
+        '<strong>Kalkulus Dasar</strong> (Purcell Bab 1\u20134 atau seri video <em>Essence of Calculus</em> 3Blue1Brown)'
       ],
-      trap: 'Jangan langsung terjun ke buku soal Rusia (Irodov/Krotov) sebelum kalkulus dasar dan uraian gaya Hukum Newton benar-benar lancar — itu cara tercepat kehilangan semangat.'
+      booksEn: [
+        '<strong>Halliday, Resnick &amp; Krane</strong> (Vol. 1 \u2014 read the derivations actively, not just chapter summaries)',
+        '<strong>Introductory Calculus</strong> (Purcell Ch. 1\u20134 or 3Blue1Brown’s <em>Essence of Calculus</em> video series)'
+      ],
+      trapId: 'Jangan langsung terjun ke buku soal Rusia (Irodov/Krotov) sebelum kalkulus dasar dan uraian gaya Hukum Newton benar-benar lancar \u2014 itu cara tercepat kehilangan semangat.',
+      trapEn: 'Do not jump straight into Russian problem books (Irodov/Krotov) before basic calculus and Free-Body Diagrams feel second nature \u2014 that is the fastest way to burn out.'
     },
     osnk: {
       ratio: [30, 50, 20],
-      topics: 'Mekanika Klasik menyeluruh: Kinematika Ikatan (katrol bergerak), Usaha-Energi, Tumbukan 2D, Rotasi Benda Tegar, Osilasi &amp; Gravitasi Kepler.',
-      books: [
-        '<strong>David Morin</strong> — <em>Problems and Solutions in Introductory Mechanics</em> (sangat ramah untuk transisi ke OSN-K)',
+      topicsId: 'Mekanika Klasik menyeluruh: Kinematika Ikatan (katrol bergerak), Usaha-Energi, Tumbukan 2D, Rotasi Benda Tegar, Osilasi &amp; Gravitasi Kepler.',
+      topicsEn: 'Complete Classical Mechanics: Kinematic Constraints (moving pulleys), Work-Energy, 2D Collisions, Rigid Body Rotation, Oscillations &amp; Keplerian Gravity.',
+      booksId: [
+        '<strong>David Morin</strong> \u2014 <em>Problems and Solutions in Introductory Mechanics</em> (sangat ramah untuk transisi ke OSN-K)',
         '<strong>Arsip Soal OSN-K Fisika</strong> 7 tahun terakhir (kerjakan dengan batas waktu jujur)'
       ],
-      trap: 'OSN-K Fisika hampir selalu didominasi Mekanika. Kuasai Mekanika sampai tajam ketimbang menghafal rumus Fisika Modern setengah-setengah.'
+      booksEn: [
+        '<strong>David Morin</strong> \u2014 <em>Problems and Solutions in Introductory Mechanics</em> (an ideal bridge into OSN-K / F=ma)',
+        '<strong>Past OSN-K / F=ma Archives</strong> from the last 7 years (solve honestly under timed conditions)'
+      ],
+      trapId: 'OSN-K Fisika hampir selalu didominasi Mekanika. Kuasai Mekanika sampai tajam ketimbang menghafal rumus Fisika Modern setengah-setengah.',
+      trapEn: 'District-level selections (OSN-K / F=ma) are overwhelmingly dominated by Mechanics. Master Mechanics deeply instead of half-memorizing Modern Physics formulas.'
     },
     osnp: {
       ratio: [20, 55, 25],
-      topics: 'Benda Tegar Lanjut (menggelinding + selip, tumbukan eksentrik), Kerangka Non-Inersial, Osilasi Terkopel, Elektrostatika &amp; Rangkaian RC/RL.',
-      books: [
-        '<strong>David Morin</strong> — <em>Introduction to Classical Mechanics</em> (kerjakan soal bintang 1 &amp; 2)',
-        '<strong>Jaan Kalda</strong> — <em>Mechanics &amp; Kinematics Study Guides</em> + <strong>I.E. Irodov</strong> bab Mekanika pilihan'
+      topicsId: 'Benda Tegar Lanjut (menggelinding + selip, tumbukan eksentrik), Kerangka Non-Inersial, Osilasi Terkopel, Elektrostatika &amp; Rangkaian RC/RL.',
+      topicsEn: 'Advanced Rigid Bodies (rolling + slipping, eccentric collisions), Non-Inertial Frames, Coupled Oscillations, Electrostatics &amp; RC/RL Transients.',
+      booksId: [
+        '<strong>David Morin</strong> \u2014 <em>Introduction to Classical Mechanics</em> (kerjakan soal bintang 1 &amp; 2)',
+        '<strong>Jaan Kalda</strong> \u2014 <em>Mechanics &amp; Kinematics Study Guides</em> + <strong>I.E. Irodov</strong> bab Mekanika pilihan'
       ],
-      trap: 'Di OSN-P soal berbentuk isian/uraian bertahap. Biasakan memeriksa dimensi jawaban akhir (apakah satuannya benar?) dan kasus batas (misal m₁ ≫ m₂).'
+      booksEn: [
+        '<strong>David Morin</strong> \u2014 <em>Introduction to Classical Mechanics</em> (tackle 1-star &amp; 2-star problems)',
+        '<strong>Jaan Kalda</strong> \u2014 <em>Mechanics &amp; Kinematics Study Guides</em> + selected Mechanics chapters from <strong>I.E. Irodov</strong>'
+      ],
+      trapId: 'Di OSN-P soal berbentuk isian/uraian bertahap. Biasakan memeriksa dimensi jawaban akhir (apakah satuannya benar?) dan kasus batas (misal m\u2081 \u226b m\u2082).',
+      trapEn: 'Provincial/semifinal papers use multi-part analytical problems. Build the habit of checking dimensions and limiting cases (e.g. m\u2081 \u226b m\u2082) on every symbolic answer.'
     },
     medalis: {
       ratio: [15, 60, 25],
-      topics: 'Elektromagnetisme penuh (Gauss, Ampere, Induksi Faraday), Termodinamika &amp; Fisika Statistik dasar, Optik Gelombang, Relativitas Khusus, dan Linearisasi Data Eksperimen.',
-      books: [
+      topicsId: 'Elektromagnetisme penuh (Gauss, Ampere, Induksi Faraday), Termodinamika &amp; Fisika Statistik dasar, Optik Gelombang, Relativitas Khusus, dan Linearisasi Data Eksperimen.',
+      topicsEn: 'Full Electromagnetism (Gauss, Amp\u00e8re, Faraday Induction), Thermodynamics &amp; intro Stat Mech, Wave Optics, Special Relativity, and Experimental Data Linearization.',
+      booksId: [
         '<strong>Purcell &amp; Morin</strong> (Listrik-Magnet) + <strong>Kevin Zhou</strong> <em>Olympiad Handouts</em>',
         '<strong>S.S. Krotov</strong> / <strong>Savchenko</strong> / <strong>200 Puzzling Physics Problems</strong> + Arsip APhO &amp; IPhO'
       ],
-      trap: 'Jangan abaikan babak Eksperimen dan analisis regresi linear — di OSN Nasional dan IPhO, nilai praktikum sering menjadi penentu antara Perak dan Emas.'
+      booksEn: [
+        '<strong>Purcell &amp; Morin</strong> (Electricity &amp; Magnetism) + <strong>Kevin Zhou’s</strong> <em>Olympiad Handouts</em>',
+        '<strong>S.S. Krotov</strong> / <strong>Savchenko</strong> / <strong>200 Puzzling Physics Problems</strong> + APhO &amp; IPhO Past Papers'
+      ],
+      trapId: 'Jangan abaikan babak Eksperimen dan analisis regresi linear \u2014 di OSN Nasional dan IPhO, nilai praktikum sering menjadi penentu antara Perak dan Emas.',
+      trapEn: 'Never neglect the Experimental round and linear regression analysis \u2014 at National Finals and IPhO, lab scores often decide Silver vs Gold.'
     }
   };
 
@@ -5311,11 +5747,18 @@ function initOlimpiadePlanner() {
   });
 
   function render() {
+    const en = isEn();
     const p = PLANS[stage] || PLANS.osnk;
     const mKonsep = Math.round(mins * p.ratio[0] / 100);
     const mSoal = Math.round(mins * p.ratio[1] / 100);
     const mJurnal = mins - mKonsep - mSoal;
-    const wkSim = mins >= 200 ? '4 jam penuh' : mins >= 140 ? '3 jam' : '2 jam';
+    const wkSim = en
+      ? (mins >= 200 ? '4 full hours' : mins >= 140 ? '3 hours' : '2 hours')
+      : (mins >= 200 ? '4 jam penuh' : mins >= 140 ? '3 jam' : '2 jam');
+    const hrsStr = en ? (mins / 60).toFixed(1) + ' hr/day' : (mins / 60).toFixed(1).replace('.', ',') + ' jam/hari';
+    const books = en ? p.booksEn : p.booksId;
+    const topics = en ? p.topicsEn : p.topicsId;
+    const trap = en ? p.trapEn : p.trapId;
 
     out.innerHTML =
       '<div class="planner-ratio-bar" aria-hidden="true">' +
@@ -5324,33 +5767,38 @@ function initOlimpiadePlanner() {
         '<i style="width:' + p.ratio[2] + '%;background:var(--tier-sulit)"></i>' +
       '</div>' +
       '<div class="planner-ratio-legend">' +
-        '<span><strong style="color:var(--signal)">' + p.ratio[0] + '% Konsep &amp; Penurunan</strong> (~' + mKonsep + ' mnt/hari)</span>' +
-        '<span><strong style="color:var(--medal)">' + p.ratio[1] + '% Bergulat Soal Mandiri</strong> (~' + mSoal + ' mnt/hari)</span>' +
-        '<span><strong style="color:var(--tier-sulit)">' + p.ratio[2] + '% Problem Journal &amp; Evaluasi</strong> (~' + mJurnal + ' mnt/hari)</span>' +
+        '<span><strong style="color:var(--signal)">' + p.ratio[0] + '% ' + (en ? 'Concepts &amp; Derivations' : 'Konsep &amp; Penurunan') + '</strong> (~' + mKonsep + (en ? ' min/day)' : ' mnt/hari)') + '</span>' +
+        '<span><strong style="color:var(--medal)">' + p.ratio[1] + '% ' + (en ? 'Independent Problem-Solving' : 'Bergulat Soal Mandiri') + '</strong> (~' + mSoal + (en ? ' min/day)' : ' mnt/hari)') + '</span>' +
+        '<span><strong style="color:var(--tier-sulit)">' + p.ratio[2] + '% ' + (en ? 'Problem Journal &amp; Review' : 'Problem Journal &amp; Evaluasi') + '</strong> (~' + mJurnal + (en ? ' min/day)' : ' mnt/hari)') + '</span>' +
       '</div>' +
       '<div class="planner-grid">' +
         '<div class="planner-box">' +
-          '<span class="pl-tag">Fokus Materi Saat Ini</span>' +
-          '<h4>Prioritas Topik</h4>' +
-          '<p>' + p.topics + '</p>' +
+          '<span class="pl-tag">' + (en ? 'Current Syllabus Focus' : 'Fokus Materi Saat Ini') + '</span>' +
+          '<h4>' + (en ? 'Topic Priorities' : 'Prioritas Topik') + '</h4>' +
+          '<p>' + topics + '</p>' +
         '</div>' +
         '<div class="planner-box">' +
-          '<span class="pl-tag">Ritme Pekanan (' + (mins / 60).toFixed(1).replace('.', ',') + ' jam/hari)</span>' +
-          '<h4>Pola Eksekusi</h4>' +
+          '<span class="pl-tag">' + (en ? 'Weekly Rhythm (' : 'Ritme Pekanan (') + hrsStr + ')</span>' +
+          '<h4>' + (en ? 'Execution Routine' : 'Pola Eksekusi') + '</h4>' +
           '<ul>' +
-            '<li><strong>Sen–Jum:</strong> ' + mKonsep + ' mnt baca aktif sambil menurunkan ulang rumus di kertas kosong, lanjut ' + mSoal + ' mnt mengerjakan 2–4 soal tanpa melirik kunci (aturan tahan minimal 30–45 mnt per soal buntu).</li>' +
-            '<li><strong>Sabtu:</strong> Simulasi berwaktu ' + wkSim + ' tanpa gangguan gawai.</li>' +
-            '<li><strong>Minggu:</strong> Tulis ulang soal yang gagal ke <em>Problem Journal</em> + istirahat cukup.</li>' +
+            (en
+              ? '<li><strong>Mon\u2013Fri:</strong> ' + mKonsep + ' min active reading while re-deriving equations on blank paper, then ' + mSoal + ' min wrestling with 2\u20134 problems without peeking (30\u201345 min minimum struggle rule).</li>' +
+                '<li><strong>Saturday:</strong> Timed ' + wkSim + ' mock exam session with zero phone distractions.</li>' +
+                '<li><strong>Sunday:</strong> Log missed problems into your <em>Problem Journal</em> + get solid rest.</li>'
+              : '<li><strong>Sen\u2013Jum:</strong> ' + mKonsep + ' mnt baca aktif sambil menurunkan ulang rumus di kertas kosong, lanjut ' + mSoal + ' mnt mengerjakan 2\u20134 soal tanpa melirik kunci (aturan tahan minimal 30\u201345 mnt per soal buntu).</li>' +
+                '<li><strong>Sabtu:</strong> Simulasi berwaktu ' + wkSim + ' tanpa gangguan gawai.</li>' +
+                '<li><strong>Minggu:</strong> Tulis ulang soal yang gagal ke <em>Problem Journal</em> + istirahat cukup.</li>') +
           '</ul>' +
         '</div>' +
         '<div class="planner-box">' +
-          '<span class="pl-tag">Pegangan Utama &amp; Catatan</span>' +
-          '<h4>Kombinasi Buku Wajib</h4>' +
-          '<ul>' + p.books.map(b => '<li>' + b + '</li>').join('') + '</ul>' +
-          '<p style="margin-top:0.65rem;font-size:0.82rem;color:var(--medal)"><strong>Hindari jebakan ini:</strong> ' + p.trap + '</p>' +
+          '<span class="pl-tag">' + (en ? 'Core Books &amp; Advice' : 'Pegangan Utama &amp; Catatan') + '</span>' +
+          '<h4>' + (en ? 'Recommended Book Pairing' : 'Kombinasi Buku Wajib') + '</h4>' +
+          '<ul>' + books.map(b => '<li>' + b + '</li>').join('') + '</ul>' +
+          '<p style="margin-top:0.65rem;font-size:0.82rem;color:var(--medal)"><strong>' + (en ? 'Avoid this trap:' : 'Hindari jebakan ini:') + '</strong> ' + trap + '</p>' +
         '</div>' +
       '</div>';
   }
 
   render();
+  window.addEventListener('ka:langchange', render);
 }

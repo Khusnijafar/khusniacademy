@@ -11,6 +11,8 @@
 <meta name="theme-color" content="#faf9f5">
 <link rel="canonical" href="https://khusniacademy.netlify.app/kinematika.html">
 <link rel="alternate" hreflang="id" href="https://khusniacademy.netlify.app/kinematika.html">
+<link rel="alternate" hreflang="en" href="https://khusniacademy.netlify.app/kinematika.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://khusniacademy.netlify.app/kinematika.html">
 <link rel="manifest" href="site.webmanifest">
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <meta property="og:type" content="article">
@@ -30,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
-<script>try{if(localStorage.getItem("ka-tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap");}catch(e){}</script>
+<script>try{if(localStorage.getItem("ka-tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap");var _p=new URLSearchParams(location.search).get("lang"),_b=_p==="en"||_p==="id"?_p:localStorage.getItem("ka-bahasa");if(_b==="en"){document.documentElement.lang="en";document.documentElement.setAttribute("data-bahasa","en");document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending");},450);}}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script type="application/ld+json">
@@ -59,107 +61,114 @@
 }
 </script>
 </head>
-<body>
+<body data-page="kinematika">
 
-<a class="skip-link" href="#konten">Langsung ke konten</a>
+<a class="skip-link" href="#konten" data-i18n="ui.skip">Langsung ke konten</a>
 <div class="scroll-progress" aria-hidden="true"><i></i></div>
 <nav class="navbar">
   <div class="container">
-    <a href="index.html" class="brand"><span class="brand-mark">K</span>Khusni Academy<span class="brand-sub">Fisika</span></a>
+    <a href="index.html" class="brand"><span class="brand-mark">K</span>Khusni Academy<span class="brand-sub" data-i18n="brand.sub">Fisika</span></a>
     <div class="nav-links">
-      <a href="index.html">Beranda</a>
+      <a href="index.html" data-i18n="nav.home">Beranda</a>
       <div class="nav-drop">
-        <button class="nav-drop-btn active" type="button" aria-expanded="false" aria-haspopup="true"><span>Materi</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="nav-drop-btn active" type="button" aria-expanded="false" aria-haspopup="true"><span data-i18n="nav.materi">Materi</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="nav-drop-menu">
-          <span class="nav-drop-label">Tersedia &mdash; Fondasi &amp; Mekanika</span>
+          <span class="nav-drop-label" data-i18n="nav.avail">Tersedia &mdash; Fondasi &amp; Mekanika</span>
           <div class="nav-drop-group">
-            <a href="fundamental.html"><strong>00 &middot; Cara Berpikir Fisika</strong><em>Besaran, analisis dimensi, estimasi Fermi &amp; vektor</em></a>
-            <a href="kinematika.html" class="active"><strong>01 &middot; Kinematika</strong><em>Gerak lurus, grafik, jatuh bebas &amp; gerak parabola</em></a>
-            <a href="dinamika.html"><strong>02 &middot; Dinamika Newton</strong><em>Inersia, hukum gerak, diagram benda bebas &amp; gesekan</em></a>
+            <a href="fundamental.html" data-i18n="nav.ch00"><strong>00 &middot; Cara Berpikir Fisika</strong><em>Besaran, analisis dimensi, estimasi Fermi &amp; vektor</em></a>
+            <a href="kinematika.html" class="active" data-i18n="nav.ch01"><strong>01 &middot; Kinematika</strong><em>Gerak lurus, grafik, jatuh bebas &amp; gerak parabola</em></a>
+            <a href="dinamika.html" data-i18n="nav.ch02"><strong>02 &middot; Dinamika Newton</strong><em>Inersia, hukum gerak, diagram benda bebas &amp; gesekan</em></a>
           </div>
           <div class="nav-drop-sep"></div>
-          <span class="nav-drop-label">Segera Menyusul</span>
-          <span class="nav-drop-soon">03 &middot; Usaha, Energi &amp; Kekekalan <i>Segera</i></span>
-          <span class="nav-drop-soon">04 &middot; Momentum &amp; Tumbukan <i>Segera</i></span>
-          <span class="nav-drop-soon">05 &middot; Rotasi Benda Tegar &amp; Gravitasi <i>Segera</i></span>
-          <span class="nav-drop-soon">06 &middot; Gelombang, Termodinamika &amp; Listrik <i>Segera</i></span>
+          <span class="nav-drop-label" data-i18n="nav.soonLabel">Segera Menyusul</span>
+          <span class="nav-drop-soon" data-i18n="nav.ch03Soon">03 &middot; Usaha, Energi &amp; Kekekalan <i>Segera</i></span>
+          <span class="nav-drop-soon" data-i18n="nav.ch04Soon">04 &middot; Momentum &amp; Tumbukan <i>Segera</i></span>
+          <span class="nav-drop-soon" data-i18n="nav.ch05Soon">05 &middot; Rotasi Benda Tegar &amp; Gravitasi <i>Segera</i></span>
+          <span class="nav-drop-soon" data-i18n="nav.ch06Soon">06 &middot; Gelombang, Termodinamika &amp; Listrik <i>Segera</i></span>
         </div>
       </div>
-      <a href="olimpiade.html">Jalur Olimpiade</a>
-      <a href="tokoh.html">Kisah &amp; Tokoh</a>
-      <a href="index.html#rujukan">Rujukan Luar</a>
+      <a href="olimpiade.html" data-i18n="nav.olim">Jalur Olimpiade</a>
+      <a href="tokoh.html" data-i18n="nav.tokoh">Kisah &amp; Tokoh</a>
+      <a href="index.html#rujukan" data-i18n="nav.ref">Rujukan Luar</a>
     </div>
     <div class="nav-cta">
-      <a href="olimpiade.html" class="nav-cta-olim">&#9733; Ambis OSN</a>
+      <a href="olimpiade.html" class="nav-cta-olim" data-i18n="nav.ctaOlim">&#9733; Ambis OSN</a>
       <div class="nav-tools">
+        <button class="tool-btn lang-btn" type="button" aria-label="Switch to English" title="Indonesia / English">
+          <span data-bahasa="id" class="aktif">ID</span><span class="lang-sep" aria-hidden="true">/</span><span data-bahasa="en">EN</span>
+        </button>
+        <button class="tool-btn glos-btn" type="button" aria-label="Buka Kamus Istilah Fisika ID–EN" data-i18n-aria="nav.glosAria" title="Kamus Fisika ID ↔ EN">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M9 7h6M9 11h4"/></svg>
+          <span class="glos-btn-lbl" data-i18n="nav.glos">Kamus</span>
+        </button>
         <button class="tool-btn tema-btn" type="button" aria-pressed="false" aria-label="Aktifkan tema gelap">
           <svg class="ikon-gelap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
           <svg class="ikon-terang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>
         </button>
       </div>
-      <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <button class="nav-toggle" aria-label="Buka menu" data-i18n-aria="nav.openMenu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
 </nav>
 <header class="page-hero" id="konten">
   <div class="container">
-    <div class="breadcrumb"><a href="index.html">Beranda</a><span>/</span><a href="index.html#materi">Materi</a><span>/</span><span>Bab 01 &middot; Kinematika</span></div>
-    <span class="eyebrow">Bab 01 &middot; Mekanika Klasik</span>
-    <h1>Kinematika: Seni Melukiskan Gerak</h1>
-    <p class="hero-sub">Ilmu tentang <em>bagaimana</em> benda bergerak &mdash; posisi, kecepatan, dan percepatan &mdash; tanpa dulu menanyakan apa penyebabnya. Fondasi yang dipakai hampir seluruh cabang Fisika sesudahnya.</p>
+    <div class="breadcrumb"><a href="index.html" data-i18n="bc.home">Beranda</a><span>/</span><a href="index.html#materi" data-i18n="bc.materi">Materi</a><span>/</span><span data-i18n="kin.bc">Bab 01 &middot; Kinematika</span></div>
+    <span class="eyebrow" data-i18n="kin.eye">Bab 01 &middot; Mekanika Klasik</span>
+    <h1 data-i18n="kin.h1">Kinematika: Seni Melukiskan Gerak</h1>
+    <p class="hero-sub" data-i18n="kin.sub">Ilmu tentang <em>bagaimana</em> benda bergerak &mdash; posisi, kecepatan, dan percepatan &mdash; tanpa dulu menanyakan apa penyebabnya. Fondasi yang dipakai hampir seluruh cabang Fisika sesudahnya.</p>
   </div>
 </header>
 
 <section class="section">
   <div class="container lesson-layout">
     <aside class="lesson-nav">
-      <div class="lesson-nav-title">Isi Bab 01</div>
-      <a href="#pendahuluan">Pendahuluan</a>
-      <a href="#besaran">Jarak, Perpindahan, Kecepatan</a>
-      <a href="#glb">Gerak Lurus Beraturan</a>
-      <a href="#glbb">Gerak Berubah Beraturan</a>
-      <a href="#prinsip">Dari Prinsip Dasar</a>
-      <a href="#lab">Laboratorium Gerak Lurus</a>
-      <a href="#grafik">Membaca Grafik Gerak</a>
-      <a href="#vertikal">Jatuh Bebas &amp; Vertikal</a>
-      <a href="#pendalaman">Relatif &amp; Lab Parabola</a>
-      <a href="#jembatan-osn">Jembatan Olimpiade</a>
-      <a href="#bedah-soal">Bedah Soal</a>
-      <a href="#latihan">Latihan Soal</a>
-      <a href="#teka-teki">Teka-Teki Logika</a>
-      <a href="#rujukan-bab">Rujukan Lanjut</a>
+      <div class="lesson-nav-title" data-i18n="kin.navTitle">Isi Bab 01</div>
+      <a href="#pendahuluan" data-i18n="kin.nav1">Pendahuluan</a>
+      <a href="#besaran" data-i18n="kin.nav2">Jarak, Perpindahan, Kecepatan</a>
+      <a href="#glb" data-i18n="kin.nav3">Gerak Lurus Beraturan</a>
+      <a href="#glbb" data-i18n="kin.nav4">Gerak Berubah Beraturan</a>
+      <a href="#prinsip" data-i18n="kin.nav5">Dari Prinsip Dasar</a>
+      <a href="#lab" data-i18n="kin.nav6">Laboratorium Gerak Lurus</a>
+      <a href="#grafik" data-i18n="kin.nav7">Membaca Grafik Gerak</a>
+      <a href="#vertikal" data-i18n="kin.nav8">Jatuh Bebas &amp; Vertikal</a>
+      <a href="#pendalaman" data-i18n="kin.nav9">Relatif &amp; Lab Parabola</a>
+      <a href="#jembatan-osn" data-i18n="kin.nav10">Jembatan Olimpiade</a>
+      <a href="#bedah-soal" data-i18n="kin.nav11">Bedah Soal</a>
+      <a href="#latihan" data-i18n="kin.nav12">Latihan Soal</a>
+      <a href="#teka-teki" data-i18n="kin.nav13">Teka-Teki Logika</a>
+      <a href="#rujukan-bab" data-i18n="kin.nav14">Rujukan Lanjut</a>
     </aside>
 
     <div class="lesson">
 
       <div class="lesson-section" id="pendahuluan">
         <div class="epigraph">
-          <blockquote>&ldquo;Mengabaikan gerak sama saja dengan mengabaikan seluruh alam.&rdquo;</blockquote>
-          <cite>Aristoteles &middot; Physica, Buku III (dikoreksi dua milenium kemudian oleh Galileo)</cite>
+          <blockquote data-i18n="kin.epi.q">&ldquo;Mengabaikan gerak sama saja dengan mengabaikan seluruh alam.&rdquo;</blockquote>
+          <cite data-i18n="kin.epi.c">Aristoteles &middot; Physica, Buku III (dikoreksi dua milenium kemudian oleh Galileo)</cite>
         </div>
-        <h2>Pendahuluan</h2>
-        <p class="drop-cap">Kinematika mempelajari <strong>gerak</strong> apa adanya: di mana sebuah benda berada, secepat apa ia berpindah, dan bagaimana kecepatannya berubah. Ia sengaja <em>tidak</em> menanyakan penyebab gerak itu &mdash; soal gaya dan massa adalah urusan <a href="dinamika.html">Dinamika</a>. Dengan memisahkan &ldquo;bagaimana&rdquo; dari &ldquo;mengapa&rdquo;, kita bisa memahami gerak dengan sangat teliti cuma lewat tiga besaran: posisi, kecepatan, dan percepatan.</p>
-        <p>Langkah pertama yang sering dilewatkan: menetapkan <strong>kerangka acuan</strong>. Gerak selalu diukur relatif terhadap sesuatu. Kita pilih sebuah titik sebagai nol dan satu arah sebagai positif (misalnya ke kanan atau ke atas). Setelah itu, posisi yang di seberang titik nol otomatis bertanda negatif &mdash; dan tanda inilah yang nanti membedakan "maju" dari "mundur", "naik" dari "turun".</p>
+        <h2 data-i18n="kin.s1.h">Pendahuluan</h2>
+        <p class="drop-cap" data-i18n="kin.s1.p1">Kinematika mempelajari <strong>gerak</strong> apa adanya: di mana sebuah benda berada, secepat apa ia berpindah, dan bagaimana kecepatannya berubah. Ia sengaja <em>tidak</em> menanyakan penyebab gerak itu &mdash; soal gaya dan massa adalah urusan <a href="dinamika.html">Dinamika</a>. Dengan memisahkan &ldquo;bagaimana&rdquo; dari &ldquo;mengapa&rdquo;, kita bisa memahami gerak dengan sangat teliti cuma lewat tiga besaran: posisi, kecepatan, dan percepatan.</p>
+        <p data-i18n="kin.s1.p2">Langkah pertama yang sering dilewatkan: menetapkan <strong>kerangka acuan</strong>. Gerak selalu diukur relatif terhadap sesuatu. Kita pilih sebuah titik sebagai nol dan satu arah sebagai positif (misalnya ke kanan atau ke atas). Setelah itu, posisi yang di seberang titik nol otomatis bertanda negatif &mdash; dan tanda inilah yang nanti membedakan "maju" dari "mundur", "naik" dari "turun".</p>
         <div class="box">
-          <span class="box-label">Peta Belajar Halaman Ini</span>
+          <span class="box-label" data-i18n="kin.s1.bl">Peta Belajar Halaman Ini</span>
           <ul style="margin-bottom:0;">
-            <li><strong>Bedakan dulu besarannya</strong> &mdash; jarak vs perpindahan, kelajuan vs kecepatan. Banyak soal sengaja menjebak di sini.</li>
-            <li><strong>Mainkan Laboratorium Gerak</strong> &mdash; lihat grafik posisi dan kecepatan bergerak serempak, biar hubungan keduanya menempel lewat mata.</li>
-            <li><strong>Kuasai membaca grafik</strong> &mdash; kemiringan dan luas di bawah kurva adalah separuh isi soal kinematika di ujian.</li>
-            <li><strong>Naik bertahap di latihan</strong> &mdash; dari Mudah sampai Olimpiade; ulangi latihan bertingkat yang skornya belum maksimal.</li>
+            <li data-i18n="kin.s1.l1"><strong>Bedakan dulu besarannya</strong> &mdash; jarak vs perpindahan, kelajuan vs kecepatan. Banyak soal sengaja menjebak di sini.</li>
+            <li data-i18n="kin.s1.l2"><strong>Mainkan Laboratorium Gerak</strong> &mdash; lihat grafik posisi dan kecepatan bergerak serempak, biar hubungan keduanya menempel lewat mata.</li>
+            <li data-i18n="kin.s1.l3"><strong>Kuasai membaca grafik</strong> &mdash; kemiringan dan luas di bawah kurva adalah separuh isi soal kinematika di ujian.</li>
+            <li data-i18n="kin.s1.l4"><strong>Naik bertahap di latihan</strong> &mdash; dari Mudah sampai Olimpiade; ulangi latihan bertingkat yang skornya belum maksimal.</li>
           </ul>
         </div>
       </div>
 
       <div class="lesson-section" id="besaran">
-        <h2>Jarak, Perpindahan, Kecepatan</h2>
-        <p>Dua pasang kata ini kedengarannya mirip, padahal maknanya jelas beda. Keliru membedakannya justru jadi sumber kesalahan yang paling sering kejadian di kinematika.</p>
-        <p><strong>Jarak</strong> adalah panjang seluruh lintasan yang ditempuh &mdash; sebuah <em class="accent-word">skalar</em> (hanya punya nilai, selalu positif). <strong>Perpindahan</strong> adalah perubahan posisi dari awal ke akhir &mdash; sebuah <em class="accent-word">vektor</em> (punya nilai sekaligus arah, bisa bertanda negatif):</p>
-        <div class="box formula"><span class="box-label">Perpindahan</span>$$\Delta x = x_{\text{akhir}} - x_{\text{awal}}$$</div>
+        <h2 data-i18n="kin.s2.h">Jarak, Perpindahan, Kecepatan</h2>
+        <p data-i18n="kin.s2.p1">Dua pasang kata ini kedengarannya mirip, padahal maknanya jelas beda. Keliru membedakannya justru jadi sumber kesalahan yang paling sering kejadian di kinematika.</p>
+        <p data-i18n="kin.s2.p2"><strong>Jarak</strong> adalah panjang seluruh lintasan yang ditempuh &mdash; sebuah <em class="accent-word">skalar</em> (hanya punya nilai, selalu positif). <strong>Perpindahan</strong> adalah perubahan posisi dari awal ke akhir &mdash; sebuah <em class="accent-word">vektor</em> (punya nilai sekaligus arah, bisa bertanda negatif):</p>
+        <div class="box formula" data-i18n="kin.s2.f1"><span class="box-label">Perpindahan</span>$$\Delta x = x_{\text{akhir}} - x_{\text{awal}}$$</div>
 
         <figure class="figure-card">
           <div class="figure-stage">
-            <svg viewBox="0 0 600 185" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Perbandingan lintasan melengkung jarak s dengan panah lurus perpindahan delta r dari A ke B">
+            <svg viewBox="0 0 600 185" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Perbandingan lintasan melengkung jarak s dengan panah lurus perpindahan delta r dari A ke B" data-i18n-aria="kin.s2.svgAria">
               <!-- Lintasan melengkung (Jarak) -->
               <path d="M 85 135 C 155 22, 265 182, 355 58 C 415 8, 465 95, 515 82" stroke="var(--medal)" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/>
               <!-- Vektor lurus (Perpindahan) -->
@@ -168,137 +177,137 @@
               <!-- Titik A & B -->
               <circle cx="85" cy="135" r="6.5" fill="var(--signal)"/>
               <circle cx="515" cy="82" r="6.5" fill="var(--tier-mudah)"/>
-              <text x="64" y="156" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--chalk)">Titik Awal A</text>
-              <text x="480" y="64" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--tier-mudah)">Titik Akhir B</text>
-              <text x="235" y="46" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--medal)">Jarak tempuh s (panjang jejak langkah, skalar)</text>
-              <text x="260" y="136" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--signal)">Perpindahan &Delta;r (lurus A &rarr; B, vektor)</text>
+              <text x="64" y="156" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--chalk)" data-i18n-text="kin.s2.svgA">Titik Awal A</text>
+              <text x="480" y="64" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--tier-mudah)" data-i18n-text="kin.s2.svgB">Titik Akhir B</text>
+              <text x="235" y="46" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--medal)" data-i18n-text="kin.s2.svgS">Jarak tempuh s (panjang jejak langkah, skalar)</text>
+              <text x="260" y="136" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--signal)" data-i18n-text="kin.s2.svgR">Perpindahan &Delta;r (lurus A &rarr; B, vektor)</text>
             </svg>
           </div>
-          <figcaption><strong>Gambar 1.1</strong> Seberapa berliku pun rute perjalanan dari $A$ ke $B$, perpindahan hanya menarik satu anak panah lurus dari posisi awal menuju posisi akhir.</figcaption>
+          <figcaption data-i18n="kin.s2.cap"><strong>Gambar 1.1</strong> Seberapa berliku pun rute perjalanan dari $A$ ke $B$, perpindahan hanya menarik satu anak panah lurus dari posisi awal menuju posisi akhir.</figcaption>
         </figure>
         <div class="box example">
-          <span class="box-label">Contoh</span>
-          <p style="margin-bottom:0.3rem;">Kamu lari $400\text{ m}$ mengelilingi lintasan dan kembali ke titik start.</p>
-          <p style="margin-bottom:0;">Jarak $= 400\text{ m}$ (panjang lintasan), tetapi perpindahan $= 0$ (posisi awal = akhir). Dua angka yang benar-benar berbeda untuk gerak yang sama.</p>
+          <span class="box-label" data-i18n="kin.s2.exL">Contoh</span>
+          <p style="margin-bottom:0.3rem;" data-i18n="kin.s2.ex1">Kamu lari $400\text{ m}$ mengelilingi lintasan dan kembali ke titik start.</p>
+          <p style="margin-bottom:0;" data-i18n="kin.s2.ex2">Jarak $= 400\text{ m}$ (panjang lintasan), tetapi perpindahan $= 0$ (posisi awal = akhir). Dua angka yang benar-benar berbeda untuk gerak yang sama.</p>
         </div>
-        <p>Pembagian yang sama persis juga muncul lagi di laju gerak. <strong>Kelajuan</strong> (skalar) memakai jarak; <strong>kecepatan</strong> (vektor) memakai perpindahan:</p>
-        <div class="box formula"><span class="box-label">Rata-rata</span>$$\text{kelajuan rata-rata} = \frac{\text{jarak}}{\Delta t} \qquad \vec{v}_{\text{rata-rata}} = \frac{\Delta x}{\Delta t}$$</div>
-        <p>Satu lagi yang penting: <strong>kecepatan rata-rata</strong> vs <strong>kecepatan sesaat</strong>. Rata-rata meratakan seluruh perjalanan; sesaat adalah nilai pada satu titik waktu &mdash; yang ditunjuk spidometer, atau kemiringan grafik posisi di satu titik. Keduanya bisa sangat berbeda: mobil yang berangkat dan tiba di tempat sama punya kecepatan rata-rata nol, walau spidometernya sempat menunjuk $100\text{ km/jam}$.</p>
+        <p data-i18n="kin.s2.p3">Pembagian yang sama persis juga muncul lagi di laju gerak. <strong>Kelajuan</strong> (skalar) memakai jarak; <strong>kecepatan</strong> (vektor) memakai perpindahan:</p>
+        <div class="box formula" data-i18n="kin.s2.f2"><span class="box-label">Rata-rata</span>$$\text{kelajuan rata-rata} = \frac{\text{jarak}}{\Delta t} \qquad \vec{v}_{\text{rata-rata}} = \frac{\Delta x}{\Delta t}$$</div>
+        <p data-i18n="kin.s2.p4">Satu lagi yang penting: <strong>kecepatan rata-rata</strong> vs <strong>kecepatan sesaat</strong>. Rata-rata meratakan seluruh perjalanan; sesaat adalah nilai pada satu titik waktu &mdash; yang ditunjuk spidometer, atau kemiringan grafik posisi di satu titik. Keduanya bisa sangat berbeda: mobil yang berangkat dan tiba di tempat sama punya kecepatan rata-rata nol, walau spidometernya sempat menunjuk $100\text{ km/jam}$.</p>
         <div class="box warn">
-          <span class="box-label">Awas, Jebakan Klasik!</span>
+          <span class="box-label" data-i18n="kin.s2.wL">Awas, Jebakan Klasik!</span>
           <ul>
-            <li>"Kecepatan rata-rata" <strong>bukan</strong> rata-rata dari dua kecepatan, kecuali kedua selang waktunya sama. Selalu pakai $\dfrac{\text{perpindahan total}}{\text{waktu total}}$.</li>
-            <li>Jarak $\geq$ besar perpindahan, selalu. Keduanya sama hanya bila gerak lurus tak pernah berbalik arah.</li>
-            <li>Kelajuan tak pernah negatif; kecepatan bisa, dan tandanya memberitahu arah.</li>
+            <li data-i18n="kin.s2.w1">"Kecepatan rata-rata" <strong>bukan</strong> rata-rata dari dua kecepatan, kecuali kedua selang waktunya sama. Selalu pakai $\dfrac{\text{perpindahan total}}{\text{waktu total}}$.</li>
+            <li data-i18n="kin.s2.w2">Jarak $\geq$ besar perpindahan, selalu. Keduanya sama hanya bila gerak lurus tak pernah berbalik arah.</li>
+            <li data-i18n="kin.s2.w3">Kelajuan tak pernah negatif; kecepatan bisa, dan tandanya memberitahu arah.</li>
           </ul>
         </div>
       </div>
 
       <div class="lesson-section" id="glb">
-        <h2>Gerak Lurus Beraturan (GLB)</h2>
-        <p>GLB adalah gerak pada lintasan lurus dengan <strong>kecepatan tetap</strong> &mdash; artinya percepatan $a = 0$. Tiap detik benda menempuh jarak yang sama persis, jadi posisinya bertambah lurus seiring waktu:</p>
-        <div class="box formula"><span class="box-label">Persamaan GLB</span>$$x = x_0 + v\,t$$</div>
-        <p>Karena kecepatannya tetap, kedua grafiknya punya ciri yang gampang dikenali: grafik <strong>posisi-waktu</strong> ($x$&ndash;$t$) berupa garis lurus miring (kemiringannya $= v$), dan grafik <strong>kecepatan-waktu</strong> ($v$&ndash;$t$) berupa garis mendatar.</p>
+        <h2 data-i18n="kin.s3.h">Gerak Lurus Beraturan (GLB)</h2>
+        <p data-i18n="kin.s3.p1">GLB adalah gerak pada lintasan lurus dengan <strong>kecepatan tetap</strong> &mdash; artinya percepatan $a = 0$. Tiap detik benda menempuh jarak yang sama persis, jadi posisinya bertambah lurus seiring waktu:</p>
+        <div class="box formula" data-i18n="kin.s3.f"><span class="box-label">Persamaan GLB</span>$$x = x_0 + v\,t$$</div>
+        <p data-i18n="kin.s3.p2">Karena kecepatannya tetap, kedua grafiknya punya ciri yang gampang dikenali: grafik <strong>posisi-waktu</strong> ($x$&ndash;$t$) berupa garis lurus miring (kemiringannya $= v$), dan grafik <strong>kecepatan-waktu</strong> ($v$&ndash;$t$) berupa garis mendatar.</p>
         <div class="box example">
-          <span class="box-label">Contoh</span>
-          <p style="margin-bottom:0.3rem;">Kereta melaju tetap $30\text{ m/s}$. Berapa jarak yang ditempuh dalam $1\text{ menit}$?</p>
-          <p style="margin-bottom:0;">$x = v\,t = 30 \times 60 = 1800\text{ m} = 1{,}8\text{ km}$.</p>
+          <span class="box-label" data-i18n="kin.s3.exL">Contoh</span>
+          <p style="margin-bottom:0.3rem;" data-i18n="kin.s3.ex1">Kereta melaju tetap $30\text{ m/s}$. Berapa jarak yang ditempuh dalam $1\text{ menit}$?</p>
+          <p style="margin-bottom:0;" data-i18n="kin.s3.ex2">$x = v\,t = 30 \times 60 = 1800\text{ m} = 1{,}8\text{ km}$.</p>
         </div>
       </div>
 
       <div class="lesson-section" id="glbb">
-        <h2>Gerak Lurus Berubah Beraturan (GLBB)</h2>
-        <p>Begitu kecepatan ikut berubah &mdash; tapi berubahnya <em>tetap</em> tiap detik &mdash; kita masuk GLBB: gerak lurus dengan <strong>percepatan konstan</strong> $a$. Inilah model untuk mobil yang menginjak gas atau rem secara mantap, dan untuk benda yang jatuh. Tiga persamaan ini jadi senjata utamanya:</p>
+        <h2 data-i18n="kin.s4.h">Gerak Lurus Berubah Beraturan (GLBB)</h2>
+        <p data-i18n="kin.s4.p1">Begitu kecepatan ikut berubah &mdash; tapi berubahnya <em>tetap</em> tiap detik &mdash; kita masuk GLBB: gerak lurus dengan <strong>percepatan konstan</strong> $a$. Inilah model untuk mobil yang menginjak gas atau rem secara mantap, dan untuk benda yang jatuh. Tiga persamaan ini jadi senjata utamanya:</p>
         <div class="box formula">
-          <span class="box-label">Tiga Persamaan GLBB</span>
+          <span class="box-label" data-i18n="kin.s4.fL">Tiga Persamaan GLBB</span>
           $$v_t = v_0 + a\,t$$
           $$x = x_0 + v_0\,t + \tfrac12 a\,t^2$$
           $$v_t^2 = v_0^2 + 2a\,\Delta x$$
         </div>
-        <p>Tandanya penting. Bila $a$ <strong>searah</strong> kecepatan, benda <em>dipercepat</em>; bila $a$ <strong>berlawanan</strong> arah kecepatan, benda <em>diperlambat</em>. Perlambatan bukan besaran baru &mdash; cuma percepatan yang bertanda berlawanan dengan gerak.</p>
+        <p data-i18n="kin.s4.p2">Tandanya penting. Bila $a$ <strong>searah</strong> kecepatan, benda <em>dipercepat</em>; bila $a$ <strong>berlawanan</strong> arah kecepatan, benda <em>diperlambat</em>. Perlambatan bukan besaran baru &mdash; cuma percepatan yang bertanda berlawanan dengan gerak.</p>
         <div class="box recap">
-          <span class="box-label">Memilih Persamaan yang Tepat</span>
+          <span class="box-label" data-i18n="kin.s4.rL">Memilih Persamaan yang Tepat</span>
           <ul style="margin-bottom:0;">
-            <li>Tak tahu <strong>jarak</strong>, tak ditanya jarak &rarr; pakai $v_t = v_0 + a\,t$.</li>
-            <li>Butuh <strong>posisi</strong> pada waktu tertentu &rarr; pakai $x = x_0 + v_0 t + \tfrac12 a t^2$.</li>
-            <li>Tak tahu <strong>waktu</strong>, tak ditanya waktu &rarr; pakai $v_t^2 = v_0^2 + 2a\,\Delta x$ (persamaan ini "melompati" waktu).</li>
+            <li data-i18n="kin.s4.r1">Tak tahu <strong>jarak</strong>, tak ditanya jarak &rarr; pakai $v_t = v_0 + a\,t$.</li>
+            <li data-i18n="kin.s4.r2">Butuh <strong>posisi</strong> pada waktu tertentu &rarr; pakai $x = x_0 + v_0 t + \tfrac12 a t^2$.</li>
+            <li data-i18n="kin.s4.r3">Tak tahu <strong>waktu</strong>, tak ditanya waktu &rarr; pakai $v_t^2 = v_0^2 + 2a\,\Delta x$ (persamaan ini "melompati" waktu).</li>
           </ul>
         </div>
         <div class="box example">
-          <span class="box-label">Contoh</span>
-          <p style="margin-bottom:0.3rem;">Motor dari diam dipercepat $3\text{ m/s}^2$. Berapa kecepatan dan jarak setelah $4\text{ s}$?</p>
-          <p style="margin-bottom:0.3rem;">Kecepatan: $v_t = 0 + 3(4) = 12\text{ m/s}$.</p>
-          <p style="margin-bottom:0;">Jarak: $x = 0 + 0 + \tfrac12(3)(4)^2 = \tfrac12(3)(16) = 24\text{ m}$.</p>
+          <span class="box-label" data-i18n="kin.s4.exL">Contoh</span>
+          <p style="margin-bottom:0.3rem;" data-i18n="kin.s4.ex1">Motor dari diam dipercepat $3\text{ m/s}^2$. Berapa kecepatan dan jarak setelah $4\text{ s}$?</p>
+          <p style="margin-bottom:0.3rem;" data-i18n="kin.s4.ex2">Kecepatan: $v_t = 0 + 3(4) = 12\text{ m/s}$.</p>
+          <p style="margin-bottom:0;" data-i18n="kin.s4.ex3">Jarak: $x = 0 + 0 + \tfrac12(3)(4)^2 = \tfrac12(3)(16) = 24\text{ m}$.</p>
         </div>
 
         <div class="story-box">
-          <span class="story-kicker">&#9883; Kisah Eksperimen &middot; Hukum Bilangan Ganjil Galileo</span>
-          <h4>Pola $1 : 3 : 5 : 7$ di Papan Miring Padua</h4>
-          <p>Ketika Galileo menggelindingkan bola perunggu dari keadaan diam menuruni papan miring dan menandai posisinya setiap ketukan waktu yang sama ($t = 1, 2, 3, 4\dots$), ia menemukan simetri alam yang memukau: jarak yang ditempuh pada <em>tiap selang waktu berurutan</em> berbanding persis seperti bilangan ganjil murni <strong>$1 : 3 : 5 : 7$</strong>!</p>
-          <p>Mengapa demikian? Karena total jarak sejak awal adalah $x \propto t^2$ ($1, 4, 9, 16\dots$), sehingga selisih antardetik berurutan adalah $1-0=1$, $\;4-1=3$, $\;9-4=5$, dan $16-9=7$. Pola rasio ganjil ini sering sekali menjadi jalan pintas satu detik untuk menyelesaikan soal GLBB di seleksi olimpiade tanpa menghitung percepatan $a$!</p>
+          <span class="story-kicker" data-i18n="kin.s4.sk">&#9883; Kisah Eksperimen &middot; Hukum Bilangan Ganjil Galileo</span>
+          <h4 data-i18n="kin.s4.sh">Pola $1 : 3 : 5 : 7$ di Papan Miring Padua</h4>
+          <p data-i18n="kin.s4.sp1">Ketika Galileo menggelindingkan bola perunggu dari keadaan diam menuruni papan miring dan menandai posisinya setiap ketukan waktu yang sama ($t = 1, 2, 3, 4\dots$), ia menemukan simetri alam yang memukau: jarak yang ditempuh pada <em>tiap selang waktu berurutan</em> berbanding persis seperti bilangan ganjil murni <strong>$1 : 3 : 5 : 7$</strong>!</p>
+          <p data-i18n="kin.s4.sp2">Mengapa demikian? Karena total jarak sejak awal adalah $x \propto t^2$ ($1, 4, 9, 16\dots$), sehingga selisih antardetik berurutan adalah $1-0=1$, $\;4-1=3$, $\;9-4=5$, dan $16-9=7$. Pola rasio ganjil ini sering sekali menjadi jalan pintas satu detik untuk menyelesaikan soal GLBB di seleksi olimpiade tanpa menghitung percepatan $a$!</p>
         </div>
       </div>
 
       <div class="lesson-section" id="prinsip">
-        <h2>Dari Prinsip Dasar</h2>
-        <p>Ketiga persamaan GLBB tadi mudah terasa seperti tiga rumus terpisah yang harus dihafal. Padahal semuanya tumbuh dari <strong>dua definisi</strong> yang sangat sederhana. Kalau kamu paham bagian ini, kamu tak perlu menghafal satu pun — karena bisa membangunnya ulang kapan saja, bahkan di tengah ujian saat ingatan mendadak kosong.</p>
+        <h2 data-i18n="kin.s5.h">Dari Prinsip Dasar</h2>
+        <p data-i18n="kin.s5.p1">Ketiga persamaan GLBB tadi mudah terasa seperti tiga rumus terpisah yang harus dihafal. Padahal semuanya tumbuh dari <strong>dua definisi</strong> yang sangat sederhana. Kalau kamu paham bagian ini, kamu tak perlu menghafal satu pun — karena bisa membangunnya ulang kapan saja, bahkan di tengah ujian saat ingatan mendadak kosong.</p>
         <div class="box recap">
-          <span class="box-label">Dua Prinsip, Itu Saja</span>
+          <span class="box-label" data-i18n="kin.s5.rL">Dua Prinsip, Itu Saja</span>
           <ul style="margin-bottom:0;">
-            <li><strong>Kecepatan</strong> adalah laju perubahan posisi: $v = \dfrac{\Delta x}{\Delta t}$.</li>
-            <li><strong>Percepatan</strong> adalah laju perubahan kecepatan: $a = \dfrac{\Delta v}{\Delta t}$.</li>
+            <li data-i18n="kin.s5.r1"><strong>Kecepatan</strong> adalah laju perubahan posisi: $v = \dfrac{\Delta x}{\Delta t}$.</li>
+            <li data-i18n="kin.s5.r2"><strong>Percepatan</strong> adalah laju perubahan kecepatan: $a = \dfrac{\Delta v}{\Delta t}$.</li>
           </ul>
         </div>
-        <p>Semua selebihnya hanyalah akibat dari dua kalimat itu. Mari turunkan ketiga persamaannya — perhatikan bahwa tak ada satu pun "rumus baru" yang muncul dari langit; semuanya mengalir dari definisi di atas.</p>
+        <p data-i18n="kin.s5.p2">Semua selebihnya hanyalah akibat dari dua kalimat itu. Mari turunkan ketiga persamaannya — perhatikan bahwa tak ada satu pun "rumus baru" yang muncul dari langit; semuanya mengalir dari definisi di atas.</p>
 
-        <h3>Persamaan 1 — definisi percepatan, ditata ulang</h3>
-        <p>Dengan percepatan tetap, $a = \dfrac{v_t - v_0}{t}$. Kalikan dengan $t$, lalu pindahkan $v_0$ ke ruas kiri:</p>
+        <h3 data-i18n="kin.s5.h3a">Persamaan 1 — definisi percepatan, ditata ulang</h3>
+        <p data-i18n="kin.s5.p3a">Dengan percepatan tetap, $a = \dfrac{v_t - v_0}{t}$. Kalikan dengan $t$, lalu pindahkan $v_0$ ke ruas kiri:</p>
         <div class="box formula">$$a\,t = v_t - v_0 \quad\Longrightarrow\quad v_t = v_0 + a\,t$$</div>
-        <p>Persamaan pertama bukan temuan baru — ia <em>adalah</em> definisi percepatan, ditulis ulang.</p>
+        <p data-i18n="kin.s5.p3b">Persamaan pertama bukan temuan baru — ia <em>adalah</em> definisi percepatan, ditulis ulang.</p>
 
-        <h3>Persamaan 2 — lewat kecepatan rata-rata</h3>
-        <p>Karena percepatannya tetap, kecepatan bertambah <em>lurus</em> seiring waktu, jadi kecepatan rata-ratanya pas di tengah-tengah antara nilai awal dan akhir:</p>
+        <h3 data-i18n="kin.s5.h3b">Persamaan 2 — lewat kecepatan rata-rata</h3>
+        <p data-i18n="kin.s5.p4a">Karena percepatannya tetap, kecepatan bertambah <em>lurus</em> seiring waktu, jadi kecepatan rata-ratanya pas di tengah-tengah antara nilai awal dan akhir:</p>
         <div class="box formula">$$\bar v = \frac{v_0 + v_t}{2}$$</div>
-        <p>Jarak adalah kecepatan rata-rata dikali waktu, $x = \bar v\,t$. Masukkan $v_t = v_0 + at$:</p>
+        <p data-i18n="kin.s5.p4b">Jarak adalah kecepatan rata-rata dikali waktu, $x = \bar v\,t$. Masukkan $v_t = v_0 + at$:</p>
         <div class="box formula">$$x = \frac{v_0 + (v_0 + at)}{2}\,t = \left(v_0 + \tfrac12 a t\right)t = v_0\,t + \tfrac12 a\,t^2$$</div>
-        <p>Dan ini nyambung lagi ke grafik: $v_0 t$ adalah luas persegi panjang di bawah grafik $v$&ndash;$t$, sedangkan $\tfrac12 a t^2$ adalah luas segitiga di atasnya. Rumus dan grafik ternyata mengatakan hal yang sama persis.</p>
+        <p data-i18n="kin.s5.p4c">Dan ini nyambung lagi ke grafik: $v_0 t$ adalah luas persegi panjang di bawah grafik $v$&ndash;$t$, sedangkan $\tfrac12 a t^2$ adalah luas segitiga di atasnya. Rumus dan grafik ternyata mengatakan hal yang sama persis.</p>
 
-        <h3>Persamaan 3 — singkirkan waktunya</h3>
-        <p>Kadang kita tak peduli waktu. Kuadratkan Persamaan 1, lalu kenali bentuk Persamaan 2 yang tersembunyi di dalamnya:</p>
+        <h3 data-i18n="kin.s5.h3c">Persamaan 3 — singkirkan waktunya</h3>
+        <p data-i18n="kin.s5.p5a">Kadang kita tak peduli waktu. Kuadratkan Persamaan 1, lalu kenali bentuk Persamaan 2 yang tersembunyi di dalamnya:</p>
         <div class="box formula">$$v_t^2 = (v_0 + at)^2 = v_0^2 + 2a\left(v_0 t + \tfrac12 a t^2\right) = v_0^2 + 2a\,\Delta x$$</div>
-        <p>Tiga persamaan, satu keluarga, lahir dari dua kalimat. Inilah inti berpikir dengan <em class="accent-word">prinsip dasar</em>: bukan menimbun rumus, melainkan memahami dari mana tiap rumus berasal — sehingga kalau satu terlupa, kamu bisa menurunkannya kembali dalam tiga baris. Pola yang sama akan kita pakai di setiap bab Fisika berikutnya.</p>
+        <p data-i18n="kin.s5.p5b">Tiga persamaan, satu keluarga, lahir dari dua kalimat. Inilah inti berpikir dengan <em class="accent-word">prinsip dasar</em>: bukan menimbun rumus, melainkan memahami dari mana tiap rumus berasal — sehingga kalau satu terlupa, kamu bisa menurunkannya kembali dalam tiga baris. Pola yang sama akan kita pakai di setiap bab Fisika berikutnya.</p>
       </div>
 
       <div class="lesson-section" id="lab">
-        <h2>Laboratorium Gerak</h2>
-        <p>Semua teori tadi jauh lebih gampang dicerna begitu kamu lihat langsung geraknya. Di bawah ini, atur <strong>kecepatan awal</strong> $v_0$ dan <strong>percepatan</strong> $a$, lalu geser penanda waktu. Perhatikan bagaimana grafik posisi ($x$&ndash;$t$) dan grafik kecepatan ($v$&ndash;$t$) berubah <em>bersamaan</em>, dan bagaimana kemiringan yang satu menjadi nilai yang lain.</p>
+        <h2 data-i18n="kin.s6.h">Laboratorium Gerak</h2>
+        <p data-i18n="kin.s6.p">Semua teori tadi jauh lebih gampang dicerna begitu kamu lihat langsung geraknya. Di bawah ini, atur <strong>kecepatan awal</strong> $v_0$ dan <strong>percepatan</strong> $a$, lalu geser penanda waktu. Perhatikan bagaimana grafik posisi ($x$&ndash;$t$) dan grafik kecepatan ($v$&ndash;$t$) berubah <em>bersamaan</em>, dan bagaimana kemiringan yang satu menjadi nilai yang lain.</p>
         <div class="widget-card reveal" id="widget-gerak">
           <div class="widget-head">
-            <span class="widget-tag">Simulasi Interaktif</span>
-            <h3>Laboratorium Gerak Lurus</h3>
-            <p>Dua grafik, satu benda. Coba preset <strong>GLB</strong> (garis lurus, $v$ mendatar), <strong>Dipercepat</strong> (kurva $x$&ndash;$t$ makin curam), dan <strong>Berbalik arah</strong> (kecepatan menembus nol, lalu posisi berbalik turun). Titik emas menandai saat benda berhenti sesaat sebelum berbalik &mdash; di situ grafik posisi mencapai puncaknya.</p>
+            <span class="widget-tag" data-i18n="kin.s6.wt">Simulasi Interaktif</span>
+            <h3 data-i18n="kin.s6.wh">Laboratorium Gerak Lurus</h3>
+            <p data-i18n="kin.s6.wp">Dua grafik, satu benda. Coba preset <strong>GLB</strong> (garis lurus, $v$ mendatar), <strong>Dipercepat</strong> (kurva $x$&ndash;$t$ makin curam), dan <strong>Berbalik arah</strong> (kecepatan menembus nol, lalu posisi berbalik turun). Titik emas menandai saat benda berhenti sesaat sebelum berbalik &mdash; di situ grafik posisi mencapai puncaknya.</p>
           </div>
           <div class="widget-mount">
-            <p class="w-fallback">Aktifkan JavaScript untuk memainkan simulasi ini.</p>
+            <p class="w-fallback" data-i18n="w.fallback">Aktifkan JavaScript untuk memainkan simulasi ini.</p>
           </div>
         </div>
       </div>
 
       <div class="lesson-section" id="grafik">
-        <h2>Membaca Grafik Gerak</h2>
-        <p>Di ujian, kinematika sering muncul bukan sebagai angka, melainkan sebagai <strong>grafik</strong>. Kabar baiknya, hanya ada tiga aturan yang perlu benar-benar dikuasai &mdash; dan ketiganya saling menautkan posisi, kecepatan, dan percepatan.</p>
+        <h2 data-i18n="kin.s7.h">Membaca Grafik Gerak</h2>
+        <p data-i18n="kin.s7.p1">Di ujian, kinematika sering muncul bukan sebagai angka, melainkan sebagai <strong>grafik</strong>. Kabar baiknya, hanya ada tiga aturan yang perlu benar-benar dikuasai &mdash; dan ketiganya saling menautkan posisi, kecepatan, dan percepatan.</p>
         <div class="box formula">
-          <span class="box-label">Tiga Kunci Grafik</span>
+          <span class="box-label" data-i18n="kin.s7.fL">Tiga Kunci Grafik</span>
           <ul style="margin-bottom:0; text-align:left;">
-            <li>Kemiringan grafik $x$&ndash;$t$ $\;=\;$ kecepatan $v$</li>
-            <li>Kemiringan grafik $v$&ndash;$t$ $\;=\;$ percepatan $a$</li>
-            <li>Luas di bawah grafik $v$&ndash;$t$ $\;=\;$ perpindahan $\Delta x$</li>
+            <li data-i18n="kin.s7.fl1">Kemiringan grafik $x$&ndash;$t$ $\;=\;$ kecepatan $v$</li>
+            <li data-i18n="kin.s7.fl2">Kemiringan grafik $v$&ndash;$t$ $\;=\;$ percepatan $a$</li>
+            <li data-i18n="kin.s7.fl3">Luas di bawah grafik $v$&ndash;$t$ $\;=\;$ perpindahan $\Delta x$</li>
           </ul>
         </div>
 
         <figure class="figure-card">
           <div class="figure-stage">
-            <svg viewBox="0 0 600 205" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hubungan visual grafik posisi-waktu dan grafik kecepatan-waktu melalui kemiringan dan luas daerah">
+            <svg viewBox="0 0 600 205" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hubungan visual grafik posisi-waktu dan grafik kecepatan-waktu melalui kemiringan dan luas daerah" data-i18n-aria="kin.s7.svgAria">
               <!-- Grafik Kiri: x-t -->
               <line x1="45" y1="168" x2="262" y2="168" stroke="var(--garis-kuat)" stroke-width="1.6"/>
               <line x1="45" y1="168" x2="45" y2="28" stroke="var(--garis-kuat)" stroke-width="1.6"/>
@@ -306,9 +315,9 @@
               <!-- Garis singgung di tengah -->
               <line x1="108" y1="158" x2="226" y2="74" stroke="var(--medal)" stroke-width="2" stroke-dasharray="5 3"/>
               <circle cx="165" cy="117" r="5" fill="var(--medal)"/>
-              <text x="52" y="42" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--chalk)">x (posisi)</text>
+              <text x="52" y="42" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--chalk)" data-i18n-text="kin.s7.svgX">x (posisi)</text>
               <text x="248" y="184" font-family="var(--font-mono)" font-size="11" fill="var(--chalk-mute)">t</text>
-              <text x="122" y="88" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--medal)">kemiringan = v</text>
+              <text x="122" y="88" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--medal)" data-i18n-text="kin.s7.svgSv">kemiringan = v</text>
 
               <!-- Grafik Kanan: v-t dengan arsir luas -->
               <line x1="335" y1="168" x2="560" y2="168" stroke="var(--garis-kuat)" stroke-width="1.6"/>
@@ -318,482 +327,482 @@
               <line x1="335" y1="126" x2="525" y2="126" stroke="var(--ink-line)" stroke-width="1.3" stroke-dasharray="4 4"/>
               <line x1="335" y1="126" x2="525" y2="52" stroke="var(--signal)" stroke-width="2.8"/>
               <line x1="525" y1="52" x2="525" y2="168" stroke="var(--garis-kuat)" stroke-width="1.3" stroke-dasharray="4 4"/>
-              <text x="342" y="42" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--chalk)">v (kecepatan)</text>
+              <text x="342" y="42" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--chalk)" data-i18n-text="kin.s7.svgV">v (kecepatan)</text>
               <text x="546" y="184" font-family="var(--font-mono)" font-size="11" fill="var(--chalk-mute)">t</text>
-              <text x="392" y="72" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--signal)">kemiringan = a</text>
-              <text x="382" y="150" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--tier-mudah)">Luas arsir = &Delta;x</text>
+              <text x="392" y="72" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--signal)" data-i18n-text="kin.s7.svgSa">kemiringan = a</text>
+              <text x="382" y="150" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--tier-mudah)" data-i18n-text="kin.s7.svgArea">Luas arsir = &Delta;x</text>
             </svg>
           </div>
-          <figcaption><strong>Gambar 1.2</strong> Kiri: Kecuraman garis singgung kurva $x$&ndash;$t$ menyatakan kecepatan sesaat. Kanan: Luas trapesium di bawah garis $v$&ndash;$t$ langsung memberikan perpindahan $\Delta x = v_0 t + \tfrac12 a t^2$.</figcaption>
+          <figcaption data-i18n="kin.s7.cap"><strong>Gambar 1.2</strong> Kiri: Kecuraman garis singgung kurva $x$&ndash;$t$ menyatakan kecepatan sesaat. Kanan: Luas trapesium di bawah garis $v$&ndash;$t$ langsung memberikan perpindahan $\Delta x = v_0 t + \tfrac12 a t^2$.</figcaption>
         </figure>
-        <p>Aturan <strong>luas</strong> adalah yang paling sering menyelesaikan soal dengan cepat. Grafik $v$&ndash;$t$ yang berupa potongan garis lurus tinggal dipecah menjadi segitiga dan persegi panjang, lalu luasnya dijumlahkan.</p>
+        <p data-i18n="kin.s7.p2">Aturan <strong>luas</strong> adalah yang paling sering menyelesaikan soal dengan cepat. Grafik $v$&ndash;$t$ yang berupa potongan garis lurus tinggal dipecah menjadi segitiga dan persegi panjang, lalu luasnya dijumlahkan.</p>
         <div class="box example">
-          <span class="box-label">Contoh</span>
-          <p style="margin-bottom:0.3rem;">Grafik $v$&ndash;$t$ sebuah benda naik dari $0$ ke $8\text{ m/s}$ dalam $4\text{ s}$, lalu tetap $8\text{ m/s}$ selama $3\text{ s}$. Berapa perpindahan totalnya?</p>
-          <p style="margin-bottom:0;">Segitiga: $\tfrac12 \times 4 \times 8 = 16\text{ m}$. Persegi panjang: $8 \times 3 = 24\text{ m}$. Total $= 40\text{ m}$. Tak perlu satu pun persamaan GLBB.</p>
+          <span class="box-label" data-i18n="kin.s7.exL">Contoh</span>
+          <p style="margin-bottom:0.3rem;" data-i18n="kin.s7.ex1">Grafik $v$&ndash;$t$ sebuah benda naik dari $0$ ke $8\text{ m/s}$ dalam $4\text{ s}$, lalu tetap $8\text{ m/s}$ selama $3\text{ s}$. Berapa perpindahan totalnya?</p>
+          <p style="margin-bottom:0;" data-i18n="kin.s7.ex2">Segitiga: $\tfrac12 \times 4 \times 8 = 16\text{ m}$. Persegi panjang: $8 \times 3 = 24\text{ m}$. Total $= 40\text{ m}$. Tak perlu satu pun persamaan GLBB.</p>
         </div>
         <div class="box warn">
-          <span class="box-label">Awas!</span>
-          <p style="margin-bottom:0;">Grafik $x$&ndash;$t$ yang melengkung ke atas berarti <em>dipercepat</em>; yang melengkung mendatar berarti <em>diperlambat</em>. Grafik $x$&ndash;$t$ yang mendatar (kemiringan nol) berarti benda <strong>diam</strong>, bukan bergerak tetap &mdash; jangan tertukar dengan grafik $v$&ndash;$t$ yang mendatar.</p>
+          <span class="box-label" data-i18n="kin.s7.wL">Awas!</span>
+          <p style="margin-bottom:0;" data-i18n="kin.s7.wp">Grafik $x$&ndash;$t$ yang melengkung ke atas berarti <em>dipercepat</em>; yang melengkung mendatar berarti <em>diperlambat</em>. Grafik $x$&ndash;$t$ yang mendatar (kemiringan nol) berarti benda <strong>diam</strong>, bukan bergerak tetap &mdash; jangan tertukar dengan grafik $v$&ndash;$t$ yang mendatar.</p>
         </div>
       </div>
 
       <div class="lesson-section" id="vertikal">
-        <h2>Jatuh Bebas &amp; Gerak Vertikal</h2>
-        <p>Gerak di bawah pengaruh gravitasi hanyalah GLBB istimewa: percepatannya tetap, sebesar <strong>percepatan gravitasi</strong> $g \approx 10\text{ m/s}^2$ (kadang dipakai $9{,}8$), selalu mengarah ke bawah. Yang menakjubkan &mdash; dan sudah dibuktikan Galileo &mdash; besarnya tak bergantung pada massa: bulu dan batu jatuh sama cepat bila tak ada hambatan udara.</p>
-        <p><strong>Jatuh bebas</strong> adalah kasus $v_0 = 0$. Tinggal ganti $a \to g$ dan $v_0 \to 0$ pada persamaan GLBB:</p>
-        <div class="box formula"><span class="box-label">Jatuh Bebas</span>$$v = g\,t \qquad h = \tfrac12 g\,t^2 \qquad v^2 = 2g\,h$$</div>
-        <p>Untuk benda yang <strong>dilempar ke atas</strong>, ambil arah ke atas sebagai positif, sehingga percepatannya $-g$ (melawan gerak naik). Dua fakta kunci mempermudah hampir semua soalnya:</p>
+        <h2 data-i18n="kin.s8.h">Jatuh Bebas &amp; Gerak Vertikal</h2>
+        <p data-i18n="kin.s8.p1">Gerak di bawah pengaruh gravitasi hanyalah GLBB istimewa: percepatannya tetap, sebesar <strong>percepatan gravitasi</strong> $g \approx 10\text{ m/s}^2$ (kadang dipakai $9{,}8$), selalu mengarah ke bawah. Yang menakjubkan &mdash; dan sudah dibuktikan Galileo &mdash; besarnya tak bergantung pada massa: bulu dan batu jatuh sama cepat bila tak ada hambatan udara.</p>
+        <p data-i18n="kin.s8.p2"><strong>Jatuh bebas</strong> adalah kasus $v_0 = 0$. Tinggal ganti $a \to g$ dan $v_0 \to 0$ pada persamaan GLBB:</p>
+        <div class="box formula"><span class="box-label" data-i18n="kin.s8.f1L">Jatuh Bebas</span>$$v = g\,t \qquad h = \tfrac12 g\,t^2 \qquad v^2 = 2g\,h$$</div>
+        <p data-i18n="kin.s8.p3">Untuk benda yang <strong>dilempar ke atas</strong>, ambil arah ke atas sebagai positif, sehingga percepatannya $-g$ (melawan gerak naik). Dua fakta kunci mempermudah hampir semua soalnya:</p>
         <ul>
-          <li>Di titik tertinggi, kecepatan sesaat $v = 0$ (bukan percepatannya &mdash; $a$ tetap $-g$ di sepanjang gerak).</li>
-          <li>Waktu naik ke puncak sama persis dengan waktu turun kembali ke ketinggian semula.</li>
+          <li data-i18n="kin.s8.l1">Di titik tertinggi, kecepatan sesaat $v = 0$ (bukan percepatannya &mdash; $a$ tetap $-g$ di sepanjang gerak).</li>
+          <li data-i18n="kin.s8.l2">Waktu naik ke puncak sama persis dengan waktu turun kembali ke ketinggian semula.</li>
         </ul>
-        <div class="box formula"><span class="box-label">Lemparan ke Atas</span>$$t_{\text{puncak}} = \frac{v_0}{g} \qquad h_{\text{maks}} = \frac{v_0^2}{2g} \qquad t_{\text{udara}} = \frac{2v_0}{g}$$</div>
+        <div class="box formula" data-i18n="kin.s8.f2"><span class="box-label">Lemparan ke Atas</span>$$t_{\text{puncak}} = \frac{v_0}{g} \qquad h_{\text{maks}} = \frac{v_0^2}{2g} \qquad t_{\text{udara}} = \frac{2v_0}{g}$$</div>
         <div class="box example">
-          <span class="box-label">Contoh</span>
-          <p style="margin-bottom:0.3rem;">Batu dijatuhkan ke dalam sumur dan terdengar membentur air $2\text{ s}$ kemudian ($g = 10$). Berapa dalam sumurnya?</p>
-          <p style="margin-bottom:0;">$h = \tfrac12 g t^2 = \tfrac12 (10)(2)^2 = 20\text{ m}$.</p>
+          <span class="box-label" data-i18n="kin.s8.exL">Contoh</span>
+          <p style="margin-bottom:0.3rem;" data-i18n="kin.s8.ex1">Batu dijatuhkan ke dalam sumur dan terdengar membentur air $2\text{ s}$ kemudian ($g = 10$). Berapa dalam sumurnya?</p>
+          <p style="margin-bottom:0;" data-i18n="kin.s8.ex2">$h = \tfrac12 g t^2 = \tfrac12 (10)(2)^2 = 20\text{ m}$.</p>
         </div>
       </div>
 
       <div class="lesson-section" id="pendalaman">
-        <h2>Gerak Relatif &amp; Gerak Parabola</h2>
-        <p>Dua gagasan ini jadi jembatan ke topik-topik berikutnya, dan keduanya tumbuh dari satu ide sederhana yang sama: <strong>kecepatan bisa dijumlahkan sebagai vektor</strong>.</p>
-        <h3>Gerak Relatif</h3>
-        <p>Kecepatan selalu bergantung pada siapa yang mengukur. Kecepatan benda A dilihat dari benda B adalah selisih vektornya:</p>
-        <div class="box formula"><span class="box-label">Kecepatan Relatif</span>$$\vec{v}_{A,B} = \vec{v}_A - \vec{v}_B$$</div>
-        <p>Pada satu garis lurus, ini jadi urusan tanda. Dua mobil berpapasan (berlawanan arah): kelajuan saling mendekatnya adalah <em>jumlah</em> kelajuan keduanya. Dua mobil beriringan (searah): yang di belakang mendekat dengan <em>selisih</em> kelajuannya. Itulah kenapa menyalip di jalan dua arah terasa jauh lebih cepat dan berbahaya.</p>
-        <h3>Gerak Parabola</h3>
-        <p>Benda yang dilempar menyudut kelihatannya menempuh lintasan melengkung yang ruwet. Kuncinya: <strong>uraikan menjadi dua gerak yang saling bebas</strong>. Arah mendatar adalah GLB (tak ada gaya mendatar, kecepatannya tetap); arah vertikal adalah GLBB jatuh bebas (ditarik gravitasi). Keduanya hanya berbagi satu hal &mdash; waktu.</p>
+        <h2 data-i18n="kin.s9.h">Gerak Relatif &amp; Gerak Parabola</h2>
+        <p data-i18n="kin.s9.p1">Dua gagasan ini jadi jembatan ke topik-topik berikutnya, dan keduanya tumbuh dari satu ide sederhana yang sama: <strong>kecepatan bisa dijumlahkan sebagai vektor</strong>.</p>
+        <h3 data-i18n="kin.s9.h3a">Gerak Relatif</h3>
+        <p data-i18n="kin.s9.p2">Kecepatan selalu bergantung pada siapa yang mengukur. Kecepatan benda A dilihat dari benda B adalah selisih vektornya:</p>
+        <div class="box formula"><span class="box-label" data-i18n="kin.s9.f1L">Kecepatan Relatif</span>$$\vec{v}_{A,B} = \vec{v}_A - \vec{v}_B$$</div>
+        <p data-i18n="kin.s9.p3">Pada satu garis lurus, ini jadi urusan tanda. Dua mobil berpapasan (berlawanan arah): kelajuan saling mendekatnya adalah <em>jumlah</em> kelajuan keduanya. Dua mobil beriringan (searah): yang di belakang mendekat dengan <em>selisih</em> kelajuannya. Itulah kenapa menyalip di jalan dua arah terasa jauh lebih cepat dan berbahaya.</p>
+        <h3 data-i18n="kin.s9.h3b">Gerak Parabola</h3>
+        <p data-i18n="kin.s9.p4">Benda yang dilempar menyudut kelihatannya menempuh lintasan melengkung yang ruwet. Kuncinya: <strong>uraikan menjadi dua gerak yang saling bebas</strong>. Arah mendatar adalah GLB (tak ada gaya mendatar, kecepatannya tetap); arah vertikal adalah GLBB jatuh bebas (ditarik gravitasi). Keduanya hanya berbagi satu hal &mdash; waktu.</p>
         <div class="box example">
-          <span class="box-label">Contoh</span>
-          <p style="margin-bottom:0.3rem;">Bola ditendang mendatar dari meja setinggi $1{,}25\text{ m}$ dengan kelajuan $4\text{ m/s}$ ($g = 10$). Sejauh mana ia mendarat dari kaki meja?</p>
-          <p style="margin-bottom:0;">Vertikal menentukan waktu: $1{,}25 = \tfrac12(10)t^2 \Rightarrow t^2 = 0{,}25 \Rightarrow t = 0{,}5\text{ s}$. Mendatar: $x = 4 \times 0{,}5 = 2\text{ m}$.</p>
+          <span class="box-label" data-i18n="kin.s9.exL">Contoh</span>
+          <p style="margin-bottom:0.3rem;" data-i18n="kin.s9.ex1">Bola ditendang mendatar dari meja setinggi $1{,}25\text{ m}$ dengan kelajuan $4\text{ m/s}$ ($g = 10$). Sejauh mana ia mendarat dari kaki meja?</p>
+          <p style="margin-bottom:0;" data-i18n="kin.s9.ex2">Vertikal menentukan waktu: $1{,}25 = \tfrac12(10)t^2 \Rightarrow t^2 = 0{,}25 \Rightarrow t = 0{,}5\text{ s}$. Mendatar: $x = 4 \times 0{,}5 = 2\text{ m}$.</p>
         </div>
 
-        <p>Untuk benda yang ditembakkan dari tanah dengan kelajuan awal $v_0$ dan sudut elevasi $\theta$, uraikan dulu kecepatan awalnya menjadi $v_{0x} = v_0\cos\theta$ (tetap sepanjang gerak!) dan $v_{0y} = v_0\sin\theta$ (diperlambat gravitasi):</p>
-        <div class="box formula">
+        <p data-i18n="kin.s9.p5">Untuk benda yang ditembakkan dari tanah dengan kelajuan awal $v_0$ dan sudut elevasi $\theta$, uraikan dulu kecepatan awalnya menjadi $v_{0x} = v_0\cos\theta$ (tetap sepanjang gerak!) dan $v_{0y} = v_0\sin\theta$ (diperlambat gravitasi):</p>
+        <div class="box formula" data-i18n="kin.s9.f2">
           <span class="box-label">Tiga Rumus Utama Gerak Parabola (Tanah Datar)</span>
           $$t_{\text{udara}} = \frac{2\,v_0\sin\theta}{g} \qquad h_{\text{maks}} = \frac{v_0^2\sin^2\theta}{2g} \qquad R = \frac{v_0^2\sin(2\theta)}{g}$$
         </div>
 
         <div class="widget-card reveal" id="widget-parabola-fisika">
           <div class="widget-head">
-            <span class="widget-tag">Simulasi Interaktif &middot; 2 Dimensi</span>
-            <h3>Laboratorium Gerak Parabola &amp; Gravitasi Planet</h3>
-            <p>Ubah kelajuan awal $v_0$, sudut tembak $\theta$, dan pilih gravitasi planet (Bumi, Mars, atau Bulan!). Tekan <strong>Putar Peluncuran</strong> untuk mengamati panah $v_x$ yang tak pernah berubah dan panah $v_y$ yang lenyap sesaat di puncak emas. Aktifkan perbandingan sudut komplemen $(90^\circ - \theta)$ untuk melihat dua lintasan berbeda mendarat di titik yang sama!</p>
+            <span class="widget-tag" data-i18n="kin.s9.wt">Simulasi Interaktif &middot; 2 Dimensi</span>
+            <h3 data-i18n="kin.s9.wh">Laboratorium Gerak Parabola &amp; Gravitasi Planet</h3>
+            <p data-i18n="kin.s9.wp">Ubah kelajuan awal $v_0$, sudut tembak $\theta$, dan pilih gravitasi planet (Bumi, Mars, atau Bulan!). Tekan <strong>Putar Peluncuran</strong> untuk mengamati panah $v_x$ yang tak pernah berubah dan panah $v_y$ yang lenyap sesaat di puncak emas. Aktifkan perbandingan sudut komplemen $(90^\circ - \theta)$ untuk melihat dua lintasan berbeda mendarat di titik yang sama!</p>
           </div>
           <div class="widget-mount">
-            <p class="w-fallback">Aktifkan JavaScript untuk memainkan simulasi parabola ini.</p>
+            <p class="w-fallback" data-i18n="w.fallback">Aktifkan JavaScript untuk memainkan simulasi parabola ini.</p>
           </div>
         </div>
       </div>
 
       <div class="lesson-section" id="jembatan-osn">
-        <h2>Jembatan ke Olimpiade</h2>
+        <h2 data-i18n="kin.s10.h">Jembatan ke Olimpiade</h2>
         <div class="box olympiad">
-          <span class="box-label">&#9733; Wawasan Olimpiade &middot; Bahasa Kalkulus &amp; Kerangka Jatuh Bebas</span>
-          <p>Bagaimana jika percepatan benda <strong>tidak konstan</strong> (misalnya bergantung waktu $a(t) = 6t$ atau bergantung kecepatan akibat gesekan udara)? Ketiga rumus GLBB langsung tidak berlaku! Di sinilah peserta olimpiade kembali ke definisi paling fundamental menggunakan kalkulus:</p>
+          <span class="box-label" data-i18n="kin.s10.bl">&#9733; Wawasan Olimpiade &middot; Bahasa Kalkulus &amp; Kerangka Jatuh Bebas</span>
+          <p data-i18n="kin.s10.p1">Bagaimana jika percepatan benda <strong>tidak konstan</strong> (misalnya bergantung waktu $a(t) = 6t$ atau bergantung kecepatan akibat gesekan udara)? Ketiga rumus GLBB langsung tidak berlaku! Di sinilah peserta olimpiade kembali ke definisi paling fundamental menggunakan kalkulus:</p>
           $$v(t) = \frac{dx}{dt}, \qquad a(t) = \frac{dv}{dt} = v\,\frac{dv}{dx}$$
-          <p>Bentuk rantai $a = v\,\dfrac{dv}{dx}$ (sering dijuluki &ldquo;identitas emas tanpa waktu&rdquo;) memungkinkan kita mengintegralkan $\int v\,dv = \int a(x)\,dx$ kapan pun percepatan diberikan sebagai fungsi posisi $x$.</p>
-          <p style="margin-bottom:0;"><strong>Trik Kerangka Acuan Jatuh Bebas:</strong> Saat dua proyektil sama-sama melayang di udara, keduanya mengalami percepatan $\vec{g}$ yang identik. Jika kamu pindah mengamati dari proyektil pertama, gravitasi saling meniadakan ($\vec{a}_{\text{rel}} = \vec{g} - \vec{g} = \vec{0}$)! Di kerangka ini, proyektil kedua bergerak <strong>lurus beraturan (GLB)</strong> &mdash; menyulap soal tumbukan dua peluru di udara yang panjang menjadi geometri garis lurus tiga baris!</p>
+          <p data-i18n="kin.s10.p2">Bentuk rantai $a = v\,\dfrac{dv}{dx}$ (sering dijuluki &ldquo;identitas emas tanpa waktu&rdquo;) memungkinkan kita mengintegralkan $\int v\,dv = \int a(x)\,dx$ kapan pun percepatan diberikan sebagai fungsi posisi $x$.</p>
+          <p style="margin-bottom:0;" data-i18n="kin.s10.p3"><strong>Trik Kerangka Acuan Jatuh Bebas:</strong> Saat dua proyektil sama-sama melayang di udara, keduanya mengalami percepatan $\vec{g}$ yang identik. Jika kamu pindah mengamati dari proyektil pertama, gravitasi saling meniadakan ($\vec{a}_{\text{rel}} = \vec{g} - \vec{g} = \vec{0}$)! Di kerangka ini, proyektil kedua bergerak <strong>lurus beraturan (GLB)</strong> &mdash; menyulap soal tumbukan dua peluru di udara yang panjang menjadi geometri garis lurus tiga baris!</p>
         </div>
       </div>
 
       <div class="lesson-section" id="bedah-soal">
-        <h2>Bedah Soal</h2>
-        <p>Satu soal gabungan, dikerjakan pelan-pelan supaya cara berpikirnya terlihat &mdash; bukan cuma hasilnya.</p>
+        <h2 data-i18n="kin.s11.h">Bedah Soal</h2>
+        <p data-i18n="kin.s11.p0">Satu soal gabungan, dikerjakan pelan-pelan supaya cara berpikirnya terlihat &mdash; bukan cuma hasilnya.</p>
         <div class="box">
-          <span class="box-label">Soal</span>
-          <p style="margin-bottom:0;">Sebuah bus berangkat dari halte, dipercepat tetap dari diam hingga mencapai $20\text{ m/s}$ dalam $10\text{ s}$. Ia lalu melaju tetap $20\text{ m/s}$ selama $30\text{ s}$, sebelum direm hingga berhenti dalam $5\text{ s}$. Berapa jarak total yang ditempuh bus?</p>
+          <span class="box-label" data-i18n="kin.s11.bl">Soal</span>
+          <p style="margin-bottom:0;" data-i18n="kin.s11.bq">Sebuah bus berangkat dari halte, dipercepat tetap dari diam hingga mencapai $20\text{ m/s}$ dalam $10\text{ s}$. Ia lalu melaju tetap $20\text{ m/s}$ selama $30\text{ s}$, sebelum direm hingga berhenti dalam $5\text{ s}$. Berapa jarak total yang ditempuh bus?</p>
         </div>
-        <p><strong>Langkah 1 &mdash; pecah menjadi tiga fase.</strong> Soal gerak bertahap hampir selalu beres kalau kamu pecah dulu di tiap titik perubahannya.</p>
-        <p><strong>Fase 1 (dipercepat).</strong> Percepatannya $a = \dfrac{20 - 0}{10} = 2\text{ m/s}^2$. Cara tercepat menghitung jaraknya: luas grafik $v$&ndash;$t$, yaitu segitiga $\tfrac12 \times 10 \times 20 = 100\text{ m}$.</p>
-        <p><strong>Fase 2 (GLB).</strong> $x_2 = v\,t = 20 \times 30 = 600\text{ m}$ &mdash; persegi panjang di grafik $v$&ndash;$t$.</p>
-        <p><strong>Fase 3 (diperlambat).</strong> Dari $20\text{ m/s}$ ke $0$ dalam $5\text{ s}$: segitiga $\tfrac12 \times 5 \times 20 = 50\text{ m}$.</p>
-        <p><strong>Langkah 2 &mdash; jumlahkan.</strong> $x_{\text{total}} = 100 + 600 + 50 = 750\text{ m}$. Perhatikan bahwa seluruh soal selesai tanpa menyentuh persamaan $x = v_0 t + \tfrac12 a t^2$ satu kali pun &mdash; karena ketiga jaraknya langsung terbaca sebagai luas di bawah grafik $v$&ndash;$t$. Itulah kekuatan pendekatan grafik.</p>
+        <p data-i18n="kin.s11.p1"><strong>Langkah 1 &mdash; pecah menjadi tiga fase.</strong> Soal gerak bertahap hampir selalu beres kalau kamu pecah dulu di tiap titik perubahannya.</p>
+        <p data-i18n="kin.s11.p2"><strong>Fase 1 (dipercepat).</strong> Percepatannya $a = \dfrac{20 - 0}{10} = 2\text{ m/s}^2$. Cara tercepat menghitung jaraknya: luas grafik $v$&ndash;$t$, yaitu segitiga $\tfrac12 \times 10 \times 20 = 100\text{ m}$.</p>
+        <p data-i18n="kin.s11.p3"><strong>Fase 2 (GLB).</strong> $x_2 = v\,t = 20 \times 30 = 600\text{ m}$ &mdash; persegi panjang di grafik $v$&ndash;$t$.</p>
+        <p data-i18n="kin.s11.p4"><strong>Fase 3 (diperlambat).</strong> Dari $20\text{ m/s}$ ke $0$ dalam $5\text{ s}$: segitiga $\tfrac12 \times 5 \times 20 = 50\text{ m}$.</p>
+        <p data-i18n="kin.s11.p5"><strong>Langkah 2 &mdash; jumlahkan.</strong> $x_{\text{total}} = 100 + 600 + 50 = 750\text{ m}$. Perhatikan bahwa seluruh soal selesai tanpa menyentuh persamaan $x = v_0 t + \tfrac12 a t^2$ satu kali pun &mdash; karena ketiga jaraknya langsung terbaca sebagai luas di bawah grafik $v$&ndash;$t$. Itulah kekuatan pendekatan grafik.</p>
       </div>
 
       <div class="lesson-section" id="latihan">
-        <h2>Latihan Soal Bertingkat</h2>
-        <p>Empat tingkat kesulitan &mdash; dari Mudah sampai Olimpiade. Klik salah satu pilihan jawaban, dan kamu langsung tahu benar atau salahnya lengkap dengan pembahasan. Pakai $g = 10\text{ m/s}^2$ kecuali disebut lain.</p>
-        <p class="quiz-note">Progresmu tersimpan otomatis di peramban ini, jadi aman kalau halaman tertutup &mdash; tekan &quot;Ulangi&quot; kapan saja untuk mengulang dari awal.</p>
+        <h2 data-i18n="kin.lat.h">Latihan Soal Bertingkat</h2>
+        <p data-i18n="kin.lat.p">Empat tingkat kesulitan &mdash; dari Mudah sampai Olimpiade. Klik salah satu pilihan jawaban, dan kamu langsung tahu benar atau salahnya lengkap dengan pembahasan. Pakai $g = 10\text{ m/s}^2$ kecuali disebut lain.</p>
+        <p class="quiz-note" data-i18n="kin.lat.note">Progresmu tersimpan otomatis di peramban ini, jadi aman kalau halaman tertutup &mdash; tekan &quot;Ulangi&quot; kapan saja untuk mengulang dari awal.</p>
         <div data-tier-group>
           <div class="tier-tabs">
-            <button class="tier-tab active" data-tier="mudah"><span class="dot"></span>Mudah</button>
-            <button class="tier-tab" data-tier="sedang"><span class="dot"></span>Sedang</button>
-            <button class="tier-tab" data-tier="sulit"><span class="dot"></span>Sulit</button>
-            <button class="tier-tab" data-tier="olimpiade"><span class="dot"></span>Olimpiade</button>
+            <button class="tier-tab active" data-tier="mudah" data-i18n="quiz.easy"><span class="dot"></span>Mudah</button>
+            <button class="tier-tab" data-tier="sedang" data-i18n="quiz.medium"><span class="dot"></span>Sedang</button>
+            <button class="tier-tab" data-tier="sulit" data-i18n="quiz.hard"><span class="dot"></span>Sulit</button>
+            <button class="tier-tab" data-tier="olimpiade" data-i18n="quiz.olympiad"><span class="dot"></span>Olimpiade</button>
           </div>
           <div class="tier-panel active" data-tier="mudah">
             <div class="tier-meta">
-              <div class="tier-score">Skor <strong>0/6</strong></div>
+              <div class="tier-score"><span data-i18n="quiz.score">Skor</span> <strong>0/6</strong></div>
               <div class="tier-progress" aria-hidden="true"><i></i></div>
-              <button class="tier-reset" type="button">&#8635; Ulangi</button>
+              <button class="tier-reset" type="button" data-i18n="quiz.reset">&#8635; Ulangi</button>
             </div>
             <div class="quiz-card" data-answer="B" data-qid="kin-m1">
-              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question">Seseorang berjalan $3\text{ m}$ ke timur, lalu $4\text{ m}$ ke barat. Besar <strong>perpindahan</strong>-nya adalah&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question" data-i18n="kin.m1.q">Seseorang berjalan $3\text{ m}$ ke timur, lalu $4\text{ m}$ ke barat. Besar <strong>perpindahan</strong>-nya adalah&hellip;</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$7\text{ m}$</button>
                 <button class="quiz-option" data-option="B">$1\text{ m}$</button>
                 <button class="quiz-option" data-option="C">$5\text{ m}$</button>
                 <button class="quiz-option" data-option="D">$3\text{ m}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Perpindahan hanya memperhatikan posisi awal dan akhir. Ambil timur sebagai positif: $+3 - 4 = -1\text{ m}$, jadi besarnya $1\text{ m}$ (ke barat). Angka $7\text{ m}$ itu <em>jarak</em> (panjang lintasan total), bukan perpindahan.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.m1.fb"><strong></strong>Perpindahan hanya memperhatikan posisi awal dan akhir. Ambil timur sebagai positif: $+3 - 4 = -1\text{ m}$, jadi besarnya $1\text{ m}$ (ke barat). Angka $7\text{ m}$ itu <em>jarak</em> (panjang lintasan total), bukan perpindahan.</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-m2">
-              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question">Kelajuan $72\text{ km/jam}$ sama dengan&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question" data-i18n="kin.m2.q">Kelajuan $72\text{ km/jam}$ sama dengan&hellip;</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$20\text{ m/s}$</button>
                 <button class="quiz-option" data-option="B">$72\text{ m/s}$</button>
-                <button class="quiz-option" data-option="C">$7{,}2\text{ m/s}$</button>
+                <button class="quiz-option" data-option="C" data-i18n="kin.m2.c">$7{,}2\text{ m/s}$</button>
                 <button class="quiz-option" data-option="D">$200\text{ m/s}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Kalikan dengan $\dfrac{1000}{3600} = \dfrac{1}{3{,}6}$: $\;72 \div 3{,}6 = 20\text{ m/s}$. Pintasannya: bagi dengan $3{,}6$ untuk km/jam $\to$ m/s.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.m2.fb"><strong></strong>Kalikan dengan $\dfrac{1000}{3600} = \dfrac{1}{3{,}6}$: $\;72 \div 3{,}6 = 20\text{ m/s}$. Pintasannya: bagi dengan $3{,}6$ untuk km/jam $\to$ m/s.</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-m3">
-              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question">Mobil bergerak lurus beraturan dengan kecepatan $15\text{ m/s}$ selama $4\text{ s}$. Jarak yang ditempuh&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question" data-i18n="kin.m3.q">Mobil bergerak lurus beraturan dengan kecepatan $15\text{ m/s}$ selama $4\text{ s}$. Jarak yang ditempuh&hellip;</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$60\text{ m}$</button>
-                <button class="quiz-option" data-option="B">$3{,}75\text{ m}$</button>
+                <button class="quiz-option" data-option="B" data-i18n="kin.m3.b">$3{,}75\text{ m}$</button>
                 <button class="quiz-option" data-option="C">$19\text{ m}$</button>
                 <button class="quiz-option" data-option="D">$11\text{ m}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Pada GLB, $x = v\,t = 15 \times 4 = 60\text{ m}$.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.m3.fb"><strong></strong>Pada GLB, $x = v\,t = 15 \times 4 = 60\text{ m}$.</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-m4">
-              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question">Benda mulai dari diam ($v_0 = 0$) dengan percepatan tetap $2\text{ m/s}^2$. Kecepatannya setelah $5\text{ s}$ adalah&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question" data-i18n="kin.m4.q">Benda mulai dari diam ($v_0 = 0$) dengan percepatan tetap $2\text{ m/s}^2$. Kecepatannya setelah $5\text{ s}$ adalah&hellip;</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$10\text{ m/s}$</button>
                 <button class="quiz-option" data-option="B">$2\text{ m/s}$</button>
                 <button class="quiz-option" data-option="C">$25\text{ m/s}$</button>
                 <button class="quiz-option" data-option="D">$5\text{ m/s}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Pakai $v_t = v_0 + a\,t = 0 + 2 \times 5 = 10\text{ m/s}$.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.m4.fb"><strong></strong>Pakai $v_t = v_0 + a\,t = 0 + 2 \times 5 = 10\text{ m/s}$.</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-m5">
-              <div class="quiz-head"><span class="quiz-number">5</span><p class="quiz-question">Sebuah batu dijatuhkan (tanpa kecepatan awal). Dengan $g = 10\text{ m/s}^2$, kecepatannya setelah $3\text{ s}$ adalah&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">5</span><p class="quiz-question" data-i18n="kin.m5.q">Sebuah batu dijatuhkan (tanpa kecepatan awal). Dengan $g = 10\text{ m/s}^2$, kecepatannya setelah $3\text{ s}$ adalah&hellip;</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$30\text{ m/s}$</button>
                 <button class="quiz-option" data-option="B">$10\text{ m/s}$</button>
                 <button class="quiz-option" data-option="C">$45\text{ m/s}$</button>
                 <button class="quiz-option" data-option="D">$3\text{ m/s}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Jatuh bebas adalah GLBB dengan $a = g$. Maka $v = g\,t = 10 \times 3 = 30\text{ m/s}$. Nilai $45$ itu <em>jaraknya</em> ($\tfrac12 g t^2$), bukan kecepatan.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.m5.fb"><strong></strong>Jatuh bebas adalah GLBB dengan $a = g$. Maka $v = g\,t = 10 \times 3 = 30\text{ m/s}$. Nilai $45$ itu <em>jaraknya</em> ($\tfrac12 g t^2$), bukan kecepatan.</div>
             </div>
             <div class="quiz-card" data-answer="C" data-qid="kin-m6">
-              <div class="quiz-head"><span class="quiz-number">6</span><p class="quiz-question">Grafik kecepatan-waktu ($v$&ndash;$t$) sebuah benda berupa garis <strong>mendatar</strong> di $v = 8\text{ m/s}$. Gerak benda itu&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">6</span><p class="quiz-question" data-i18n="kin.m6.q">Grafik kecepatan-waktu ($v$&ndash;$t$) sebuah benda berupa garis <strong>mendatar</strong> di $v = 8\text{ m/s}$. Gerak benda itu&hellip;</p></div>
               <div class="quiz-options">
-                <button class="quiz-option" data-option="A">dipercepat</button>
-                <button class="quiz-option" data-option="B">diperlambat</button>
-                <button class="quiz-option" data-option="C">GLB (kecepatan tetap)</button>
-                <button class="quiz-option" data-option="D">diam</button>
+                <button class="quiz-option" data-option="A" data-i18n="kin.m6.a">dipercepat</button>
+                <button class="quiz-option" data-option="B" data-i18n="kin.m6.b">diperlambat</button>
+                <button class="quiz-option" data-option="C" data-i18n="kin.m6.c">GLB (kecepatan tetap)</button>
+                <button class="quiz-option" data-option="D" data-i18n="kin.m6.d">diam</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Garis $v$&ndash;$t$ mendatar berarti kecepatan tidak berubah, jadi percepatan $a = 0$ &mdash; inilah Gerak Lurus Beraturan. Benda tetap bergerak ($v = 8 \neq 0$), bukan diam.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.m6.fb"><strong></strong>Garis $v$&ndash;$t$ mendatar berarti kecepatan tidak berubah, jadi percepatan $a = 0$ &mdash; inilah Gerak Lurus Beraturan. Benda tetap bergerak ($v = 8 \neq 0$), bukan diam.</div>
             </div>
-            <div class="tier-complete" hidden><strong>Tingkat Mudah selesai!</strong> Kamu menjawab benar <span data-final>0 dari 6</span> soal. Lanjut ke tingkat Sedang kalau sudah mantap.</div>
+            <div class="tier-complete" hidden data-i18n="kin.m.done"><strong>Tingkat Mudah selesai!</strong> Kamu menjawab benar <span data-final>0 dari 6</span> soal. Lanjut ke tingkat Sedang kalau sudah mantap.</div>
           </div>
           <div class="tier-panel" data-tier="sedang">
             <div class="tier-meta">
-              <div class="tier-score">Skor <strong>0/6</strong></div>
+              <div class="tier-score"><span data-i18n="quiz.score">Skor</span> <strong>0/6</strong></div>
               <div class="tier-progress" aria-hidden="true"><i></i></div>
-              <button class="tier-reset" type="button">&#8635; Ulangi</button>
+              <button class="tier-reset" type="button" data-i18n="quiz.reset">&#8635; Ulangi</button>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-s1">
-              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question">Benda bergerak dengan $v_0 = 4\text{ m/s}$ dan percepatan tetap $2\text{ m/s}^2$. Jarak tempuh selama $3\text{ s}$ adalah&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question" data-i18n="kin.s1.q">Benda bergerak dengan $v_0 = 4\text{ m/s}$ dan percepatan tetap $2\text{ m/s}^2$. Jarak tempuh selama $3\text{ s}$ adalah&hellip;</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$21\text{ m}$</button>
                 <button class="quiz-option" data-option="B">$30\text{ m}$</button>
                 <button class="quiz-option" data-option="C">$12\text{ m}$</button>
                 <button class="quiz-option" data-option="D">$18\text{ m}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Pakai $x = v_0 t + \tfrac12 a t^2 = 4(3) + \tfrac12 (2)(3)^2 = 12 + 9 = 21\text{ m}$.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.s1.fb"><strong></strong>Pakai $x = v_0 t + \tfrac12 a t^2 = 4(3) + \tfrac12 (2)(3)^2 = 12 + 9 = 21\text{ m}$.</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-s2">
-              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question">Mobil $20\text{ m/s}$ direm dengan perlambatan tetap $5\text{ m/s}^2$ hingga berhenti. Jarak pengeremannya&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question" data-i18n="kin.s2.q">Mobil $20\text{ m/s}$ direm dengan perlambatan tetap $5\text{ m/s}^2$ hingga berhenti. Jarak pengeremannya&hellip;</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$40\text{ m}$</button>
                 <button class="quiz-option" data-option="B">$20\text{ m}$</button>
                 <button class="quiz-option" data-option="C">$80\text{ m}$</button>
                 <button class="quiz-option" data-option="D">$4\text{ m}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Waktu tak ditanya, jadi pakai $v_t^2 = v_0^2 + 2a\,\Delta x$. Saat berhenti $v_t = 0$: $\;0 = 20^2 - 2(5)\Delta x \Rightarrow \Delta x = \dfrac{400}{10} = 40\text{ m}$.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.s2.fb"><strong></strong>Waktu tak ditanya, jadi pakai $v_t^2 = v_0^2 + 2a\,\Delta x$. Saat berhenti $v_t = 0$: $\;0 = 20^2 - 2(5)\Delta x \Rightarrow \Delta x = \dfrac{400}{10} = 40\text{ m}$.</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-s3">
-              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question">Bola dilempar lurus ke atas dengan $v_0 = 20\text{ m/s}$ ($g = 10\text{ m/s}^2$). Tinggi maksimum yang dicapai&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question" data-i18n="kin.s3.q">Bola dilempar lurus ke atas dengan $v_0 = 20\text{ m/s}$ ($g = 10\text{ m/s}^2$). Tinggi maksimum yang dicapai&hellip;</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$20\text{ m}$</button>
                 <button class="quiz-option" data-option="B">$40\text{ m}$</button>
                 <button class="quiz-option" data-option="C">$2\text{ m}$</button>
                 <button class="quiz-option" data-option="D">$10\text{ m}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Di titik tertinggi $v = 0$. Dengan $v_t^2 = v_0^2 - 2g\,h$: $\;0 = 20^2 - 2(10)h \Rightarrow h = \dfrac{400}{20} = 20\text{ m}$.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.s3.fb"><strong></strong>Di titik tertinggi $v = 0$. Dengan $v_t^2 = v_0^2 - 2g\,h$: $\;0 = 20^2 - 2(10)h \Rightarrow h = \dfrac{400}{20} = 20\text{ m}$.</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-s4">
-              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question">Masih dari soal sebelumnya ($v_0 = 20\text{ m/s}$, $g = 10$), waktu untuk mencapai titik tertinggi adalah&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question" data-i18n="kin.s4.q">Masih dari soal sebelumnya ($v_0 = 20\text{ m/s}$, $g = 10$), waktu untuk mencapai titik tertinggi adalah&hellip;</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$2\text{ s}$</button>
                 <button class="quiz-option" data-option="B">$4\text{ s}$</button>
                 <button class="quiz-option" data-option="C">$20\text{ s}$</button>
                 <button class="quiz-option" data-option="D">$1\text{ s}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Di puncak $v = 0$, maka $0 = v_0 - g\,t \Rightarrow t = \dfrac{v_0}{g} = \dfrac{20}{10} = 2\text{ s}$. (Waktu turun kembali ke titik lempar juga $2\text{ s}$, jadi total melayang $4\text{ s}$.)</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.s4.fb"><strong></strong>Di puncak $v = 0$, maka $0 = v_0 - g\,t \Rightarrow t = \dfrac{v_0}{g} = \dfrac{20}{10} = 2\text{ s}$. (Waktu turun kembali ke titik lempar juga $2\text{ s}$, jadi total melayang $4\text{ s}$.)</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-s5">
-              <div class="quiz-head"><span class="quiz-number">5</span><p class="quiz-question">Sebuah benda menempuh $100\text{ m}$ dalam $8\text{ s}$, lalu lanjut searah $60\text{ m}$ dalam $2\text{ s}$. Kecepatan rata-ratanya&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">5</span><p class="quiz-question" data-i18n="kin.s5.q">Sebuah benda menempuh $100\text{ m}$ dalam $8\text{ s}$, lalu lanjut searah $60\text{ m}$ dalam $2\text{ s}$. Kecepatan rata-ratanya&hellip;</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$16\text{ m/s}$</button>
-                <button class="quiz-option" data-option="B">$21{,}25\text{ m/s}$</button>
+                <button class="quiz-option" data-option="B" data-i18n="kin.s5.b">$21{,}25\text{ m/s}$</button>
                 <button class="quiz-option" data-option="C">$160\text{ m/s}$</button>
                 <button class="quiz-option" data-option="D">$32\text{ m/s}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Kecepatan rata-rata $= \dfrac{\text{perpindahan total}}{\text{waktu total}} = \dfrac{100 + 60}{8 + 2} = \dfrac{160}{10} = 16\text{ m/s}$. Jebakannya: ini <strong>bukan</strong> rata-rata dari dua kelajuan ($\tfrac{12{,}5 + 30}{2} = 21{,}25$) &mdash; itu keliru karena kedua tahap beda durasi.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.s5.fb"><strong></strong>Kecepatan rata-rata $= \dfrac{\text{perpindahan total}}{\text{waktu total}} = \dfrac{100 + 60}{8 + 2} = \dfrac{160}{10} = 16\text{ m/s}$. Jebakannya: ini <strong>bukan</strong> rata-rata dari dua kelajuan ($\tfrac{12{,}5 + 30}{2} = 21{,}25$) &mdash; itu keliru karena kedua tahap beda durasi.</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-s6">
-              <div class="quiz-head"><span class="quiz-number">6</span><p class="quiz-question">Grafik $v$&ndash;$t$ sebuah benda berupa garis lurus dari $0$ naik ke $12\text{ m/s}$ selama $6\text{ s}$. Perpindahannya&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">6</span><p class="quiz-question" data-i18n="kin.s6.q">Grafik $v$&ndash;$t$ sebuah benda berupa garis lurus dari $0$ naik ke $12\text{ m/s}$ selama $6\text{ s}$. Perpindahannya&hellip;</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$36\text{ m}$</button>
                 <button class="quiz-option" data-option="B">$72\text{ m}$</button>
                 <button class="quiz-option" data-option="C">$18\text{ m}$</button>
                 <button class="quiz-option" data-option="D">$12\text{ m}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Perpindahan $=$ luas di bawah grafik $v$&ndash;$t$. Bentuknya segitiga: $\;\tfrac12 \times \text{alas} \times \text{tinggi} = \tfrac12 \times 6 \times 12 = 36\text{ m}$.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.s6.fb"><strong></strong>Perpindahan $=$ luas di bawah grafik $v$&ndash;$t$. Bentuknya segitiga: $\;\tfrac12 \times \text{alas} \times \text{tinggi} = \tfrac12 \times 6 \times 12 = 36\text{ m}$.</div>
             </div>
-            <div class="tier-complete" hidden><strong>Tingkat Sedang selesai!</strong> Kamu menjawab benar <span data-final>0 dari 6</span> soal. Naik ke tingkat Sulit untuk soal dua tahap.</div>
+            <div class="tier-complete" hidden data-i18n="kin.s.done"><strong>Tingkat Sedang selesai!</strong> Kamu menjawab benar <span data-final>0 dari 6</span> soal. Naik ke tingkat Sulit untuk soal dua tahap.</div>
           </div>
           <div class="tier-panel" data-tier="sulit">
             <div class="tier-meta">
-              <div class="tier-score">Skor <strong>0/6</strong></div>
+              <div class="tier-score"><span data-i18n="quiz.score">Skor</span> <strong>0/6</strong></div>
               <div class="tier-progress" aria-hidden="true"><i></i></div>
-              <button class="tier-reset" type="button">&#8635; Ulangi</button>
+              <button class="tier-reset" type="button" data-i18n="quiz.reset">&#8635; Ulangi</button>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-x1">
-              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question">Mobil dari diam dipercepat $2\text{ m/s}^2$ selama $5\text{ s}$, lalu bergerak lurus beraturan $10\text{ s}$. Jarak total yang ditempuh&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question" data-i18n="kin.x1.q">Mobil dari diam dipercepat $2\text{ m/s}^2$ selama $5\text{ s}$, lalu bergerak lurus beraturan $10\text{ s}$. Jarak total yang ditempuh&hellip;</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$125\text{ m}$</button>
                 <button class="quiz-option" data-option="B">$100\text{ m}$</button>
                 <button class="quiz-option" data-option="C">$150\text{ m}$</button>
                 <button class="quiz-option" data-option="D">$75\text{ m}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Fase 1 (GLBB): $x_1 = \tfrac12(2)(5)^2 = 25\text{ m}$, dan kecepatan akhirnya $v = 2 \times 5 = 10\text{ m/s}$. Fase 2 (GLB): $x_2 = 10 \times 10 = 100\text{ m}$. Total $= 25 + 100 = 125\text{ m}$.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.x1.fb"><strong></strong>Fase 1 (GLBB): $x_1 = \tfrac12(2)(5)^2 = 25\text{ m}$, dan kecepatan akhirnya $v = 2 \times 5 = 10\text{ m/s}$. Fase 2 (GLB): $x_2 = 10 \times 10 = 100\text{ m}$. Total $= 25 + 100 = 125\text{ m}$.</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-x2">
-              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question">Bola dilempar ke atas dengan $v_0 = 25\text{ m/s}$ ($g = 10$). Saat <strong>pertama kali</strong> berada di ketinggian $20\text{ m}$, waktunya&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question" data-i18n="kin.x2.q">Bola dilempar ke atas dengan $v_0 = 25\text{ m/s}$ ($g = 10$). Saat <strong>pertama kali</strong> berada di ketinggian $20\text{ m}$, waktunya&hellip;</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$1\text{ s}$</button>
                 <button class="quiz-option" data-option="B">$4\text{ s}$</button>
                 <button class="quiz-option" data-option="C">$2\text{ s}$</button>
-                <button class="quiz-option" data-option="D">$2{,}5\text{ s}$</button>
+                <button class="quiz-option" data-option="D" data-i18n="kin.x2.d">$2{,}5\text{ s}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Dari $h = v_0 t - \tfrac12 g t^2$: $\;20 = 25t - 5t^2 \Rightarrow t^2 - 5t + 4 = 0 \Rightarrow (t-1)(t-4)=0$. Jadi $t = 1\text{ s}$ (saat naik) atau $t = 4\text{ s}$ (saat turun). Yang pertama: $t = 1\text{ s}$.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.x2.fb"><strong></strong>Dari $h = v_0 t - \tfrac12 g t^2$: $\;20 = 25t - 5t^2 \Rightarrow t^2 - 5t + 4 = 0 \Rightarrow (t-1)(t-4)=0$. Jadi $t = 1\text{ s}$ (saat naik) atau $t = 4\text{ s}$ (saat turun). Yang pertama: $t = 1\text{ s}$.</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-x3">
-              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question">Grafik $v$&ndash;$t$: naik lurus dari $0$ ke $10\text{ m/s}$ selama $4\text{ s}$, lalu tetap $10\text{ m/s}$ selama $6\text{ s}$. Perpindahan total&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question" data-i18n="kin.x3.q">Grafik $v$&ndash;$t$: naik lurus dari $0$ ke $10\text{ m/s}$ selama $4\text{ s}$, lalu tetap $10\text{ m/s}$ selama $6\text{ s}$. Perpindahan total&hellip;</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$80\text{ m}$</button>
                 <button class="quiz-option" data-option="B">$100\text{ m}$</button>
                 <button class="quiz-option" data-option="C">$60\text{ m}$</button>
                 <button class="quiz-option" data-option="D">$140\text{ m}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Pecah luasnya jadi dua. Segitiga ($0$&ndash;$4\text{ s}$): $\tfrac12 \times 4 \times 10 = 20\text{ m}$. Persegi panjang ($4$&ndash;$10\text{ s}$): $10 \times 6 = 60\text{ m}$. Total $= 20 + 60 = 80\text{ m}$.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.x3.fb"><strong></strong>Pecah luasnya jadi dua. Segitiga ($0$&ndash;$4\text{ s}$): $\tfrac12 \times 4 \times 10 = 20\text{ m}$. Persegi panjang ($4$&ndash;$10\text{ s}$): $10 \times 6 = 60\text{ m}$. Total $= 20 + 60 = 80\text{ m}$.</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-x4">
-              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question">Sebuah benda jatuh bebas dari gedung dan tiba di tanah setelah $4\text{ s}$ ($g = 10$). Tinggi gedung itu&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question" data-i18n="kin.x4.q">Sebuah benda jatuh bebas dari gedung dan tiba di tanah setelah $4\text{ s}$ ($g = 10$). Tinggi gedung itu&hellip;</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$80\text{ m}$</button>
                 <button class="quiz-option" data-option="B">$40\text{ m}$</button>
                 <button class="quiz-option" data-option="C">$160\text{ m}$</button>
                 <button class="quiz-option" data-option="D">$20\text{ m}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Jatuh bebas $v_0 = 0$: $\;h = \tfrac12 g t^2 = \tfrac12 (10)(4)^2 = \tfrac12 (10)(16) = 80\text{ m}$. (Nilai $40$ adalah kecepatan saat tiba, $v = gt$, bukan tingginya.)</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.x4.fb"><strong></strong>Jatuh bebas $v_0 = 0$: $\;h = \tfrac12 g t^2 = \tfrac12 (10)(4)^2 = \tfrac12 (10)(16) = 80\text{ m}$. (Nilai $40$ adalah kecepatan saat tiba, $v = gt$, bukan tingginya.)</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-x5">
-              <div class="quiz-head"><span class="quiz-number">5</span><p class="quiz-question">Dua benda bergerak saling mendekat di garis lurus: A dengan $4\text{ m/s}$ dan B dengan $6\text{ m/s}$. Jarak awal keduanya $100\text{ m}$. Mereka berpapasan setelah&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">5</span><p class="quiz-question" data-i18n="kin.x5.q">Dua benda bergerak saling mendekat di garis lurus: A dengan $4\text{ m/s}$ dan B dengan $6\text{ m/s}$. Jarak awal keduanya $100\text{ m}$. Mereka berpapasan setelah&hellip;</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$10\text{ s}$</button>
                 <button class="quiz-option" data-option="B">$20\text{ s}$</button>
                 <button class="quiz-option" data-option="C">$25\text{ s}$</button>
-                <button class="quiz-option" data-option="D">$16{,}7\text{ s}$</button>
+                <button class="quiz-option" data-option="D" data-i18n="kin.x5.d">$16{,}7\text{ s}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Karena saling mendekat, jarak menyusut dengan laju gabungan $4 + 6 = 10\text{ m/s}$. Waktu berpapasan $= \dfrac{100}{10} = 10\text{ s}$.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.x5.fb"><strong></strong>Karena saling mendekat, jarak menyusut dengan laju gabungan $4 + 6 = 10\text{ m/s}$. Waktu berpapasan $= \dfrac{100}{10} = 10\text{ s}$.</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-x6">
-              <div class="quiz-head"><span class="quiz-number">6</span><p class="quiz-question">Kereta A melaju $60\text{ km/jam}$ ke timur, kereta B $40\text{ km/jam}$ ke barat di rel sebelahnya. Kecepatan B <strong>relatif terhadap</strong> A adalah&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">6</span><p class="quiz-question" data-i18n="kin.x6.q">Kereta A melaju $60\text{ km/jam}$ ke timur, kereta B $40\text{ km/jam}$ ke barat di rel sebelahnya. Kecepatan B <strong>relatif terhadap</strong> A adalah&hellip;</p></div>
               <div class="quiz-options">
-                <button class="quiz-option" data-option="A">$100\text{ km/jam}$</button>
-                <button class="quiz-option" data-option="B">$20\text{ km/jam}$</button>
-                <button class="quiz-option" data-option="C">$50\text{ km/jam}$</button>
-                <button class="quiz-option" data-option="D">$24\text{ km/jam}$</button>
+                <button class="quiz-option" data-option="A" data-i18n="kin.x6.a">$100\text{ km/jam}$</button>
+                <button class="quiz-option" data-option="B" data-i18n="kin.x6.b">$20\text{ km/jam}$</button>
+                <button class="quiz-option" data-option="C" data-i18n="kin.x6.c">$50\text{ km/jam}$</button>
+                <button class="quiz-option" data-option="D" data-i18n="kin.x6.d">$24\text{ km/jam}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Kecepatan relatif $v_{B,A} = v_B - v_A$. Ambil timur positif: $v_A = +60$, $v_B = -40$. Maka $v_{B,A} = -40 - 60 = -100\text{ km/jam}$, besarnya $100\text{ km/jam}$ (B tampak mendekat lalu menjauh sangat cepat dari A). Arah berlawanan membuat kelajuan relatif <em>dijumlah</em>.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.x6.fb"><strong></strong>Kecepatan relatif $v_{B,A} = v_B - v_A$. Ambil timur positif: $v_A = +60$, $v_B = -40$. Maka $v_{B,A} = -40 - 60 = -100\text{ km/jam}$, besarnya $100\text{ km/jam}$ (B tampak mendekat lalu menjauh sangat cepat dari A). Arah berlawanan membuat kelajuan relatif <em>dijumlah</em>.</div>
             </div>
-            <div class="tier-complete" hidden><strong>Tingkat Sulit selesai!</strong> Kamu menjawab benar <span data-final>0 dari 6</span> soal. Tantang dirimu di tingkat Olimpiade.</div>
+            <div class="tier-complete" hidden data-i18n="kin.x.done"><strong>Tingkat Sulit selesai!</strong> Kamu menjawab benar <span data-final>0 dari 6</span> soal. Tantang dirimu di tingkat Olimpiade.</div>
           </div>
           <div class="tier-panel" data-tier="olimpiade">
             <div class="tier-meta">
-              <div class="tier-score">Skor <strong>0/6</strong></div>
+              <div class="tier-score"><span data-i18n="quiz.score">Skor</span> <strong>0/6</strong></div>
               <div class="tier-progress" aria-hidden="true"><i></i></div>
-              <button class="tier-reset" type="button">&#8635; Ulangi</button>
+              <button class="tier-reset" type="button" data-i18n="quiz.reset">&#8635; Ulangi</button>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-o1">
-              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question">Peluru ditembakkan <strong>mendatar</strong> dari tebing setinggi $45\text{ m}$ dengan kelajuan $20\text{ m/s}$ ($g = 10$). Jarak mendatar jatuhnya dari kaki tebing&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question" data-i18n="kin.o1.q">Peluru ditembakkan <strong>mendatar</strong> dari tebing setinggi $45\text{ m}$ dengan kelajuan $20\text{ m/s}$ ($g = 10$). Jarak mendatar jatuhnya dari kaki tebing&hellip;</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$60\text{ m}$</button>
                 <button class="quiz-option" data-option="B">$45\text{ m}$</button>
                 <button class="quiz-option" data-option="C">$90\text{ m}$</button>
                 <button class="quiz-option" data-option="D">$20\text{ m}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Gerak parabola = dua gerak bebas. Vertikal (jatuh bebas) menentukan waktu: $45 = \tfrac12(10)t^2 \Rightarrow t^2 = 9 \Rightarrow t = 3\text{ s}$. Mendatar (GLB): $x = 20 \times 3 = 60\text{ m}$. Komponen mendatar dan vertikal tak saling memengaruhi.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.o1.fb"><strong></strong>Gerak parabola = dua gerak bebas. Vertikal (jatuh bebas) menentukan waktu: $45 = \tfrac12(10)t^2 \Rightarrow t^2 = 9 \Rightarrow t = 3\text{ s}$. Mendatar (GLB): $x = 20 \times 3 = 60\text{ m}$. Komponen mendatar dan vertikal tak saling memengaruhi.</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-o2">
-              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question">Perahu diarahkan tegak lurus menyeberangi sungai dengan kelajuan $3\text{ m/s}$ (relatif air). Arus sungai $4\text{ m/s}$. Kelajuan perahu relatif terhadap tanah&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question" data-i18n="kin.o2.q">Perahu diarahkan tegak lurus menyeberangi sungai dengan kelajuan $3\text{ m/s}$ (relatif air). Arus sungai $4\text{ m/s}$. Kelajuan perahu relatif terhadap tanah&hellip;</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$5\text{ m/s}$</button>
                 <button class="quiz-option" data-option="B">$7\text{ m/s}$</button>
                 <button class="quiz-option" data-option="C">$1\text{ m/s}$</button>
-                <button class="quiz-option" data-option="D">$3{,}5\text{ m/s}$</button>
+                <button class="quiz-option" data-option="D" data-i18n="kin.o2.d">$3{,}5\text{ m/s}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Kedua kecepatan tegak lurus, jadi dijumlah secara vektor (teorema Pythagoras): $\;v = \sqrt{3^2 + 4^2} = \sqrt{25} = 5\text{ m/s}$.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.o2.fb"><strong></strong>Kedua kecepatan tegak lurus, jadi dijumlah secara vektor (teorema Pythagoras): $\;v = \sqrt{3^2 + 4^2} = \sqrt{25} = 5\text{ m/s}$.</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-o3">
-              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question">Benda bergerak lurus dengan $v_0 = 12\text{ m/s}$ dan percepatan tetap $-4\text{ m/s}^2$. Dalam $5\text{ s}$ pertama, <strong>jarak tempuh</strong> totalnya&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question" data-i18n="kin.o3.q">Benda bergerak lurus dengan $v_0 = 12\text{ m/s}$ dan percepatan tetap $-4\text{ m/s}^2$. Dalam $5\text{ s}$ pertama, <strong>jarak tempuh</strong> totalnya&hellip;</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$26\text{ m}$</button>
                 <button class="quiz-option" data-option="B">$10\text{ m}$</button>
                 <button class="quiz-option" data-option="C">$36\text{ m}$</button>
                 <button class="quiz-option" data-option="D">$18\text{ m}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Benda berbalik saat $v = 0$: $\;t = 12/4 = 3\text{ s}$. Maju sampai $t=3$: $x(3) = 12(3) - 2(3)^2 = 18\text{ m}$. Posisi di $t=5$: $x(5) = 12(5) - 2(5)^2 = 10\text{ m}$, jadi mundur $18 - 10 = 8\text{ m}$. Jarak tempuh $= 18 + 8 = 26\text{ m}$ (sedangkan perpindahan hanya $10\text{ m}$).</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.o3.fb"><strong></strong>Benda berbalik saat $v = 0$: $\;t = 12/4 = 3\text{ s}$. Maju sampai $t=3$: $x(3) = 12(3) - 2(3)^2 = 18\text{ m}$. Posisi di $t=5$: $x(5) = 12(5) - 2(5)^2 = 10\text{ m}$, jadi mundur $18 - 10 = 8\text{ m}$. Jarak tempuh $= 18 + 8 = 26\text{ m}$ (sedangkan perpindahan hanya $10\text{ m}$).</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-o4">
-              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question">Mobil $30\text{ m/s}$. Sopir butuh $0{,}5\text{ s}$ untuk bereaksi (mobil masih melaju tetap), lalu mengerem $6\text{ m/s}^2$ hingga berhenti. Jarak total dari saat bahaya muncul&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question" data-i18n="kin.o4.q">Mobil $30\text{ m/s}$. Sopir butuh $0{,}5\text{ s}$ untuk bereaksi (mobil masih melaju tetap), lalu mengerem $6\text{ m/s}^2$ hingga berhenti. Jarak total dari saat bahaya muncul&hellip;</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$90\text{ m}$</button>
                 <button class="quiz-option" data-option="B">$75\text{ m}$</button>
                 <button class="quiz-option" data-option="C">$15\text{ m}$</button>
                 <button class="quiz-option" data-option="D">$105\text{ m}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Jarak reaksi (GLB): $30 \times 0{,}5 = 15\text{ m}$. Jarak pengereman: $0 = 30^2 - 2(6)\Delta x \Rightarrow \Delta x = \dfrac{900}{12} = 75\text{ m}$. Total $= 15 + 75 = 90\text{ m}$. Jarak reaksi inilah alasan menjaga jarak aman.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.o4.fb"><strong></strong>Jarak reaksi (GLB): $30 \times 0{,}5 = 15\text{ m}$. Jarak pengereman: $0 = 30^2 - 2(6)\Delta x \Rightarrow \Delta x = \dfrac{900}{12} = 75\text{ m}$. Total $= 15 + 75 = 90\text{ m}$. Jarak reaksi inilah alasan menjaga jarak aman.</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-o5">
-              <div class="quiz-head"><span class="quiz-number">5</span><p class="quiz-question">Bola dilempar lurus ke atas dengan $v_0 = 30\text{ m/s}$ ($g = 10$). Selang waktu total di udara sampai kembali ke ketinggian semula&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">5</span><p class="quiz-question" data-i18n="kin.o5.q">Bola dilempar lurus ke atas dengan $v_0 = 30\text{ m/s}$ ($g = 10$). Selang waktu total di udara sampai kembali ke ketinggian semula&hellip;</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$6\text{ s}$</button>
                 <button class="quiz-option" data-option="B">$3\text{ s}$</button>
                 <button class="quiz-option" data-option="C">$9\text{ s}$</button>
-                <button class="quiz-option" data-option="D">$4{,}5\text{ s}$</button>
+                <button class="quiz-option" data-option="D" data-i18n="kin.o5.d">$4{,}5\text{ s}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Waktu naik $= v_0/g = 3\text{ s}$; waktu turun sama persis $= 3\text{ s}$. Total $= \dfrac{2 v_0}{g} = \dfrac{2(30)}{10} = 6\text{ s}$.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.o5.fb"><strong></strong>Waktu naik $= v_0/g = 3\text{ s}$; waktu turun sama persis $= 3\text{ s}$. Total $= \dfrac{2 v_0}{g} = \dfrac{2(30)}{10} = 6\text{ s}$.</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-o6">
-              <div class="quiz-head"><span class="quiz-number">6</span><p class="quiz-question">Dari tempat dan saat yang sama, bola P dijatuhkan ($v_0 = 0$) dan bola Q dilempar lurus ke bawah dengan $v_0 = 5\text{ m/s}$ ($g = 10$). Selisih jarak tempuh keduanya setelah $2\text{ s}$&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">6</span><p class="quiz-question" data-i18n="kin.o6.q">Dari tempat dan saat yang sama, bola P dijatuhkan ($v_0 = 0$) dan bola Q dilempar lurus ke bawah dengan $v_0 = 5\text{ m/s}$ ($g = 10$). Selisih jarak tempuh keduanya setelah $2\text{ s}$&hellip;</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$10\text{ m}$</button>
                 <button class="quiz-option" data-option="B">$20\text{ m}$</button>
                 <button class="quiz-option" data-option="C">$5\text{ m}$</button>
                 <button class="quiz-option" data-option="D">$50\text{ m}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Keduanya punya percepatan sama ($g$), jadi suku $\tfrac12 g t^2$ identik dan saling hapus. Selisihnya hanya dari kecepatan awal: $\Delta = (v_{0Q} - v_{0P})\,t = (5 - 0)(2) = 10\text{ m}$. Selisih ini tetap bertambah seiring waktu karena Q selalu lebih cepat sebanyak $5\text{ m/s}$.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.o6.fb"><strong></strong>Keduanya punya percepatan sama ($g$), jadi suku $\tfrac12 g t^2$ identik dan saling hapus. Selisihnya hanya dari kecepatan awal: $\Delta = (v_{0Q} - v_{0P})\,t = (5 - 0)(2) = 10\text{ m}$. Selisih ini tetap bertambah seiring waktu karena Q selalu lebih cepat sebanyak $5\text{ m/s}$.</div>
             </div>
-            <div class="tier-complete" hidden><strong>Tingkat Olimpiade selesai!</strong> Kamu menjawab benar <span data-final>0 dari 6</span> soal. Kalau tingkat ini penuh, fondasi kinematikamu sudah kokoh.</div>
+            <div class="tier-complete" hidden data-i18n="kin.o.done"><strong>Tingkat Olimpiade selesai!</strong> Kamu menjawab benar <span data-final>0 dari 6</span> soal. Kalau tingkat ini penuh, fondasi kinematikamu sudah kokoh.</div>
           </div>
         </div>
       </div>
       <div class="lesson-section" id="teka-teki">
-        <h2>Teka-Teki Logika</h2>
-        <p>Soal-soal ini tidak menguji rumus, melainkan <strong>cara berpikir</strong>. Semuanya bisa dipecahkan nyaris tanpa hitungan &mdash; asalkan kamu memilih sudut pandang yang tepat. Justru di sinilah fisika paling terasa seperti teka-teki yang memuaskan untuk dipecahkan. Coba sendiri dulu sebelum membuka pembahasannya.</p>
+        <h2 data-i18n="kin.tt.h">Teka-Teki Logika</h2>
+        <p data-i18n="kin.tt.p">Soal-soal ini tidak menguji rumus, melainkan <strong>cara berpikir</strong>. Semuanya bisa dipecahkan nyaris tanpa hitungan &mdash; asalkan kamu memilih sudut pandang yang tepat. Justru di sinilah fisika paling terasa seperti teka-teki yang memuaskan untuk dipecahkan. Coba sendiri dulu sebelum membuka pembahasannya.</p>
         <div data-tier-group>
           <div class="tier-tabs">
-            <button class="tier-tab active" data-tier="teka-teki"><span class="dot"></span>Teka-Teki</button>
+            <button class="tier-tab active" data-tier="teka-teki" data-i18n="quiz.riddles"><span class="dot"></span>Teka-Teki</button>
           </div>
           <div class="tier-panel active" data-tier="teka-teki">
             <div class="tier-meta">
-              <div class="tier-score">Skor <strong>0/5</strong></div>
+              <div class="tier-score"><span data-i18n="quiz.score">Skor</span> <strong>0/5</strong></div>
               <div class="tier-progress" aria-hidden="true"><i></i></div>
-              <button class="tier-reset" type="button">&#8635; Ulangi</button>
+              <button class="tier-reset" type="button" data-i18n="quiz.reset">&#8635; Ulangi</button>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-tt1">
-              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question">Dua kereta berjarak $100\text{ km}$ saling mendekat, masing-masing $50\text{ km/jam}$. Seekor lalat terbang bolak-balik di antara keduanya dengan $100\text{ km/jam}$ sampai kedua kereta bertemu. Berapa <strong>total</strong> jarak yang ditempuh lalat?</p></div>
+              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question" data-i18n="kin.tt1.q">Dua kereta berjarak $100\text{ km}$ saling mendekat, masing-masing $50\text{ km/jam}$. Seekor lalat terbang bolak-balik di antara keduanya dengan $100\text{ km/jam}$ sampai kedua kereta bertemu. Berapa <strong>total</strong> jarak yang ditempuh lalat?</p></div>
               <div class="quiz-options">
                 <button class="quiz-option" data-option="A">$100\text{ km}$</button>
                 <button class="quiz-option" data-option="B">$50\text{ km}$</button>
                 <button class="quiz-option" data-option="C">$150\text{ km}$</button>
-                <button class="quiz-option" data-option="D">tak hingga</button>
+                <button class="quiz-option" data-option="D" data-i18n="kin.tt1.d">tak hingga</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Jangan menjumlahkan lintasan bolak-balik yang tak berujung &mdash; tanyakan <strong>berapa lama</strong> dulu. Kedua kereta saling mendekat dengan laju gabungan $100\text{ km/jam}$, jadi bertemu setelah $\tfrac{100}{100} = 1\text{ jam}$. Dalam $1$ jam itu lalat terbang $100 \times 1 = 100\text{ km}$. Konon saat teka-teki ini diajukan ke matematikawan John von Neumann, ia langsung menjawab benar &mdash; dengan menjumlahkan deret tak hingga di kepalanya, cara yang justru paling susah.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.tt1.fb"><strong></strong>Jangan menjumlahkan lintasan bolak-balik yang tak berujung &mdash; tanyakan <strong>berapa lama</strong> dulu. Kedua kereta saling mendekat dengan laju gabungan $100\text{ km/jam}$, jadi bertemu setelah $\tfrac{100}{100} = 1\text{ jam}$. Dalam $1$ jam itu lalat terbang $100 \times 1 = 100\text{ km}$. Konon saat teka-teki ini diajukan ke matematikawan John von Neumann, ia langsung menjawab benar &mdash; dengan menjumlahkan deret tak hingga di kepalanya, cara yang justru paling susah.</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-tt2">
-              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question">Dari ketinggian sama dan pada saat yang sama, satu bola <strong>dijatuhkan</strong> lurus ke bawah dan satu bola lagi <strong>dilempar mendatar</strong>. Mana yang lebih dulu menyentuh tanah? (Abaikan hambatan udara.)</p></div>
+              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question" data-i18n="kin.tt2.q">Dari ketinggian sama dan pada saat yang sama, satu bola <strong>dijatuhkan</strong> lurus ke bawah dan satu bola lagi <strong>dilempar mendatar</strong>. Mana yang lebih dulu menyentuh tanah? (Abaikan hambatan udara.)</p></div>
               <div class="quiz-options">
-                <button class="quiz-option" data-option="A">keduanya bersamaan</button>
-                <button class="quiz-option" data-option="B">yang dijatuhkan</button>
-                <button class="quiz-option" data-option="C">yang dilempar mendatar</button>
-                <button class="quiz-option" data-option="D">tergantung kecepatan lemparan</button>
+                <button class="quiz-option" data-option="A" data-i18n="kin.tt2.a">keduanya bersamaan</button>
+                <button class="quiz-option" data-option="B" data-i18n="kin.tt2.b">yang dijatuhkan</button>
+                <button class="quiz-option" data-option="C" data-i18n="kin.tt2.c">yang dilempar mendatar</button>
+                <button class="quiz-option" data-option="D" data-i18n="kin.tt2.d">tergantung kecepatan lemparan</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Gerak mendatar dan gerak vertikal saling bebas &mdash; kecepatan mendatar sama sekali tak memengaruhi seberapa cepat benda jatuh. Keduanya ditarik percepatan $g$ yang sama dari ketinggian yang sama, jadi <strong>mendarat bersamaan</strong>. Bola yang dilempar hanya mendarat lebih <em>jauh</em>, bukan lebih <em>lama</em>. Inilah inti gerak parabola.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.tt2.fb"><strong></strong>Gerak mendatar dan gerak vertikal saling bebas &mdash; kecepatan mendatar sama sekali tak memengaruhi seberapa cepat benda jatuh. Keduanya ditarik percepatan $g$ yang sama dari ketinggian yang sama, jadi <strong>mendarat bersamaan</strong>. Bola yang dilempar hanya mendarat lebih <em>jauh</em>, bukan lebih <em>lama</em>. Inilah inti gerak parabola.</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-tt3">
-              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question">Sebuah perahu berpapasan dengan sebatang botol yang hanyut di sungai. Perahu melaju ke hulu (melawan arus) selama $1\text{ jam}$, lalu berbalik dan menyusul botol itu lagi. Ternyata botol telah hanyut $3\text{ km}$ (diukur dari tepi) sejak berpapasan. Berapa kelajuan arus?</p></div>
+              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question" data-i18n="kin.tt3.q">Sebuah perahu berpapasan dengan sebatang botol yang hanyut di sungai. Perahu melaju ke hulu (melawan arus) selama $1\text{ jam}$, lalu berbalik dan menyusul botol itu lagi. Ternyata botol telah hanyut $3\text{ km}$ (diukur dari tepi) sejak berpapasan. Berapa kelajuan arus?</p></div>
               <div class="quiz-options">
-                <button class="quiz-option" data-option="A">$1{,}5\text{ km/jam}$</button>
-                <button class="quiz-option" data-option="B">$3\text{ km/jam}$</button>
-                <button class="quiz-option" data-option="C">$2\text{ km/jam}$</button>
-                <button class="quiz-option" data-option="D">$0{,}75\text{ km/jam}$</button>
+                <button class="quiz-option" data-option="A" data-i18n="kin.tt3.a">$1{,}5\text{ km/jam}$</button>
+                <button class="quiz-option" data-option="B" data-i18n="kin.tt3.b">$3\text{ km/jam}$</button>
+                <button class="quiz-option" data-option="C" data-i18n="kin.tt3.c">$2\text{ km/jam}$</button>
+                <button class="quiz-option" data-option="D" data-i18n="kin.tt3.d">$0{,}75\text{ km/jam}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Pindah ke <strong>kerangka air</strong>: di sana botol diam, dan perahu menjauh lalu kembali dengan kelajuan yang sama &mdash; jadi waktu menyusul sama dengan waktu menjauh, yaitu $1\text{ jam}$ lagi. Total $2\text{ jam}$. Selama $2$ jam itu botol (ikut arus) hanyut $3\text{ km}$, maka kelajuan arus $= \tfrac{3}{2} = 1{,}5\text{ km/jam}$. Kelajuan perahu sendiri tak pernah dibutuhkan &mdash; itulah kekuatan memilih kerangka acuan yang tepat.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.tt3.fb"><strong></strong>Pindah ke <strong>kerangka air</strong>: di sana botol diam, dan perahu menjauh lalu kembali dengan kelajuan yang sama &mdash; jadi waktu menyusul sama dengan waktu menjauh, yaitu $1\text{ jam}$ lagi. Total $2\text{ jam}$. Selama $2$ jam itu botol (ikut arus) hanyut $3\text{ km}$, maka kelajuan arus $= \tfrac{3}{2} = 1{,}5\text{ km/jam}$. Kelajuan perahu sendiri tak pernah dibutuhkan &mdash; itulah kekuatan memilih kerangka acuan yang tepat.</div>
             </div>
             <div class="quiz-card" data-answer="B" data-qid="kin-tt4">
-              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question">Kamu menempuh sebuah rute dengan $60\text{ km/jam}$, lalu kembali di rute yang sama dengan $30\text{ km/jam}$. Berapa kelajuan rata-rata seluruh perjalanan?</p></div>
+              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question" data-i18n="kin.tt4.q">Kamu menempuh sebuah rute dengan $60\text{ km/jam}$, lalu kembali di rute yang sama dengan $30\text{ km/jam}$. Berapa kelajuan rata-rata seluruh perjalanan?</p></div>
               <div class="quiz-options">
-                <button class="quiz-option" data-option="A">$45\text{ km/jam}$</button>
-                <button class="quiz-option" data-option="B">$40\text{ km/jam}$</button>
-                <button class="quiz-option" data-option="C">$50\text{ km/jam}$</button>
-                <button class="quiz-option" data-option="D">$90\text{ km/jam}$</button>
+                <button class="quiz-option" data-option="A" data-i18n="kin.tt4.a">$45\text{ km/jam}$</button>
+                <button class="quiz-option" data-option="B" data-i18n="kin.tt4.b">$40\text{ km/jam}$</button>
+                <button class="quiz-option" data-option="C" data-i18n="kin.tt4.c">$50\text{ km/jam}$</button>
+                <button class="quiz-option" data-option="D" data-i18n="kin.tt4.d">$90\text{ km/jam}$</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Bukan $45$ &mdash; itu jebakannya. Kelajuan rata-rata $= \tfrac{\text{jarak total}}{\text{waktu total}}$, dan karena <em>jaraknya</em> yang sama (bukan waktunya), waktu di laju lambat jadi lebih lama dan menyeret rata-rata ke bawah. Misal satu arah $60\text{ km}$: pergi $1$ jam, pulang $2$ jam; total $120\text{ km}$ dalam $3$ jam $= 40\text{ km/jam}$. Ini rata-rata harmonik, $\tfrac{2 \cdot 60 \cdot 30}{60 + 30}$.</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.tt4.fb"><strong></strong>Bukan $45$ &mdash; itu jebakannya. Kelajuan rata-rata $= \tfrac{\text{jarak total}}{\text{waktu total}}$, dan karena <em>jaraknya</em> yang sama (bukan waktunya), waktu di laju lambat jadi lebih lama dan menyeret rata-rata ke bawah. Misal satu arah $60\text{ km}$: pergi $1$ jam, pulang $2$ jam; total $120\text{ km}$ dalam $3$ jam $= 40\text{ km/jam}$. Ini rata-rata harmonik, $\tfrac{2 \cdot 60 \cdot 30}{60 + 30}$.</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="kin-tt5">
-              <div class="quiz-head"><span class="quiz-number">5</span><p class="quiz-question">Seorang pemburu membidik <strong>tepat lurus</strong> ke arah monyet yang bergelantungan di dahan. Persis saat peluru ditembakkan, monyet melepaskan pegangan dan jatuh. Apa yang terjadi? (Abaikan hambatan udara.)</p></div>
+              <div class="quiz-head"><span class="quiz-number">5</span><p class="quiz-question" data-i18n="kin.tt5.q">Seorang pemburu membidik <strong>tepat lurus</strong> ke arah monyet yang bergelantungan di dahan. Persis saat peluru ditembakkan, monyet melepaskan pegangan dan jatuh. Apa yang terjadi? (Abaikan hambatan udara.)</p></div>
               <div class="quiz-options">
-                <button class="quiz-option" data-option="A">peluru tetap mengenai monyet</button>
-                <button class="quiz-option" data-option="B">peluru lewat di atas monyet</button>
-                <button class="quiz-option" data-option="C">peluru lewat di bawah monyet</button>
-                <button class="quiz-option" data-option="D">tergantung kecepatan peluru</button>
+                <button class="quiz-option" data-option="A" data-i18n="kin.tt5.a">peluru tetap mengenai monyet</button>
+                <button class="quiz-option" data-option="B" data-i18n="kin.tt5.b">peluru lewat di atas monyet</button>
+                <button class="quiz-option" data-option="C" data-i18n="kin.tt5.c">peluru lewat di bawah monyet</button>
+                <button class="quiz-option" data-option="D" data-i18n="kin.tt5.d">tergantung kecepatan peluru</button>
               </div>
-              <div class="quiz-feedback" hidden><strong></strong>Begitu keduanya melayang, <strong>peluru dan monyet jatuh dengan percepatan $g$ yang sama</strong>. Tanpa gravitasi peluru akan melesat lurus ke posisi awal monyet; dengan gravitasi, keduanya "turun" sebanyak $\tfrac12 g t^2$ yang sama persis pada tiap saat &mdash; jadi peluru selalu membidik monyet yang sedang jatuh, dan <strong>mengenainya</strong>. Berapa pun kelajuan peluru (asalkan cukup cepat menjangkau monyet sebelum keduanya menyentuh tanah).</div>
+              <div class="quiz-feedback" hidden data-i18n="kin.tt5.fb"><strong></strong>Begitu keduanya melayang, <strong>peluru dan monyet jatuh dengan percepatan $g$ yang sama</strong>. Tanpa gravitasi peluru akan melesat lurus ke posisi awal monyet; dengan gravitasi, keduanya "turun" sebanyak $\tfrac12 g t^2$ yang sama persis pada tiap saat &mdash; jadi peluru selalu membidik monyet yang sedang jatuh, dan <strong>mengenainya</strong>. Berapa pun kelajuan peluru (asalkan cukup cepat menjangkau monyet sebelum keduanya menyentuh tanah).</div>
             </div>
-            <div class="tier-complete" hidden><strong>Semua teka-teki selesai!</strong> Kamu menjawab benar <span data-final>0 dari 5</span>. Yang terpenting bukan skornya, melainkan "aha"-nya &mdash; baca ulang pembahasan yang sempat mengecohmu.</div>
+            <div class="tier-complete" hidden data-i18n="kin.tt.done"><strong>Semua teka-teki selesai!</strong> Kamu menjawab benar <span data-final>0 dari 5</span>. Yang terpenting bukan skornya, melainkan "aha"-nya &mdash; baca ulang pembahasan yang sempat mengecohmu.</div>
           </div>
         </div>
       </div>
 
       <div class="lesson-section" id="rujukan-bab">
-        <h2>Jelajahi Lebih Lanjut</h2>
-        <p>Perkaya pemahaman visual dan konsep kinematikamu melalui tiga rujukan pilihan berikut:</p>
+        <h2 data-i18n="kin.ref.h">Jelajahi Lebih Lanjut</h2>
+        <p data-i18n="kin.ref.p">Perkaya pemahaman visual dan konsep kinematikamu melalui tiga rujukan pilihan berikut:</p>
         <div class="further-grid">
-          <a class="ext-card" href="https://phet.colorado.edu/in/simulations/projectile-motion" target="_blank" rel="noopener noreferrer">
+          <a class="ext-card" href="https://phet.colorado.edu/in/simulations/projectile-motion" data-i18n-href="href.phet.proj" target="_blank" rel="noopener noreferrer">
             <div class="ext-head"><span class="ext-domain">phet.colorado.edu</span><span class="ext-arrow">&#8599;</span></div>
-            <h4>PhET: Gerak Proyektil</h4>
-            <p>Eksperimen menembakkan meriam dengan maupun tanpa hambatan udara untuk melihat bagaimana kurva parabola menjadi tak simetris di udara nyata.</p>
-            <span class="ext-meta">Simulasi Lab Virtual</span>
+            <h4 data-i18n="kin.ref.c1h">PhET: Gerak Proyektil</h4>
+            <p data-i18n="kin.ref.c1p">Eksperimen menembakkan meriam dengan maupun tanpa hambatan udara untuk melihat bagaimana kurva parabola menjadi tak simetris di udara nyata.</p>
+            <span class="ext-meta" data-i18n="kin.ref.c1m">Simulasi Lab Virtual</span>
           </a>
           <a class="ext-card" href="https://www.feynmanlectures.caltech.edu/I_08.html" target="_blank" rel="noopener noreferrer">
             <div class="ext-head"><span class="ext-domain gold">feynmanlectures.caltech.edu</span><span class="ext-arrow">&#8599;</span></div>
-            <h4>Feynman Lectures Vol. I Bab 8: Motion</h4>
-            <p>Cara elegan Richard Feynman memperkenalkan gagasan limit kecepatan sesaat tanpa membuat pembacanya tenggelam dalam rumus kaku.</p>
-            <span class="ext-meta">Kuliah Klasik Caltech</span>
+            <h4 data-i18n="kin.ref.c2h">Feynman Lectures Vol. I Bab 8: Motion</h4>
+            <p data-i18n="kin.ref.c2p">Cara elegan Richard Feynman memperkenalkan gagasan limit kecepatan sesaat tanpa membuat pembacanya tenggelam dalam rumus kaku.</p>
+            <span class="ext-meta" data-i18n="kin.ref.c2m">Kuliah Klasik Caltech</span>
           </a>
         </div>
       </div>
 
-      <nav class="lesson-pager" aria-label="Navigasi antar bab">
+      <nav class="lesson-pager" aria-label="Navigasi antar bab" data-i18n-aria="nav.pagerChapter">
         <a href="fundamental.html" class="pager-card">
-          <span>&larr; Bab Sebelumnya</span>
-          <strong>Bab 00 &middot; Cara Berpikir Fisika</strong>
+          <span data-i18n="kin.pg1s">&larr; Bab Sebelumnya</span>
+          <strong data-i18n="kin.pg1b">Bab 00 &middot; Cara Berpikir Fisika</strong>
         </a>
         <a href="dinamika.html" class="pager-card next">
-          <span>Bab Berikutnya &rarr;</span>
-          <strong>Bab 02 &middot; Dinamika &amp; Hukum Newton</strong>
+          <span data-i18n="kin.pg2s">Bab Berikutnya &rarr;</span>
+          <strong data-i18n="kin.pg2b">Bab 02 &middot; Dinamika &amp; Hukum Newton</strong>
         </a>
       </nav>
 
@@ -804,41 +813,43 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <a href="index.html" class="brand"><span class="brand-mark">K</span>Khusni Academy<span class="brand-sub">Fisika</span></a>
-        <p>Ruang belajar Fisika SMA dari prinsip fundamental hingga persiapan Olimpiade Sains &mdash; dirancang dengan ketelitian konsep, cerita sejarah, dan visualisasi interaktif.</p>
+        <a href="index.html" class="brand"><span class="brand-mark">K</span>Khusni Academy<span class="brand-sub" data-i18n="brand.sub">Fisika</span></a>
+        <p data-i18n="foot.desc">Ruang belajar Fisika SMA dari prinsip fundamental hingga persiapan Olimpiade Sains &mdash; dirancang dengan ketelitian konsep, cerita sejarah, dan visualisasi interaktif.</p>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
-          <h4>Materi Tersedia</h4>
-          <a href="fundamental.html">00 &middot; Cara Berpikir Fisika</a>
-          <a href="kinematika.html">01 &middot; Kinematika</a>
-          <a href="dinamika.html">02 &middot; Dinamika Newton</a>
-          <span>03 &middot; Usaha &amp; Energi (Segera)</span>
+          <h4 data-i18n="foot.col1">Materi Tersedia</h4>
+          <a href="fundamental.html" data-i18n="foot.ch00">00 &middot; Cara Berpikir Fisika</a>
+          <a href="kinematika.html" data-i18n="foot.ch01">01 &middot; Kinematika</a>
+          <a href="dinamika.html" data-i18n="foot.ch02">02 &middot; Dinamika Newton</a>
+          <span data-i18n="foot.ch03Soon">03 &middot; Usaha &amp; Energi (Segera)</span>
         </div>
         <div class="footer-col">
-          <h4>Pengayaan &amp; Olimpiade</h4>
-          <a href="olimpiade.html">Jalur Olimpiade (OSN–IPhO)</a>
-          <a href="olimpiade.html#rak-buku">Rekomendasi Buku Olimpiade</a>
-          <a href="tokoh.html">Kisah &amp; Eksperimen Agung</a>
-          <a href="index.html#rujukan">Rujukan Belajar Dunia</a>
+          <h4 data-i18n="foot.col2">Pengayaan &amp; Olimpiade</h4>
+          <a href="olimpiade.html" data-i18n="foot.olim">Jalur Olimpiade (OSN–IPhO)</a>
+          <a href="olimpiade.html#rak-buku" data-i18n="foot.books">Rekomendasi Buku Olimpiade</a>
+          <a href="tokoh.html" data-i18n="foot.tokoh">Kisah &amp; Eksperimen Agung</a>
+          <a href="index.html#rujukan" data-i18n="foot.ref">Rujukan Belajar Dunia</a>
         </div>
         <div class="footer-col">
-          <h4>Tentang</h4>
+          <h4 data-i18n="foot.col3">Tentang</h4>
           <span>Khusni Academy</span>
-          <span>Gratis untuk pelajar Indonesia</span>
+          <span data-i18n="foot.free">Gratis untuk pelajar Indonesia</span>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Khusni Academy.</span>
-      <span>Memahami alam semesta, satu gagasan jernih dalam satu waktu.</span>
+      <span data-i18n="foot.tagline">Memahami alam semesta, satu gagasan jernih dalam satu waktu.</span>
     </div>
   </div>
 </footer>
-<button class="back-top" aria-label="Kembali ke atas">&uarr;</button>
+<button class="back-top" aria-label="Kembali ke atas" data-i18n-aria="ui.backTop">&uarr;</button>
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script src="i18n/common.js"></script>
+<script src="i18n/kinematika.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

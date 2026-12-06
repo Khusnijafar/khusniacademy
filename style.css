@@ -76,6 +76,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -2238,10 +2239,17 @@ p, li, td, th, .quiz-question, .quiz-option, .w-note,
     padding: 2rem 1.5rem;
     gap: 0.4rem;
     transform: translateX(100%);
-    transition: transform 0.25s ease;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.25s ease, visibility 0s linear 0.25s;
     overflow-y: auto;
   }
-  .nav-links.open { transform: translateX(0); }
+  .nav-links.open {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform 0.25s ease, visibility 0s linear 0s;
+  }
   .nav-links a {
     width: 100%;
     padding: 0.9rem 0.2rem;
@@ -3225,3 +3233,332 @@ body {
 .ip-comp { stroke: var(--chalk-mute); stroke-width: 1.4; stroke-dasharray: 4 3; }
 .ip-norm { stroke: var(--signal); stroke-width: 2.5; }
 .ip-fric { stroke: var(--medal); stroke-width: 2.5; }
+
+/* ==========================================================================
+   FITUR BILINGUAL (ID <-> EN) & KAMUS ISTILAH FISIKA
+   ========================================================================== */
+html.i18n-pending body { opacity: 0; }
+
+.lang-btn {
+  gap: 0.22rem;
+  padding: 0 0.68rem;
+  letter-spacing: 0.04em;
+  background: var(--ink-raised);
+}
+.lang-btn .lang-sep {
+  opacity: 0.32;
+  font-weight: 500;
+}
+.lang-btn span[data-bahasa] {
+  opacity: 0.45;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+.lang-btn span[data-bahasa].aktif {
+  opacity: 1;
+  color: var(--signal);
+  font-weight: 800;
+}
+
+.glos-btn {
+  gap: 0.36rem;
+  padding: 0 0.72rem;
+  background: var(--ink-raised);
+}
+.glos-btn-lbl {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+@media (max-width: 1180px) {
+  .glos-btn-lbl { display: none; }
+  .glos-btn { padding: 0 0.55rem; }
+}
+@media (max-width: 480px) {
+  .lang-btn { padding: 0 0.5rem; font-size: 0.68rem; }
+}
+
+/* --- Laci Kamus Istilah Fisika Bilingual (Glossary Drawer) --- */
+.glos-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(15, 22, 19, 0.46);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+.glos-backdrop.open { opacity: 1; }
+
+.glos-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 960;
+  width: min(540px, 100vw);
+  background: var(--ink);
+  border-left: 1px solid var(--ink-line);
+  box-shadow: -18px 0 48px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  padding: 1.45rem 1.5rem 1.2rem;
+  transform: translateX(100%);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.glos-drawer.open { transform: translateX(0); }
+
+.glos-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.45rem;
+}
+.glos-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--medal);
+  margin-bottom: 0.25rem;
+}
+.glos-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--chalk);
+}
+.glos-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+.glos-switch-btn {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.38rem 0.72rem;
+  border-radius: var(--r-full);
+  border: 1px solid var(--signal);
+  background: var(--signal-soft);
+  color: var(--signal);
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.glos-switch-btn:hover {
+  background: var(--signal);
+  color: var(--di-atas-aksen);
+}
+.glos-close {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--ink-line);
+  background: var(--ink-raised);
+  color: var(--chalk-dim);
+  font-size: 1.35rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.glos-close:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+.glos-sub {
+  font-size: 0.87rem;
+  color: var(--chalk-mute);
+  line-height: 1.5;
+  margin-bottom: 0.9rem;
+}
+
+.glos-search-wrap {
+  position: relative;
+  margin-bottom: 0.75rem;
+}
+.glos-search-ico {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--chalk-mute);
+  pointer-events: none;
+}
+.glos-search {
+  width: 100%;
+  padding: 0.68rem 0.9rem 0.68rem 2.45rem;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--ink-line);
+  background: var(--ink-raised);
+  color: var(--chalk);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  transition: border-color 0.15s ease;
+}
+.glos-search:focus {
+  outline: none;
+  border-color: var(--signal);
+}
+.glos-search::placeholder { color: var(--chalk-mute); }
+
+.glos-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin-bottom: 0.7rem;
+}
+.glos-cat {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.34rem 0.68rem;
+  border-radius: var(--r-full);
+  border: 1px solid var(--ink-line);
+  background: var(--ink-raised);
+  color: var(--chalk-dim);
+  transition: all 0.15s ease;
+}
+.glos-cat:hover { border-color: var(--signal); color: var(--signal); }
+.glos-cat.active {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--di-atas-aksen);
+}
+
+.glos-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--chalk-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--ink-line-soft);
+  margin-bottom: 0.7rem;
+}
+
+.glos-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.glos-item {
+  background: var(--ink-raised);
+  border: 1px solid var(--ink-line);
+  border-radius: var(--r-md);
+  padding: 0.78rem 0.92rem;
+  transition: border-color 0.15s ease;
+}
+.glos-item:hover { border-color: var(--signal); }
+.glos-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  margin-bottom: 0.45rem;
+}
+.glos-term {
+  display: flex;
+  align-items: baseline;
+  gap: 0.48rem;
+  font-size: 0.95rem;
+  color: var(--chalk);
+}
+.glos-term.alt {
+  font-size: 0.88rem;
+  color: var(--chalk-dim);
+}
+.glos-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0.1rem 0.36rem;
+  border-radius: 4px;
+  background: var(--signal-soft);
+  color: var(--signal);
+  flex-shrink: 0;
+}
+.glos-badge.alt {
+  background: var(--medal-soft);
+  color: var(--medal);
+}
+.glos-foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.42rem;
+  border-top: 1px dashed var(--ink-line-soft);
+}
+.glos-note {
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: var(--chalk-mute);
+}
+.glos-sym {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--signal);
+  background: var(--ink);
+  border: 1px solid var(--ink-line-soft);
+  padding: 0.18rem 0.46rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.45;
+}
+.glos-sym sub {
+  font-size: 0.72em;
+  vertical-align: -0.22em;
+  line-height: 0;
+}
+.glos-vec,
+.glos-hat {
+  position: relative;
+  display: inline-block;
+  padding-top: 0.28em;
+  line-height: 1;
+}
+.glos-vec::before {
+  content: '\2192';
+  position: absolute;
+  top: -0.22em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7em;
+  line-height: 1;
+  font-weight: 400;
+}
+.glos-hat::before {
+  content: '^';
+  position: absolute;
+  top: -0.18em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.78em;
+  line-height: 1;
+  font-weight: 600;
+}
+.glos-empty {
+  text-align: center;
+  padding: 2.2rem 1rem;
+  font-size: 0.9rem;
+  color: var(--chalk-mute);
+}
+@media (max-width: 560px) {
+  .glos-drawer { padding: 1.15rem 1rem 1rem; }
+  .glos-foot { flex-direction: column; gap: 0.4rem; }
+  .glos-switch-btn { font-size: 0.66rem; padding: 0.34rem 0.58rem; }
+}

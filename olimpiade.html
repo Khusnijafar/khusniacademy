@@ -11,6 +11,8 @@
 <meta name="theme-color" content="#faf9f5">
 <link rel="canonical" href="https://khusniacademy.netlify.app/olimpiade.html">
 <link rel="alternate" hreflang="id" href="https://khusniacademy.netlify.app/olimpiade.html">
+<link rel="alternate" hreflang="en" href="https://khusniacademy.netlify.app/olimpiade.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://khusniacademy.netlify.app/olimpiade.html">
 <link rel="manifest" href="site.webmanifest">
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <meta property="og:type" content="article">
@@ -32,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
-<script>try{if(localStorage.getItem("ka-tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap");}catch(e){}</script>
+<script>try{if(localStorage.getItem("ka-tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap");var _p=new URLSearchParams(location.search).get("lang"),_b=_p==="en"||_p==="id"?_p:localStorage.getItem("ka-bahasa");if(_b==="en"){document.documentElement.lang="en";document.documentElement.setAttribute("data-bahasa","en");document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending");},450);}}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script type="application/ld+json">
@@ -112,56 +114,63 @@
 }
 </script>
 </head>
-<body>
+<body data-page="olimpiade">
 
-<a class="skip-link" href="#konten">Langsung ke konten</a>
+<a class="skip-link" href="#konten" data-i18n="ui.skip">Langsung ke konten</a>
 <div class="scroll-progress" aria-hidden="true"><i></i></div>
 
 <nav class="navbar">
   <div class="container">
-    <a href="index.html" class="brand"><span class="brand-mark">K</span>Khusni Academy<span class="brand-sub">Fisika</span></a>
+    <a href="index.html" class="brand"><span class="brand-mark">K</span>Khusni Academy<span class="brand-sub" data-i18n="brand.sub">Fisika</span></a>
     <div class="nav-links">
-      <a href="index.html">Beranda</a>
+      <a href="index.html" data-i18n="nav.home">Beranda</a>
       <div class="nav-drop">
-        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true"><span>Materi</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true"><span data-i18n="nav.materi">Materi</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="nav-drop-menu">
-          <span class="nav-drop-label">Tersedia &mdash; Fondasi &amp; Mekanika</span>
+          <span class="nav-drop-label" data-i18n="nav.avail">Tersedia &mdash; Fondasi &amp; Mekanika</span>
           <div class="nav-drop-group">
-            <a href="fundamental.html"><strong>00 &middot; Cara Berpikir Fisika</strong><em>Besaran, analisis dimensi, estimasi Fermi &amp; vektor</em></a>
-            <a href="kinematika.html"><strong>01 &middot; Kinematika</strong><em>Gerak lurus, grafik, jatuh bebas &amp; gerak parabola</em></a>
-            <a href="dinamika.html"><strong>02 &middot; Dinamika Newton</strong><em>Inersia, hukum gerak, diagram benda bebas &amp; gesekan</em></a>
+            <a href="fundamental.html" data-i18n="nav.ch00"><strong>00 &middot; Cara Berpikir Fisika</strong><em>Besaran, analisis dimensi, estimasi Fermi &amp; vektor</em></a>
+            <a href="kinematika.html" data-i18n="nav.ch01"><strong>01 &middot; Kinematika</strong><em>Gerak lurus, grafik, jatuh bebas &amp; gerak parabola</em></a>
+            <a href="dinamika.html" data-i18n="nav.ch02"><strong>02 &middot; Dinamika Newton</strong><em>Inersia, hukum gerak, diagram benda bebas &amp; gesekan</em></a>
           </div>
           <div class="nav-drop-sep"></div>
-          <span class="nav-drop-label">Segera Menyusul</span>
-          <span class="nav-drop-soon">03 &middot; Usaha, Energi &amp; Kekekalan <i>Segera</i></span>
-          <span class="nav-drop-soon">04 &middot; Momentum &amp; Tumbukan <i>Segera</i></span>
-          <span class="nav-drop-soon">05 &middot; Rotasi Benda Tegar &amp; Gravitasi <i>Segera</i></span>
-          <span class="nav-drop-soon">06 &middot; Gelombang, Termodinamika &amp; Listrik <i>Segera</i></span>
+          <span class="nav-drop-label" data-i18n="nav.soonLabel">Segera Menyusul</span>
+          <span class="nav-drop-soon" data-i18n="nav.ch03Soon">03 &middot; Usaha, Energi &amp; Kekekalan <i>Segera</i></span>
+          <span class="nav-drop-soon" data-i18n="nav.ch04Soon">04 &middot; Momentum &amp; Tumbukan <i>Segera</i></span>
+          <span class="nav-drop-soon" data-i18n="nav.ch05Soon">05 &middot; Rotasi Benda Tegar &amp; Gravitasi <i>Segera</i></span>
+          <span class="nav-drop-soon" data-i18n="nav.ch06Soon">06 &middot; Gelombang, Termodinamika &amp; Listrik <i>Segera</i></span>
         </div>
       </div>
-      <a href="olimpiade.html" class="active">Jalur Olimpiade</a>
-      <a href="tokoh.html">Kisah &amp; Tokoh</a>
-      <a href="#rujukan-lengkap">Rujukan Luar</a>
+      <a href="olimpiade.html" class="active" data-i18n="nav.olim">Jalur Olimpiade</a>
+      <a href="tokoh.html" data-i18n="nav.tokoh">Kisah &amp; Tokoh</a>
+      <a href="#rujukan-lengkap" data-i18n="nav.ref">Rujukan Luar</a>
     </div>
     <div class="nav-cta">
-      <a href="#olim-planner" class="nav-cta-olim">&#9733; Perencana OSN</a>
+      <a href="#olim-planner" class="nav-cta-olim" data-i18n="nav.ctaPlanner">&#9733; Perencana OSN</a>
       <div class="nav-tools">
+        <button class="tool-btn lang-btn" type="button" aria-label="Switch to English" title="Indonesia / English">
+          <span data-bahasa="id" class="aktif">ID</span><span class="lang-sep" aria-hidden="true">/</span><span data-bahasa="en">EN</span>
+        </button>
+        <button class="tool-btn glos-btn" type="button" aria-label="Buka Kamus Istilah Fisika ID–EN" data-i18n-aria="nav.glosAria" title="Kamus Fisika ID ↔ EN">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M9 7h6M9 11h4"/></svg>
+          <span class="glos-btn-lbl" data-i18n="nav.glos">Kamus</span>
+        </button>
         <button class="tool-btn tema-btn" type="button" aria-pressed="false" aria-label="Aktifkan tema gelap">
           <svg class="ikon-gelap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
           <svg class="ikon-terang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>
         </button>
       </div>
-      <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <button class="nav-toggle" aria-label="Buka menu" data-i18n-aria="nav.openMenu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
 </nav>
 
 <header class="page-hero gold-theme" id="konten">
   <div class="container">
-    <div class="breadcrumb"><a href="index.html">Beranda</a><span>/</span><span>Jalur Ambis Olimpiade Fisika</span></div>
-    <span class="eyebrow gold">&#9733; Wadah Siswa Ambis &middot; Peta Jalan Prestasi</span>
-    <h1>Menuju Panggung Olimpiade Fisika</h1>
-    <p class="hero-sub">Dari bangku SMA menuju medali Olimpiade Sains Nasional (OSN), Asian Physics Olympiad (APhO), hingga International Physics Olympiad (IPhO). Bukan soal siapa yang paling jenius sejak lahir, melainkan siapa yang membangun fondasi paling jujur, memilih buku yang tepat, dan menjaga ritme latihannya.</p>
+    <div class="breadcrumb"><a href="index.html" data-i18n="bc.home">Beranda</a><span>/</span><span data-i18n="oli.bc">Jalur Ambis Olimpiade Fisika</span></div>
+    <span class="eyebrow gold" data-i18n="oli.eye">&#9733; Wadah Siswa Ambis &middot; Peta Jalan Prestasi</span>
+    <h1 data-i18n="oli.h1">Menuju Panggung Olimpiade Fisika</h1>
+    <p class="hero-sub" data-i18n="oli.sub">Dari bangku SMA menuju medali Olimpiade Sains Nasional (OSN), Asian Physics Olympiad (APhO), hingga International Physics Olympiad (IPhO). Bukan soal siapa yang paling jenius sejak lahir, melainkan siapa yang membangun fondasi paling jujur, memilih buku yang tepat, dan menjaga ritme latihannya.</p>
   </div>
 </header>
 
@@ -171,21 +180,21 @@
     <div class="grid-2" style="align-items:center; gap:2.8rem;">
       <div class="reveal">
         <div class="epigraph" style="margin-top:0;">
-          <blockquote>&ldquo;Apa yang tidak sanggup kubangun sendiri dari awal, sesungguhnya belum kupahami.&rdquo;</blockquote>
-          <cite>Richard P. Feynman &middot; Kalimat terakhir di papan tulisnya di Caltech (1988)</cite>
+          <blockquote data-i18n="oli.epi.q">&ldquo;Apa yang tidak sanggup kubangun sendiri dari awal, sesungguhnya belum kupahami.&rdquo;</blockquote>
+          <cite data-i18n="oli.epi.c">Richard P. Feynman &middot; Kalimat terakhir di papan tulisnya di Caltech (1988)</cite>
         </div>
-        <p class="drop-cap gold" style="font-family:var(--font-read); font-size:1.08rem; line-height:1.78;">Banyak siswa yang baru pertama kali membuka naskah soal OSN Fisika langsung merasa ciut: soalnya panjang, sistemnya tak pernah muncul di buku paket sekolah, dan angkanya pun jarang diberikan melainkan huruf-huruf simbolik seperti $m$, $R$, $\mu$, dan $\theta$. Wajar sekali jika kamu kaget di awal &mdash; setiap peraih medali emas pun pernah merasakan kebingungan yang sama persis.</p>
-        <p style="font-family:var(--font-read); font-size:1.06rem; line-height:1.76; margin-top:0.9rem;">Rahasia yang jarang diceritakan di luar sana adalah: <strong>hukum dasar yang dipakai di soal IPhO hampir sama dengan hukum dasar di SMA</strong> ($\sum\vec{F}=m\vec{a}$, kekekalan energi, momentum, Hukum Gauss). Bedanya terletak pada <em>keterampilan memodelkan sistem baru</em>, kelincahan kalkulus dasar, serta kebiasaan menguji jawaban lewat dimensi dan kasus batas.</p>
+        <p class="drop-cap gold" style="font-family:var(--font-read); font-size:1.08rem; line-height:1.78;" data-i18n="oli.m.p1">Banyak siswa yang baru pertama kali membuka naskah soal OSN Fisika langsung merasa ciut: soalnya panjang, sistemnya tak pernah muncul di buku paket sekolah, dan angkanya pun jarang diberikan melainkan huruf-huruf simbolik seperti $m$, $R$, $\mu$, dan $\theta$. Wajar sekali jika kamu kaget di awal &mdash; setiap peraih medali emas pun pernah merasakan kebingungan yang sama persis.</p>
+        <p style="font-family:var(--font-read); font-size:1.06rem; line-height:1.76; margin-top:0.9rem;" data-i18n="oli.m.p2">Rahasia yang jarang diceritakan di luar sana adalah: <strong>hukum dasar yang dipakai di soal IPhO hampir sama dengan hukum dasar di SMA</strong> ($\sum\vec{F}=m\vec{a}$, kekekalan energi, momentum, Hukum Gauss). Bedanya terletak pada <em>keterampilan memodelkan sistem baru</em>, kelincahan kalkulus dasar, serta kebiasaan menguji jawaban lewat dimensi dan kasus batas.</p>
       </div>
 
       <div class="card reveal" style="background:var(--ink-parchment); border-color:rgba(154,113,24,0.28);">
-        <span class="story-kicker">Empat Kebiasaan Pembeda Medalis</span>
-        <h3 style="margin-bottom:1rem;">Cara Kerja Otak Anak Olimpiade</h3>
+        <span class="story-kicker" data-i18n="oli.m.ck">Empat Kebiasaan Pembeda Medalis</span>
+        <h3 style="margin-bottom:1rem;" data-i18n="oli.m.ch">Cara Kerja Otak Anak Olimpiade</h3>
         <ul style="margin-left:0;">
-          <li style="margin-bottom:0.9rem; display:flex; gap:0.75rem; font-family:var(--font-read);"><strong style="color:var(--medal); font-family:var(--font-mono);">01</strong><span><strong>Bekerja dalam simbol sampai baris terakhir.</strong> Jangan buru-buru memasukkan angka $g = 9{,}8$ di baris pertama; biarkan variabel saling mencoret dan bicara tentang struktur fisikanya.</span></li>
-          <li style="margin-bottom:0.9rem; display:flex; gap:0.75rem; font-family:var(--font-read);"><strong style="color:var(--medal); font-family:var(--font-mono);">02</strong><span><strong>Selalu menguji dimensi &amp; kasus ekstrem.</strong> Apa yang terjadi pada rumusmu jika $m_1 \gg m_2$, atau sudut $\theta \to 0^\circ$? Lima detik pengecekan ini menyelamatkan puluhan poin.</span></li>
-          <li style="margin-bottom:0.9rem; display:flex; gap:0.75rem; font-family:var(--font-read);"><strong style="color:var(--medal); font-family:var(--font-mono);">03</strong><span><strong>Mencari invarian (besaran yang kekal).</strong> Bila gaya rumit berubah-ubah, tanyakan dulu: apakah energi kekal? Momentum linear di satu sumbu kekal? Momentum sudut terhadap satu titik kekal?</span></li>
-          <li style="display:flex; gap:0.75rem; font-family:var(--font-read);"><strong style="color:var(--medal); font-family:var(--font-mono);">04</strong><span><strong>Tahan bergulat 45 menit sebelum buka solusi.</strong> Membaca sepuluh pembahasan soal tidak sebanding dengan berhasil memecahkan satu soal sulit dengan keringat sendiri.</span></li>
+          <li style="margin-bottom:0.9rem; display:flex; gap:0.75rem; font-family:var(--font-read);" data-i18n="oli.m.l1"><strong style="color:var(--medal); font-family:var(--font-mono);">01</strong><span><strong>Bekerja dalam simbol sampai baris terakhir.</strong> Jangan buru-buru memasukkan angka $g = 9{,}8$ di baris pertama; biarkan variabel saling mencoret dan bicara tentang struktur fisikanya.</span></li>
+          <li style="margin-bottom:0.9rem; display:flex; gap:0.75rem; font-family:var(--font-read);" data-i18n="oli.m.l2"><strong style="color:var(--medal); font-family:var(--font-mono);">02</strong><span><strong>Selalu menguji dimensi &amp; kasus ekstrem.</strong> Apa yang terjadi pada rumusmu jika $m_1 \gg m_2$, atau sudut $\theta \to 0^\circ$? Lima detik pengecekan ini menyelamatkan puluhan poin.</span></li>
+          <li style="margin-bottom:0.9rem; display:flex; gap:0.75rem; font-family:var(--font-read);" data-i18n="oli.m.l3"><strong style="color:var(--medal); font-family:var(--font-mono);">03</strong><span><strong>Mencari invarian (besaran yang kekal).</strong> Bila gaya rumit berubah-ubah, tanyakan dulu: apakah energi kekal? Momentum linear di satu sumbu kekal? Momentum sudut terhadap satu titik kekal?</span></li>
+          <li style="display:flex; gap:0.75rem; font-family:var(--font-read);" data-i18n="oli.m.l4"><strong style="color:var(--medal); font-family:var(--font-mono);">04</strong><span><strong>Tahan bergulat 45 menit sebelum buka solusi.</strong> Membaca sepuluh pembahasan soal tidak sebanding dengan berhasil memecahkan satu soal sulit dengan keringat sendiri.</span></li>
         </ul>
       </div>
     </div>
@@ -196,45 +205,45 @@
 <section class="section" style="padding-top:0;">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow gold">Peta Materi Silabus</span>
-      <h2>5 Pilar Olimpiade Fisika</h2>
-      <p>Perhatikan bobot tiap jenjang: untuk seleksi tingkat Kabupaten/Kota (OSN-K) hingga Provinsi (OSN-P), <strong>Matematika Fisika + Mekanika Klasik</strong> mendominasi porsi terbesar. Baru menjelang tingkat Nasional dan Pelatnas keempat pilar lainnya menjadi wajib penuh.</p>
+      <span class="eyebrow gold" data-i18n="oli.pil.eye">Peta Materi Silabus</span>
+      <h2 data-i18n="oli.pil.h2">5 Pilar Olimpiade Fisika</h2>
+      <p data-i18n="oli.pil.p">Perhatikan bobot tiap jenjang: untuk seleksi tingkat Kabupaten/Kota (OSN-K) hingga Provinsi (OSN-P), <strong>Matematika Fisika + Mekanika Klasik</strong> mendominasi porsi terbesar. Baru menjelang tingkat Nasional dan Pelatnas keempat pilar lainnya menjadi wajib penuh.</p>
     </div>
 
     <div class="grid-2">
       <div class="card pillar-card reveal">
         <div class="icon-box gold"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M4 19c3-8 5-14 8-14s5 14 8 6"/><path d="M3 12h18"/></svg></div>
         <div>
-          <h4>1. Matematika Fisika (Bekal Bulan Pertama)</h4>
-          <p>Turunan &amp; aturan rantai, integral tentu, persamaan diferensial sederhana (separabel &amp; osilator harmonik $\ddot{x} + \omega^2 x = 0$), deret Taylor sudut kecil ($\sin\theta \approx \theta$), geometri lingkaran, dan aljabar vektor.</p>
-          <div class="pillar-tags"><span>Kalkulus</span><span>Deret Taylor</span><span>Vektor 3D</span><span>PDB Osilasi</span></div>
+          <h4 data-i18n="oli.p1.h">1. Matematika Fisika (Bekal Bulan Pertama)</h4>
+          <p data-i18n="oli.p1.p">Turunan &amp; aturan rantai, integral tentu, persamaan diferensial sederhana (separabel &amp; osilator harmonik $\ddot{x} + \omega^2 x = 0$), deret Taylor sudut kecil ($\sin\theta \approx \theta$), geometri lingkaran, dan aljabar vektor.</p>
+          <div class="pillar-tags" data-i18n="oli.p1.t"><span>Kalkulus</span><span>Deret Taylor</span><span>Vektor 3D</span><span>PDB Osilasi</span></div>
         </div>
       </div>
 
       <div class="card pillar-card reveal">
         <div class="icon-box gold"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><circle cx="12" cy="6" r="3"/><path d="M12 9v12M5 21h14M7 14l5-5 5 5"/></svg></div>
         <div>
-          <h4>2. Mekanika Klasik (Raja OSN-K hingga Nasional)</h4>
-          <p>Kinematika ikatan tali-baji, kerangka non-inersial &amp; gaya Coriolis, hukum kekekalan energi &amp; kurva potensial efektif, sistem massa berubah, dinamika rotasi benda tegar, tumbukan eksentrik, statika, osilasi, dan orbit gravitasi Kepler.</p>
-          <div class="pillar-tags"><span>Wajib OSN-K/P</span><span>Benda Tegar</span><span>Kepler</span><span>Lagrangian Pengantar</span></div>
+          <h4 data-i18n="oli.p2.h">2. Mekanika Klasik (Raja OSN-K hingga Nasional)</h4>
+          <p data-i18n="oli.p2.p">Kinematika ikatan tali-baji, kerangka non-inersial &amp; gaya Coriolis, hukum kekekalan energi &amp; kurva potensial efektif, sistem massa berubah, dinamika rotasi benda tegar, tumbukan eksentrik, statika, osilasi, dan orbit gravitasi Kepler.</p>
+          <div class="pillar-tags" data-i18n="oli.p2.t"><span>Wajib OSN-K/P</span><span>Benda Tegar</span><span>Kepler</span><span>Lagrangian Pengantar</span></div>
         </div>
       </div>
 
       <div class="card pillar-card reveal">
         <div class="icon-box gold"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8Z"/></svg></div>
         <div>
-          <h4>3. Elektromagnetisme</h4>
-          <p>Hukum Gauss &amp; potensial elektrostatik, metode muatan bayangan, kapasitor &amp; dielektrik, rangkaian arus searah &amp; transien RC/RL, Hukum Biot-Savart &amp; Ampere, gaya Lorentz partikel bermuatan, serta induksi elektromagnetik Faraday-Lenz.</p>
-          <div class="pillar-tags"><span>OSN Nasional</span><span>Pelatnas</span><span>Hukum Gauss</span><span>Induksi RL/RC</span></div>
+          <h4 data-i18n="oli.p3.h">3. Elektromagnetisme</h4>
+          <p data-i18n="oli.p3.p">Hukum Gauss &amp; potensial elektrostatik, metode muatan bayangan, kapasitor &amp; dielektrik, rangkaian arus searah &amp; transien RC/RL, Hukum Biot-Savart &amp; Ampere, gaya Lorentz partikel bermuatan, serta induksi elektromagnetik Faraday-Lenz.</p>
+          <div class="pillar-tags" data-i18n="oli.p3.t"><span>OSN Nasional</span><span>Pelatnas</span><span>Hukum Gauss</span><span>Induksi RL/RC</span></div>
         </div>
       </div>
 
       <div class="card pillar-card reveal">
         <div class="icon-box gold"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M2 12h4M18 12h4M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8"/></svg></div>
         <div>
-          <h4>4. Termodinamika, Gelombang, Optik &amp; Modern</h4>
-          <p>Teori kinetik gas, Hukum I &amp; II Termodinamika, entropi &amp; siklus mesin kalor, gelombang mekanik &amp; bunyi, optik geometri (matriks/Fermat) &amp; interferensi-difraksi, relativitas khusus Einstein, serta fisika kuantum &amp; nuklir dasar.</p>
-          <div class="pillar-tags"><span>Pelatnas &amp; IPhO</span><span>Termodinamika</span><span>Optik Fisis</span><span>Relativitas</span></div>
+          <h4 data-i18n="oli.p4.h">4. Termodinamika, Gelombang, Optik &amp; Modern</h4>
+          <p data-i18n="oli.p4.p">Teori kinetik gas, Hukum I &amp; II Termodinamika, entropi &amp; siklus mesin kalor, gelombang mekanik &amp; bunyi, optik geometri (matriks/Fermat) &amp; interferensi-difraksi, relativitas khusus Einstein, serta fisika kuantum &amp; nuklir dasar.</p>
+          <div class="pillar-tags" data-i18n="oli.p4.t"><span>Pelatnas &amp; IPhO</span><span>Termodinamika</span><span>Optik Fisis</span><span>Relativitas</span></div>
         </div>
       </div>
     </div>
@@ -242,9 +251,9 @@
     <div class="card pillar-card reveal" style="margin-top:1.4rem; border-color:rgba(154,113,24,0.32);">
       <div class="icon-box gold"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M8 15h8"/></svg></div>
       <div>
-        <h4>5. Fisika Eksperimen &amp; Analisis Data (Penentu Medali Nasional &amp; IPhO!)</h4>
-        <p>Banyak peserta kuat di teori terpeleset di babak praktikum OSN Nasional karena belum terbiasa mengubah hubungan melengkung menjadi <strong>persamaan garis lurus (linearisasi grafik)</strong>. Contoh: jika teori menyatakan $T = 2\pi\sqrt{L/g + d/g}$, jangan plot $T$ terhadap $L$ (melengkung!), melainkan plot $T^2$ pada sumbu-$Y$ terhadap $L$ pada sumbu-$X$ sehingga kemiringan garis lurusnya langsung memberi $4\pi^2/g$! Kuasai pula aturan angka penting, rambat galat ($\Delta f$), dan regresi linear.</p>
-        <div class="pillar-tags"><span>Linearisasi Grafik</span><span>Rambat Ketidakpastian</span><span>Desain Eksperimen</span><span>Wajib OSN Nasional</span></div>
+        <h4 data-i18n="oli.p5.h">5. Fisika Eksperimen &amp; Analisis Data (Penentu Medali Nasional &amp; IPhO!)</h4>
+        <p data-i18n="oli.p5.p">Banyak peserta kuat di teori terpeleset di babak praktikum OSN Nasional karena belum terbiasa mengubah hubungan melengkung menjadi <strong>persamaan garis lurus (linearisasi grafik)</strong>. Contoh: jika teori menyatakan $T = 2\pi\sqrt{L/g + d/g}$, jangan plot $T$ terhadap $L$ (melengkung!), melainkan plot $T^2$ pada sumbu-$Y$ terhadap $L$ pada sumbu-$X$ sehingga kemiringan garis lurusnya langsung memberi $4\pi^2/g$! Kuasai pula aturan angka penting, rambat galat ($\Delta f$), dan regresi linear.</p>
+        <div class="pillar-tags" data-i18n="oli.p5.t"><span>Linearisasi Grafik</span><span>Rambat Ketidakpastian</span><span>Desain Eksperimen</span><span>Wajib OSN Nasional</span></div>
       </div>
     </div>
   </div>
@@ -254,48 +263,48 @@
 <section class="section" style="padding-top:0;">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Tangga Prestasi</span>
-      <h2>Jalur Seleksi dari Sekolah hingga APhO &amp; IPhO</h2>
-      <p>Diselenggarakan setiap tahun oleh Pusat Prestasi Nasional (Puspresnas), Kementerian Pendidikan Dasar dan Menengah Republik Indonesia.</p>
+      <span class="eyebrow" data-i18n="oli.rm.eye">Tangga Prestasi</span>
+      <h2 data-i18n="oli.rm.h2">Jalur Seleksi dari Sekolah hingga APhO &amp; IPhO</h2>
+      <p data-i18n="oli.rm.p">Diselenggarakan setiap tahun oleh Pusat Prestasi Nasional (Puspresnas), Kementerian Pendidikan Dasar dan Menengah Republik Indonesia.</p>
     </div>
 
     <div class="roadmap reveal">
       <div class="roadmap-step" data-step="1">
-        <span class="step-when">Januari – Februari &middot; Tingkat Sekolah</span>
-        <h4>Seleksi Internal Sekolah (OSN-S)</h4>
-        <p>Tiap SMA/MA menyeleksi siswa terbaiknya (umumnya kelas 10 dan kelas 11) untuk didaftarkan ke kuota sekolah di tingkat kabupaten/kota. Jangan menunggu ditunjuk guru &mdash; ajukan dirimu lebih awal!</p>
+        <span class="step-when" data-i18n="oli.r1.w">Januari – Februari &middot; Tingkat Sekolah</span>
+        <h4 data-i18n="oli.r1.h">Seleksi Internal Sekolah (OSN-S)</h4>
+        <p data-i18n="oli.r1.p">Tiap SMA/MA menyeleksi siswa terbaiknya (umumnya kelas 10 dan kelas 11) untuk didaftarkan ke kuota sekolah di tingkat kabupaten/kota. Jangan menunggu ditunjuk guru &mdash; ajukan dirimu lebih awal!</p>
       </div>
       <div class="roadmap-step" data-step="2">
-        <span class="step-when">Maret – April &middot; Kabupaten / Kota</span>
-        <h4>OSN-K (Olimpiade Sains Nasional Kabupaten/Kota)</h4>
-        <p>Berbasis komputer dengan format isian singkat numerik dalam waktu sekitar $2{,}5\text{–}3\text{ jam}$. Hampir seluruh soalnya bertumpu pada <strong>Mekanika Klasik</strong>. Ketelitian berhitung dan kecepatan memodelkan sistem menjadi penentu utama.</p>
+        <span class="step-when" data-i18n="oli.r2.w">Maret – April &middot; Kabupaten / Kota</span>
+        <h4 data-i18n="oli.r2.h">OSN-K (Olimpiade Sains Nasional Kabupaten/Kota)</h4>
+        <p data-i18n="oli.r2.p">Berbasis komputer dengan format isian singkat numerik dalam waktu sekitar $2{,}5\text{–}3\text{ jam}$. Hampir seluruh soalnya bertumpu pada <strong>Mekanika Klasik</strong>. Ketelitian berhitung dan kecepatan memodelkan sistem menjadi penentu utama.</p>
       </div>
       <div class="roadmap-step" data-step="3">
-        <span class="step-when">Mei – Juni &middot; Provinsi</span>
-        <h4>OSN-P (Olimpiade Sains Nasional Provinsi)</h4>
-        <p>Pertarungan antartalenta terbaik se-provinsi untuk memperebutkan tiket ke tingkat nasional (sekitar 100 peserta se-Indonesia). Soal jauh lebih panjang, bertahap (poin a, b, c, d saling berkaitan), dan membutuhkan kematangan kalkulus serta benda tegar.</p>
+        <span class="step-when" data-i18n="oli.r3.w">Mei – Juni &middot; Provinsi</span>
+        <h4 data-i18n="oli.r3.h">OSN-P (Olimpiade Sains Nasional Provinsi)</h4>
+        <p data-i18n="oli.r3.p">Pertarungan antartalenta terbaik se-provinsi untuk memperebutkan tiket ke tingkat nasional (sekitar 100 peserta se-Indonesia). Soal jauh lebih panjang, bertahap (poin a, b, c, d saling berkaitan), dan membutuhkan kematangan kalkulus serta benda tegar.</p>
       </div>
       <div class="roadmap-step" data-step="4">
-        <span class="step-when">Agustus – September &middot; Nasional</span>
-        <h4>OSN Tingkat Nasional (Teori &amp; Eksperimen)</h4>
-        <p>Puncak kompetisi nasional selama sepekan penuh: terdiri atas ujian <strong>Teori</strong> (uraian analitik berjam-jam) dan ujian <strong>Eksperimen</strong> menggunakan set alat laboratorium tertutup. Sebanyak 30 medali diperebutkan (5 Emas, 10 Perak, 15 Perunggu) &mdash; sekaligus membuka peluang beasiswa dan jalur prestasi masuk perguruan tinggi terbaik.</p>
+        <span class="step-when" data-i18n="oli.r4.w">Agustus – September &middot; Nasional</span>
+        <h4 data-i18n="oli.r4.h">OSN Tingkat Nasional (Teori &amp; Eksperimen)</h4>
+        <p data-i18n="oli.r4.p">Puncak kompetisi nasional selama sepekan penuh: terdiri atas ujian <strong>Teori</strong> (uraian analitik berjam-jam) dan ujian <strong>Eksperimen</strong> menggunakan set alat laboratorium tertutup. Sebanyak 30 medali diperebutkan (5 Emas, 10 Perak, 15 Perunggu) &mdash; sekaligus membuka peluang beasiswa dan jalur prestasi masuk perguruan tinggi terbaik.</p>
       </div>
       <div class="roadmap-step is-intl" data-step="5">
-        <span class="step-when">Oktober – April &middot; Pembinaan Intensif</span>
-        <h4>Pelatnas (Pemusatan Latihan Nasional Tahap I – III/IV)</h4>
-        <p>Sekitar 30 medalis OSN dipanggil mengikuti pembinaan bertahap berbulan-bulan bersama tim dosen &amp; pembina olimpiade. Di sinilah seluruh materi fisika tingkat sarjana (Elektrodinamika, Termodinamika lanjut, Relativitas, Mekanika Kuantum, dan Eksperimen presisi) ditempa habis-habisan lewat ujian harian.</p>
+        <span class="step-when" data-i18n="oli.r5.w">Oktober – April &middot; Pembinaan Intensif</span>
+        <h4 data-i18n="oli.r5.h">Pelatnas (Pemusatan Latihan Nasional Tahap I – III/IV)</h4>
+        <p data-i18n="oli.r5.p">Sekitar 30 medalis OSN dipanggil mengikuti pembinaan bertahap berbulan-bulan bersama tim dosen &amp; pembina olimpiade. Di sinilah seluruh materi fisika tingkat sarjana (Elektrodinamika, Termodinamika lanjut, Relativitas, Mekanika Kuantum, dan Eksperimen presisi) ditempa habis-habisan lewat ujian harian.</p>
       </div>
       <div class="roadmap-step is-intl" data-step="6">
-        <span class="step-when">Mei &amp; Juli &middot; Panggung Dunia</span>
-        <h4>Tim Indonesia di APhO &amp; IPhO</h4>
-        <p>Delapan siswa terbaik mewakili Merah Putih di <strong>Asian Physics Olympiad (APhO)</strong> &mdash; kompetisi kawasan Asia yang terkenal memiliki tingkat kesulitan soal paling legendaris di dunia &mdash; disusul penyaringan akhir 5 siswa terbaik menuju <strong>International Physics Olympiad (IPhO)</strong> bersama lebih dari 80 negara.</p>
+        <span class="step-when" data-i18n="oli.r6.w">Mei &amp; Juli &middot; Panggung Dunia</span>
+        <h4 data-i18n="oli.r6.h">Tim Indonesia di APhO &amp; IPhO</h4>
+        <p data-i18n="oli.r6.p">Delapan siswa terbaik mewakili Merah Putih di <strong>Asian Physics Olympiad (APhO)</strong> &mdash; kompetisi kawasan Asia yang terkenal memiliki tingkat kesulitan soal paling legendaris di dunia &mdash; disusul penyaringan akhir 5 siswa terbaik menuju <strong>International Physics Olympiad (IPhO)</strong> bersama lebih dari 80 negara.</p>
       </div>
     </div>
 
     <div class="story-box reveal" style="margin-top:2.2rem;">
-      <span class="story-kicker">&#127942; Arena Latihan Tambahan Sepanjang Tahun</span>
-      <h4>Jangan Hanya Bertanding Sekali Setahun!</h4>
-      <p>Mental tanding tidak bisa dilatih hanya saat hari-H OSN. Manfaatkan kompetisi fisika berkualitas tinggi lainnya untuk menguji strategi waktumu: <strong>Online Physics Brawl (Fyziklani Online)</strong> dari Charles University Praha (gratis, beregu daring internasional tiap November), <strong>Physics Cup TalTech</strong> (soal bulanan bergengsi asuhan Jaan Kalda), <strong>Kompetisi Sains Madrasah (KSM)</strong>, serta olimpiade fisika tahunan yang digelar himpunan mahasiswa fisika seperti di <strong>ITB, UI, UGM, ITS, dan Unair</strong>.</p>
+      <span class="story-kicker" data-i18n="oli.rm.sk">&#127942; Arena Latihan Tambahan Sepanjang Tahun</span>
+      <h4 data-i18n="oli.rm.sh">Jangan Hanya Bertanding Sekali Setahun!</h4>
+      <p data-i18n="oli.rm.sp">Mental tanding tidak bisa dilatih hanya saat hari-H OSN. Manfaatkan kompetisi fisika berkualitas tinggi lainnya untuk menguji strategi waktumu: <strong>Online Physics Brawl (Fyziklani Online)</strong> dari Charles University Praha (gratis, beregu daring internasional tiap November), <strong>Physics Cup TalTech</strong> (soal bulanan bergengsi asuhan Jaan Kalda), <strong>Kompetisi Sains Madrasah (KSM)</strong>, serta olimpiade fisika tahunan yang digelar himpunan mahasiswa fisika seperti di <strong>ITB, UI, UGM, ITS, dan Unair</strong>.</p>
     </div>
   </div>
 </section>
@@ -304,53 +313,53 @@
 <section class="section" style="padding-top:0;">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow gold">Strategi Waktu &amp; Kebiasaan</span>
-      <h2>Bagaimana Mengatur Waktu Belajar Tanpa Mengorbankan Sekolah?</h2>
-      <p>Kesalahan klasik siswa ambis adalah belajar meledak-ledak 8 jam sehari di minggu pertama, lalu kelelahan (<em>burnout</em>) dan berhenti total selama sebulan. Olimpiade adalah lari maraton, bukan sprint seratus meter.</p>
+      <span class="eyebrow gold" data-i18n="oli.tm.eye">Strategi Waktu &amp; Kebiasaan</span>
+      <h2 data-i18n="oli.tm.h2">Bagaimana Mengatur Waktu Belajar Tanpa Mengorbankan Sekolah?</h2>
+      <p data-i18n="oli.tm.p">Kesalahan klasik siswa ambis adalah belajar meledak-ledak 8 jam sehari di minggu pertama, lalu kelelahan (<em>burnout</em>) dan berhenti total selama sebulan. Olimpiade adalah lari maraton, bukan sprint seratus meter.</p>
     </div>
 
     <div class="grid-3" style="margin-bottom:2.2rem;">
       <div class="card reveal">
-        <span class="subject-num" style="color:var(--medal)">PRINSIP WAKTU 01</span>
-        <h4 style="margin:0.5rem 0;">90–120 Menit Fokus Murni Tiap Hari</h4>
-        <p style="font-size:0.93rem;">Dua jam setiap sore/malam dengan ponsel disimpan di ruangan lain jauh lebih dahsyat daripada enam jam akhir pekan sambil membuka notifikasi. Otak menyambung sinapsis konsep fisika justru saat kamu tidur setelah berpikir keras.</p>
+        <span class="subject-num" style="color:var(--medal)" data-i18n="oli.t1.tag">PRINSIP WAKTU 01</span>
+        <h4 style="margin:0.5rem 0;" data-i18n="oli.t1.h">90–120 Menit Fokus Murni Tiap Hari</h4>
+        <p style="font-size:0.93rem;" data-i18n="oli.t1.p">Dua jam setiap sore/malam dengan ponsel disimpan di ruangan lain jauh lebih dahsyat daripada enam jam akhir pekan sambil membuka notifikasi. Otak menyambung sinapsis konsep fisika justru saat kamu tidur setelah berpikir keras.</p>
       </div>
       <div class="card reveal">
-        <span class="subject-num" style="color:var(--medal)">PRINSIP WAKTU 02</span>
-        <h4 style="margin:0.5rem 0;">Aturan Emas 45 Menit Bergulat</h4>
-        <p style="font-size:0.93rem;">Saat macet di satu soal Morin atau Irodov, dilarang keras membuka kunci jawaban sebelum mencoba minimal 30–45 menit dari berbagai sudut (gambar ulang DBB, ganti kerangka acuan, cek kekekalan). Rasa pusing itu tanda otot berpikirmu sedang tumbuh!</p>
+        <span class="subject-num" style="color:var(--medal)" data-i18n="oli.t2.tag">PRINSIP WAKTU 02</span>
+        <h4 style="margin:0.5rem 0;" data-i18n="oli.t2.h">Aturan Emas 45 Menit Bergulat</h4>
+        <p style="font-size:0.93rem;" data-i18n="oli.t2.p">Saat macet di satu soal Morin atau Irodov, dilarang keras membuka kunci jawaban sebelum mencoba minimal 30–45 menit dari berbagai sudut (gambar ulang DBB, ganti kerangka acuan, cek kekekalan). Rasa pusing itu tanda otot berpikirmu sedang tumbuh!</p>
       </div>
       <div class="card reveal">
-        <span class="subject-num" style="color:var(--medal)">PRINSIP WAKTU 03</span>
-        <h4 style="margin:0.5rem 0;">Pelihara &ldquo;Problem Journal&rdquo;</h4>
-        <p style="font-size:0.93rem;">Siapkan satu buku tulis khusus untuk mencatat soal yang gagal kamu pecahkan. Jangan salin perhitungannya &mdash; tulis <em>&ldquo;Mengapa tadi aku buntu, dan apa satu trik kunci yang membukanya?&rdquo;</em> lalu kerjakan ulang dari nol pekan depannya.</p>
+        <span class="subject-num" style="color:var(--medal)" data-i18n="oli.t3.tag">PRINSIP WAKTU 03</span>
+        <h4 style="margin:0.5rem 0;" data-i18n="oli.t3.h">Pelihara &ldquo;Problem Journal&rdquo;</h4>
+        <p style="font-size:0.93rem;" data-i18n="oli.t3.p">Siapkan satu buku tulis khusus untuk mencatat soal yang gagal kamu pecahkan. Jangan salin perhitungannya &mdash; tulis <em>&ldquo;Mengapa tadi aku buntu, dan apa satu trik kunci yang membukanya?&rdquo;</em> lalu kerjakan ulang dari nol pekan depannya.</p>
       </div>
     </div>
 
     <!-- WIDGET PERENCANA OLIMPIADE INTERAKTIF -->
     <div class="planner-card reveal" id="olim-planner">
       <div class="widget-head" style="margin-bottom:1.4rem;">
-        <span class="widget-tag" style="color:var(--medal);border-color:rgba(154,113,24,0.35);background:var(--medal-soft);">Perencana Interaktif</span>
-        <h3>Susun Peta Belajar &amp; Kombinasi Bukumu Sekarang</h3>
-        <p>Pilih posisi persiapanmu saat ini dan alokasi waktu harian yang sanggup kamu jaga secara konsisten.</p>
+        <span class="widget-tag" style="color:var(--medal);border-color:rgba(154,113,24,0.35);background:var(--medal-soft);" data-i18n="oli.pl.tag">Perencana Interaktif</span>
+        <h3 data-i18n="oli.pl.h">Susun Peta Belajar &amp; Kombinasi Bukumu Sekarang</h3>
+        <p data-i18n="oli.pl.p">Pilih posisi persiapanmu saat ini dan alokasi waktu harian yang sanggup kamu jaga secara konsisten.</p>
       </div>
 
       <div class="planner-controls">
         <div>
-          <span class="planner-label">1. Posisi &amp; Targetmu Saat Ini</span>
+          <span class="planner-label" data-i18n="oli.pl.l1">1. Posisi &amp; Targetmu Saat Ini</span>
           <div class="planner-pills">
-            <button type="button" class="planner-pill" data-stage="pemula">Mulai dari Nol (Kelas 9/10)</button>
-            <button type="button" class="planner-pill active" data-stage="osnk">Target Lolos OSN-K</button>
-            <button type="button" class="planner-pill" data-stage="osnp">Menuju OSN-P &amp; Nasional</button>
-            <button type="button" class="planner-pill" data-stage="medalis">Target Medali / Pelatnas</button>
+            <button type="button" class="planner-pill" data-stage="pemula" data-i18n="oli.pl.s1">Mulai dari Nol (Kelas 9/10)</button>
+            <button type="button" class="planner-pill active" data-stage="osnk" data-i18n="oli.pl.s2">Target Lolos OSN-K</button>
+            <button type="button" class="planner-pill" data-stage="osnp" data-i18n="oli.pl.s3">Menuju OSN-P &amp; Nasional</button>
+            <button type="button" class="planner-pill" data-stage="medalis" data-i18n="oli.pl.s4">Target Medali / Pelatnas</button>
           </div>
         </div>
         <div>
-          <span class="planner-label">2. Waktu Fokus Mandiri per Hari</span>
+          <span class="planner-label" data-i18n="oli.pl.l2">2. Waktu Fokus Mandiri per Hari</span>
           <div class="planner-pills">
-            <button type="button" class="planner-pill" data-mins="90">1,5 Jam / hari</button>
-            <button type="button" class="planner-pill active" data-mins="150">2,5 Jam / hari</button>
-            <button type="button" class="planner-pill" data-mins="240">4+ Jam (Intensif)</button>
+            <button type="button" class="planner-pill" data-mins="90" data-i18n="oli.pl.m1">1,5 Jam / hari</button>
+            <button type="button" class="planner-pill active" data-mins="150" data-i18n="oli.pl.m2">2,5 Jam / hari</button>
+            <button type="button" class="planner-pill" data-mins="240" data-i18n="oli.pl.m3">4+ Jam (Intensif)</button>
           </div>
         </div>
       </div>
@@ -364,103 +373,103 @@
 <section class="section" id="rak-buku" style="padding-top:0;">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow gold">Rekomendasi Buku Bacaan</span>
-      <h2>Rak Buku Para Medalis Olimpiade Fisika</h2>
-      <p>Jangan menimbun dua puluh PDF buku tanpa menamatkan satu pun! Pilihlah buku sesuai anak tanggamu saat ini. Menamatkan <strong>satu buku yang tepat</strong> dari sampul ke sampul jauh lebih mematikan daripada mencicipi sepuluh buku secara acak.</p>
+      <span class="eyebrow gold" data-i18n="oli.bk.eye">Rekomendasi Buku Bacaan</span>
+      <h2 data-i18n="oli.bk.h2">Rak Buku Para Medalis Olimpiade Fisika</h2>
+      <p data-i18n="oli.bk.p">Jangan menimbun dua puluh PDF buku tanpa menamatkan satu pun! Pilihlah buku sesuai anak tanggamu saat ini. Menamatkan <strong>satu buku yang tepat</strong> dari sampul ke sampul jauh lebih mematikan daripada mencicipi sepuluh buku secara acak.</p>
     </div>
 
     <div class="grid-3">
       <!-- Tier 1 -->
       <div class="card book-card reveal">
         <div class="book-top">
-          <span class="book-badge">Tahap 1 &middot; Fondasi Wajib</span>
+          <span class="book-badge" data-i18n="oli.b1.b">Tahap 1 &middot; Fondasi Wajib</span>
         </div>
-        <h4>Physics (Jilid 1 &amp; 2, Edisi ke-5)</h4>
+        <h4 data-i18n="oli.b1.t">Physics (Jilid 1 &amp; 2, Edisi ke-5)</h4>
         <div class="book-author">Halliday, Resnick &amp; Kenneth S. Krane</div>
-        <p>Berbeda dari edisi <em>Walker</em> yang lebih populer di kuliah umum, edisi <strong>Krane</strong> adalah favorit mutlak pembina OSN karena penjelasan konsepnya sangat mendalam dan soal-soal akhirnya jauh lebih menguji nalar fisis.</p>
-        <div class="book-tip"><strong>Cara pakai:</strong> Tamatkan Jilid 1 (Mekanika, Fluida, Gelombang, Termodinamika) sambil menurunkan sendiri tiap rumusnya.</div>
+        <p data-i18n="oli.b1.p">Berbeda dari edisi <em>Walker</em> yang lebih populer di kuliah umum, edisi <strong>Krane</strong> adalah favorit mutlak pembina OSN karena penjelasan konsepnya sangat mendalam dan soal-soal akhirnya jauh lebih menguji nalar fisis.</p>
+        <div class="book-tip" data-i18n="oli.b1.tip"><strong>Cara pakai:</strong> Tamatkan Jilid 1 (Mekanika, Fluida, Gelombang, Termodinamika) sambil menurunkan sendiri tiap rumusnya.</div>
       </div>
 
       <div class="card book-card reveal">
         <div class="book-top">
-          <span class="book-badge">Tahap 1 &middot; Matematika &amp; Pengantar</span>
+          <span class="book-badge" data-i18n="oli.b2.b">Tahap 1 &middot; Matematika &amp; Pengantar</span>
         </div>
-        <h4>Calculus &amp; Seri Fisika Olimpiade Indonesia</h4>
+        <h4 data-i18n="oli.b2.t">Calculus &amp; Seri Fisika Olimpiade Indonesia</h4>
         <div class="book-author">Purcell / Varberg &amp; Yohanes Surya (TOFI)</div>
-        <p>Sebelum menyentuh buku mekanika tingkat lanjut, pastikan turunan, integral substitusi, dan vektor di buku <em>Purcell</em> Bab 1–5 sudah di luar kepala. Padukan dengan buku seri Olimpiade karya pembina Indonesia untuk pemanasan berbahasa Indonesia.</p>
-        <div class="book-tip"><strong>Cara pakai:</strong> Cukup 3–4 pekan pertama di awal kelas 10 agar kalkulus tidak lagi menjadi penghalang saat belajar fisika.</div>
+        <p data-i18n="oli.b2.p">Sebelum menyentuh buku mekanika tingkat lanjut, pastikan turunan, integral substitusi, dan vektor di buku <em>Purcell</em> Bab 1–5 sudah di luar kepala. Padukan dengan buku seri Olimpiade karya pembina Indonesia untuk pemanasan berbahasa Indonesia.</p>
+        <div class="book-tip" data-i18n="oli.b2.tip"><strong>Cara pakai:</strong> Cukup 3–4 pekan pertama di awal kelas 10 agar kalkulus tidak lagi menjadi penghalang saat belajar fisika.</div>
       </div>
 
       <!-- Tier 2 -->
       <div class="card book-card tier-2 reveal">
         <div class="book-top">
-          <span class="book-badge">Tahap 2 &middot; Kitab Suci Mekanika OSN</span>
+          <span class="book-badge" data-i18n="oli.b3.b">Tahap 2 &middot; Kitab Suci Mekanika OSN</span>
         </div>
         <h4>Introduction to Classical Mechanics</h4>
         <div class="book-author">David Morin (Harvard University)</div>
-        <p>Buku paling berpengaruh di kancah Olimpiade Fisika dunia modern. Penjelasan teorinya luar biasa jernih dan jenaka, dilengkapi ratusan soal bertanda bintang ($*$ sampai $****$) dengan pembahasan langkah demi langkah yang sangat mendidik.</p>
-        <div class="book-tip"><strong>Cara pakai:</strong> Jika terasa terlalu curam di awal, mulailah dari buku adik kandungnya: <em>Problems and Solutions in Introductory Mechanics</em> (Morin) dulu!</div>
+        <p data-i18n="oli.b3.p">Buku paling berpengaruh di kancah Olimpiade Fisika dunia modern. Penjelasan teorinya luar biasa jernih dan jenaka, dilengkapi ratusan soal bertanda bintang ($*$ sampai $****$) dengan pembahasan langkah demi langkah yang sangat mendidik.</p>
+        <div class="book-tip" data-i18n="oli.b3.tip"><strong>Cara pakai:</strong> Jika terasa terlalu curam di awal, mulailah dari buku adik kandungnya: <em>Problems and Solutions in Introductory Mechanics</em> (Morin) dulu!</div>
       </div>
 
       <div class="card book-card tier-2 reveal">
         <div class="book-top">
-          <span class="book-badge">Tahap 2 &middot; Ketajaman Vektor &amp; Sistem</span>
+          <span class="book-badge" data-i18n="oli.b4.b">Tahap 2 &middot; Ketajaman Vektor &amp; Sistem</span>
         </div>
         <h4>An Introduction to Mechanics</h4>
         <div class="book-author">Daniel Kleppner &amp; Robert Kolenkow (MIT)</div>
-        <p>Buku teks legendaris kelas kehormatan MIT (8.012). Tak ada buku lain yang melatih kedisiplinan Diagram Benda Bebas, aliran momentum sistem terbuka (roket, rantai jatuh), dan dinamika benda tegar sebaik buku ini.</p>
-        <div class="book-tip"><strong>Cara pakai:</strong> Sangat ampuh dibaca berdampingan dengan Morin saat mempersiapkan OSN-K menuju OSN-P.</div>
+        <p data-i18n="oli.b4.p">Buku teks legendaris kelas kehormatan MIT (8.012). Tak ada buku lain yang melatih kedisiplinan Diagram Benda Bebas, aliran momentum sistem terbuka (roket, rantai jatuh), dan dinamika benda tegar sebaik buku ini.</p>
+        <div class="book-tip" data-i18n="oli.b4.tip"><strong>Cara pakai:</strong> Sangat ampuh dibaca berdampingan dengan Morin saat mempersiapkan OSN-K menuju OSN-P.</div>
       </div>
 
       <div class="card book-card tier-2 reveal">
         <div class="book-top">
-          <span class="book-badge">Tahap 2 &middot; Ketahanan Teknik Hitung</span>
+          <span class="book-badge" data-i18n="oli.b5.b">Tahap 2 &middot; Ketahanan Teknik Hitung</span>
         </div>
         <h4>Problems in General Physics</h4>
         <div class="book-author">I. E. Irodov</div>
-        <p>Kumpulan hampir 2.000 soal klasik lintas seluruh cabang fisika. Mengerjakan Irodov membangun &ldquo;stamina aljabar dan kalkulus&rdquo; sehingga tanganmu lincah menyusun integral elemen kecil tanpa salah tanda di bawah tekanan waktu.</p>
-        <div class="book-tip"><strong>Cara pakai:</strong> Pilih 25–35 soal terbaik per subbab Mekanika &amp; Elektrodinamika, jangan dikerjakan berurutan semua!</div>
+        <p data-i18n="oli.b5.p">Kumpulan hampir 2.000 soal klasik lintas seluruh cabang fisika. Mengerjakan Irodov membangun &ldquo;stamina aljabar dan kalkulus&rdquo; sehingga tanganmu lincah menyusun integral elemen kecil tanpa salah tanda di bawah tekanan waktu.</p>
+        <div class="book-tip" data-i18n="oli.b5.tip"><strong>Cara pakai:</strong> Pilih 25–35 soal terbaik per subbab Mekanika &amp; Elektrodinamika, jangan dikerjakan berurutan semua!</div>
       </div>
 
       <!-- Tier 3 -->
       <div class="card book-card tier-3 reveal">
         <div class="book-top">
-          <span class="book-badge">Tahap 3 &middot; Trik Cerdik OSN-P &amp; IPhO</span>
+          <span class="book-badge" data-i18n="oli.b6.b">Tahap 3 &middot; Trik Cerdik OSN-P &amp; IPhO</span>
         </div>
         <h4>Study Guides for IPhO</h4>
         <div class="book-author">Jaan Kalda (Tallinn Univ. of Technology)</div>
-        <p>Ringkas, padat, dan penuh senjata rahasia olimpiade: metode turunan panjang tali, kerangka pusat massa, simetri rangkaian resistor tak hingga, metode bayangan optik, hingga trik diagram $P\text{–}V$ termodinamika.</p>
-        <div class="book-tip"><strong>Cara pakai:</strong> Tersedia gratis daring; kerjakan soal-soal di tiap modulnya sesuai urutan tingkat kecerdikan.</div>
+        <p data-i18n="oli.b6.p">Ringkas, padat, dan penuh senjata rahasia olimpiade: metode turunan panjang tali, kerangka pusat massa, simetri rangkaian resistor tak hingga, metode bayangan optik, hingga trik diagram $P\text{–}V$ termodinamika.</p>
+        <div class="book-tip" data-i18n="oli.b6.tip"><strong>Cara pakai:</strong> Tersedia gratis daring; kerjakan soal-soal di tiap modulnya sesuai urutan tingkat kecerdikan.</div>
       </div>
 
       <div class="card book-card tier-3 reveal">
         <div class="book-top">
-          <span class="book-badge">Tahap 3 &middot; Standar Emas Listrik-Magnet</span>
+          <span class="book-badge" data-i18n="oli.b7.b">Tahap 3 &middot; Standar Emas Listrik-Magnet</span>
         </div>
-        <h4>Electricity and Magnetism (Edisi ke-3)</h4>
+        <h4 data-i18n="oli.b7.t">Electricity and Magnetism (Edisi ke-3)</h4>
         <div class="book-author">Edward M. Purcell &amp; David Morin</div>
-        <p>Ketika kamu menembus OSN Nasional dan Pelatnas, Elektromagnetisme menjadi medan tempur baru. Edisi ke-3 yang telah diperbarui dalam satuan SI oleh David Morin ini adalah buku paling elegan untuk menguasai medan listrik-magnet dan relativitas.</p>
-        <div class="book-tip"><strong>Cara pakai:</strong> Pelajari setelah Mekanika Klasik matang; lengkapi dengan <em>Introduction to Electrodynamics</em> (David J. Griffiths) untuk tingkat lanjut.</div>
+        <p data-i18n="oli.b7.p">Ketika kamu menembus OSN Nasional dan Pelatnas, Elektromagnetisme menjadi medan tempur baru. Edisi ke-3 yang telah diperbarui dalam satuan SI oleh David Morin ini adalah buku paling elegan untuk menguasai medan listrik-magnet dan relativitas.</p>
+        <div class="book-tip" data-i18n="oli.b7.tip"><strong>Cara pakai:</strong> Pelajari setelah Mekanika Klasik matang; lengkapi dengan <em>Introduction to Electrodynamics</em> (David J. Griffiths) untuk tingkat lanjut.</div>
       </div>
 
       <div class="card book-card tier-3 reveal">
         <div class="book-top">
-          <span class="book-badge">Tahap 3 &middot; Intuisi Tajam Gaya Rusia</span>
+          <span class="book-badge" data-i18n="oli.b8.b">Tahap 3 &middot; Intuisi Tajam Gaya Rusia</span>
         </div>
         <h4>Science Olympiad / Problems in Physics</h4>
         <div class="book-author">S. S. Krotov &amp; O. Ya. Savchenko</div>
-        <p>Berbeda dari Irodov yang kental kalkulus, soal-soal Krotov dan Savchenko menguji <strong>ide fisika murni yang mengejutkan</strong> &mdash; sering kali jawabannya cuma tiga baris begitu kamu menemukan kerangka acuan atau simetri yang tersembunyi.</p>
-        <div class="book-tip"><strong>Cara pakai:</strong> Makanan wajib menjelang OSN Nasional, Pelatnas, dan APhO.</div>
+        <p data-i18n="oli.b8.p">Berbeda dari Irodov yang kental kalkulus, soal-soal Krotov dan Savchenko menguji <strong>ide fisika murni yang mengejutkan</strong> &mdash; sering kali jawabannya cuma tiga baris begitu kamu menemukan kerangka acuan atau simetri yang tersembunyi.</p>
+        <div class="book-tip" data-i18n="oli.b8.tip"><strong>Cara pakai:</strong> Makanan wajib menjelang OSN Nasional, Pelatnas, dan APhO.</div>
       </div>
 
       <div class="card book-card tier-3 reveal">
         <div class="book-top">
-          <span class="book-badge">Tahap 3 &middot; Teka-Teki Fenomena Fisis</span>
+          <span class="book-badge" data-i18n="oli.b9.b">Tahap 3 &middot; Teka-Teki Fenomena Fisis</span>
         </div>
         <h4>200 Puzzling Physics Problems</h4>
         <div class="book-author">P&eacute;ter Gn&aacute;dig, Gyula Honyek &amp; Ken Riley</div>
-        <p>Tradisi olimpiade Hongaria yang kaya akan fenomena fisis tak terduga (rantai melompat dari gelas, bayangan fatamorgana, osilasi benda terapung). Dilengkapi lanjutan <em>200 More Puzzling Physics Problems</em>.</p>
-        <div class="book-tip"><strong>Cara pakai:</strong> Baca 1–2 soal setiap akhir pekan untuk mengasah kepekaan memodelkan fenomena dunia nyata.</div>
+        <p data-i18n="oli.b9.p">Tradisi olimpiade Hongaria yang kaya akan fenomena fisis tak terduga (rantai melompat dari gelas, bayangan fatamorgana, osilasi benda terapung). Dilengkapi lanjutan <em>200 More Puzzling Physics Problems</em>.</p>
+        <div class="book-tip" data-i18n="oli.b9.tip"><strong>Cara pakai:</strong> Baca 1–2 soal setiap akhir pekan untuk mengasah kepekaan memodelkan fenomena dunia nyata.</div>
       </div>
     </div>
   </div>
@@ -470,29 +479,29 @@
 <section class="section" style="padding-top:0;">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow gold">Evaluasi Diri Interaktif</span>
-      <h2>Checklist Kesiapan Fondasi Olimpiade</h2>
-      <p>Centang butir yang benar-benar sudah kamu kuasai atau jalani. Progresmu tersimpan otomatis di peramban perangkat ini sebagai kompas belajarmu.</p>
+      <span class="eyebrow gold" data-i18n="oli.ck.eye">Evaluasi Diri Interaktif</span>
+      <h2 data-i18n="oli.ck.h2">Checklist Kesiapan Fondasi Olimpiade</h2>
+      <p data-i18n="oli.ck.p">Centang butir yang benar-benar sudah kamu kuasai atau jalani. Progresmu tersimpan otomatis di peramban perangkat ini sebagai kompas belajarmu.</p>
     </div>
 
     <div class="card check-card reveal" data-checklist="osn-fisika">
       <div class="check-head">
-        <span class="check-count">Kesiapan Fondasi: <strong data-check-count>0/10</strong></span>
+        <span class="check-count"><span data-i18n="oli.ck.cnt">Kesiapan Fondasi:</span> <strong data-check-count>0/10</strong></span>
         <div class="check-progress" aria-hidden="true"><i></i></div>
       </div>
       <div class="check-grid">
-        <label class="check-item"><input type="checkbox" data-check="m1"><span><em>Matematika</em>Lancar menurunkan dan mengintegralkan fungsi polinomial, trigonometri, serta memakai aturan rantai</span></label>
-        <label class="check-item"><input type="checkbox" data-check="m2"><span><em>Matematika</em>Hafal dan paham aproksimasi sudut kecil ($\sin\theta \approx \theta$, $\cos\theta \approx 1 - \theta^2/2$, $(1+x)^n \approx 1+nx$)</span></label>
-        <label class="check-item"><input type="checkbox" data-check="f1"><span><em>Fundamental</em>Selalu memeriksa kebenaran dimensi satuan dan kasus batas pada setiap rumus jawaban akhir</span></label>
-        <label class="check-item"><input type="checkbox" data-check="f2"><span><em>Kinematika</em>Mampu menyelesaikan soal gerak parabola, gerak relatif 2D, dan membaca luas/gradien grafik gerak</span></label>
-        <label class="check-item"><input type="checkbox" data-check="d1"><span><em>Dinamika</em>Disiplin menggambar Diagram Benda Bebas terpisah dan paham hubungan percepatan katrol bergerak</span></label>
-        <label class="check-item"><input type="checkbox" data-check="d2"><span><em>Kekekalan</em>Paham kapan energi mekanik, momentum linear, dan momentum sudut masing-masing berlaku kekal</span></label>
-        <label class="check-item"><input type="checkbox" data-check="e1"><span><em>Eksperimen</em>Bisa mengubah persamaan fisika tak-linear menjadi bentuk garis lurus $Y = mX + c$ untuk grafik</span></label>
-        <label class="check-item"><input type="checkbox" data-check="k1"><span><em>Latihan</em>Sudah mencoba mengerjakan minimal 3 paket asli soal OSN-K Fisika tahun-tahun sebelumnya dengan waktu jujur</span></label>
-        <label class="check-item"><input type="checkbox" data-check="k2"><span><em>Daya Tahan</em>Terbiasa menahan diri minimal 30–45 menit mencoba soal sulit sebelum membuka kunci pembahasan</span></label>
-        <label class="check-item"><input type="checkbox" data-check="k3"><span><em>Kebiasaan</em>Memiliki buku <em>Problem Journal</em> berisi catatan ide kunci dari soal-soal yang sempat gagal dijawab</span></label>
+        <label class="check-item"><input type="checkbox" data-check="m1"><span data-i18n="oli.ck.i1"><em>Matematika</em>Lancar menurunkan dan mengintegralkan fungsi polinomial, trigonometri, serta memakai aturan rantai</span></label>
+        <label class="check-item"><input type="checkbox" data-check="m2"><span data-i18n="oli.ck.i2"><em>Matematika</em>Hafal dan paham aproksimasi sudut kecil ($\sin\theta \approx \theta$, $\cos\theta \approx 1 - \theta^2/2$, $(1+x)^n \approx 1+nx$)</span></label>
+        <label class="check-item"><input type="checkbox" data-check="f1"><span data-i18n="oli.ck.i3"><em>Fundamental</em>Selalu memeriksa kebenaran dimensi satuan dan kasus batas pada setiap rumus jawaban akhir</span></label>
+        <label class="check-item"><input type="checkbox" data-check="f2"><span data-i18n="oli.ck.i4"><em>Kinematika</em>Mampu menyelesaikan soal gerak parabola, gerak relatif 2D, dan membaca luas/gradien grafik gerak</span></label>
+        <label class="check-item"><input type="checkbox" data-check="d1"><span data-i18n="oli.ck.i5"><em>Dinamika</em>Disiplin menggambar Diagram Benda Bebas terpisah dan paham hubungan percepatan katrol bergerak</span></label>
+        <label class="check-item"><input type="checkbox" data-check="d2"><span data-i18n="oli.ck.i6"><em>Kekekalan</em>Paham kapan energi mekanik, momentum linear, dan momentum sudut masing-masing berlaku kekal</span></label>
+        <label class="check-item"><input type="checkbox" data-check="e1"><span data-i18n="oli.ck.i7"><em>Eksperimen</em>Bisa mengubah persamaan fisika tak-linear menjadi bentuk garis lurus $Y = mX + c$ untuk grafik</span></label>
+        <label class="check-item"><input type="checkbox" data-check="k1"><span data-i18n="oli.ck.i8"><em>Latihan</em>Sudah mencoba mengerjakan minimal 3 paket asli soal OSN-K Fisika tahun-tahun sebelumnya dengan waktu jujur</span></label>
+        <label class="check-item"><input type="checkbox" data-check="k2"><span data-i18n="oli.ck.i9"><em>Daya Tahan</em>Terbiasa menahan diri minimal 30–45 menit mencoba soal sulit sebelum membuka kunci pembahasan</span></label>
+        <label class="check-item"><input type="checkbox" data-check="k3"><span data-i18n="oli.ck.i10"><em>Kebiasaan</em>Memiliki buku <em>Problem Journal</em> berisi catatan ide kunci dari soal-soal yang sempat gagal dijawab</span></label>
       </div>
-      <p class="check-msg" data-check-msg hidden><strong>Luar biasa &mdash; seluruh 10 fondasi awal telah tercentang!</strong> Kamu siap menantang soal-soal berbintang David Morin, panduan Jaan Kalda, dan arsip OSN-P/Nasional.</p>
+      <p class="check-msg" data-check-msg hidden data-i18n="oli.ck.done"><strong>Luar biasa &mdash; seluruh 10 fondasi awal telah tercentang!</strong> Kamu siap menantang soal-soal berbintang David Morin, panduan Jaan Kalda, dan arsip OSN-P/Nasional.</p>
     </div>
   </div>
 </section>
@@ -501,73 +510,73 @@
 <section class="section" id="rujukan-lengkap" style="padding-top:0;">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Perpustakaan Terbuka Dunia</span>
-      <h2>Direktori Website Rujukan bagi Pembelajar &amp; Pejuang Olimpiade</h2>
-      <p>Seluruh tautan di bawah ini dapat diakses gratis dan telah melahirkan ribuan peraih medali serta mahasiswa fisika di berbagai belahan dunia.</p>
+      <span class="eyebrow" data-i18n="oli.dir.eye">Perpustakaan Terbuka Dunia</span>
+      <h2 data-i18n="oli.dir.h2">Direktori Website Rujukan bagi Pembelajar &amp; Pejuang Olimpiade</h2>
+      <p data-i18n="oli.dir.p">Seluruh tautan di bawah ini dapat diakses gratis dan telah melahirkan ribuan peraih medali serta mahasiswa fisika di berbagai belahan dunia.</p>
     </div>
 
     <div class="grid-3">
       <a class="ext-card reveal" href="https://knzhou.github.io/#teaching" target="_blank" rel="noopener noreferrer">
         <div class="ext-head"><span class="ext-domain gold">knzhou.github.io</span><span class="ext-arrow">&#8599;</span></div>
         <h4>Kevin Zhou&rsquo;s Olympiad Physics Handouts</h4>
-        <p>Rangkaian lebih dari 25 paket diktat olimpiade super rapi karya peraih medali emas IPhO dan pelatih tim Fisika AS, lengkap dari Mekanika hingga Elektromagnetisme dan Solusi Penuh.</p>
-        <span class="ext-meta">Handout Olimpiade Modern &middot; OSN-P ke IPhO</span>
+        <p data-i18n="oli.d1.p">Rangkaian lebih dari 25 paket diktat olimpiade super rapi karya peraih medali emas IPhO dan pelatih tim Fisika AS, lengkap dari Mekanika hingga Elektromagnetisme dan Solusi Penuh.</p>
+        <span class="ext-meta" data-i18n="oli.d1.m">Handout Olimpiade Modern &middot; OSN-P ke IPhO</span>
       </a>
 
       <a class="ext-card reveal" href="https://www.ioc.ee/~kalda/ipho/" target="_blank" rel="noopener noreferrer">
         <div class="ext-head"><span class="ext-domain gold">ioc.ee/~kalda/ipho</span><span class="ext-arrow">&#8599;</span></div>
         <h4>Jaan Kalda&rsquo;s Study Guides</h4>
-        <p>Panduan ringkas legendaris berisi puluhan ide penyelesaian masalah cepat pada Kinematika, Mekanika, Sirkuit Listrik, Optik, dan Termodinamika.</p>
-        <span class="ext-meta">Diktat Strategi &middot; Wajib Baca</span>
+        <p data-i18n="oli.d2.p">Panduan ringkas legendaris berisi puluhan ide penyelesaian masalah cepat pada Kinematika, Mekanika, Sirkuit Listrik, Optik, dan Termodinamika.</p>
+        <span class="ext-meta" data-i18n="oli.d2.m">Diktat Strategi &middot; Wajib Baca</span>
       </a>
 
       <a class="ext-card reveal" href="https://www.ipho-new.org/documentations" target="_blank" rel="noopener noreferrer">
         <div class="ext-head"><span class="ext-domain gold">ipho-new.org</span><span class="ext-arrow">&#8599;</span></div>
         <h4>IPhO Official Problems &amp; Solutions Archive</h4>
-        <p>Arsip resmi seluruh naskah soal Teori maupun Eksperimen International Physics Olympiad sejak tahun 1967 lengkap dengan skema penilaian resminya.</p>
-        <span class="ext-meta">Arsip Soal Dunia &middot; Pelatnas &amp; IPhO</span>
+        <p data-i18n="oli.d3.p">Arsip resmi seluruh naskah soal Teori maupun Eksperimen International Physics Olympiad sejak tahun 1967 lengkap dengan skema penilaian resminya.</p>
+        <span class="ext-meta" data-i18n="oli.d3.m">Arsip Soal Dunia &middot; Pelatnas &amp; IPhO</span>
       </a>
 
       <a class="ext-card reveal" href="https://physicscup.ee/" target="_blank" rel="noopener noreferrer">
         <div class="ext-head"><span class="ext-domain gold">physicscup.ee</span><span class="ext-arrow">&#8599;</span></div>
         <h4>Physics Cup &mdash; TalTech</h4>
-        <p>Kompetisi pemecahan soal fisika daring internasional dengan satu soal menantang tiap bulan dan petunjuk (<em>hints</em>) yang dibuka bertahap setiap pekan.</p>
-        <span class="ext-meta">Kompetisi Daring &middot; Tingkat Lanjut</span>
+        <p data-i18n="oli.d4.p">Kompetisi pemecahan soal fisika daring internasional dengan satu soal menantang tiap bulan dan petunjuk (<em>hints</em>) yang dibuka bertahap setiap pekan.</p>
+        <span class="ext-meta" data-i18n="oli.d4.m">Kompetisi Daring &middot; Tingkat Lanjut</span>
       </a>
 
       <a class="ext-card reveal" href="https://physicsbrawl.org/" target="_blank" rel="noopener noreferrer">
         <div class="ext-head"><span class="ext-domain gold">physicsbrawl.org</span><span class="ext-arrow">&#8599;</span></div>
         <h4>Physics Brawl Online (Fyziklani)</h4>
-        <p>Lomba beregu 3 jam daring gratis dari Charles University Praha yang diikuti ribuan tim SMA seluruh dunia. Arsip soal tahun-tahun lalunya sangat bagus untuk latihan kecepatan OSN-K!</p>
-        <span class="ext-meta">Lomba Beregu &amp; Arsip Soal &middot; SMA</span>
+        <p data-i18n="oli.d5.p">Lomba beregu 3 jam daring gratis dari Charles University Praha yang diikuti ribuan tim SMA seluruh dunia. Arsip soal tahun-tahun lalunya sangat bagus untuk latihan kecepatan OSN-K!</p>
+        <span class="ext-meta" data-i18n="oli.d5.m">Lomba Beregu &amp; Arsip Soal &middot; SMA</span>
       </a>
 
       <a class="ext-card reveal" href="https://artofproblemsolving.com/community/c165_physics" target="_blank" rel="noopener noreferrer">
         <div class="ext-head"><span class="ext-domain">artofproblemsolving.com</span><span class="ext-arrow">&#8599;</span></div>
         <h4>AoPS Physics Olympiad Community</h4>
-        <p>Forum diskusi internasional tempat pelajar mendiskusikan soal kompetisi <em>F=ma</em>, USAPhO, BPhO, Irodov, Morin, hingga soal-soal olimpiade berbagai negara.</p>
-        <span class="ext-meta">Komunitas Diskusi Soal</span>
+        <p data-i18n="oli.d6.p">Forum diskusi internasional tempat pelajar mendiskusikan soal kompetisi <em>F=ma</em>, USAPhO, BPhO, Irodov, Morin, hingga soal-soal olimpiade berbagai negara.</p>
+        <span class="ext-meta" data-i18n="oli.d6.m">Komunitas Diskusi Soal</span>
       </a>
 
       <a class="ext-card reveal" href="https://www.feynmanlectures.caltech.edu/" target="_blank" rel="noopener noreferrer">
         <div class="ext-head"><span class="ext-domain">feynmanlectures.caltech.edu</span><span class="ext-arrow">&#8599;</span></div>
         <h4>The Feynman Lectures on Physics</h4>
-        <p>Tiga jilid mahakarya Richard Feynman yang disajikan gratis oleh Caltech &mdash; bacaan terbaik saat kamu ingin meresapi keindahan dan kedalaman konsep suatu bab.</p>
-        <span class="ext-meta">Kuliah Konsep Fundamental</span>
+        <p data-i18n="oli.d7.p">Tiga jilid mahakarya Richard Feynman yang disajikan gratis oleh Caltech &mdash; bacaan terbaik saat kamu ingin meresapi keindahan dan kedalaman konsep suatu bab.</p>
+        <span class="ext-meta" data-i18n="oli.d7.m">Kuliah Konsep Fundamental</span>
       </a>
 
       <a class="ext-card reveal" href="https://www.falstad.com/mathphysics.html" target="_blank" rel="noopener noreferrer">
         <div class="ext-head"><span class="ext-domain">falstad.com</span><span class="ext-arrow">&#8599;</span></div>
         <h4>Paul Falstad&rsquo;s Math &amp; Physics Applets</h4>
-        <p>Simulasi interaktif tingkat lanjut untuk tangki riak interferensi gelombang, medan vektor elektrostatik, osilator terkopel, dan simulator rangkaian listrik <em>real-time</em>.</p>
-        <span class="ext-meta">Simulasi Gelombang &amp; Rangkaian</span>
+        <p data-i18n="oli.d8.p">Simulasi interaktif tingkat lanjut untuk tangki riak interferensi gelombang, medan vektor elektrostatik, osilator terkopel, dan simulator rangkaian listrik <em>real-time</em>.</p>
+        <span class="ext-meta" data-i18n="oli.d8.m">Simulasi Gelombang &amp; Rangkaian</span>
       </a>
 
       <a class="ext-card reveal" href="https://pusatprestasinasional.kemendikdasmen.go.id/" target="_blank" rel="noopener noreferrer">
         <div class="ext-head"><span class="ext-domain">kemendikdasmen.go.id</span><span class="ext-arrow">&#8599;</span></div>
-        <h4>Pusat Prestasi Nasional (Puspresnas)</h4>
-        <p>Portal resmi Kementerian Pendidikan Dasar dan Menengah RI untuk memantau petunjuk teknis (juknis), silabus terbaru, jadwal pendaftaran OSN-K/P/Nasional, dan pengumuman resmi.</p>
-        <span class="ext-meta">Portal Resmi OSN Indonesia</span>
+        <h4 data-i18n="oli.d9.h">Pusat Prestasi Nasional (Puspresnas)</h4>
+        <p data-i18n="oli.d9.p">Portal resmi Kementerian Pendidikan Dasar dan Menengah RI untuk memantau petunjuk teknis (juknis), silabus terbaru, jadwal pendaftaran OSN-K/P/Nasional, dan pengumuman resmi.</p>
+        <span class="ext-meta" data-i18n="oli.d9.m">Portal Resmi OSN Indonesia</span>
       </a>
     </div>
   </div>
@@ -577,14 +586,14 @@
 <section class="section" id="faq-osn" style="padding-top:0;">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow gold">Tanya Jawab Pejuang OSN</span>
-      <h2>Pertanyaan Populer Seputar Persiapan Olimpiade Fisika</h2>
+      <span class="eyebrow gold" data-i18n="oli.faq.eye">Tanya Jawab Pejuang OSN</span>
+      <h2 data-i18n="oli.faq.h2">Pertanyaan Populer Seputar Persiapan Olimpiade Fisika</h2>
     </div>
     <div class="faq-list reveal">
-      <details><summary>Buku apa yang paling bagus untuk pemula Olimpiade Fisika (OSN)?<span class="faq-icon">+</span></summary><div class="faq-body"><p>Mulailah dari <strong>Halliday, Resnick &amp; Krane</strong> (<em>Physics</em> Jilid 1) berdampingan dengan kalkulus dasar (<em>Purcell</em> Bab 1–5) agar pemahaman fisis dan alat matematikamu kokoh. Setelah itu, naiklah ke buku pengantar mekanika olimpiade karya <strong>David Morin</strong> (<em>Problems and Solutions in Introductory Mechanics</em> lalu <em>Introduction to Classical Mechanics</em>).</p></div></details>
-      <details><summary>Apa saja materi yang keluar di seleksi OSN-K Fisika SMA?<span class="faq-icon">+</span></summary><div class="faq-body"><p>OSN-K Fisika hampir seluruhnya berfokus pada <strong>Mekanika Klasik</strong> dan matematika fisika: analisis dimensi &amp; vektor, kinematika lurus-parabola-relatif, dinamika Hukum Newton &amp; sistem katrol bergerak, usaha-energi, tumbukan &amp; pusat massa, rotasi benda tegar, osilasi harmonik, serta gravitasi Kepler.</p></div></details>
-      <details><summary>Berapa jam sehari idealnya belajar persiapan OSN Fisika?<span class="faq-icon">+</span></summary><div class="faq-body"><p>Cukup <strong>1,5 hingga 2,5 jam fokus murni setiap hari</strong> tanpa gangguan gawai, ditambah satu sesi simulasi 3 jam di akhir pekan. Konsistensi harian dan kebiasaan menahan diri minimal 30–45 menit sebelum melirik kunci jawaban jauh lebih menentukan daripada belajar lembur sesekali.</p></div></details>
-      <details><summary>Apa saja website gratis terbaik untuk latihan Olimpiade Fisika?<span class="faq-icon">+</span></summary><div class="faq-body"><p>Kuasai dulu konsep dasar dan laboratorium interaktif di <a href="fundamental.html">Khusni Academy</a>, lalu lanjutkan ke <em>The Feynman Lectures on Physics</em>, diktat strategi <em>Jaan Kalda</em>, paket <em>handout Kevin Zhou</em>, simulasi <em>PhET Colorado</em>, serta latihan soal daring di <em>Fyziklani Online</em> dan arsip resmi <em>IPhO</em>.</p></div></details>
+      <details><summary><span data-i18n="oli.fq1">Buku apa yang paling bagus untuk pemula Olimpiade Fisika (OSN)?</span><span class="faq-icon">+</span></summary><div class="faq-body"><p data-i18n="oli.fa1">Mulailah dari <strong>Halliday, Resnick &amp; Krane</strong> (<em>Physics</em> Jilid 1) berdampingan dengan kalkulus dasar (<em>Purcell</em> Bab 1–5) agar pemahaman fisis dan alat matematikamu kokoh. Setelah itu, naiklah ke buku pengantar mekanika olimpiade karya <strong>David Morin</strong> (<em>Problems and Solutions in Introductory Mechanics</em> lalu <em>Introduction to Classical Mechanics</em>).</p></div></details>
+      <details><summary><span data-i18n="oli.fq2">Apa saja materi yang keluar di seleksi OSN-K Fisika SMA?</span><span class="faq-icon">+</span></summary><div class="faq-body"><p data-i18n="oli.fa2">OSN-K Fisika hampir seluruhnya berfokus pada <strong>Mekanika Klasik</strong> dan matematika fisika: analisis dimensi &amp; vektor, kinematika lurus-parabola-relatif, dinamika Hukum Newton &amp; sistem katrol bergerak, usaha-energi, tumbukan &amp; pusat massa, rotasi benda tegar, osilasi harmonik, serta gravitasi Kepler.</p></div></details>
+      <details><summary><span data-i18n="oli.fq3">Berapa jam sehari idealnya belajar persiapan OSN Fisika?</span><span class="faq-icon">+</span></summary><div class="faq-body"><p data-i18n="oli.fa3">Cukup <strong>1,5 hingga 2,5 jam fokus murni setiap hari</strong> tanpa gangguan gawai, ditambah satu sesi simulasi 3 jam di akhir pekan. Konsistensi harian dan kebiasaan menahan diri minimal 30–45 menit sebelum melirik kunci jawaban jauh lebih menentukan daripada belajar lembur sesekali.</p></div></details>
+      <details><summary><span data-i18n="oli.fq4">Apa saja website gratis terbaik untuk latihan Olimpiade Fisika?</span><span class="faq-icon">+</span></summary><div class="faq-body"><p data-i18n="oli.fa4">Kuasai dulu konsep dasar dan laboratorium interaktif di <a href="fundamental.html">Khusni Academy</a>, lalu lanjutkan ke <em>The Feynman Lectures on Physics</em>, diktat strategi <em>Jaan Kalda</em>, paket <em>handout Kevin Zhou</em>, simulasi <em>PhET Colorado</em>, serta latihan soal daring di <em>Fyziklani Online</em> dan arsip resmi <em>IPhO</em>.</p></div></details>
     </div>
   </div>
 </section>
@@ -593,13 +602,13 @@
 <section class="section" style="padding-top:0;">
   <div class="container">
     <div class="card reveal" style="text-align:center; padding:3rem 2rem; background:linear-gradient(180deg, var(--ink-parchment), var(--ink-raised)); border-color:rgba(154,113,24,0.3);">
-      <span class="eyebrow gold" style="justify-content:center;">Langkah Pertama Hari Ini</span>
-      <h2 style="margin-bottom:0.9rem;">Perjalanan Seribu Soal Dimulai dari Fondasi yang Tak Goyah</h2>
-      <p style="max-width:52ch; margin:0 auto 1.8rem; font-family:var(--font-read); font-size:1.06rem;">Pastikan kamu benar-benar menguasai tiga bab pembuka di Khusni Academy hingga menuntaskan tab soal tingkat Olimpiade di masing-masing halaman.</p>
+      <span class="eyebrow gold" style="justify-content:center;" data-i18n="oli.cta.eye">Langkah Pertama Hari Ini</span>
+      <h2 style="margin-bottom:0.9rem;" data-i18n="oli.cta.h2">Perjalanan Seribu Soal Dimulai dari Fondasi yang Tak Goyah</h2>
+      <p style="max-width:52ch; margin:0 auto 1.8rem; font-family:var(--font-read); font-size:1.06rem;" data-i18n="oli.cta.p">Pastikan kamu benar-benar menguasai tiga bab pembuka di Khusni Academy hingga menuntaskan tab soal tingkat Olimpiade di masing-masing halaman.</p>
       <div class="hero-actions" style="justify-content:center;">
-        <a href="fundamental.html" class="btn btn-gold">Bab 00: Analisis Dimensi &amp; Vektor &rarr;</a>
-        <a href="kinematika.html" class="btn btn-outline">Bab 01: Kinematika</a>
-        <a href="dinamika.html" class="btn btn-outline">Bab 02: Dinamika Newton</a>
+        <a href="fundamental.html" class="btn btn-gold" data-i18n="oli.cta.b1">Bab 00: Analisis Dimensi &amp; Vektor &rarr;</a>
+        <a href="kinematika.html" class="btn btn-outline" data-i18n="oli.cta.b2">Bab 01: Kinematika</a>
+        <a href="dinamika.html" class="btn btn-outline" data-i18n="oli.cta.b3">Bab 02: Dinamika Newton</a>
       </div>
     </div>
   </div>
@@ -609,42 +618,44 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <a href="index.html" class="brand"><span class="brand-mark">K</span>Khusni Academy<span class="brand-sub">Fisika</span></a>
-        <p>Ruang belajar Fisika SMA dari prinsip fundamental hingga persiapan Olimpiade Sains &mdash; dirancang dengan ketelitian konsep, cerita sejarah, dan visualisasi interaktif.</p>
+        <a href="index.html" class="brand"><span class="brand-mark">K</span>Khusni Academy<span class="brand-sub" data-i18n="brand.sub">Fisika</span></a>
+        <p data-i18n="foot.desc">Ruang belajar Fisika SMA dari prinsip fundamental hingga persiapan Olimpiade Sains &mdash; dirancang dengan ketelitian konsep, cerita sejarah, dan visualisasi interaktif.</p>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
-          <h4>Materi Tersedia</h4>
-          <a href="fundamental.html">00 &middot; Cara Berpikir Fisika</a>
-          <a href="kinematika.html">01 &middot; Kinematika</a>
-          <a href="dinamika.html">02 &middot; Dinamika Newton</a>
-          <span>03 &middot; Usaha &amp; Energi (Segera)</span>
+          <h4 data-i18n="foot.col1">Materi Tersedia</h4>
+          <a href="fundamental.html" data-i18n="foot.ch00">00 &middot; Cara Berpikir Fisika</a>
+          <a href="kinematika.html" data-i18n="foot.ch01">01 &middot; Kinematika</a>
+          <a href="dinamika.html" data-i18n="foot.ch02">02 &middot; Dinamika Newton</a>
+          <span data-i18n="foot.ch03Soon">03 &middot; Usaha &amp; Energi (Segera)</span>
         </div>
         <div class="footer-col">
-          <h4>Pengayaan &amp; Olimpiade</h4>
-          <a href="olimpiade.html">Jalur Olimpiade (OSN–IPhO)</a>
-          <a href="#rak-buku">Rekomendasi Buku Olimpiade</a>
-          <a href="tokoh.html">Kisah &amp; Eksperimen Agung</a>
-          <a href="#rujukan-lengkap">Rujukan Belajar Dunia</a>
+          <h4 data-i18n="foot.col2">Pengayaan &amp; Olimpiade</h4>
+          <a href="olimpiade.html" data-i18n="foot.olim">Jalur Olimpiade (OSN–IPhO)</a>
+          <a href="#rak-buku" data-i18n="foot.books">Rekomendasi Buku Olimpiade</a>
+          <a href="tokoh.html" data-i18n="foot.tokoh">Kisah &amp; Eksperimen Agung</a>
+          <a href="#rujukan-lengkap" data-i18n="foot.ref">Rujukan Belajar Dunia</a>
         </div>
         <div class="footer-col">
-          <h4>Tentang</h4>
+          <h4 data-i18n="foot.col3">Tentang</h4>
           <span>Khusni Academy</span>
-          <span>Gratis untuk pelajar Indonesia</span>
+          <span data-i18n="foot.free">Gratis untuk pelajar Indonesia</span>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Khusni Academy.</span>
-      <span>Memahami alam semesta, satu gagasan jernih dalam satu waktu.</span>
+      <span data-i18n="foot.tagline">Memahami alam semesta, satu gagasan jernih dalam satu waktu.</span>
     </div>
   </div>
 </footer>
 
-<button class="back-top" aria-label="Kembali ke atas">&uarr;</button>
+<button class="back-top" aria-label="Kembali ke atas" data-i18n-aria="ui.backTop">&uarr;</button>
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script src="i18n/common.js"></script>
+<script src="i18n/olimpiade.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

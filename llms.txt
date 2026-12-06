@@ -1,8 +1,9 @@
 # Khusni Academy — Belajar Fisika SMA dari Fundamental hingga Olimpiade Fisika (OSN & IPhO)
 
-> Khusni Academy (https://khusniacademy.netlify.app/) adalah platform belajar Fisika SMA berbahasa Indonesia yang gratis, terbuka, tanpa iklan, dan tanpa perlu akun. Dirancang untuk siswa sekolah menengah (SMP/SMA/MA) yang ingin memahami Fisika secara mendalam dari prinsip pertama (first principles) sekaligus menjadi wadah persiapan terarah menuju Olimpiade Sains Nasional (OSN) Fisika, Asian Physics Olympiad (APhO), dan International Physics Olympiad (IPhO).
+> Khusni Academy (https://khusniacademy.netlify.app/) adalah platform belajar Fisika SMA bilingual (Bahasa Indonesia & English) yang gratis, terbuka, tanpa iklan, dan tanpa perlu akun. Dirancang untuk siswa sekolah menengah (SMP/SMA/MA) yang ingin memahami Fisika secara mendalam dari prinsip pertama (first principles), terbiasa membaca terminologi fisika berbahasa Inggris (IGCSE, IB, AP, Halliday/Morin/Feynman), sekaligus menjadi wadah persiapan terarah menuju Olimpiade Sains Nasional (OSN) Fisika, Asian Physics Olympiad (APhO), dan International Physics Olympiad (IPhO).
 
 ## Keunggulan Utama untuk Pelajar Indonesia
+- **Bilingual Penuh (Indonesia ↔ English) + Kamus Istilah Fisika Interaktif**: Setiap pelajaran, persamaan, diagram SVG, laboratorium simulasi, soal bertingkat, dan pembahasan dapat diganti seketika antara Bahasa Indonesia dan Bahasa Inggris (`?lang=en` / `?lang=id`), dilengkapi laci Kamus Fisika ID ↔ EN berisi 68 istilah terkurasi lintas bab.
 - **Konsep Fundamental Dulu, Rumus Belakangan**: Setiap persamaan diturunkan dari gagasan fisisnya agar siswa paham *mengapa* rumus bekerja, bukan sekadar menghafal.
 - **5 Laboratorium Simulasi Interaktif**: Simulasi berbasis peramban untuk Analisis Dimensi, Penjumlahan Vektor 2D, Gerak Lurus (grafik x-t dan v-t serempak), Gerak Parabola lintas gravitasi planet, serta Bidang Miring & Diagram Benda Bebas.
 - **Cerita Sejarah & Eksperimen Pikiran (Gedankenexperiment)**: Menghidupkan fisika lewat kisah Archimedes, Ibn al-Haytham, Galileo, Newton, Faraday, Einstein, Emmy Noether, dan Richard Feynman.

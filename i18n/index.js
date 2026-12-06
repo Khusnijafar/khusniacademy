@@ -1,0 +1,201 @@
+// ==========================================================================
+// KHUSNI ACADEMY — i18n/index.js
+// Terjemahan bahasa Inggris lengkap untuk Beranda (index.html).
+// ==========================================================================
+
+(function () {
+  'use strict';
+
+  window.KA_I18N_EN = Object.assign(window.KA_I18N_EN || {}, {
+    // Hero
+    'idx.eyebrow': 'First-Principles &amp; Olympiad Physics Academy',
+    'idx.h1': 'Understanding the Universe from First Principles',
+    'idx.sub': 'Physics is not a pile of formulas to cram the night before an exam. Here you trace <em>why</em> each law of nature exists &mdash; through the stories of landmark experiments, interactive visual labs you can manipulate yourself, and a structured roadmap toward the Physics Olympiad stage.',
+    'idx.cta1': 'Start with Fundamentals &rarr;',
+    'idx.cta2': 'Olympiad Roadmap',
+    'idx.b1': 'Free &amp; Open',
+    'idx.b2': '5 Interactive Labs',
+    'idx.b3': 'High School to OSN/IPhO',
+    'idx.b4': 'Bilingual ID &amp; EN',
+    'idx.heroSvgAria': 'Classical illustration of celestial mechanics, parabolic projectile trajectory, and harmonic waves',
+    'idx.svgHmax': 'h_max',
+
+    // Stats strip
+    'idx.stat1': 'In-Depth Chapters Ready',
+    'idx.stat2': 'Interactive Physics Labs',
+    'idx.stat3': 'Tiered Problems &amp; Riddles',
+    'idx.stat4': 'World-Class Books &amp; Guides',
+
+    // Philosophy
+    'idx.phil.eye': 'Learning Philosophy',
+    'idx.phil.h2': 'Master how physicists think, not a thousand memorized formulas',
+    'idx.phil.p': 'A physicist rarely memorizes dozens of equations. They remember a handful of fundamental principles and derive everything else whenever needed.',
+    'idx.phil.c1h': 'First Principles',
+    'idx.phil.c1p': 'Every equation is built from its barest definition &mdash; so you know exactly when a formula works and when it breaks down.',
+    'idx.phil.c2h': 'Stories &amp; History of Science',
+    'idx.phil.c2p': 'From Galileo’s clever trick to dilute gravity to Einstein’s windowless elevator &mdash; laws of physics come alive as human drama.',
+    'idx.phil.c3h': 'Visual Laboratories',
+    'idx.phil.c3p': 'Change planetary gravity, tilt a ramp, or slide dimensional exponents &mdash; watch force vectors and graphs respond live before your eyes.',
+    'idx.phil.c4h': 'Bridge to the Olympiad',
+    'idx.phil.c4p': 'Each chapter includes logic puzzles, OSN/IPhO-level problems, plus booklists, time management, and strategies for medal seekers.',
+
+    // Gedankenexperiment
+    'idx.ged.eye': 'Gedankenexperiment &middot; Thought Experiments',
+    'idx.ged.h2': 'Test Your Intuition Before Touching Any Formula',
+    'idx.ged.p': 'Long before modern laboratories existed, Galileo and Einstein unlocked nature’s secrets through experiments inside their minds. Pick a scenario and predict what happens.',
+    'idx.ged.t1': '1. Galileo’s Ship Mast (1632)',
+    'idx.ged.t2': '2. Hammer &amp; Feather on the Moon (1971)',
+    'idx.ged.t3': '3. Einstein’s Space Elevator (1907)',
+
+    'idx.ged.s1aria': 'Illustration of a sailing ship with a stone dropped from the top of the mast',
+    'idx.ged.s1v': 'v constant',
+    'idx.ged.s1q': 'Where does it land?',
+    'idx.ged.p1k': 'Classical Relativity',
+    'idx.ged.p1h': 'A Stone Dropped from a Sailing Ship’s Mast',
+    'idx.ged.p1a': 'A ship glides smoothly forward at a constant velocity with zero rocking. A sailor climbs to the top of the mast and drops a stone straight down. While the stone is falling, the ship keeps sailing forward.',
+    'idx.ged.p1b': '<strong>Question:</strong> Where does the stone land &mdash; left behind the mast, or right at the foot of the mast?',
+    'idx.ged.p1ans': '<strong>Right at the foot of the mast!</strong> Before release, the stone already shared the ship’s horizontal velocity. Once dropped, inertia preserves that horizontal speed while gravity pulls it straight down. From the shore its path looks parabolic; from the deck it falls straight vertically. This is <em>Galilean Inertia &amp; Relativity</em> (<a href="kinematika.html#pendalaman">explore in Kinematics</a>).',
+
+    'idx.ged.s2aria': 'Illustration of a geological hammer and a falcon feather dropped together in vacuum on the Moon',
+    'idx.ged.s2v': 'VACUUM \u00b7 g_moon = 1.62 m/s\u00b2',
+    'idx.ged.p2k': 'Gravity &amp; Mass',
+    'idx.ged.p2h': 'Why Don’t Heavier Objects Fall Faster?',
+    'idx.ged.p2a': 'Earth pulls an iron hammer with dozens of times more gravitational force than a single falcon feather. Everyday intuition says: since the pull is far stronger, the hammer ought to fall much faster even in a vacuum.',
+    'idx.ged.p2b': '<strong>Question:</strong> Where does that argument fail, and what happened when Apollo 15 Commander David Scott dropped both on the Moon?',
+    'idx.ged.p2ans': '<strong>Both hit the lunar dust at the exact same instant!</strong> True, the hammer experiences a far larger weight $W = mg$. Yet the hammer also has proportionally larger <em>inertia</em> (reluctance to accelerate, $m$)! Plugged into Newton’s Second Law, $a = F/m = (mg)/m = g$ &mdash; mass $m$ cancels out miraculously (<a href="dinamika.html">explore in Dynamics</a>).',
+
+    'idx.ged.s3aria': 'Illustration of two closed boxes: one resting on Earth, one accelerated by a rocket in deep space',
+    'idx.ged.s3a': 'At rest on Earth (g)',
+    'idx.ged.s3b': 'Pulled a = 9.8 m/s\u00b2',
+    'idx.ged.p3k': 'Equivalence Principle',
+    'idx.ged.p3h': 'Einstein’s Windowless Room',
+    'idx.ged.p3a': 'Imagine waking up inside a completely sealed, windowless elevator. You drop an apple from your hand, and it falls to the floor with an acceleration of $9.8\\text{ m/s}^2$. A bathroom scale beneath your feet shows your normal weight.',
+    'idx.ged.p3b': '<strong>Question:</strong> Can any local mechanical experiment inside the elevator prove whether you are <em>at rest on Earth’s surface</em> or <em>being pulled by a rocket at $9.8\\text{ m/s}^2$ in deep empty space far from any planet</em>?',
+    'idx.ged.p3ans': '<strong>Locally indistinguishable!</strong> In deep space, the moment you let go of the apple, the apple floats in place while the elevator floor rockets upward to meet it at $a = 9.8\\text{ m/s}^2$. Every mechanical effect is 100% identical to gravity. This 1907 thought experiment led Albert Einstein to <em>General Relativity</em> &mdash; revealing gravity as the curvature of spacetime.',
+
+    // Story snippet & warmup quiz
+    'idx.story.k': '&#9883; The Story Behind the Formula',
+    'idx.story.h': 'How Did Galileo Measure Free Fall Without a Stopwatch?',
+    'idx.story.p1': 'In Padua in 1604, no precision stopwatches existed. An object dropped from a table hits the floor far too quickly to time with a human pulse. So how did Galileo discover the law $x \\propto t^2$?',
+    'idx.story.p2': 'He made a stroke of genius: <strong>he &ldquo;diluted&rdquo; gravity</strong>. Instead of dropping a ball straight down, he rolled a bronze sphere down a smooth inclined wooden ramp, weighed water trickling from a narrow pipe as his clock, and placed tiny bells along the track so their chimes sounded on an even musical beat. The spacing between bells followed pure odd integers: $1, 3, 5, 7\\dots$ &mdash; whose cumulative sums are exact squares $1, 4, 9, 16$!',
+    'idx.story.link': 'Read 8 more stories of great physicists &amp; landmark experiments &rarr;',
+
+    'idx.qt.tag': 'Quick Challenge &middot; 30 Seconds',
+    'idx.qt.q': 'A car traveling at speed $v$ brakes to a stop over a distance of $10\\text{ m}$. If the same car travels <strong>twice as fast</strong> ($2v$) with the same braking force, what is its stopping distance now?',
+    'idx.qt.fb': '<strong></strong>Not $20\\text{ m}$! From $v_f^2 = v_0^2 + 2a\\,\\Delta x$ (or work-kinetic energy $\\tfrac12 mv^2 = F\\,\\Delta x$), stopping distance scales with the <strong>square</strong> of speed ($\\Delta x \\propto v_0^2$). Doubling speed quadruples stopping distance: $2^2 \\times 10 = 40\\text{ m}$.',
+    'idx.qt.more': 'Want to master proportional reasoning like this? <a href="fundamental.html">Start with Ch 00: Thinking Like a Physicist &rarr;</a>',
+
+    // Curriculum Map
+    'idx.map.eye': 'Structured Curriculum',
+    'idx.map.h2': 'High School Physics Journey Map',
+    'idx.map.p': 'Built in sequence like a house from the bedrock up: master the language of physical quantities and vectors first, learn how motion is described, then uncover what causes motion to change.',
+    'idx.m0.num': 'CH 00 &middot; FOUNDATIONS',
+    'idx.m0.badge': 'Available + 2 Labs',
+    'idx.m0.h': 'Thinking Like a Physicist',
+    'idx.m0.p': 'Why a single unit can save a spacecraft, deriving pendulum and blast-wave formulas via <strong>Dimensional Analysis</strong>, Enrico Fermi order-of-magnitude estimation, and <strong>2D Vectors</strong>.',
+    'idx.m0.link': 'Study Chapter 00 &rarr;',
+
+    'idx.m1.num': 'CH 01 &middot; MECHANICS',
+    'idx.m1.badge': 'Available + 2 Labs',
+    'idx.m1.h': 'Kinematics',
+    'idx.m1.p': 'The art of describing motion without asking its cause: reference frames, uniform &amp; accelerated motion from two bare definitions, slopes &amp; areas of graphs, free fall, relative velocity, and the <strong>Projectile Motion Lab</strong>.',
+    'idx.m1.link': 'Study Chapter 01 &rarr;',
+
+    'idx.m2.num': 'CH 02 &middot; MECHANICS',
+    'idx.m2.badge': 'Available + Lab',
+    'idx.m2.h': 'Dynamics &amp; Newton’s Laws',
+    'idx.m2.p': 'Overturning Aristotle’s 2,000-year misconception, Newton’s Three Laws, drawing disciplined <strong>Free-Body Diagrams</strong>, the elevator scale paradox, static vs kinetic friction, and the <strong>Inclined Plane Lab</strong>.',
+    'idx.m2.link': 'Study Chapter 02 &rarr;',
+
+    'idx.soon.badge': 'Soon',
+    'idx.soon.link': 'Coming soon',
+    'idx.m3.num': 'CH 03',
+    'idx.m3.h': 'Work &amp; Energy',
+    'idx.m3.p': 'Work as a dot product, work-kinetic energy theorem, conservative forces, potential energy curves, and conservation of mechanical energy.',
+    'idx.m4.num': 'CH 04',
+    'idx.m4.h': 'Momentum &amp; Collisions',
+    'idx.m4.p': 'Impulse as the area under a force-time graph, center of mass, elastic to inelastic collisions, and rocket propulsion.',
+    'idx.m5.num': 'CH 05',
+    'idx.m5.h': 'Circular Motion &amp; Rotation',
+    'idx.m5.p': 'Centripetal acceleration, torque, moment of inertia, rolling without slipping, angular momentum, and Kepler’s Laws of Gravity.',
+    'idx.m6.num': 'CH 06',
+    'idx.m6.h': 'Fluid Statics &amp; Dynamics',
+    'idx.m6.p': 'Hydrostatic pressure, Pascal’s paradox, Archimedes’ buoyancy, the continuity equation, and Bernoulli’s principle.',
+    'idx.m7.num': 'CH 07',
+    'idx.m7.h': 'Heat &amp; Thermodynamics',
+    'idx.m7.p': 'Kinetic theory of ideal gases, equipartition of energy, First &amp; Second Laws of Thermodynamics, Carnot engines, and entropy.',
+    'idx.m8.num': 'CH 08',
+    'idx.m8.h': 'Oscillations, Waves &amp; Optics',
+    'idx.m8.p': 'Simple harmonic motion, superposition &amp; standing waves, Doppler effect, Snell’s law, and double-slit interference.',
+    'idx.m9.num': 'CH 09',
+    'idx.m9.h': 'Electricity &amp; Magnetism',
+    'idx.m9.p': 'Electrostatic fields &amp; Gauss’s law, DC circuits &amp; capacitors, Lorentz force, and Faraday’s electromagnetic induction.',
+    'idx.m10.num': 'CH 10',
+    'idx.m10.h': 'Relativity &amp; Quantum Physics',
+    'idx.m10.p': 'Einstein’s time dilation, the photoelectric effect, de Broglie wave-particle duality, and modern atomic structure.',
+
+    'idx.mol.num': 'SPECIAL TRACK',
+    'idx.mol.badge': 'Complete Guide',
+    'idx.mol.h': 'Physics Olympiad Preparation',
+    'idx.mol.p': 'Roadmap from OSN-K to IPhO, interactive daily study planner, medalist booklist, and a self-assessment readiness checklist.',
+    'idx.mol.link': 'Open Olympiad Guide &rarr;',
+
+    // Olympiad Showcase
+    'idx.olim.eye': 'Ambitious Learners &middot; Competition Track',
+    'idx.olim.h2': 'Dreaming of Winning a Physics Olympiad Medal?',
+    'idx.olim.p': 'Succeeding in OSN or IPhO isn’t about magic inborn genius &mdash; it is about following the <strong>right study sequence</strong>, choosing books calibrated to your current level, and building endurance on unfamiliar problems. We lay out the entire roadmap honestly and clearly.',
+    'idx.olim.btn1': 'Explore Strategy, Routine &amp; Books &rarr;',
+    'idx.olim.btn2': 'Build Your Study Plan',
+    'idx.olim.ltitle': 'Competition Ladder &amp; Core Toolkit',
+    'idx.olim.r1b': 'Stage 1',
+    'idx.olim.r1s': 'Calculus foundations, Vectors &amp; Halliday-Resnick-Krane',
+    'idx.olim.r2b': 'OSN-K',
+    'idx.olim.r2s': 'Classical Mechanics mastery &amp; fast physical modeling',
+    'idx.olim.r3b': 'OSN-P',
+    'idx.olim.r3s': 'Multi-part problems: Morin, Kalda, Rigid Bodies &amp; Fields',
+    'idx.olim.r4b': 'National',
+    'idx.olim.r4s': 'Deep analytical essays + Lab Experiments &amp; Linearization',
+    'idx.olim.r5b': 'APhO/IPhO',
+    'idx.olim.r5s': 'National training camp toward the international stage',
+
+    // External Resources
+    'idx.ref.eye': 'Window to World Physics',
+    'idx.ref.h2': 'Best External Websites to Keep Exploring',
+    'idx.ref.p': 'Physics grows richest when you combine clear conceptual reading, visual experiments, and global problem archives. Here are six free world-class sites we strongly recommend alongside Khusni Academy.',
+    'idx.r1.p': 'Nobel laureate Carl Wieman’s virtual physics lab at CU Boulder. Hundreds of HTML5 simulations covering mechanics, circuits, optics, and quantum physics &mdash; in both English and Indonesian.',
+    'idx.r1.m': 'Virtual Lab Simulations &middot; Beginner–Intermediate',
+    'idx.r2.p': 'Caltech’s official online edition of Richard Feynman’s legendary three-volume lectures. Unmatched for cultivating deep physical intuition and seeing the unity across all of physics.',
+    'idx.r2.m': 'Classic Lectures &middot; Deep Intuition',
+    'idx.r3.p': 'Interactive GeoGebra physics collection by teacher Tom Walsh. Superbly precise for visualizing 2D kinematics, collisions, rigid-body rotation, wave superposition, and lenses.',
+    'idx.r3.m': 'Motion Geometry Visuals &middot; High School–AP',
+    'idx.r4.p': 'Want to master calculus, linear algebra, differential equations, and wave optics through the finest visual animations on the web? Start with <em>Essence of Calculus</em>.',
+    'idx.r4.m': 'Visual Math for Physics &middot; Must Watch',
+    'idx.r5.p': 'MIT’s open first-year Classical Mechanics course complete with lecture notes, videos, and challenging problem sets that bridge high school physics into Olympiad territory.',
+    'idx.r5.m': 'University Course &middot; Olympiad Bridge',
+    'idx.r6.p': 'Prof. Jaan Kalda’s legendary Olympiad handouts (Tallinn University of Technology) distilling dozens of clever problem-solving techniques from mechanics to infinite circuits and optics.',
+    'idx.r6.m': 'Olympiad Strategy &middot; OSN-P to IPhO',
+    'idx.ref.more': 'Looking for IPhO past papers, Kevin Zhou’s handouts, Physics Cup online contests, or the official Puspresnas portal? <a href="olimpiade.html#rujukan-lengkap" style="color:var(--medal);font-weight:700;text-decoration:underline;text-underline-offset:3px;">Browse the full directory of 12+ Olympiad resources &rarr;</a>',
+
+    // FAQ
+    'idx.faq.eye': 'Questions &amp; Answers',
+    'idx.faq.h2': 'Frequently Asked Questions',
+    'idx.faq.q1': 'What is the best order to start learning physics from scratch?',
+    'idx.faq.a1': 'Start with <a href="fundamental.html">Ch 00: Thinking Like a Physicist</a> to get comfortable with dimensional analysis and vector resolution, then continue to <a href="kinematika.html">Ch 01: Kinematics</a> and <a href="dinamika.html">Ch 02: Newtonian Dynamics</a>. Together, these three chapters form the foundation for 80% of everything that follows.',
+    'idx.faq.q2': 'I’m in Grade 10 and want to join the Physics Olympiad (OSN) — is it too late?',
+    'idx.faq.a2': 'Not late at all &mdash; early Grade 10 is actually the ideal time! Open the <a href="olimpiade.html">Olympiad Track</a> page to build a daily study routine, see the book progression from Halliday-Krane to David Morin, and check off your foundational readiness checklist.',
+    'idx.faq.q3': 'Are all lessons, simulations, and progress tracking completely free?',
+    'idx.faq.a3': 'Yes, 100% free and open with no account required. Your quiz answers and readiness checklist are saved automatically in your browser on this device.',
+    'idx.faq.q4': 'Do I need to master Calculus before learning Physics here?',
+    'idx.faq.a4': 'Not at all! All core lessons are explained through clear geometry, graphs, and high-school algebra. Each chapter also includes an <em>Olympiad Bridge</em> box that gently introduces the calculus perspective so ambitious learners transition smoothly.',
+    'idx.faq.q5': 'Can I learn Physics in English here (for IGCSE, IB, AP, or IPhO)?',
+    'idx.faq.a5': 'Yes! Toggle <strong>ID / EN</strong> in the top bar at any time to switch every lesson, interactive lab, quiz, scientist story, and Olympiad guide between Indonesian and English without losing your progress. You can also open the built-in <strong>ID &harr; EN Physics Glossary</strong> from the top bar to look up 65+ key physics terms side by side.',
+
+    // Closing CTA
+    'idx.cta.eye': 'Begin Your Journey',
+    'idx.cta.h2': 'One Concept Understood Deeply Beats a Hundred Memorized Formulas',
+    'idx.cta.p': 'Choose your entry point today: strengthen your physics foundation from first principles, or map out your long-term strategy for the Olympiad stage.',
+    'idx.cta.b1': 'Start Ch 00: Fundamentals &rarr;',
+    'idx.cta.b2': 'Jump to Kinematics',
+    'idx.cta.b3': 'Open Olympiad Track'
+  });
+})();
