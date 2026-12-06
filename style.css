@@ -263,16 +263,20 @@ em.accent-word { font-style: italic; color: var(--signal); }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 1260px;
   height: 72px;
 }
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   color: var(--chalk);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .brand-mark {
   width: 34px; height: 34px;
@@ -297,6 +301,7 @@ em.accent-word { font-style: italic; color: var(--signal); }
   color: var(--chalk-dim);
   position: relative;
   padding: 0.3rem 0;
+  white-space: nowrap;
 }
 .nav-links a:hover { color: var(--chalk); }
 .nav-links a.active { color: var(--chalk); }
@@ -321,7 +326,7 @@ em.accent-word { font-style: italic; color: var(--signal); }
   padding: 0.12rem 0.45rem;
 }
 
-.nav-cta { display: flex; align-items: center; gap: 1rem; }
+.nav-cta { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
 .nav-toggle {
   display: none;
   width: 40px; height: 40px;
@@ -2228,7 +2233,8 @@ p, li, td, th, .quiz-question, .quiz-option, .w-note,
    dirapatkan, dan lacinya kini muncul sejak 1024px agar tak pernah berdesakan.
    Aturannya dipindahkan utuh dari blok 768px, memakai kelas .open yang sama. */
 @media (min-width: 1025px) {
-  .nav-links { gap: 1.45rem; }
+  .nav-links { gap: clamp(0.85rem, 1.3vw, 1.35rem); }
+  .nav-links > a, .nav-drop-btn { font-size: 0.87rem; white-space: nowrap; }
 }
 @media (max-width: 1024px) {
   .nav-links {
@@ -2567,15 +2573,17 @@ body {
 .nav-cta-olim {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   font-family: var(--font-body);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--medal);
   border: 1px solid rgba(154, 113, 24, 0.35);
   background: var(--medal-soft);
-  padding: 0.44rem 0.95rem;
+  padding: 0.42rem 0.82rem;
   border-radius: var(--r-full);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.2s ease;
 }
 .nav-cta-olim:hover {
@@ -3270,9 +3278,12 @@ html.i18n-pending body { opacity: 0; }
   font-weight: 700;
   letter-spacing: 0;
 }
-@media (max-width: 1180px) {
+@media (max-width: 1240px) {
   .glos-btn-lbl { display: none; }
   .glos-btn { padding: 0 0.55rem; }
+}
+@media (max-width: 1140px) and (min-width: 1025px) {
+  .brand-sub { display: none; }
 }
 @media (max-width: 480px) {
   .lang-btn { padding: 0 0.5rem; font-size: 0.68rem; }
