@@ -1,7 +1,7 @@
 // ==========================================================================
 // KHUSNI ACADEMY — i18n/common.js
 // Terjemahan antarmuka bersama (ID <-> EN), metadata halaman, dan Kamus
-// Istilah Fisika Bilingual (68+ istilah inti SMA hingga Olimpiade).
+// Istilah Fisika Bilingual (78 istilah inti Kurikulum Merdeka x Cambridge & OSN).
 // ==========================================================================
 
 (function () {
@@ -15,10 +15,10 @@
     // Navbar & dropdown
     'nav.home': 'Home',
     'nav.materi': 'Lessons',
-    'nav.avail': 'Available &mdash; Foundations &amp; Mechanics',
-    'nav.ch00': '<strong>00 &middot; Thinking Like a Physicist</strong><em>Quantities, dimensional analysis, Fermi estimation &amp; vectors</em>',
-    'nav.ch01': '<strong>01 &middot; Kinematics</strong><em>Linear motion, graphs, free fall &amp; projectile motion</em>',
-    'nav.ch02': '<strong>02 &middot; Newtonian Dynamics</strong><em>Inertia, laws of motion, free-body diagrams &amp; friction</em>',
+    'nav.avail': 'Available &mdash; Merdeka Phase E–F &times; Cambridge',
+    'nav.ch00': '<strong>00 &middot; Thinking Like a Physicist</strong><em>Measurement, uncertainties, dimensions &amp; vectors (Phase E/F &middot; 9702 §1)</em>',
+    'nav.ch01': '<strong>01 &middot; Kinematics</strong><em>Linear motion, SUVAT, graphs &amp; projectiles (Phase F &middot; 9702 §2)</em>',
+    'nav.ch02': '<strong>02 &middot; Newtonian Dynamics</strong><em>Newton’s laws, drag, FBD &amp; friction (Phase F &middot; 9702 §3)</em>',
     'nav.soonLabel': 'Coming Soon',
     'nav.ch03Soon': '03 &middot; Work, Energy &amp; Conservation <i>Soon</i>',
     'nav.ch04Soon': '04 &middot; Momentum &amp; Collisions <i>Soon</i>',
@@ -51,7 +51,7 @@
     'quiz.noteDefault': 'Your progress is saved automatically in this browser.',
 
     // Footer
-    'foot.desc': 'A free bilingual high-school physics learning space from first principles to Physics Olympiad preparation &mdash; crafted with conceptual rigor, history of science, and interactive labs.',
+    'foot.desc': 'A free bilingual Indonesian National Curriculum (Kurikulum Merdeka) physics platform taught with the Cambridge Approach (IGCSE 0625 &amp; AS/A Level 9702) &mdash; uniting conceptual rigor, practical inquiry, interactive labs, and Olympiad preparation.',
     'foot.col1': 'Available Lessons',
     'foot.ch00': '00 &middot; Thinking Like a Physicist',
     'foot.ch01': '01 &middot; Kinematics',
@@ -76,27 +76,27 @@
   // Page titles & meta descriptions in English
   window.KA_PAGE_META_EN = {
     index: {
-      title: 'Khusni Academy — Free Bilingual High School Physics & Physics Olympiad (OSN / IPhO)',
-      desc: 'Free bilingual (Indonesian & English) High School Physics platform from first principles to Physics Olympiad (OSN, APhO, IPhO). Features 5 interactive simulations, stories of great experiments, tiered problems, and an Olympiad roadmap.'
+      title: 'Khusni Academy — Indonesian National Curriculum Physics with the Cambridge Approach (ID & EN)',
+      desc: 'Free bilingual high-school physics platform pairing Indonesia’s Kurikulum Merdeka (Phase E–F) with the Cambridge Approach (IGCSE 0625 & AS/A Level 9702): Learning Objectives, uncertainties & practical inquiry, 5 interactive labs, and Olympiad prep.'
     },
     fundamental: {
-      title: 'Physical Quantities, Dimensional Analysis & Vectors — Thinking Like a Physicist | Khusni Academy',
-      desc: 'Grade 10 Physics & Olympiad foundations: SI base quantities, deriving formulas with Dimensional Analysis, Fermi Estimation, and 2D Vectors with 2 interactive labs and tiered practice problems.'
+      title: 'Measurement, Uncertainties, Dimensions & Vectors (Phase E/F · Cambridge 9702 §1) | Khusni Academy',
+      desc: 'Kurikulum Merdeka Phase E/F with Cambridge 0625/9702 Approach: SI units, Vernier & micrometer gauges, accuracy vs precision, significant figures, uncertainty propagation, dimensional homogeneity, Fermi estimation & 2D vectors.'
     },
     kinematika: {
-      title: 'High School Kinematics — Linear Motion, Motion Graphs & Projectile Motion | Khusni Academy',
-      desc: 'Complete Kinematics lesson from first principles to Olympiad: distance vs displacement, uniform & uniformly accelerated motion, motion graphs, free fall, relative velocity, and 2D projectile motion with 2 interactive labs and 29 problems.'
+      title: 'High School Kinematics — Linear Motion, SUVAT, Graphs & Projectiles (Phase F · Cambridge 9702 §2) | Khusni Academy',
+      desc: 'Kurikulum Merdeka Phase F Kinematics with Cambridge 0625/9702 Approach: distance vs displacement, GLBB–SUVAT notation bridge, motion graphs, ticker-timer inquiry, terminal velocity, projectile motion & Paper 2 structured practice.'
     },
     dinamika: {
-      title: 'Dynamics & Newton’s Laws — Forces, Free-Body Diagrams, Friction & Pulleys | Khusni Academy',
-      desc: 'Complete Newtonian Dynamics lesson: inertia, Newton’s Three Laws, Free-Body Diagrams, elevator apparent weight, static vs kinetic friction, Atwood machine, and an interactive Inclined Plane lab.'
+      title: 'Dynamics & Newton’s Laws — Momentum, Drag, FBD & Friction (Phase F · Cambridge 9702 §3) | Khusni Academy',
+      desc: 'Kurikulum Merdeka Phase F Dynamics with Cambridge 0625/9702 Approach: Newton’s Laws via momentum rate, drag & terminal velocity, Free-Body Diagrams, friction inquiry variables, Atwood machine & Paper 2 structured practice.'
     },
     olimpiade: {
-      title: 'Physics Olympiad Preparation (OSN to IPhO) — Strategy, Study Planner & Booklist | Khusni Academy',
-      desc: 'Complete roadmap to Physics Olympiads (OSN, APhO, IPhO): 5 core syllabus pillars, daily time management, interactive study planner, medalist book recommendations (HRK, Morin, Kleppner, Irodov, Kalda), and free global resources.'
+      title: 'Physics Olympiad Preparation (OSN to IPhO) — Bridging Merdeka, Cambridge & Competition | Khusni Academy',
+      desc: 'Complete roadmap from Kurikulum Merdeka & Cambridge inquiry to Physics Olympiads (OSN, APhO, IPhO): 5 core syllabus pillars, daily planner, medalist booklist, and free global resources.'
     },
     tokoh: {
-      title: 'Great Physicists & Landmark Experiments — History of Physics | Khusni Academy',
+      title: 'Great Physicists & Landmark Experiments — History of Scientific Inquiry | Khusni Academy',
       desc: 'Inspiring stories of 8 great physicists and their landmark experiments: Archimedes, Ibn al-Haytham (Alhazen), Galileo Galilei, Isaac Newton, Michael Faraday, Albert Einstein, Emmy Noether, and Richard Feynman.'
     }
   };
@@ -106,40 +106,40 @@
     id: {
       kicker: 'Pendamping Belajar Bilingual',
       title: 'Kamus Istilah Fisika (ID \u2194 EN)',
-      sub: 'Padanan istilah Fisika Indonesia\u2013Inggris untuk belajar lintas kurikulum (SMA, OSN, IGCSE, IB, AP, hingga IPhO).',
-      searchPh: 'Cari istilah Indonesia, Inggris, atau simbol (mis. perpindahan, friction, FBD)...',
+      sub: 'Padanan istilah Fisika Indonesia\u2013Inggris untuk Kurikulum Merdeka (Fase E\u2013F), Pendekatan Cambridge (IGCSE 0625 / AS\u2013A Level 9702), dan OSN\u2013IPhO.',
+      searchPh: 'Cari istilah Indonesia, Inggris, atau simbol (mis. perpindahan, uncertainty, SUVAT)...',
       all: 'Semua',
       fundamental: 'Bab 00 \u00b7 Fundamental',
       kinematika: 'Bab 01 \u00b7 Kinematika',
       dinamika: 'Bab 02 \u00b7 Dinamika',
-      olimpiade: 'Olimpiade & Umum',
+      olimpiade: 'Cambridge & Olimpiade',
       colId: 'Bahasa Indonesia',
       colEn: 'English',
       count: '{n} istilah ditampilkan',
-      empty: 'Tidak ada istilah yang cocok. Coba kata kunci lain (mis. vektor, gaya, velocity, inertia).',
+      empty: 'Tidak ada istilah yang cocok. Coba kata kunci lain (mis. vektor, uncertainty, velocity, inertia).',
       switchTo: 'Beralih ke English',
       closeAria: 'Tutup kamus istilah'
     },
     en: {
       kicker: 'Bilingual Study Companion',
       title: 'Physics Glossary (ID \u2194 EN)',
-      sub: 'Indonesian\u2013English physics terminology side by side for cross-curriculum mastery (SMA, OSN, IGCSE, IB, AP & IPhO).',
-      searchPh: 'Search Indonesian, English, or symbol (e.g. displacement, gesekan, GLBB)...',
+      sub: 'Indonesian\u2013English physics terminology for Indonesia’s Kurikulum Merdeka (Phase E\u2013F), Cambridge Approach (IGCSE 0625 / 9702), and Olympiads.',
+      searchPh: 'Search Indonesian, English, or symbol (e.g. displacement, ketidakpastian, SUVAT)...',
       all: 'All',
       fundamental: 'Ch 00 \u00b7 Fundamentals',
       kinematika: 'Ch 01 \u00b7 Kinematics',
       dinamika: 'Ch 02 \u00b7 Dynamics',
-      olimpiade: 'Olympiad & General',
+      olimpiade: 'Cambridge & Olympiad',
       colId: 'Indonesian',
       colEn: 'English',
       count: 'Showing {n} terms',
-      empty: 'No matching terms found. Try another keyword (e.g. vector, force, perpindahan, inertia).',
+      empty: 'No matching terms found. Try another keyword (e.g. vector, uncertainty, perpindahan, inertia).',
       switchTo: 'Switch to Indonesia',
       closeAria: 'Close physics glossary'
     }
   };
 
-  // Curated bilingual physics glossary (68 core terms)
+  // Curated bilingual physics glossary (78 core terms)
   window.KA_GLOSSARY = [
     // --- BAB 00: FUNDAMENTAL ---
     { cat: 'fundamental', id: 'Besaran Fisis', en: 'Physical Quantity', sym: 'Q = n \u00b7 u',
@@ -199,6 +199,24 @@
     { cat: 'fundamental', id: 'Tegangan Permukaan', en: 'Surface Tension', sym: '\u03b3 = F / L',
       noteId: 'Gaya kohesi per satuan panjang permukaan cairan (N/m).',
       noteEn: 'Cohesive force per unit length along a liquid surface (N/m).' },
+    { cat: 'fundamental', id: 'Akurasi vs Presisi', en: 'Accuracy vs Precision', sym: 'True vs Spread',
+      noteId: 'Akurasi = dekat nilai sebenarnya; presisi = hasil ulangan saling rapat/konsisten.',
+      noteEn: 'Accuracy = closeness to true value; precision = tight repeatability of readings.' },
+    { cat: 'fundamental', id: 'Galat Acak', en: 'Random Error', sym: '\u00b1\u0394x (avg)',
+      noteId: 'Fluktuasi tak terduga di sekitar nilai sejati; dikurangi dengan mengulang & merata-ratakan.',
+      noteEn: 'Unpredictable scatter about the true value; reduced by repeating and averaging.' },
+    { cat: 'fundamental', id: 'Galat Sistematis & Kesalahan Nol', en: 'Systematic Error & Zero Error', sym: 'x_real = x_read \u2212 x_0',
+      noteId: 'Pergeseran konsisten ke satu arah (mis. titik nol alat tak tepat); tak hilang oleh rata-rata.',
+      noteEn: 'Consistent offset in one direction (e.g. zero error); cannot be reduced by averaging.' },
+    { cat: 'fundamental', id: 'Angka Penting', en: 'Significant Figures (s.f.)', sym: '2\u20133 s.f.',
+      noteId: 'Digit bermakna hasil pengukuran; hasil hitung akhir dibulatkan mengikuti angka penting paling sedikit.',
+      noteEn: 'Meaningful measured digits; final answers match the least number of s.f. in the data.' },
+    { cat: 'fundamental', id: 'Ketidakpastian Mutlak & Persentase', en: 'Absolute & Percentage Uncertainty', sym: '\u0394x & (\u0394x/x)\u00d7100%',
+      noteId: 'Batas keraguan pengukuran tunggal (\u00bd NST) dan fraksinya untuk rambat galat (Cambridge 9702).',
+      noteEn: 'Half the smallest scale division (\u0394x) and its percentage used to propagate errors (9702).' },
+    { cat: 'fundamental', id: 'Jangka Sorong & Mikrometer Sekrup', en: 'Vernier Caliper & Micrometer Screw Gauge', sym: '0.1 mm / 0.01 mm',
+      noteId: 'Alat ukur panjang presisi tinggi di Kurikulum Merdeka Fase E & praktikum Cambridge.',
+      noteEn: 'High-precision length instruments in Merdeka Phase E & Cambridge practical exams.' },
 
     // --- BAB 01: KINEMATIKA ---
     { cat: 'kinematika', id: 'Kinematika', en: 'Kinematics', sym: 'x(t), v(t), a(t)',
@@ -270,6 +288,12 @@
     { cat: 'kinematika', id: 'Sentakan', en: 'Jerk', sym: 'j = da / dt',
       noteId: 'Laju perubahan percepatan terhadap waktu (satuan m/s\u00b3).',
       noteEn: 'Rate of change of acceleration with respect to time (units m/s\u00b3).' },
+    { cat: 'kinematika', id: 'Persamaan SUVAT (Notasi Cambridge)', en: 'SUVAT Equations', sym: 's, u, v, a, t',
+      noteId: 'Notasi standar Cambridge untuk GLBB: u = kecepatan awal (v_0), v = kecepatan akhir (v_t), s = perpindahan.',
+      noteEn: 'Cambridge constant-acceleration notation: s (displacement), u (initial), v (final), a, t.' },
+    { cat: 'dinamika', id: 'Kecepatan Terminal', en: 'Terminal Velocity', sym: 'F_drag = mg, a = 0',
+      noteId: 'Kecepatan tetap maksimum benda jatuh saat gaya hambat udara menyamai gaya berat.',
+      noteEn: 'Constant maximum falling speed reached when upward air drag equals downward weight.' },
 
     // --- BAB 02: DINAMIKA ---
     { cat: 'dinamika', id: 'Dinamika', en: 'Dynamics', sym: '\u03a3F\u20d7 = ma\u20d7',
@@ -351,6 +375,12 @@
       noteEn: 'Noether’s Theorem: every continuous symmetry yields a conserved physical quantity.' },
     { cat: 'olimpiade', id: 'Hukum Kuadrat\u2013Kubik', en: 'Square\u2013Cube Law', sym: 'A \u221d L\u00b2, V \u221d L\u00b3',
       noteId: 'Saat ukuran dikalikan k, luas naik k\u00b2 tetapi volume/massa naik jauh lebih cepat (k\u00b3).',
-      noteEn: 'Scaling length by k scales area by k\u00b2 but volume and mass by k\u00b3.' }
+      noteEn: 'Scaling length by k scales area by k\u00b2 but volume and mass by k\u00b3.' },
+    { cat: 'olimpiade', id: 'Variabel Bebas, Terikat & Kontrol', en: 'Independent, Dependent & Control Variables', sym: 'IV / DV / CV',
+      noteId: 'Tiga jenis variabel wajib dalam desain eksperimen Kurikulum Merdeka & Cambridge Paper 3/6.',
+      noteEn: 'Core experimental-design variables in Kurikulum Merdeka inquiry & Cambridge Paper 3/6.' },
+    { cat: 'olimpiade', id: 'Kata Kerja Perintah Cambridge', en: 'Cambridge Command Words', sym: 'State / Explain / Deduce',
+      noteId: 'Kata kunci penentu kedalaman jawaban ujian (Define, Describe, Explain, Deduce, Calculate, Sketch).',
+      noteEn: 'Assessment verbs specifying required answer depth (Define, Describe, Explain, Deduce, Calculate, Sketch).' }
   ];
 })();

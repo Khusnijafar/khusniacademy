@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dinamika &amp; Hukum Newton Fisika SMA — Gaya, Bidang Miring &amp; Katrol | Khusni Academy</title>
-<meta name="description" content="Materi lengkap Dinamika Gerak &amp; Tiga Hukum Newton Fisika SMA: inersia, Diagram Benda Bebas, gaya normal di dalam lift, gaya gesek statis vs kinetis, sistem katrol Atwood, dan simulasi Bidang Miring interaktif.">
+<title>Dinamika &amp; Hukum Newton — Gaya, Hambatan Udara &amp; Bidang Miring (Fase F &middot; Cambridge 9702 §3) | Khusni Academy</title>
+<meta name="description" content="Materi Dinamika Gerak &amp; Hukum Newton Fisika SMA Kurikulum Merdeka (Fase F) dengan Pendekatan Cambridge (IGCSE 0625 &amp; AS Level 9702): laju momentum, gaya hambat &amp; kecepatan terminal, Diagram Benda Bebas, desain investigasi gesekan, Lab Bidang Miring, dan soal Paper 2.">
 <meta name="keywords" content="dinamika partikel, hukum newton 1 2 3, diagram benda bebas, gaya gesek statis dan kinetis, bidang miring fisika SMA, soal hukum newton dan pembahasan, katrol mesin Atwood, soal OSN dinamika">
 <meta name="author" content="Khusni Academy">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <script>try{if(localStorage.getItem("ka-tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap");var _p=new URLSearchParams(location.search).get("lang"),_b=_p==="en"||_p==="id"?_p:localStorage.getItem("ka-bahasa");if(_b==="en"){document.documentElement.lang="en";document.documentElement.setAttribute("data-bahasa","en");document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending");},450);}}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=20261206">
+<link rel="stylesheet" href="style.css?v=20261207">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script type="application/ld+json">
 {
@@ -74,11 +74,11 @@
       <div class="nav-drop">
         <button class="nav-drop-btn active" type="button" aria-expanded="false" aria-haspopup="true"><span data-i18n="nav.materi">Materi</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="nav-drop-menu">
-          <span class="nav-drop-label" data-i18n="nav.avail">Tersedia &mdash; Fondasi &amp; Mekanika</span>
+          <span class="nav-drop-label" data-i18n="nav.avail">Tersedia &mdash; Fase E–F Merdeka &times; Cambridge</span>
           <div class="nav-drop-group">
-            <a href="fundamental.html" data-i18n="nav.ch00"><strong>00 &middot; Cara Berpikir Fisika</strong><em>Besaran, analisis dimensi, estimasi Fermi &amp; vektor</em></a>
-            <a href="kinematika.html" data-i18n="nav.ch01"><strong>01 &middot; Kinematika</strong><em>Gerak lurus, grafik, jatuh bebas &amp; gerak parabola</em></a>
-            <a href="dinamika.html" class="active" data-i18n="nav.ch02"><strong>02 &middot; Dinamika Newton</strong><em>Inersia, hukum gerak, diagram benda bebas &amp; gesekan</em></a>
+            <a href="fundamental.html" data-i18n="nav.ch00"><strong>00 &middot; Cara Berpikir Fisika</strong><em>Pengukuran, ketidakpastian, dimensi &amp; vektor (Fase E/F &middot; 9702 §1)</em></a>
+            <a href="kinematika.html" data-i18n="nav.ch01"><strong>01 &middot; Kinematika</strong><em>Gerak lurus, SUVAT, grafik &amp; parabola (Fase F &middot; 9702 §2)</em></a>
+            <a href="dinamika.html" class="active" data-i18n="nav.ch02"><strong>02 &middot; Dinamika Newton</strong><em>Hukum Newton, hambatan udara, DBB &amp; gesekan (Fase F &middot; 9702 §3)</em></a>
           </div>
           <div class="nav-drop-sep"></div>
           <span class="nav-drop-label" data-i18n="nav.soonLabel">Segera Menyusul</span>
@@ -117,7 +117,11 @@
     <div class="breadcrumb"><a href="index.html" data-i18n="bc.home">Beranda</a><span>/</span><a href="index.html#materi" data-i18n="bc.materi">Materi</a><span>/</span><span data-i18n="din.bc">Bab 02 &middot; Dinamika</span></div>
     <span class="eyebrow" data-i18n="din.eye">Bab 02 &middot; Mekanika Klasik</span>
     <h1 data-i18n="din.h1">Dinamika: Hukum Newton &amp; Rahasia Gerak</h1>
-    <p class="hero-sub" data-i18n="din.sub">Jika Kinematika melukiskan <em>bagaimana</em> suatu benda bergerak, Dinamika menjawab <em>mengapa</em> gerak itu berubah. Tiga kalimat yang ditulis Isaac Newton pada tahun 1687 sanggup menata gerak sebutir kelereng di lantai hingga orbit planet mengelilingi Matahari.</p>
+    <p class="hero-sub" data-i18n="din.sub">Jika Kinematika melukiskan <em>bagaimana</em> suatu benda bergerak, Dinamika menjawab <em>mengapa</em> gerak itu berubah. Disusun sesuai Kurikulum Merdeka Fase F dengan disiplin Diagram Benda Bebas, analisis gaya hambat, dan investigasi ilmiah ala Cambridge.</p>
+    <div class="curr-bar">
+      <span class="curr-pill merdeka" data-i18n="din.cpM">Kurikulum Merdeka &middot; Fase F (Kelas XI)</span>
+      <span class="curr-pill cambridge" data-i18n="din.cpC">Pendekatan Cambridge &middot; IGCSE 0625 §1.5 &amp; AS Level 9702 §3.1–3.2</span>
+    </div>
   </div>
 </header>
 
@@ -146,6 +150,21 @@
         <div class="epigraph">
           <blockquote data-i18n="din.epi.q">&ldquo;Jika aku mampu melihat lebih jauh daripada orang lain, itu karena aku berdiri di atas bahu para raksasa.&rdquo;</blockquote>
           <cite data-i18n="din.epi.c">Isaac Newton &middot; Surat kepada Robert Hooke (5 Februari 1675)</cite>
+        </div>
+
+        <div class="lo-box">
+          <div class="lo-head">
+            <span class="lo-kicker" data-i18n="din.lo.k">Tujuan Pembelajaran &middot; Learning Objectives</span>
+            <span class="lo-code" data-i18n="din.lo.c">CP Fase F &times; Cambridge 0625 §1.5 / 9702 §3.1–3.2</span>
+          </div>
+          <p class="lo-cp" data-i18n="din.lo.cp"><strong>Capaian Kurikulum Merdeka:</strong> Menerapkan Hukum I, II, dan III Newton untuk menganalisis hubungan gaya dan gerak benda (bidang datar, lift, bidang miring, katrol) serta merancang penyelidikan gaya gesek secara ilmiah.</p>
+          <ul class="lo-list">
+            <li data-i18n="din.lo.1"><span class="cmd-tag">Define</span><span>Menyatakan massa sebagai ukuran inersia, berat $W = mg$, serta gaya sebagai laju perubahan momentum ($F = \Delta p/\Delta t$).</span></li>
+            <li data-i18n="din.lo.2"><span class="cmd-tag">Apply</span><span>Menerapkan $\sum \vec{F} = m\vec{a}$ dan syarat pasangan aksi&ndash;reaksi Hukum III Newton secara tepat tanpa jebakan.</span></li>
+            <li data-i18n="din.lo.3"><span class="cmd-tag">Explain</span><span>Menjelaskan gerak jatuh dengan gaya hambat udara (terjun payung) hingga mencapai <em>kecepatan terminal</em>.</span></li>
+            <li data-i18n="din.lo.4"><span class="cmd-tag">Draw &amp; Resolve</span><span>Menggambar Diagram Benda Bebas (DBB) terisolasi dan menguraikan gaya pada bidang miring serta sistem katrol.</span></li>
+            <li data-i18n="din.lo.5"><span class="cmd-tag">Plan</span><span>Merancang investigasi koefisien gesek statis dengan menetapkan variabel bebas, terikat, dan kontrol.</span></li>
+          </ul>
         </div>
 
         <h2 data-i18n="din.s1.h">Ilusi 2.000 Tahun yang Mengecoh Intuisi Kita</h2>
@@ -180,6 +199,19 @@
             <li data-i18n="din.s3.w1"><strong>Massa ($m$, satuan $\text{kg}$)</strong> adalah sifat intrinsik jumlah kelembaman benda &mdash; nilainya tetap di Bumi, di Bulan, maupun di luar angkasa.</li>
             <li data-i18n="din.s3.w2"><strong>Gaya Berat ($W = m\vec{g}$, satuan $\text{N}$)</strong> adalah gaya tarik gravitasi planet pada benda itu &mdash; nilainya berubah mengikuti $g$ setempat!</li>
           </ul>
+        </div>
+
+        <div class="box cambridge">
+          <span class="box-label" data-i18n="din.s3.cbL">Pendekatan Cambridge 9702 §3.1–3.2 &middot; Laju Momentum &amp; Gerak Penerjun Payung</span>
+          <p data-i18n="din.s3.cbP">Dalam silabus Cambridge AS Level, Hukum II Newton dinyatakan dalam bentuk aslinya yang lebih umum: <strong>gaya resultan sama dengan laju perubahan momentum linear</strong>:</p>
+          <div data-i18n="din.s3.cbF">$$F = \frac{\Delta p}{\Delta t} = \frac{\Delta(mv)}{\Delta t} \;\xrightarrow{\;m\text{ konstan}\;}\; F = m\,a$$</div>
+          <p data-i18n="din.s3.cbS"><strong>4 Tahap Penerjun Payung (Kunci <em>Mark Scheme</em> Kecepatan Terminal):</strong></p>
+          <ol style="margin-bottom:0;">
+            <li data-i18n="din.s3.cb1"><strong>Baru melompat ($v = 0$):</strong> Gaya hambat udara $F_{\text{drag}} = 0$, sehingga $\sum F = W$ dan percepatan awal maksimum ($a = g$).</li>
+            <li data-i18n="din.s3.cb2"><strong>Kelajuan meningkat:</strong> $F_{\text{drag}}$ tumbuh membesar $\implies$ gaya resultan ke bawah $W - F_{\text{drag}}$ mengecil $\implies$ kelajuan tetap bertambah tetapi percepatan $a$ terus menurun.</li>
+            <li data-i18n="din.s3.cb3"><strong>Kecepatan terminal pertama:</strong> $F_{\text{drag}} = W \implies \sum F = 0 \implies a = 0$; penerjun jatuh dengan kecepatan konstan tinggi.</li>
+            <li data-i18n="din.s3.cb4"><strong>Parasut mengembang:</strong> Luas penampang melonjak drastis $\implies F_{\text{drag}} > W$ $\implies$ resultan gaya mengarah ke <strong>atas</strong> (perlambatan besar) sampai $F_{\text{drag}}$ kembali menyamai $W$ pada <strong>kecepatan terminal baru yang jauh lebih rendah</strong> dan aman mendarat!</li>
+          </ol>
         </div>
       </div>
 
@@ -289,6 +321,17 @@
             <p class="w-fallback" data-i18n="w.fallback">Aktifkan JavaScript untuk memainkan laboratorium bidang miring ini.</p>
           </div>
         </div>
+
+        <div class="box cambridge" style="margin-top:1.3rem;">
+          <span class="box-label" data-i18n="din.s8.inL">Desain Investigasi Ilmiah (Kurikulum Merdeka &times; Cambridge Paper 3/6)</span>
+          <p data-i18n="din.s8.inP">Bagaimana merancang eksperimen nyata di kelas untuk mengukur koefisien gesek statis $\mu_s$ antara balok kayu dan papan menggunakan hubungan $\mu_s = \tan\theta_c$?</p>
+          <ul style="margin-bottom:0;">
+            <li data-i18n="din.s8.in1"><strong>Variabel Bebas (<em>Independent Variable</em>):</strong> Sudut kemiringan papan $\theta$ yang dinaikkan perlahan dan halus.</li>
+            <li data-i18n="din.s8.in2"><strong>Variabel Terikat (<em>Dependent Variable</em>):</strong> Sudut kritis $\theta_c$ tepat pada saat balok mulai tergelincir.</li>
+            <li data-i18n="din.s8.in3"><strong>Variabel Kontrol (<em>Control Variables</em>):</strong> Jenis pasangan permukaan (kayu&ndash;kayu), kebersihan/kekeringan papan, serta memastikan balok dilepas dari diam tanpa dorongan awal.</li>
+            <li data-i18n="din.s8.in4"><strong>Keandalan Data (<em>Reliability</em>):</strong> Ulangi pengukuran minimal $5$ kali di beberapa posisi papan lalu ambil nilai rata-ratanya untuk mengurangi <em>random error</em> &mdash; dan uji apakah mengganti massa balok mengubah $\theta_c$ (teori memprediksi: tidak!).</li>
+          </ul>
+        </div>
       </div>
 
       <div class="lesson-section" id="jembatan">
@@ -314,6 +357,24 @@
         <p data-i18n="din.s10.p2"><strong>Mencari Tegangan Tali $T$:</strong> Sekarang isolasi <em>hanya</em> balok $m_1$ yang dipercepat naik ($a = 2{,}5\text{ m/s}^2$):</p>
         <div class="box formula" data-i18n="din.s10.f2">$$T - m_1 g = m_1 a \quad\Longrightarrow\quad T = 3(10 + 2{,}5) = 37{,}5\text{ N}$$</div>
         <p data-i18n="din.s10.p3"><strong>Uji kewajaran ala fisikawan:</strong> Perhatikan $30\text{ N} < T < 50\text{ N}$! Agar $m_1$ bisa ditarik naik, $T$ wajib lebih besar dari $30\text{ N}$; dan agar $m_2$ tetap bisa turun dipercepat, $T$ wajib lebih kecil dari $50\text{ N}$. Jawaban $37{,}5\text{ N}$ lolos uji logika dengan sempurna.</p>
+
+        <div class="box cambridge" style="margin-top:1.5rem;">
+          <span class="box-label" data-i18n="din.p2.L">Latihan Terstruktur Bergaya Cambridge Paper 2 (Command Words &amp; Mark Scheme)</span>
+          <p data-i18n="din.p2.q">Seorang penerjun payung bermassa total $80{,}0\text{ kg}$ melompat dari pesawat ($g = 9{,}81\text{ m/s}^2$).</p>
+          <ol style="margin-bottom:0.4rem;">
+            <li data-i18n="din.p2.a"><span class="cmd-tag">Define</span> momentum linear dan <span class="cmd-tag">State</span> Hukum II Newton dalam bentuk momentum. <span class="ms-pts">[2]</span></li>
+            <li data-i18n="din.p2.b"><span class="cmd-tag">Calculate</span> gaya berat penerjun dan besar gaya hambat udara ke atas pada saat percepatan turunnya sebesar $3{,}50\text{ m/s}^2$. <span class="ms-pts">[3]</span></li>
+            <li data-i18n="din.p2.c"><span class="cmd-tag">Explain</span> berdasarkan gaya yang bekerja, mengapa penerjun akhirnya jatuh dengan kecepatan terminal yang konstan. <span class="ms-pts">[2]</span></li>
+          </ol>
+          <details class="ms-details">
+            <summary data-i18n="din.p2.msBtn">Buka Rubrik Penilaian (Cambridge Mark Scheme &middot; 7 Poin)</summary>
+            <div class="ms-body">
+              <p data-i18n="din.p2.ms1"><strong>(a)</strong> Momentum linear adalah hasil kali massa dan kecepatan ($p = mv$) <span class="ms-pts">[1]</span>. Hukum II Newton: gaya resultan pada suatu benda sama dengan laju perubahan momentumnya dan searah dengan perubahan momentum itu ($F = \Delta p / \Delta t$) <span class="ms-pts">[1]</span>.</p>
+              <p data-i18n="din.p2.ms2"><strong>(b)</strong> Berat: $W = mg = 80{,}0 \times 9{,}81 = 784{,}8\text{ N} \approx 785\text{ N}$ <span class="ms-pts">[1]</span>. Dari Hukum II Newton: $W - F_{\text{drag}} = ma$ <span class="ms-pts">[1]</span> $\implies F_{\text{drag}} = 784{,}8 - (80{,}0)(3{,}50) = 784{,}8 - 280{,}0 = 505\text{ N}$ (3 angka penting) <span class="ms-pts">[1]</span>.</p>
+              <p data-i18n="din.p2.ms3"><strong>(c)</strong> Seiring kelajuan bertambah, gaya hambat udara ke atas ikut membesar hingga akhirnya sama besar dengan gaya berat ke bawah ($F_{\text{drag}} = W$) <span class="ms-pts">[1]</span>. Akibatnya gaya resultan menjadi nol ($\sum F = 0$), sehingga percepatan $a = 0$ dan penerjun bergerak turun pada kecepatan konstan <span class="ms-pts">[1]</span>.</p>
+            </div>
+          </details>
+        </div>
       </div>
 
       <div class="lesson-section" id="latihan">
@@ -617,7 +678,7 @@
     <div class="footer-top">
       <div class="footer-brand">
         <a href="index.html" class="brand"><span class="brand-mark">K</span>Khusni Academy<span class="brand-sub" data-i18n="brand.sub">Fisika</span></a>
-        <p data-i18n="foot.desc">Ruang belajar Fisika SMA dari prinsip fundamental hingga persiapan Olimpiade Sains &mdash; dirancang dengan ketelitian konsep, cerita sejarah, dan visualisasi interaktif.</p>
+        <p data-i18n="foot.desc">Ruang belajar Fisika SMA bilingual berbasis Kurikulum Nasional (Kurikulum Merdeka) dengan Pendekatan Cambridge (IGCSE 0625 &amp; AS/A Level 9702) &mdash; memadukan ketelitian konsep, inkuiri eksperimen, simulasi interaktif, hingga jembatan Olimpiade Sains.</p>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
@@ -652,8 +713,8 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-<script src="i18n/common.js?v=20261206"></script>
-<script src="i18n/dinamika.js?v=20261206"></script>
-<script src="script.js?v=20261206"></script>
+<script src="i18n/common.js?v=20261207"></script>
+<script src="i18n/dinamika.js?v=20261207"></script>
+<script src="script.js?v=20261207"></script>
 </body>
 </html>

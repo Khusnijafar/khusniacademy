@@ -11,7 +11,9 @@
     'oli.bc': 'Physics Olympiad Track',
     'oli.eye': '&#9733; Ambitious Learners &middot; Competition Roadmap',
     'oli.h1': 'Reaching the Physics Olympiad Stage',
-    'oli.sub': 'From high school classroom to medals at the Indonesian National Science Olympiad (OSN), Asian Physics Olympiad (APhO), and International Physics Olympiad (IPhO). It is never about who was born a genius &mdash; it is about building the most honest foundation, choosing the right books, and keeping your daily training rhythm.',
+    'oli.sub': 'From <strong>Kurikulum Merdeka &amp; Cambridge Approach</strong> foundations to medals at OSN, APhO, and IPhO. Mastering uncertainty propagation, graph linearization, and symbolic derivation the Cambridge way gives you an immediate competitive edge.',
+    'oli.cpM': 'Bridge &middot; Kurikulum Merdeka Phase E–F',
+    'oli.cpC': 'Cambridge 9702 Rigor &rarr; OSN / APhO / IPhO',
 
     // Mentality
     'oli.epi.q': '&ldquo;What I cannot create, I do not understand.&rdquo;',

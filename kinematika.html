@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kinematika Fisika SMA — GLB, GLBB, Grafik Gerak &amp; Gerak Parabola | Khusni Academy</title>
-<meta name="description" content="Materi lengkap Kinematika Fisika SMA &amp; OSN: jarak vs perpindahan, rumus GLB &amp; GLBB dari prinsip dasar, membaca grafik gerak, jatuh bebas, gerak relatif &amp; gerak parabola, dengan 2 simulasi interaktif dan 29 soal pembahasan.">
+<title>Kinematika Fisika SMA — GLB, SUVAT, Grafik &amp; Parabola (Fase F &middot; Cambridge 9702 §2) | Khusni Academy</title>
+<meta name="description" content="Materi Kinematika Fisika SMA Kurikulum Merdeka (Fase F) dengan Pendekatan Cambridge (IGCSE 0625 &amp; AS Level 9702): jembatan GLBB–SUVAT, analisis grafik &amp; ticker-timer, kecepatan terminal, gerak parabola, 2 lab interaktif, soal Paper 2, dan 29 soal bertingkat.">
 <meta name="keywords" content="kinematika fisika SMA, gerak lurus beraturan GLB, gerak lurus berubah beraturan GLBB, grafik kecepatan waktu, gerak jatuh bebas, gerak parabola fisika, contoh soal kinematika dan pembahasan, soal OSN kinematika">
 <meta name="author" content="Khusni Academy">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <script>try{if(localStorage.getItem("ka-tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap");var _p=new URLSearchParams(location.search).get("lang"),_b=_p==="en"||_p==="id"?_p:localStorage.getItem("ka-bahasa");if(_b==="en"){document.documentElement.lang="en";document.documentElement.setAttribute("data-bahasa","en");document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending");},450);}}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=20261206">
+<link rel="stylesheet" href="style.css?v=20261207">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script type="application/ld+json">
 {
@@ -73,11 +73,11 @@
       <div class="nav-drop">
         <button class="nav-drop-btn active" type="button" aria-expanded="false" aria-haspopup="true"><span data-i18n="nav.materi">Materi</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="nav-drop-menu">
-          <span class="nav-drop-label" data-i18n="nav.avail">Tersedia &mdash; Fondasi &amp; Mekanika</span>
+          <span class="nav-drop-label" data-i18n="nav.avail">Tersedia &mdash; Fase E–F Merdeka &times; Cambridge</span>
           <div class="nav-drop-group">
-            <a href="fundamental.html" data-i18n="nav.ch00"><strong>00 &middot; Cara Berpikir Fisika</strong><em>Besaran, analisis dimensi, estimasi Fermi &amp; vektor</em></a>
-            <a href="kinematika.html" class="active" data-i18n="nav.ch01"><strong>01 &middot; Kinematika</strong><em>Gerak lurus, grafik, jatuh bebas &amp; gerak parabola</em></a>
-            <a href="dinamika.html" data-i18n="nav.ch02"><strong>02 &middot; Dinamika Newton</strong><em>Inersia, hukum gerak, diagram benda bebas &amp; gesekan</em></a>
+            <a href="fundamental.html" data-i18n="nav.ch00"><strong>00 &middot; Cara Berpikir Fisika</strong><em>Pengukuran, ketidakpastian, dimensi &amp; vektor (Fase E/F &middot; 9702 §1)</em></a>
+            <a href="kinematika.html" class="active" data-i18n="nav.ch01"><strong>01 &middot; Kinematika</strong><em>Gerak lurus, SUVAT, grafik &amp; parabola (Fase F &middot; 9702 §2)</em></a>
+            <a href="dinamika.html" data-i18n="nav.ch02"><strong>02 &middot; Dinamika Newton</strong><em>Hukum Newton, hambatan udara, DBB &amp; gesekan (Fase F &middot; 9702 §3)</em></a>
           </div>
           <div class="nav-drop-sep"></div>
           <span class="nav-drop-label" data-i18n="nav.soonLabel">Segera Menyusul</span>
@@ -115,7 +115,11 @@
     <div class="breadcrumb"><a href="index.html" data-i18n="bc.home">Beranda</a><span>/</span><a href="index.html#materi" data-i18n="bc.materi">Materi</a><span>/</span><span data-i18n="kin.bc">Bab 01 &middot; Kinematika</span></div>
     <span class="eyebrow" data-i18n="kin.eye">Bab 01 &middot; Mekanika Klasik</span>
     <h1 data-i18n="kin.h1">Kinematika: Seni Melukiskan Gerak</h1>
-    <p class="hero-sub" data-i18n="kin.sub">Ilmu tentang <em>bagaimana</em> benda bergerak &mdash; posisi, kecepatan, dan percepatan &mdash; tanpa dulu menanyakan apa penyebabnya. Fondasi yang dipakai hampir seluruh cabang Fisika sesudahnya.</p>
+    <p class="hero-sub" data-i18n="kin.sub">Ilmu tentang <em>bagaimana</em> benda bergerak &mdash; posisi, kecepatan, dan percepatan &mdash; tanpa dulu menanyakan apa penyebabnya. Fondasi Kurikulum Merdeka Fase F yang disajikan dengan presisi grafik dan notasi SUVAT ala Cambridge.</p>
+    <div class="curr-bar">
+      <span class="curr-pill merdeka" data-i18n="kin.cpM">Kurikulum Merdeka &middot; Fase F (Kelas XI)</span>
+      <span class="curr-pill cambridge" data-i18n="kin.cpC">Pendekatan Cambridge &middot; IGCSE 0625 §1.2 &amp; AS Level 9702 §2.1</span>
+    </div>
   </div>
 </header>
 
@@ -145,6 +149,21 @@
         <div class="epigraph">
           <blockquote data-i18n="kin.epi.q">&ldquo;Mengabaikan gerak sama saja dengan mengabaikan seluruh alam.&rdquo;</blockquote>
           <cite data-i18n="kin.epi.c">Aristoteles &middot; Physica, Buku III (dikoreksi dua milenium kemudian oleh Galileo)</cite>
+        </div>
+
+        <div class="lo-box">
+          <div class="lo-head">
+            <span class="lo-kicker" data-i18n="kin.lo.k">Tujuan Pembelajaran &middot; Learning Objectives</span>
+            <span class="lo-code" data-i18n="kin.lo.c">CP Fase F &times; Cambridge 0625 §1.2 / 9702 §2.1</span>
+          </div>
+          <p class="lo-cp" data-i18n="kin.lo.cp"><strong>Capaian Kurikulum Merdeka:</strong> Menganalisis besaran fisis gerak lurus (GLB, GLBB), gerak vertikal, dan gerak parabola melalui representasi grafik, eksperimen laboratorium, serta pemodelan matematis.</p>
+          <ul class="lo-list">
+            <li data-i18n="kin.lo.1"><span class="cmd-tag">Define</span><span>Membedakan jarak vs perpindahan, kelajuan vs kecepatan (rata-rata &amp; sesaat), dan percepatan.</span></li>
+            <li data-i18n="kin.lo.2"><span class="cmd-tag">Sketch &amp; Interpret</span><span>Menggambar serta membaca kemiringan (gradien) dan luas di bawah kurva pada grafik $x$&ndash;$t$ dan $v$&ndash;$t$.</span></li>
+            <li data-i18n="kin.lo.3"><span class="cmd-tag">Derive &amp; Use</span><span>Menurunkan persamaan GLBB / <strong>SUVAT</strong> dari definisi dasar serta mengetahui syarat berlakunya ($a$ konstan).</span></li>
+            <li data-i18n="kin.lo.4"><span class="cmd-tag">Describe</span><span>Menjelaskan percobaan penentuan $g$ (<em>ticker-timer / light gate</em>) serta dampak hambatan udara menuju <em>kecepatan terminal</em>.</span></li>
+            <li data-i18n="kin.lo.5"><span class="cmd-tag">Resolve</span><span>Menguraikan gerak proyektil (parabola) menjadi gerak mendatar berkecepatan tetap dan gerak vertikal dipercepat $g$.</span></li>
+          </ul>
         </div>
         <h2 data-i18n="kin.s1.h">Pendahuluan</h2>
         <p class="drop-cap" data-i18n="kin.s1.p1">Kinematika mempelajari <strong>gerak</strong> apa adanya: di mana sebuah benda berada, secepat apa ia berpindah, dan bagaimana kecepatannya berubah. Ia sengaja <em>tidak</em> menanyakan penyebab gerak itu &mdash; soal gaya dan massa adalah urusan <a href="dinamika.html">Dinamika</a>. Dengan memisahkan &ldquo;bagaimana&rdquo; dari &ldquo;mengapa&rdquo;, kita bisa memahami gerak dengan sangat teliti cuma lewat tiga besaran: posisi, kecepatan, dan percepatan.</p>
@@ -232,6 +251,13 @@
             <li data-i18n="kin.s4.r2">Butuh <strong>posisi</strong> pada waktu tertentu &rarr; pakai $x = x_0 + v_0 t + \tfrac12 a t^2$.</li>
             <li data-i18n="kin.s4.r3">Tak tahu <strong>waktu</strong>, tak ditanya waktu &rarr; pakai $v_t^2 = v_0^2 + 2a\,\Delta x$ (persamaan ini "melompati" waktu).</li>
           </ul>
+        </div>
+
+        <div class="box cambridge">
+          <span class="box-label" data-i18n="kin.s4.suvL">Jembatan Notasi &middot; GLBB Nasional &harr; SUVAT Cambridge (9702 §2.1)</span>
+          <p data-i18n="kin.s4.suvP">Buku teks Indonesia menulis $v_0, v_t, \Delta x$, sedangkan silabus <strong>Cambridge IGCSE / AS Level</strong> memakai lima huruf <strong>S-U-V-A-T</strong>: $s$ (perpindahan), $u$ (kecepatan awal $= v_0$), $v$ (kecepatan akhir $= v_t$), $a$ (percepatan), dan $t$ (waktu). Keduanya melambangkan fisika yang 100% sama:</p>
+          $$v = u + at \qquad s = ut + \tfrac12 a t^2 \qquad v^2 = u^2 + 2as \qquad s = \frac{u + v}{2}\,t$$
+          <p style="margin-bottom:0;" data-i18n="kin.s4.suvTip"><strong>Cambridge Exam Tip:</strong> Keempat persamaan SUVAT/GLBB ini <strong>hanya sah bila percepatan $a$ bernilai konstan sepanjang garis lurus</strong>. Begitu ada hambatan udara yang membesar atau pegas yang gayanya berubah, SUVAT gugur &mdash; gunakan grafik $v$&ndash;$t$ atau kalkulus!</p>
         </div>
         <div class="box example">
           <span class="box-label" data-i18n="kin.s4.exL">Contoh</span>
@@ -345,6 +371,15 @@
           <span class="box-label" data-i18n="kin.s7.wL">Awas!</span>
           <p style="margin-bottom:0;" data-i18n="kin.s7.wp">Grafik $x$&ndash;$t$ yang melengkung ke atas berarti <em>dipercepat</em>; yang melengkung mendatar berarti <em>diperlambat</em>. Grafik $x$&ndash;$t$ yang mendatar (kemiringan nol) berarti benda <strong>diam</strong>, bukan bergerak tetap &mdash; jangan tertukar dengan grafik $v$&ndash;$t$ yang mendatar.</p>
         </div>
+
+        <div class="box cambridge">
+          <span class="box-label" data-i18n="kin.s7.prL">Keterampilan Praktikum &middot; Ticker-Timer, Light Gate &amp; Line of Best Fit</span>
+          <ul style="margin-bottom:0;">
+            <li data-i18n="kin.s7.pr1"><strong>Pita <em>Ticker-Timer</em> ($50\text{ Hz}$):</strong> Setiap ketukan berjarak $\Delta t = \tfrac{1}{50} = 0{,}02\text{ s}$. Potongan pita berisi $5$ selang ($0{,}10\text{ s}$) disusun vertikal berjejer membentuk diagram batang kecepatan $v$&ndash;$t$ secara fisik!</li>
+            <li data-i18n="kin.s7.pr2"><strong>Mengukur $g$ dengan <em>Light Gate</em> (Cambridge 9702):</strong> Melepas bola baja lewat elektromagnet menuju sensor <em>light gate</em> atau sakelar jebakan menghilangkan galat waktu reaksi manusia. Plot $h$ terhadap $t^2$: garis lurusnya punya gradien $m = \tfrac{1}{2}g$, sehingga $g = 2m$!</li>
+            <li data-i18n="kin.s7.pr3"><strong>Aturan Grafik Paper 3:</strong> Tarik <em>line of best fit</em> (seimbang jumlah titik di atas &amp; bawah garis), lalu hitung gradien dengan segitiga besar yang sisi miringnya mencakup <strong>minimal $50\%$ panjang garis</strong> agar galat bacaan kecil.</li>
+          </ul>
+        </div>
       </div>
 
       <div class="lesson-section" id="vertikal">
@@ -362,6 +397,11 @@
           <span class="box-label" data-i18n="kin.s8.exL">Contoh</span>
           <p style="margin-bottom:0.3rem;" data-i18n="kin.s8.ex1">Batu dijatuhkan ke dalam sumur dan terdengar membentur air $2\text{ s}$ kemudian ($g = 10$). Berapa dalam sumurnya?</p>
           <p style="margin-bottom:0;" data-i18n="kin.s8.ex2">$h = \tfrac12 g t^2 = \tfrac12 (10)(2)^2 = 20\text{ m}$.</p>
+        </div>
+
+        <div class="box cambridge">
+          <span class="box-label" data-i18n="kin.s8.tvL">Fenomena Nyata (Cambridge 0625 &amp; 9702) &middot; Jatuh di Udara &amp; Kecepatan Terminal</span>
+          <p style="margin-bottom:0;" data-i18n="kin.s8.tvP">Di ruang hampa, grafik $v$&ndash;$t$ benda jatuh berupa garis lurus miring (gradien tetap $= g$). Namun di <strong>udara nyata</strong>, hambatan udara membesar seiring bertambahnya kelajuan. Akibatnya percepatan $a$ terus mengecil &mdash; grafik $v$&ndash;$t$ melengkung semakin landai &mdash; hingga akhirnya hambatan udara menyamai gaya berat dan benda jatuh dengan kecepatan konstan maksimum yang disebut <strong>kecepatan terminal (<em>terminal velocity</em>)</strong>, saat gradien grafik $v$&ndash;$t$ tepat nol! (Kita akan membedah gaya penyebabnya di <a href="dinamika.html#newton2">Bab 02: Dinamika</a>.)</p>
         </div>
       </div>
 
@@ -421,6 +461,26 @@
         <p data-i18n="kin.s11.p3"><strong>Fase 2 (GLB).</strong> $x_2 = v\,t = 20 \times 30 = 600\text{ m}$ &mdash; persegi panjang di grafik $v$&ndash;$t$.</p>
         <p data-i18n="kin.s11.p4"><strong>Fase 3 (diperlambat).</strong> Dari $20\text{ m/s}$ ke $0$ dalam $5\text{ s}$: segitiga $\tfrac12 \times 5 \times 20 = 50\text{ m}$.</p>
         <p data-i18n="kin.s11.p5"><strong>Langkah 2 &mdash; jumlahkan.</strong> $x_{\text{total}} = 100 + 600 + 50 = 750\text{ m}$. Perhatikan bahwa seluruh soal selesai tanpa menyentuh persamaan $x = v_0 t + \tfrac12 a t^2$ satu kali pun &mdash; karena ketiga jaraknya langsung terbaca sebagai luas di bawah grafik $v$&ndash;$t$. Itulah kekuatan pendekatan grafik.</p>
+
+        <div class="box cambridge" style="margin-top:1.5rem;">
+          <span class="box-label" data-i18n="kin.p2.L">Latihan Terstruktur Bergaya Cambridge Paper 2 (Command Words &amp; SUVAT)</span>
+          <p data-i18n="kin.p2.q">Sebuah bola diluncurkan mendatar dari puncak tebing setinggi $20{,}0\text{ m}$ dengan kecepatan awal $u_x = 15{,}0\text{ m/s}$. Gunakan $g = 9{,}81\text{ m/s}^2$ dan abaikan hambatan udara.</p>
+          <ol style="margin-bottom:0.4rem;">
+            <li data-i18n="kin.p2.a"><span class="cmd-tag">State</span> besar komponen percepatan mendatar ($a_x$) dan vertikal ($a_y$) bola selama melayang di udara. <span class="ms-pts">[2]</span></li>
+            <li data-i18n="kin.p2.b"><span class="cmd-tag">Show that</span> waktu yang dibutuhkan bola untuk mencapai tanah adalah $2{,}02\text{ s}$. <span class="ms-pts">[2]</span></li>
+            <li data-i18n="kin.p2.c"><span class="cmd-tag">Calculate</span> jangkauan mendatar $s_x$ dan kelajuan resultan bola tepat sebelum menyentuh tanah. <span class="ms-pts">[3]</span></li>
+            <li data-i18n="kin.p2.d"><span class="cmd-tag">Explain</span> bagaimana jangkauan mendatar berubah seandainya hambatan udara tidak diabaikan. <span class="ms-pts">[1]</span></li>
+          </ol>
+          <details class="ms-details">
+            <summary data-i18n="kin.p2.msBtn">Buka Rubrik Penilaian (Cambridge Mark Scheme &middot; 8 Poin)</summary>
+            <div class="ms-body">
+              <p data-i18n="kin.p2.ms1"><strong>(a)</strong> $a_x = 0\text{ m/s}^2$ (tidak ada gaya mendatar) <span class="ms-pts">[1]</span>; $a_y = 9{,}81\text{ m/s}^2$ ke bawah (gravitasi) <span class="ms-pts">[1]</span>.</p>
+              <p data-i18n="kin.p2.ms2"><strong>(b)</strong> Arah vertikal ($u_y = 0$, $s_y = 20{,}0\text{ m}$): $s_y = u_y t + \tfrac12 g t^2 \implies 20{,}0 = \tfrac12(9{,}81)t^2$ <span class="ms-pts">[1]</span> $\implies t = \sqrt{\dfrac{40{,}0}{9{,}81}} = 2{,}019\text{ s} \approx 2{,}02\text{ s}$ (tulis minimal 1 digit lebih sebelum dibulatkan untuk soal <em>Show that</em>!) <span class="ms-pts">[1]</span>.</p>
+              <p data-i18n="kin.p2.ms3"><strong>(c)</strong> Jangkauan: $s_x = u_x t = 15{,}0 \times 2{,}019 = 30{,}3\text{ m}$ <span class="ms-pts">[1]</span>. Kecepatan vertikal akhir: $v_y = gt = 9{,}81 \times 2{,}019 = 19{,}8\text{ m/s}$ <span class="ms-pts">[1]</span>. Kelajuan resultan: $v = \sqrt{v_x^2 + v_y^2} = \sqrt{15{,}0^2 + 19{,}8^2} = 24{,}8\text{ m/s}$ (3 angka penting) <span class="ms-pts">[1]</span>.</p>
+              <p data-i18n="kin.p2.ms4"><strong>(d)</strong> Jangkauan mendatar <strong>berkurang</strong> karena hambatan udara terus memperlambat komponen kecepatan mendatar $v_x$ sepanjang lintasan <span class="ms-pts">[1]</span>.</p>
+            </div>
+          </details>
+        </div>
       </div>
 
       <div class="lesson-section" id="latihan">
@@ -814,7 +874,7 @@
     <div class="footer-top">
       <div class="footer-brand">
         <a href="index.html" class="brand"><span class="brand-mark">K</span>Khusni Academy<span class="brand-sub" data-i18n="brand.sub">Fisika</span></a>
-        <p data-i18n="foot.desc">Ruang belajar Fisika SMA dari prinsip fundamental hingga persiapan Olimpiade Sains &mdash; dirancang dengan ketelitian konsep, cerita sejarah, dan visualisasi interaktif.</p>
+        <p data-i18n="foot.desc">Ruang belajar Fisika SMA bilingual berbasis Kurikulum Nasional (Kurikulum Merdeka) dengan Pendekatan Cambridge (IGCSE 0625 &amp; AS/A Level 9702) &mdash; memadukan ketelitian konsep, inkuiri eksperimen, simulasi interaktif, hingga jembatan Olimpiade Sains.</p>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
@@ -848,8 +908,8 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-<script src="i18n/common.js?v=20261206"></script>
-<script src="i18n/kinematika.js?v=20261206"></script>
-<script src="script.js?v=20261206"></script>
+<script src="i18n/common.js?v=20261207"></script>
+<script src="i18n/kinematika.js?v=20261207"></script>
+<script src="script.js?v=20261207"></script>
 </body>
 </html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Besaran, Analisis Dimensi &amp; Vektor Fisika Kelas 10 — Cara Berpikir Fisika | Khusni Academy</title>
-<meta name="description" content="Materi Fisika Kelas 10 SMA &amp; fondasi OSN: besaran pokok SI, cara menurunkan rumus dengan Analisis Dimensi, Estimasi Fermi, serta penjumlahan &amp; penguraian Vektor 2D lengkap dengan 2 simulasi interaktif dan latihan soal.">
+<title>Pengukuran, Ketidakpastian, Dimensi &amp; Vektor (Fase E/F &middot; Cambridge 9702 §1) | Khusni Academy</title>
+<meta name="description" content="Materi Fisika SMA Kurikulum Merdeka (Fase E &amp; F) dengan Pendekatan Cambridge (IGCSE 0625 &amp; AS Level 9702): satuan SI, jangka sorong &amp; mikrometer, akurasi vs presisi, angka penting, rambat ketidakpastian, analisis dimensi, estimasi Fermi, vektor 2D, dan soal Paper 2.">
 <meta name="keywords" content="besaran dan satuan kelas 10, analisis dimensi fisika, cara menentukan dimensi fisika, penjumlahan vektor fisika SMA, penguraian vektor, estimasi Fermi, materi fisika dasar SMA, soal vektor dan pembahasan">
 <meta name="author" content="Khusni Academy">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <script>try{if(localStorage.getItem("ka-tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap");var _p=new URLSearchParams(location.search).get("lang"),_b=_p==="en"||_p==="id"?_p:localStorage.getItem("ka-bahasa");if(_b==="en"){document.documentElement.lang="en";document.documentElement.setAttribute("data-bahasa","en");document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending");},450);}}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=20261206">
+<link rel="stylesheet" href="style.css?v=20261207">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script type="application/ld+json">
 {
@@ -74,11 +74,11 @@
       <div class="nav-drop">
         <button class="nav-drop-btn active" type="button" aria-expanded="false" aria-haspopup="true"><span data-i18n="nav.materi">Materi</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="nav-drop-menu">
-          <span class="nav-drop-label" data-i18n="nav.avail">Tersedia &mdash; Fondasi &amp; Mekanika</span>
+          <span class="nav-drop-label" data-i18n="nav.avail">Tersedia &mdash; Fase E–F Merdeka &times; Cambridge</span>
           <div class="nav-drop-group">
-            <a href="fundamental.html" class="active" data-i18n="nav.ch00"><strong>00 &middot; Cara Berpikir Fisika</strong><em>Besaran, analisis dimensi, estimasi Fermi &amp; vektor</em></a>
-            <a href="kinematika.html" data-i18n="nav.ch01"><strong>01 &middot; Kinematika</strong><em>Gerak lurus, grafik, jatuh bebas &amp; gerak parabola</em></a>
-            <a href="dinamika.html" data-i18n="nav.ch02"><strong>02 &middot; Dinamika Newton</strong><em>Inersia, hukum gerak, diagram benda bebas &amp; gesekan</em></a>
+            <a href="fundamental.html" class="active" data-i18n="nav.ch00"><strong>00 &middot; Cara Berpikir Fisika</strong><em>Pengukuran, ketidakpastian, dimensi &amp; vektor (Fase E/F &middot; 9702 §1)</em></a>
+            <a href="kinematika.html" data-i18n="nav.ch01"><strong>01 &middot; Kinematika</strong><em>Gerak lurus, SUVAT, grafik &amp; parabola (Fase F &middot; 9702 §2)</em></a>
+            <a href="dinamika.html" data-i18n="nav.ch02"><strong>02 &middot; Dinamika Newton</strong><em>Hukum Newton, hambatan udara, DBB &amp; gesekan (Fase F &middot; 9702 §3)</em></a>
           </div>
           <div class="nav-drop-sep"></div>
           <span class="nav-drop-label" data-i18n="nav.soonLabel">Segera Menyusul</span>
@@ -116,8 +116,12 @@
   <div class="container">
     <div class="breadcrumb"><a href="index.html" data-i18n="bc.home">Beranda</a><span>/</span><a href="index.html#materi" data-i18n="bc.materi">Materi</a><span>/</span><span data-i18n="fnd.bc">Bab 00 &middot; Cara Berpikir Fisika</span></div>
     <span class="eyebrow" data-i18n="fnd.eye">Bab 00 &middot; Fondasi Utama</span>
-    <h1 data-i18n="fnd.h1">Cara Berpikir Fisika: Besaran, Dimensi &amp; Vektor</h1>
-    <p class="hero-sub" data-i18n="fnd.sub">Sebelum mempelajari hukum gerak, medan, atau atom, kita perlu menguasai <em>tata bahasa</em> yang dipakai alam semesta: bagaimana kita mengukur realitas, menebak bentuk hukum fisika hanya dari satuannya, dan melukiskan arah dengan vektor.</p>
+    <h1 data-i18n="fnd.h1">Cara Berpikir Fisika: Pengukuran, Ketidakpastian, Dimensi &amp; Vektor</h1>
+    <p class="hero-sub" data-i18n="fnd.sub">Sebelum mempelajari hukum gerak, medan, atau atom, kita perlu menguasai <em>tata bahasa</em> yang dipakai alam semesta: bagaimana kita mengukur realitas secara presisi, menghitung ketidakpastian, menebak bentuk hukum fisika dari satuannya, dan melukiskan arah dengan vektor.</p>
+    <div class="curr-bar">
+      <span class="curr-pill merdeka" data-i18n="fnd.cpM">Kurikulum Merdeka &middot; Fase E (Pengukuran) &amp; Fase F (Vektor)</span>
+      <span class="curr-pill cambridge" data-i18n="fnd.cpC">Pendekatan Cambridge &middot; IGCSE 0625 §1.1 &amp; AS Level 9702 §1</span>
+    </div>
   </div>
 </header>
 
@@ -125,8 +129,9 @@
   <div class="container lesson-layout">
     <aside class="lesson-nav">
       <div class="lesson-nav-title" data-i18n="fnd.navTitle">Isi Bab 00</div>
-      <a href="#pengantar" data-i18n="fnd.nav1">Mengapa Bahasa Pengukuran?</a>
+      <a href="#pengantar" data-i18n="fnd.nav1">Tujuan &amp; Pengantar</a>
       <a href="#satuan" data-i18n="fnd.nav2">Besaran Pokok &amp; Dimensi</a>
+      <a href="#pengukuran-cambridge" data-i18n="fnd.nav2b">Alat Ukur &amp; Ketidakpastian</a>
       <a href="#analisis-dimensi" data-i18n="fnd.nav3">Keajaiban Analisis Dimensi</a>
       <a href="#lab-dimensi" data-i18n="fnd.nav4">Lab Penebak Rumus</a>
       <a href="#fermi" data-i18n="fnd.nav5">Seni Menaksir (Fermi)</a>
@@ -144,6 +149,21 @@
         <div class="epigraph">
           <blockquote data-i18n="fnd.epi.q">&ldquo;Filsafat alam tertulis dalam kitab agung yang senantiasa terbuka di hadapan mata kita &mdash; maksudku alam semesta &mdash; namun kita tak dapat memahaminya sebelum mempelajari bahasa dan aksara yang dipakai untuk menulisnya.&rdquo;</blockquote>
           <cite data-i18n="fnd.epi.c">Galileo Galilei &middot; Il Saggiatore (1623)</cite>
+        </div>
+
+        <div class="lo-box">
+          <div class="lo-head">
+            <span class="lo-kicker" data-i18n="fnd.lo.k">Tujuan Pembelajaran &middot; Learning Objectives</span>
+            <span class="lo-code" data-i18n="fnd.lo.c">CP Fase E/F &times; Cambridge 0625 / 9702 §1.1–1.4</span>
+          </div>
+          <p class="lo-cp" data-i18n="fnd.lo.cp"><strong>Capaian Kurikulum Merdeka:</strong> Menerapkan prinsip pengukuran presisi, aturan angka penting, dan ketidakpastian dalam kerja ilmiah (Fase E), serta operasi vektor dua dimensi untuk pemodelan fisika (Fase F).</p>
+          <ul class="lo-list">
+            <li data-i18n="fnd.lo.1"><span class="cmd-tag">State &amp; Use</span><span>Menggunakan tujuh besaran &amp; satuan pokok SI beserta awalan pangkat sepuluh ($10^n$) secara tepat.</span></li>
+            <li data-i18n="fnd.lo.2"><span class="cmd-tag">Distinguish</span><span>Membedakan <em>akurasi vs presisi</em> serta <em>galat acak vs galat sistematis</em> saat membaca alat ukur.</span></li>
+            <li data-i18n="fnd.lo.3"><span class="cmd-tag">Calculate</span><span>Menentukan ketidakpastian mutlak/persentase, rambat ketidakpastian, dan pembulatan angka penting (<em>significant figures</em>).</span></li>
+            <li data-i18n="fnd.lo.4"><span class="cmd-tag">Deduce</span><span>Menguji homogenitas persamaan fisika dan menurunkan hubungan antarbesaran memakai Analisis Dimensi &amp; Estimasi Fermi.</span></li>
+            <li data-i18n="fnd.lo.5"><span class="cmd-tag">Resolve</span><span>Membedakan skalar &amp; vektor serta menguraikan vektor 2D menjadi komponen saling tegak lurus ($F_x, F_y$).</span></li>
+          </ul>
         </div>
 
         <h2 data-i18n="fnd.s1.h">Mengapa Fisika Dimulai dari Pengukuran?</h2>
@@ -192,6 +212,66 @@
           <li data-i18n="fnd.s2.l3"><strong>Gaya</strong> $= \text{massa} \times \text{percepatan} \implies [\text{M}] \cdot [\text{L}\,\text{T}^{-2}] = [\text{M}\,\text{L}\,\text{T}^{-2}]$ (satuan: $\text{kg}\cdot\text{m/s}^2 \equiv \text{Newton}$)</li>
           <li data-i18n="fnd.s2.l4"><strong>Energi / Usaha</strong> $= \text{gaya} \times \text{perpindahan} \implies [\text{M}\,\text{L}^2\,\text{T}^{-2}]$ (satuan: $\text{kg}\cdot\text{m}^2/\text{s}^2 \equiv \text{Joule}$)</li>
         </ul>
+      </div>
+
+      <div class="lesson-section" id="pengukuran-cambridge">
+        <h2 data-i18n="fnd.cm.h">Alat Ukur Presisi, Ketidakpastian &amp; Angka Penting</h2>
+        <p data-i18n="fnd.cm.p1">Di <strong>Kurikulum Merdeka Fase E (Pengukuran dalam Kerja Ilmiah)</strong> dan <strong>Cambridge AS Level 9702 (§1.2 Errors &amp; Uncertainties)</strong>, setiap angka hasil eksperimen dianggap tidak lengkap bila ditulis tanpa batas ketidakpastiannya. Tidak ada alat ukur di dunia yang bernilai eksak mutlak &mdash; seorang ilmuwan justru diukur dari kejujurannya menyatakan seberapa akurat datanya.</p>
+
+        <div class="table-scroll">
+          <table class="math-table">
+            <thead>
+              <tr>
+                <th data-i18n="fnd.cm.th1">Alat Ukur</th>
+                <th data-i18n="fnd.cm.th2">Nilai Skala Terkecil (NST)</th>
+                <th data-i18n="fnd.cm.th3">Ketidakpastian Tunggal</th>
+                <th data-i18n="fnd.cm.th4">Kegunaan &amp; Catatan Cambridge</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-i18n="fnd.cm.r1a"><strong>Mistar / Penggaris</strong></td><td data-i18n="fnd.cm.r1s">$1\text{ mm}$ ($0{,}1\text{ cm}$)</td><td data-i18n="fnd.cm.r1u">$\pm 0{,}5\text{ mm}$</td><td data-i18n="fnd.cm.r1b">Panjang benda sedang; hindari <em>kesalahan paralaks</em> (mata tegak lurus skala).</td></tr>
+              <tr><td data-i18n="fnd.cm.r2a"><strong>Jangka Sorong (<em>Vernier Caliper</em>)</strong></td><td data-i18n="fnd.cm.r2s">$0{,}1\text{ mm}$ / $0{,}05\text{ mm}$</td><td data-i18n="fnd.cm.r2u">$\pm 0{,}05\text{ mm}$</td><td data-i18n="fnd.cm.r2b">Diameter luar/dalam tabung &amp; kedalaman lubang; cek titik nol sebelum mengukur.</td></tr>
+              <tr><td data-i18n="fnd.cm.r3a"><strong>Mikrometer Sekrup</strong></td><td data-i18n="fnd.cm.r3s">$0{,}01\text{ mm}$</td><td data-i18n="fnd.cm.r3u">$\pm 0{,}005\text{ mm}$ (atau $\pm 0{,}01\text{ mm}$)</td><td data-i18n="fnd.cm.r3b">Diameter kawat tipis &amp; tebal pelat; putar <em>ratchet</em> agar tidak menekan benda berlebihan.</td></tr>
+              <tr><td data-i18n="fnd.cm.r4a"><strong>Stopwatch Digital</strong></td><td data-i18n="fnd.cm.r4s">$0{,}01\text{ s}$</td><td data-i18n="fnd.cm.r4u">$\pm 0{,}1\text{–}0{,}2\text{ s}$</td><td data-i18n="fnd.cm.r4b">Waktu reaksi manusia jauh lebih besar daripada skala! Ukur $20$ ayunan lalu bagi $20$.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box cambridge">
+          <span class="box-label" data-i18n="fnd.cm.b1L">Pendekatan Cambridge 9702 §1.2 &middot; Akurasi vs Presisi &amp; Jenis Galat</span>
+          <ul>
+            <li data-i18n="fnd.cm.b1l1"><strong>Akurasi (<em>Accuracy</em>) vs Presisi (<em>Precision</em>):</strong> Pengukuran disebut <em>akurat</em> bila dekat dengan nilai sebenarnya; disebut <em>presisi</em> bila hasil pengukuran berulang saling berdekatan (sebaran kecil). Alat yang punya kesalahan nol bisa sangat presisi namun tidak akurat!</li>
+            <li data-i18n="fnd.cm.b1l2"><strong>Galat Acak (<em>Random Error</em>):</strong> Fluktuasi tak terduga di atas/bawah nilai sejati (mis. waktu reaksi stopwatch atau pembacaan skala yang agak bergetar). <strong>Solusi:</strong> ulangi pengukuran minimal $3\text{–}5$ kali lalu ambil nilai rata-ratanya.</li>
+            <li data-i18n="fnd.cm.b1l3"><strong>Galat Sistematis (<em>Systematic Error</em>):</strong> Pergeseran konsisten ke satu arah (mis. <em>zero error</em> mikrometer sekrup $+0{,}02\text{ mm}$). <strong>Penting:</strong> mengulang dan merata-ratakan <em>tidak pernah</em> menghilangkan galat sistematis &mdash; harus dikoreksi lewat kalibrasi ($x_{\text{sebenarnya}} = x_{\text{terbaca}} - x_0$).</li>
+          </ul>
+        </div>
+
+        <h3 data-i18n="fnd.cm.h3">Aturan Angka Penting &amp; Rambat Ketidakpastian</h3>
+        <p data-i18n="fnd.cm.p2">Dalam laporan praktikum Kurikulum Merdeka maupun ujian Cambridge Paper 2 &amp; Paper 3, hasil pengukuran ditulis sebagai $x = (x_0 \pm \Delta x)$ dengan <strong>$\Delta x$ dibulatkan menjadi 1 angka penting</strong>, lalu jumlah angka di belakang koma pada $x_0$ disamakan dengan $\Delta x$ (contoh sah: $2{,}40 \pm 0{,}01\text{ mm}$; contoh keliru: $2{,}4 \pm 0{,}01\text{ mm}$). Saat dua besaran dioperasikan, ketidakpastiannya merambat mengikuti tiga aturan sederhana:</p>
+        <div class="box formula" data-i18n="fnd.cm.f">
+          <span class="box-label">Tiga Aturan Rambat Ketidakpastian (Cambridge 9702)</span>
+          $$Q = A \pm B \implies \Delta Q = \Delta A + \Delta B$$
+          $$Q = A \cdot B \;\text{ atau }\; \frac{A}{B} \implies \frac{\Delta Q}{Q} = \frac{\Delta A}{A} + \frac{\Delta B}{B}$$
+          $$Q = k\,A^n \implies \frac{\Delta Q}{Q} = |n|\,\frac{\Delta A}{A}$$
+        </div>
+
+        <div class="box cambridge">
+          <span class="box-label" data-i18n="fnd.cm.p2L">Latihan Terstruktur Bergaya Cambridge Paper 2 (Command Words)</span>
+          <p data-i18n="fnd.cm.p2q">Seorang siswa mengukur diameter seutas kawat tembaga di beberapa titik menggunakan mikrometer sekrup dan memperoleh hasil $d = (2{,}40 \pm 0{,}01)\text{ mm}$.</p>
+          <ol style="margin-bottom:0.4rem;">
+            <li data-i18n="fnd.cm.p2a"><span class="cmd-tag">State</span> satu langkah untuk mengurangi galat acak dan satu langkah untuk meniadakan galat sistematis pada pengukuran ini. <span class="ms-pts">[2]</span></li>
+            <li data-i18n="fnd.cm.p2b"><span class="cmd-tag">Calculate</span> ketidakpastian persentase dari diameter $d$. <span class="ms-pts">[1]</span></li>
+            <li data-i18n="fnd.cm.p2c"><span class="cmd-tag">Calculate</span> luas penampang kawat $A = \dfrac{\pi d^2}{4}$ beserta ketidakpastian mutlaknya $\Delta A$, lalu tuliskan jawaban akhir dengan angka penting yang tepat. <span class="ms-pts">[3]</span></li>
+          </ol>
+          <details class="ms-details">
+            <summary data-i18n="fnd.cm.msBtn">Buka Rubrik Penilaian (Cambridge Mark Scheme &middot; 6 Poin)</summary>
+            <div class="ms-body">
+              <p data-i18n="fnd.cm.ms1"><strong>(a)</strong> Mengurangi galat acak: ukur diameter di beberapa titik dan orientasi tegak lurus sepanjang kawat lalu hitung nilai rata-ratanya <span class="ms-pts">[1]</span>. Meniadakan galat sistematis: periksa <em>zero error</em> saat rahang tertutup rapat dan kurangkan dari bacaan <span class="ms-pts">[1]</span>.</p>
+              <p data-i18n="fnd.cm.ms2"><strong>(b)</strong> $\text{Ketidakpastian persentase} = \dfrac{0{,}01}{2{,}40} \times 100\% = 0{,}417\% \approx 0{,}42\%$ <span class="ms-pts">[1]</span>.</p>
+              <p data-i18n="fnd.cm.ms3"><strong>(c)</strong> Nilai pusat: $A = \dfrac{\pi (2{,}40)^2}{4} = 4{,}524\text{ mm}^2$ <span class="ms-pts">[1]</span>. Karena $A \propto d^2$, maka $\dfrac{\Delta A}{A} = 2\,\dfrac{\Delta d}{d} = 2 \times 0{,}417\% = 0{,}833\%$, sehingga $\Delta A = 0{,}00833 \times 4{,}524 = 0{,}0377 \approx 0{,}04\text{ mm}^2$ <span class="ms-pts">[1]</span>. Ditulis dengan 1 angka penting pada $\Delta A$ dan presisi desimal seragam: <strong>$A = (4{,}52 \pm 0{,}04)\text{ mm}^2$</strong> <span class="ms-pts">[1]</span>.</p>
+            </div>
+          </details>
+        </div>
       </div>
 
       <div class="lesson-section" id="analisis-dimensi">
@@ -650,7 +730,7 @@
     <div class="footer-top">
       <div class="footer-brand">
         <a href="index.html" class="brand"><span class="brand-mark">K</span>Khusni Academy<span class="brand-sub" data-i18n="brand.sub">Fisika</span></a>
-        <p data-i18n="foot.desc">Ruang belajar Fisika SMA dari prinsip fundamental hingga persiapan Olimpiade Sains &mdash; dirancang dengan ketelitian konsep, cerita sejarah, dan visualisasi interaktif.</p>
+        <p data-i18n="foot.desc">Ruang belajar Fisika SMA bilingual berbasis Kurikulum Nasional (Kurikulum Merdeka) dengan Pendekatan Cambridge (IGCSE 0625 &amp; AS/A Level 9702) &mdash; memadukan ketelitian konsep, inkuiri eksperimen, simulasi interaktif, hingga jembatan Olimpiade Sains.</p>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
@@ -685,8 +765,8 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-<script src="i18n/common.js?v=20261206"></script>
-<script src="i18n/fundamental.js?v=20261206"></script>
-<script src="script.js?v=20261206"></script>
+<script src="i18n/common.js?v=20261207"></script>
+<script src="i18n/fundamental.js?v=20261207"></script>
+<script src="script.js?v=20261207"></script>
 </body>
 </html>
