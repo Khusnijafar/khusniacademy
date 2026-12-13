@@ -10,7 +10,16 @@
   window.KA_I18N_EN = Object.assign(window.KA_I18N_EN || {}, {
     'ui.skip': 'Skip to content',
     'ui.backTop': 'Back to top',
-    'brand.sub': 'Physics',
+    // Video pembelajaran YouTube (dipakai di semua bab)
+    'vid.kicker': 'English Video Lessons &middot; Cambridge-Aligned',
+    'vid.featured': 'Featured &middot; Full-Unit Lecture',
+    'vid.related': 'Related:',
+    'vid.support': 'Supplementary',
+    'vid.legendC': 'Follows a Cambridge syllabus (IGCSE 0625 / AS &amp; A Level 9702)',
+    'vid.legendG': 'Supplementary reference from a trusted channel (general / other A Level boards)',
+    'vid.note': '<strong>Tip:</strong> switch on English captions (CC) and slow playback to 0.75&times; if you need to. Videos stream from YouTube in privacy-enhanced mode (youtube-nocookie.com) and only load once you press play. All rights belong to the respective channels; Khusni Academy simply embeds them as study references.',
+    'vid.watchYT': 'Open on YouTube',
+    'brand.sub': 'Physics &middot; Merdeka &times; Cambridge',
 
     // Navbar & dropdown
     'nav.home': 'Home',
@@ -25,7 +34,7 @@
     'nav.ch05Soon': '05 &middot; Rigid Body Rotation &amp; Gravity <i>Soon</i>',
     'nav.ch06Soon': '06 &middot; Waves, Thermodynamics &amp; Electricity <i>Soon</i>',
     'nav.olim': 'Olympiad Track',
-    'nav.tokoh': 'Stories &amp; Physicists',
+    'nav.tokoh': 'Physicists',
     'nav.ref': 'Resources',
     'nav.ctaOlim': '&#9733; OSN / IPhO',
     'nav.ctaPlanner': '&#9733; Study Planner',

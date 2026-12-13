@@ -364,6 +364,17 @@
     'kin.pg1s': '&larr; Previous Chapter',
     'kin.pg1b': 'Ch 00 &middot; Thinking Like a Physicist',
     'kin.pg2s': 'Next Chapter &rarr;',
-    'kin.pg2b': 'Ch 02 &middot; Dynamics &amp; Newton’s Laws'
+    'kin.pg2b': 'Ch 02 &middot; Dynamics &amp; Newton’s Laws',
+    // Video Pembelajaran (English) - kurasi YouTube selaras Cambridge
+    'kin.navVid': 'English Video Lessons',
+    'kin.vid.h': 'Video Lessons (English)',
+    'kin.vid.p': 'Want to hear linear motion, motion graphs, free fall &amp; projectile motion taught in English, Cambridge-classroom style? Here is a curated set of English-language YouTube lessons &mdash; prioritising those built on the <strong>Cambridge IGCSE 0625</strong> and <strong>AS &amp; A Level 9702</strong> syllabuses, plus supplementary videos from trusted science channels. Each video links back to the matching section.',
+    'kin.vid.v_xZGTxCzrKiI': 'A full-unit lecture on Topic 2 of the 9702 syllabus: defining motion quantities, displacement&ndash;time &amp; velocity&ndash;time graphs, the SUVAT equations, free fall, and projectile motion.',
+    'kin.vid.v_2isUO2tqfx4': 'A complete IGCSE 0625 Motion lesson (2026&ndash;2028 syllabus): speed, acceleration, and reading distance&ndash;time and speed&ndash;time graphs.',
+    'kin.vid.v_C6vBeydZZqo': 'Why the gradient of an s&ndash;t graph is velocity, the gradient of a v&ndash;t graph is acceleration, and the area under v&ndash;t is displacement &mdash; all in five minutes.',
+    'kin.vid.v_rCi3exlvdo0': 'Deriving the SUVAT equations straight from a velocity&ndash;time graph &mdash; an English companion to the &ldquo;From First Principles&rdquo; section.',
+    'kin.vid.v_esfy8_u01KA': 'A practical for finding the acceleration of free fall g with a free-fall method and graph analysis &mdash; matching this chapter&rsquo;s learning objective on determining g.',
+    'kin.vid.v_MNfANj2vkUU': 'How ever-growing air resistance eventually brings a falling object to terminal velocity, together with the shape of its v&ndash;t graph.',
+    'kin.vid.v_eXYYG8pds50': 'Splitting projectile motion into a horizontal component (constant velocity) and a vertical one (accelerating at g), worked through in Cambridge 9702 exam style.'
   });
 })();

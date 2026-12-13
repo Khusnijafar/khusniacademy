@@ -258,6 +258,18 @@
     'din.pg1s': '&larr; Previous Chapter',
     'din.pg1b': 'Ch 01 &middot; Kinematics',
     'din.pg2s': 'Next Step &rarr;',
-    'din.pg2b': 'Physics Olympiad Track'
+    'din.pg2b': 'Physics Olympiad Track',
+    // Video Pembelajaran (English) - kurasi YouTube selaras Cambridge
+    'din.navVid': 'English Video Lessons',
+    'din.vid.h': 'Video Lessons (English)',
+    'din.vid.p': 'Want to hear Newton&rsquo;s laws, free-body diagrams, friction &amp; inclined planes taught in English, Cambridge-classroom style? Here is a curated set of English-language YouTube lessons &mdash; prioritising those built on the <strong>Cambridge IGCSE 0625</strong> and <strong>AS &amp; A Level 9702</strong> syllabuses, plus supplementary videos from trusted science channels. Each video links back to the matching section.',
+    'din.vid.v_Tq9Zc4GrvB4': 'A full-unit lecture on Topic 3 of the 9702 syllabus: mass &amp; inertia, Newton&rsquo;s laws, weight, drag &amp; terminal velocity, and linear momentum.',
+    'din.vid.v_EqxmLTWF8B4': 'Newton&rsquo;s first law and inertia explained alongside momentum, then tested on a Cambridge multiple-choice question (Oct/Nov 2012 Paper 11).',
+    'din.vid.v_lQzo07MbeN8': 'All three of Newton&rsquo;s laws in one sitting: when objects stay at rest or move uniformly, the &Sigma;F = ma relationship, and action&ndash;reaction pairs.',
+    'din.vid.v_8bTdMmNZm2M': 'Veritasium puts people&rsquo;s intuition about Newton&rsquo;s third law to the test and untangles the most common action&ndash;reaction misconceptions.',
+    'din.vid.v_IBDk8Opqn8E': 'Step-by-step free-body diagrams, then resolving weight into components parallel and perpendicular to an inclined plane.',
+    'din.vid.v_2k_2IlJcaHg': 'A TED-Ed animation on why the scale reading changes when a lift accelerates &mdash; exactly the mystery we solve in the lift section.',
+    'din.vid.v_3EbUa5ZDybg': 'How self-adjusting static friction differs from constant kinetic friction, and what the coefficients &mu;<sub>s</sub> and &mu;<sub>k</sub> really mean.',
+    'din.vid.v_a0KVxh8iPP4': 'Analysing an Atwood machine with a free-body diagram for each mass to find the acceleration and string tension &mdash; a companion to this chapter&rsquo;s worked problem.'
   });
 })();

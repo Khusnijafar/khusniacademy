@@ -300,6 +300,18 @@
     'fnd.pg1s': '&larr; Back',
     'fnd.pg1b': 'Khusni Academy Home',
     'fnd.pg2s': 'Next Chapter &rarr;',
-    'fnd.pg2b': 'Ch 01 &middot; Kinematics'
+    'fnd.pg2b': 'Ch 01 &middot; Kinematics',
+    // Video Pembelajaran (English) - kurasi YouTube selaras Cambridge
+    'fnd.navVid': 'English Video Lessons',
+    'fnd.vid.h': 'Video Lessons (English)',
+    'fnd.vid.p': 'Want to hear quantities, measurement, dimensional analysis, estimation &amp; vectors taught in English, Cambridge-classroom style? Here is a curated set of English-language YouTube lessons &mdash; prioritising those built on the <strong>Cambridge IGCSE 0625</strong> and <strong>AS &amp; A Level 9702</strong> syllabuses, plus supplementary videos from trusted science channels. Each video links back to the matching section.',
+    'fnd.vid.v_Q7twwJbocDM': 'A full-unit lecture walking through Topic 1 of the 9702 syllabus in order: SI base &amp; derived quantities, prefixes, estimation, errors &amp; uncertainties, and scalars vs vectors.',
+    'fnd.vid.v_WGl6lNVe4XY': 'A compact summary of IGCSE Topic 1.1: choosing instruments for length, volume &amp; time, averaging repeated readings to reduce error, and scalars vs vectors.',
+    'fnd.vid.v_NymfrHpvtpo': 'Systematic vs random errors, accuracy vs precision, and how to calculate and combine absolute, fractional &amp; percentage uncertainties as 9702 demands.',
+    'fnd.vid.v_jJfu35JDXOs': 'A hands-on demo of vernier calipers and micrometer screw gauges: when to choose which, and how instrument resolution sets the reading uncertainty.',
+    'fnd.vid.v_0CwLeg_C3kQ': 'Checking the homogeneity of physical equations using SI base units &mdash; a core 9702 skill and the foundation of this chapter&rsquo;s dimensional-analysis toolkit.',
+    'fnd.vid.v_0YzvupOX8Is': 'A short animation on how Enrico Fermi estimated enormous numbers by breaking them into small, sensible guesses.',
+    'fnd.vid.v__K2UlYfG9pc': 'Distinguishing scalars from vectors, adding coplanar vectors, and resolving a vector into two perpendicular components.',
+    'fnd.vid.v_2kHCvtTjOJs': 'A quick method for resolving an angled vector into cos&nbsp;&theta; and sin&nbsp;&theta; components &mdash; the perfect warm-up before the Vector Addition Table.'
   });
 })();

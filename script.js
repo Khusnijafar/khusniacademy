@@ -47,6 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavToggle();
   initNavMenu();
   initNavScrolled();
+  initHeroSlider();
   initScrollProgress();
   initBackToTop();
   initTierTabs();
@@ -54,6 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initCountUp();
   initScrollSpy();
+  initYouTubeLite();
   initChecklist();
   initUnitCircle();
   initParabola();
@@ -95,6 +97,7 @@ function initNavToggle() {
   const close = () => {
     links.classList.remove('open');
     toggle.classList.remove('open');
+    document.body.classList.remove('nav-drawer-open');
     toggle.setAttribute('aria-expanded', 'false');
     links.querySelectorAll('.nav-drop.open').forEach(d => {
       d.classList.remove('open');
@@ -106,6 +109,7 @@ function initNavToggle() {
   toggle.addEventListener('click', () => {
     const isOpen = links.classList.toggle('open');
     toggle.classList.toggle('open', isOpen);
+    document.body.classList.toggle('nav-drawer-open', isOpen);
     toggle.setAttribute('aria-expanded', String(isOpen));
   });
 
@@ -121,10 +125,27 @@ function initNavMenu() {
   const drops = Array.from(document.querySelectorAll('.nav-drop'));
   if (!drops.length) return;
 
+  const positionMenu = drop => {
+    const menu = drop.querySelector('.nav-drop-menu');
+    if (!menu) return;
+    if (window.innerWidth <= 1024) {
+      menu.style.setProperty('--drop-shift', '0px');
+      return;
+    }
+    menu.style.setProperty('--drop-shift', '0px');
+    const rect = menu.getBoundingClientRect();
+    const pad = 16;
+    let shift = 0;
+    if (rect.left < pad) shift = pad - rect.left;
+    else if (rect.right > window.innerWidth - pad) shift = (window.innerWidth - pad) - rect.right;
+    if (shift !== 0) menu.style.setProperty('--drop-shift', Math.round(shift) + 'px');
+  };
+
   const setOpen = (drop, on) => {
     drop.classList.toggle('open', on);
     const b = drop.querySelector('.nav-drop-btn');
     if (b) b.setAttribute('aria-expanded', String(on));
+    if (on) requestAnimationFrame(() => positionMenu(drop));
   };
   const closeAll = except => drops.forEach(d => {
     if (d !== except) setOpen(d, false);
@@ -144,6 +165,10 @@ function initNavMenu() {
       setOpen(drop, willOpen);
     });
 
+    drop.addEventListener('mouseenter', () => {
+      if (window.innerWidth > 1024) requestAnimationFrame(() => positionMenu(drop));
+    });
+
     drop.addEventListener('keydown', e => {
       if (e.key === 'Escape' && drop.classList.contains('open')) {
         setOpen(drop, false);
@@ -157,6 +182,55 @@ function initNavMenu() {
     const inside = e.target && e.target.closest && e.target.closest('.nav-drop');
     if (!inside) closeAll(null);
   });
+
+  window.addEventListener('resize', () => {
+    drops.forEach(d => {
+      if (d.classList.contains('open')) positionMenu(d);
+    });
+  });
+}
+
+/* ---------- Slider indikator hero beranda ---------- */
+function initHeroSlider() {
+  const hero = document.querySelector('[data-hero-slider]');
+  if (!hero) return;
+  const slides = Array.from(hero.querySelectorAll('.hero-slide'));
+  const dots = Array.from(hero.querySelectorAll('.hero-dot'));
+  if (slides.length < 2 || !dots.length) return;
+
+  let current = 0;
+  let timer = null;
+
+  const activate = idx => {
+    current = (idx + slides.length) % slides.length;
+    slides.forEach((s, i) => {
+      const on = i === current;
+      s.classList.toggle('active', on);
+      s.hidden = !on;
+    });
+    dots.forEach((d, i) => {
+      const on = i === current;
+      d.classList.toggle('active', on);
+      d.setAttribute('aria-selected', String(on));
+    });
+  };
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      activate(i);
+      restart();
+    });
+  });
+
+  const restart = () => {
+    if (timer) clearInterval(timer);
+    if (REDUCE_MOTION) return;
+    timer = setInterval(() => activate(current + 1), 7500);
+  };
+
+  hero.addEventListener('mouseenter', () => { if (timer) clearInterval(timer); });
+  hero.addEventListener('mouseleave', restart);
+  restart();
 }
 
 /* ---------- Bayangan navbar saat digulir ---------- */
@@ -5828,4 +5902,33 @@ function initGradeFilter() {
   }
 
   tabs.forEach(t => t.addEventListener('click', () => apply(t.dataset.gradeFilter)));
+}
+
+/* ---------- Video YouTube ringan (facade) ----------
+   Thumbnail statis dulu; iframe youtube-nocookie baru dibuat saat diklik,
+   jadi halaman tetap ringan walau berisi banyak video. Tanpa JS, tautan
+   tetap membuka video di YouTube. */
+function initYouTubeLite() {
+  document.querySelectorAll('.yt-lite[data-yt]').forEach(el => {
+    el.addEventListener('click', e => {
+      // Biarkan Ctrl/Cmd/Shift/klik tengah membuka tab baru seperti tautan biasa
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+      const id = el.dataset.yt;
+      if (!/^[\w-]{11}$/.test(id)) return;
+      e.preventDefault();
+      const lang = (document.documentElement.lang || 'id').slice(0, 2);
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + id +
+        '?autoplay=1&rel=0&playsinline=1&hl=' + lang;
+      iframe.title = (el.getAttribute('aria-label') || 'YouTube video').replace(/^\u25B6\s*/, '');
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      const wrap = document.createElement('div');
+      wrap.className = 'yt-frame';
+      wrap.appendChild(iframe);
+      el.replaceWith(wrap);
+      iframe.focus();
+    });
+  });
 }
