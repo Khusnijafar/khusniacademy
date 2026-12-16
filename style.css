@@ -1660,26 +1660,6 @@ svg text.gc-lbl { font-family: var(--font-mono); font-size: 12px; font-weight: 6
 .quiz-options.wide { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 620px) { .quiz-options.wide { grid-template-columns: 1fr; } }
 
-/* ---------- Simulasi 5: Matriks sebagai Transformasi ---------- */
-.mx-square { fill: none; stroke: var(--chalk-mute); stroke-width: 1.5; stroke-dasharray: 4 4; opacity: 0.55; }
-.mx-para { stroke-width: 2; }
-.mx-para.pos { fill: rgba(79,157,255,0.16); stroke: var(--signal); }
-.mx-para.neg { fill: rgba(226,172,63,0.16); stroke: var(--medal); }
-.mx-para.flat { fill: none; stroke: var(--incorrect); stroke-width: 2.5; }
-.mx-vec-i { stroke: var(--signal); stroke-width: 3; stroke-linecap: round; }
-.mx-vec-j { stroke: var(--medal); stroke-width: 3; stroke-linecap: round; }
-svg text.mx-vlbl { font-family: var(--font-mono); font-size: 12px; font-weight: 700; }
-svg text.mx-vlbl.i { fill: var(--signal); }
-svg text.mx-vlbl.j { fill: var(--medal); }
-.mx-matrix {
-  display: flex; align-items: center; gap: 0.5rem;
-  font-family: var(--font-mono); font-size: 1.05rem; color: var(--chalk);
-  margin-bottom: 0.9rem;
-}
-.mx-bracket { font-size: 2.4rem; line-height: 1; color: var(--chalk-mute); font-weight: 200; }
-.mx-grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.15rem 0.9rem; }
-.mx-grid2 b { font-weight: 600; text-align: center; min-width: 2.4ch; }
-
 /* ---------- Simulasi 6: Laboratorium Vektor ---------- */
 .vx-u { stroke: var(--signal); stroke-width: 3; stroke-linecap: round; }
 .vx-v { stroke: var(--medal); stroke-width: 3; stroke-linecap: round; }
@@ -1689,67 +1669,6 @@ svg text.vx-lbl { font-family: var(--font-mono); font-size: 12px; font-weight: 7
 svg text.vx-lbl.u { fill: var(--signal); }
 svg text.vx-lbl.v { fill: var(--medal); }
 svg text.vx-lbl.r { fill: var(--tier-mudah); }
-
-/* ---------- Simulasi 7: Laboratorium Data (rata-rata vs median) ---------- */
-.st-axis { stroke: var(--ink-line); stroke-width: 2; }
-.st-tick { stroke: var(--ink-line); stroke-width: 1.5; }
-svg text.st-ticklbl { font-family: var(--font-mono); font-size: 11px; fill: var(--chalk-mute); text-anchor: middle; }
-.st-dot { fill: var(--chalk-dim); stroke: var(--ink); stroke-width: 2; cursor: grab; }
-.st-meanline { stroke: var(--signal); stroke-width: 2.5; stroke-dasharray: 5 4; }
-.st-medianline { stroke: var(--medal); stroke-width: 2.5; }
-svg text.st-meanlbl { font-family: var(--font-mono); font-size: 12px; font-weight: 700; fill: var(--signal); text-anchor: middle; }
-svg text.st-medianlbl { font-family: var(--font-mono); font-size: 12px; font-weight: 700; fill: var(--medal); text-anchor: middle; }
-
-/* ---------- Simulasi 8: Penjelajah Asimtot ---------- */
-.as-curve { fill: none; stroke: var(--signal); stroke-width: 2.5; }
-.as-va { stroke: var(--incorrect); stroke-width: 2; stroke-dasharray: 6 4; }
-.as-ha { stroke: var(--medal); stroke-width: 2; stroke-dasharray: 6 4; }
-.as-hole { fill: var(--ink); stroke: var(--signal); stroke-width: 2.5; }
-
-/* ---------- Simulasi 9: Laboratorium Turunan ---------- */
-.kl-curve { fill: none; stroke: var(--signal); stroke-width: 2.5; }
-.kl-tangent { stroke: var(--medal); stroke-width: 2.5; }
-
-/* ---------- Simulasi 10: Skema Horner (aljabar.html) ---------- */
-.hn-wrap { width: 100%; overflow-x: auto; }
-.hn-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 1rem; }
-.hn-table td { padding: 0.55rem 0.4rem; text-align: center; white-space: nowrap; }
-.hn-k { color: var(--medal); font-weight: 700; border-right: 2px solid var(--ink-line); }
-.hn-coef { color: var(--chalk); font-weight: 700; }
-.hn-line td { border-bottom: 2px solid var(--ink-line); }
-.hn-prod { color: var(--chalk-mute); }
-.hn-res { color: var(--signal); font-weight: 700; }
-.hn-sisa { color: var(--medal); font-weight: 700; border: 2px solid var(--medal-soft); border-radius: var(--r-sm); }
-.hn-sisa.zero { color: var(--tier-mudah); border-color: var(--tier-mudah); }
-.hn-cap { font-family: var(--font-body); font-size: 0.75rem; color: var(--chalk-mute); text-align: right; padding-right: 0.6rem; }
-
-/* ---------- Pendalaman: sudut kembaran di lingkaran satuan ---------- */
-.uc-twin { fill: none; stroke: var(--medal); stroke-width: 3; opacity: 0.9; }
-
-/* ---------- Simulasi 11: Lingkaran Analitik (geometri.html) ---------- */
-.ca-svg { width: 100%; height: auto; display: block; }
-.ca-grid { stroke: var(--ink-line-soft); stroke-width: 1; }
-.ca-axis { stroke: var(--ink-line); stroke-width: 2; }
-.ca-circle { fill: var(--signal-soft); stroke: var(--signal); stroke-width: 2.5; }
-.ca-rad { stroke: var(--medal); stroke-width: 2; stroke-dasharray: 4 3; }
-.ca-center { fill: var(--medal); }
-
-/* ---------- Simulasi 12: Benda Putar (kalkulus.html) ---------- */
-.vr-svg { width: 100%; height: auto; display: block; }
-.vr-axis { stroke: var(--ink-line); stroke-width: 2; }
-.vr-fill { fill: var(--signal-soft); }
-.vr-fill.mirror { fill: var(--signal-soft); opacity: 0.45; }
-.vr-curve { fill: none; stroke: var(--signal); stroke-width: 2.5; }
-.vr-curve.mirror { stroke: var(--signal-dim); stroke-dasharray: 5 4; }
-.vr-cap { stroke: var(--medal); stroke-width: 2.5; }
-
-/* ---------- Simulasi 13: Daerah Penyelesaian (aljabar.html) ---------- */
-.fr-svg { width: 100%; height: auto; display: block; }
-.fr-grid { stroke: var(--ink-line-soft); stroke-width: 1; }
-.fr-axis { stroke: var(--ink-line); stroke-width: 2; }
-.fr-line { stroke: var(--signal-dim); stroke-width: 1.6; stroke-dasharray: 5 4; }
-.fr-poly { fill: var(--signal-soft); stroke: var(--signal); stroke-width: 2.5; stroke-linejoin: round; }
-.fr-vertex { fill: var(--medal); }
 
 /* ==========================================================================
    PERBAIKAN TATA LETAK — menu Materi & daftar cek TKA
@@ -1785,24 +1704,6 @@ svg text.st-medianlbl { font-family: var(--font-mono); font-size: 12px; font-wei
 
 /* --- 2. Daftar cek TKA: item terakhir yang ganjil melebar penuh --- */
 .check-grid > .check-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
-
-/* ---------- Simulasi 14: Transformasi Geometri (geometri.html) ---------- */
-.tf-svg { width: 100%; height: auto; display: block; }
-.tf-grid { stroke: var(--ink-line-soft); stroke-width: 1; }
-.tf-axis { stroke: var(--ink-line); stroke-width: 2; }
-.tf-asli { fill: none; stroke: var(--chalk-mute); stroke-width: 2; stroke-dasharray: 5 4; }
-.tf-bayangan { fill: var(--signal-soft); stroke: var(--signal); stroke-width: 2.5; stroke-linejoin: round; }
-.tf-titik { fill: var(--medal); }
-.tf-titik.asal { fill: var(--chalk-mute); }
-.tf-mat { font-family: var(--font-mono); line-height: 1.35; display: inline-block; }
-
-/* ---------- Simulasi 15: Model Fungsi (prakalkulus.html) ---------- */
-.mf-svg { width: 100%; height: auto; display: block; }
-.mf-grid { stroke: var(--ink-line-soft); stroke-width: 1; }
-.mf-axis { stroke: var(--ink-line); stroke-width: 2; }
-.mf-curve { fill: none; stroke: var(--signal); stroke-width: 2.5; }
-.mf-dot { fill: var(--chalk); }
-.mf-pred { fill: var(--medal); }
 
 /* ==========================================================================
    LAPISAN RESPONSIF — ponsel & tablet
@@ -2374,154 +2275,6 @@ p, li, td, th, .quiz-question, .quiz-option, .w-note,
   }
 }
 body.nav-drawer-open { overflow: hidden; }
-
-/* ==========================================================================
-   HALAMAN KEMAJUAN (kemajuan.html)
-   ========================================================================== */
-.kem-kosong {
-  text-align: center;
-  background: var(--ink-raised);
-  border: 1px solid var(--ink-line);
-  border-radius: var(--r-lg);
-  padding: 3rem 1.6rem;
-  max-width: 620px;
-  margin: 0 auto;
-}
-.kem-kosong p { color: var(--chalk-dim); margin-bottom: 1.4rem; }
-
-/* --- Ringkasan angka --- */
-.kem-ringkas {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-  margin-bottom: 2.2rem;
-}
-.kem-angka {
-  background: linear-gradient(180deg, var(--ink-raised-2), var(--ink-raised));
-  border: 1px solid var(--ink-line);
-  border-radius: var(--r-md);
-  padding: 1.2rem 1rem;
-  text-align: center;
-}
-.kem-angka strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: clamp(1.6rem, 4vw, 2.3rem);
-  font-weight: 500;
-  color: var(--signal);
-  line-height: 1;
-}
-.kem-angka span {
-  display: block;
-  margin-top: 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--chalk-mute);
-}
-
-/* --- Kartu grafik & tabel --- */
-.kem-kartu {
-  background: var(--ink-raised);
-  border: 1px solid var(--ink-line);
-  border-radius: var(--r-lg);
-  padding: 1.6rem;
-  margin-bottom: 1.8rem;
-}
-.kem-kartu h2 { margin-bottom: 0.3rem; }
-.kem-ket { color: var(--chalk-mute); font-size: 0.88rem; margin-bottom: 1.3rem; }
-
-.kem-svg { width: 100%; height: auto; display: block; }
-.kem-grid { stroke: var(--ink-line-soft); stroke-width: 1; }
-.kem-tick { fill: var(--chalk-mute); font-family: var(--font-mono); font-size: 11px; }
-.kem-garis { fill: none; stroke: var(--signal); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
-.kem-area { fill: var(--signal-soft); stroke: none; }
-.kem-dot { fill: var(--chalk); stroke: var(--signal); stroke-width: 2; }
-
-/* --- Arah perkembangan --- */
-.kem-naik { color: var(--correct); font-family: var(--font-mono); font-weight: 700; }
-.kem-turun { color: var(--incorrect); font-family: var(--font-mono); font-weight: 700; }
-.kem-datar { color: var(--chalk-mute); font-family: var(--font-mono); }
-
-/* --- Daftar percobaan --- */
-.kem-baris {
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
-  padding: 0.85rem 1.1rem;
-  background: var(--ink-raised);
-  border: 1px solid var(--ink-line);
-  border-radius: var(--r-md);
-  margin-bottom: 0.7rem;
-}
-.kem-baris-nilai {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 72px;
-  padding-right: 1.1rem;
-  border-right: 1px solid var(--ink-line-soft);
-}
-.kem-baris-nilai strong { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; color: var(--signal); line-height: 1; }
-.kem-baris-nilai span { font-family: var(--font-mono); font-size: 0.72rem; color: var(--chalk-mute); margin-top: 0.2rem; }
-.kem-baris-info { display: flex; flex-direction: column; gap: 0.25rem; }
-.kem-baris-paket { color: var(--chalk-dim); font-size: 0.94rem; }
-.kem-baris-tgl { font-family: var(--font-mono); font-size: 0.76rem; color: var(--chalk-mute); }
-
-.kem-alat { display: flex; justify-content: flex-end; margin-top: 1.2rem; }
-.kem-hapus {
-  background: transparent;
-  border: 1px solid var(--ink-line);
-  border-radius: var(--r-full);
-  color: var(--chalk-mute);
-  padding: 0.5rem 1.1rem;
-  font-size: 0.82rem;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-.kem-hapus:hover { color: var(--incorrect); border-color: var(--incorrect); }
-
-/* --- Tautan kemajuan di halaman simulasi & catatan jejak di hasil --- */
-.skor-jejak {
-  font-family: var(--font-mono);
-  font-size: 0.86rem;
-  color: var(--medal);
-  margin: 0.2rem 0 0.6rem;
-}
-.exam-kemajuan-link {
-  display: inline-block;
-  margin-top: 0.9rem;
-  font-size: 0.9rem;
-  color: var(--signal);
-}
-.exam-aksi-hasil { display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center; }
-
-@media (max-width: 640px) {
-  .kem-ringkas { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 560px) {
-  .kem-kartu { padding: 1.1rem; }
-  .kem-baris { flex-wrap: wrap; gap: 0.6rem; }
-}
-
-/* --- Peta Latihan di halaman Kemajuan --- */
-.kem-latihan-ringkas {
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  color: var(--chalk-dim);
-  margin: -0.4rem 0 1.2rem;
-}
-.kem-latihan-ringkas strong { color: var(--signal); }
-.kem-lencana {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  color: var(--chalk-mute);
-}
-.kem-lencana-penuh {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  color: var(--correct);
-}
 
 /* ---------- Simulasi Fisika: Laboratorium Gerak Lurus (kinematika.html) ---------- */
 .gl-svg { width: 100%; height: auto; display: block; touch-action: none; }
@@ -5039,4 +4792,355 @@ footer .brand {
 }
 [data-tema="gelap"] .cta-renaissance-inner {
   background: var(--ink-parchment);
+}
+
+
+/* ==========================================================================
+   TAHAP 1 — DATA BOOKLET RUMUS, MISI LAB TERPANDU, & PETUNJUK BERTAHAP KUIS
+   ========================================================================== */
+
+/* --- Tombol Rumus di navbar --- */
+.formula-btn {
+  gap: 0.34rem;
+  padding: 0 0.68rem;
+  background: var(--ink-raised);
+}
+.formula-btn-lbl {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+@media (max-width: 1340px) {
+  .glos-btn-lbl,
+  .formula-btn-lbl { display: none; }
+  .glos-btn,
+  .formula-btn { padding: 0 0.52rem; }
+}
+@media (max-width: 520px) {
+  .navbar .container { gap: 0.24rem; padding: 0 0.65rem; height: 64px; }
+  .brand { gap: 0.36rem; }
+  .brand-mark { width: 24px; height: 24px; }
+  .brand-mark svg { width: 24px; height: 24px; }
+  .brand-name { font-size: 0.8rem; letter-spacing: 0.04em; }
+  .brand-sub { display: none; }
+  .nav-cta { gap: 0.2rem; }
+  .nav-tools { gap: 0.18rem; }
+  .tool-btn { min-width: 28px; height: 28px; padding: 0 0.32rem; }
+  .tool-btn svg { width: 13px; height: 13px; }
+  .lang-btn { padding: 0 0.36rem; font-size: 0.62rem; }
+  .glos-btn, .formula-btn { padding: 0 0.32rem; }
+  .nav-toggle { width: 28px; height: 28px; }
+  .nav-toggle span { width: 17px; }
+  .nav-links { top: 64px; height: calc(100vh - 64px); height: calc(100dvh - 64px); }
+}
+
+/* --- Laci Lembar Rumus & Konstanta (Data Booklet) --- */
+.fb-drawer {
+  width: min(600px, 100vw);
+}
+.fb-card {
+  background: var(--ink-raised);
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+  padding: 0.95rem 1.05rem;
+}
+.fb-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+.fb-card-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--chalk);
+}
+.fb-jump {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--signal);
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.fb-jump:hover { border-bottom-color: var(--signal); }
+.fb-eq {
+  background: var(--ink-parchment);
+  border: 1px solid var(--ink-line-soft);
+  border-radius: 3px;
+  padding: 0.55rem 0.7rem;
+  margin-bottom: 0.65rem;
+  overflow-x: auto;
+  text-align: center;
+}
+.fb-eq .katex-display { margin: 0.15rem 0; font-size: 0.95em; }
+.fb-meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.81rem;
+  line-height: 1.48;
+}
+.fb-valid {
+  color: var(--chalk-dim);
+  padding: 0.38rem 0.6rem;
+  border-left: 2.5px solid var(--correct);
+  background: var(--correct-soft);
+  border-radius: 0 3px 3px 0;
+}
+.fb-valid strong { color: var(--correct); font-weight: 700; }
+.fb-trap {
+  color: var(--chalk-dim);
+  padding: 0.38rem 0.6rem;
+  border-left: 2.5px solid var(--medal);
+  background: var(--medal-soft);
+  border-radius: 0 3px 3px 0;
+}
+.fb-trap strong { color: var(--medal); font-weight: 700; }
+
+.fb-const-card,
+.fb-pref-card {
+  background: var(--ink-raised);
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+  padding: 0.9rem 1rem;
+}
+.fb-const-head {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--medal);
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--ink-line-soft);
+}
+.fb-const-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+}
+.fb-const-row {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding: 0.28rem 0;
+  border-bottom: 1px dashed var(--ink-line-soft);
+  font-size: 0.82rem;
+}
+.fb-const-row:last-child { border-bottom: 0; }
+.fb-const-sym {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: var(--signal);
+  background: var(--ink-parchment);
+  border: 1px solid var(--ink-line-soft);
+  border-radius: 3px;
+  padding: 0.1rem 0.35rem;
+  text-align: center;
+}
+.fb-const-name { color: var(--chalk-dim); }
+.fb-const-name i { font-style: normal; color: var(--chalk-mute); font-size: 0.74rem; }
+.fb-const-val {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--chalk);
+  white-space: nowrap;
+}
+.fb-pref-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.fb-pref-chip {
+  font-size: 0.76rem;
+  color: var(--chalk-dim);
+  background: var(--ink-parchment);
+  border: 1px solid var(--ink-line-soft);
+  border-radius: 3px;
+  padding: 0.24rem 0.55rem;
+}
+.fb-pref-chip b { color: var(--signal); font-family: var(--font-mono); }
+.fb-pref-chip code { font-family: var(--font-mono); font-size: 0.72rem; color: var(--medal); margin-left: 0.18rem; }
+@media (max-width: 560px) {
+  .fb-const-row { grid-template-columns: 46px minmax(0, 1fr); gap: 0.2rem 0.5rem; }
+  .fb-const-val { grid-column: 2; }
+}
+
+/* --- Panel Misi Lab Terpandu (Guided Inquiry Challenges) --- */
+.lab-missions {
+  margin-top: 1.25rem;
+  padding: 1.05rem 1.15rem;
+  background: var(--ink-parchment);
+  border: 1px solid var(--ink-line);
+  border-left: 3.5px solid var(--medal);
+  border-radius: 4px;
+}
+.lm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+  flex-wrap: wrap;
+}
+.lm-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--medal);
+}
+.lm-prog {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--signal);
+  background: var(--ink-raised);
+  border: 1px solid var(--ink-line);
+  border-radius: 3px;
+  padding: 0.16rem 0.55rem;
+}
+.lm-prog.all-done {
+  color: var(--correct);
+  border-color: var(--correct);
+  background: var(--correct-soft);
+}
+.lm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.lm-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.62rem 0.78rem;
+  background: var(--ink-raised);
+  border: 1px solid var(--ink-line-soft);
+  border-radius: 3px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.lm-item.done {
+  border-color: rgba(70, 108, 69, 0.42);
+  background: var(--correct-soft);
+}
+.lm-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--garis-kuat);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: transparent;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  transition: all 0.2s ease;
+}
+.lm-item.done .lm-check {
+  background: var(--correct);
+  border-color: var(--correct);
+  color: #ffffff;
+}
+.lm-body { flex: 1; min-width: 0; }
+.lm-task {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--chalk);
+}
+.lm-item.done .lm-task { color: var(--correct); }
+.lm-hint-btn {
+  margin-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--medal);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.lm-hint-txt {
+  margin-top: 0.32rem;
+  font-family: var(--font-read);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--chalk-dim);
+  padding-left: 0.6rem;
+  border-left: 2px solid var(--medal);
+}
+.lm-hint-txt[hidden] { display: none; }
+
+/* --- Petunjuk Bertahap (Progressive Hints) pada Kuis & Paper 2 --- */
+.hint-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.75rem 0 0.25rem;
+  flex-wrap: wrap;
+}
+.hint-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--medal);
+  background: var(--ink-parchment);
+  border: 1px solid rgba(143, 100, 40, 0.32);
+  border-radius: 3px;
+  padding: 0.32rem 0.72rem;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.hint-btn:hover {
+  background: var(--medal-soft);
+  border-color: var(--medal);
+}
+.hint-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.hint-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0.55rem 0 0.25rem;
+}
+.hint-steps[hidden] { display: none; }
+.hint-step {
+  padding: 0.6rem 0.85rem;
+  background: var(--ink-parchment);
+  border: 1px solid var(--ink-line-soft);
+  border-left: 3px solid var(--medal);
+  border-radius: 0 3px 3px 0;
+  font-family: var(--font-read);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--chalk-dim);
+  animation: fadeUp 0.2s ease;
+}
+.hint-step strong {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--medal);
+  margin-right: 0.45rem;
+}
+.p2-hints {
+  margin: 0.85rem 0 0.55rem;
 }
