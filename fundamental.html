@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <script>try{if(localStorage.getItem("ka-tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap");var _p=new URLSearchParams(location.search).get("lang"),_b=_p==="en"||_p==="id"?_p:localStorage.getItem("ka-bahasa");if(_b==="en"){document.documentElement.lang="en";document.documentElement.setAttribute("data-bahasa","en");document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending");},450);}}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=20261216a">
+<link rel="stylesheet" href="style.css?v=20261217a">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script type="application/ld+json">
 {
@@ -90,7 +90,7 @@
       </div>
       <a href="olimpiade.html" data-i18n="nav.olim">Jalur Olimpiade</a>
       <a href="tokoh.html" data-i18n="nav.tokoh">Kisah &amp; Tokoh</a>
-      <a href="index.html#rujukan" data-i18n="nav.ref">Rujukan Luar</a>
+      <a href="kemajuan.html" data-i18n="nav.kemajuan">Tryout &amp; Progres</a>
     </div>
     <div class="nav-cta">
       <a href="olimpiade.html" class="nav-cta-olim" data-i18n="nav.ctaOlim">&#9733; Ambis OSN</a>
@@ -136,6 +136,7 @@
       <a href="#pengantar" data-i18n="fnd.nav1">Tujuan &amp; Pengantar</a>
       <a href="#satuan" data-i18n="fnd.nav2">Besaran Pokok &amp; Dimensi</a>
       <a href="#pengukuran-cambridge" data-i18n="fnd.nav2b">Alat Ukur &amp; Ketidakpastian</a>
+      <a href="#lab-alat-ukur" data-i18n="fnd.nav2c">Lab Jangka Sorong &amp; Mikrometer</a>
       <a href="#analisis-dimensi" data-i18n="fnd.nav3">Keajaiban Analisis Dimensi</a>
       <a href="#lab-dimensi" data-i18n="fnd.nav4">Lab Penebak Rumus</a>
       <a href="#fermi" data-i18n="fnd.nav5">Seni Menaksir (Fermi)</a>
@@ -279,6 +280,21 @@
         </div>
       </div>
 
+      <div class="lesson-section" id="lab-alat-ukur">
+        <h2 data-i18n="fnd.au.h">Laboratorium 1: Jangka Sorong &amp; Mikrometer Sekrup</h2>
+        <p data-i18n="fnd.au.p">Latih mata dan ketelitianmu membaca dua alat ukur paling sering muncul di ulangan Kelas X, UTBK, maupun Cambridge Paper 3/6. Di mode <strong>Eksplorasi</strong>, geser rahang atau selubung putar untuk melihat cara garis nonius berimpit dan efek <em>zero error</em>. Lalu beralihlah ke mode <strong>Tantangan Baca Skala</strong> untuk mengetik bacaan acak lengkap dengan cek angka penting &amp; satuan!</p>
+        <div class="widget-card reveal" id="widget-alat-ukur">
+          <div class="widget-head">
+            <span class="widget-tag" data-i18n="fnd.au.wt">Simulasi Praktikum &middot; Alat Ukur Presisi &amp; Angka Penting</span>
+            <h3 data-i18n="fnd.au.wh">Simulator Jangka Sorong ($0{,}01\text{ cm}$) &amp; Mikrometer Sekrup ($0{,}01\text{ mm}$)</h3>
+            <p data-i18n="fnd.au.wp">Pilih alat ukur, uji koreksi galat nol (<em>zero error</em>), lalu selesaikan tantangan membaca skala acak secara presisi.</p>
+          </div>
+          <div class="widget-mount">
+            <p class="w-fallback" data-i18n="w.fallback">Aktifkan JavaScript untuk memainkan laboratorium ini.</p>
+          </div>
+        </div>
+      </div>
+
       <div class="lesson-section" id="analisis-dimensi">
         <h2 data-i18n="fnd.s3.h">Keajaiban Analisis Dimensi</h2>
         <p data-i18n="fnd.s3.p1">Ada dua aturan emas yang tidak pernah boleh dilanggar oleh persamaan fisika mana pun di alam semesta:</p>
@@ -314,7 +330,7 @@
       </div>
 
       <div class="lesson-section" id="lab-dimensi">
-        <h2 data-i18n="fnd.s4.h">Laboratorium 1: Mesin Penebak Rumus</h2>
+        <h2 data-i18n="fnd.s4.h">Laboratorium 2: Mesin Penebak Rumus</h2>
         <p data-i18n="fnd.s4.p">Sekarang giliranmu menjadi G.I. Taylor! Pilih satu dari tiga fenomena fisika di bawah ini, lalu geser pangkat masing-masing variabel sampai dimensi di ruas kanan cocok persis dengan dimensi target.</p>
         <div class="widget-card reveal" id="widget-dimensi">
           <div class="widget-head">
@@ -404,7 +420,7 @@
       </div>
 
       <div class="lesson-section" id="lab-vektor">
-        <h2 data-i18n="fnd.s7.h">Laboratorium 2: Meja Penjumlahan Vektor 2D</h2>
+        <h2 data-i18n="fnd.s7.h">Laboratorium 3: Meja Penjumlahan Vektor 2D</h2>
         <p data-i18n="fnd.s7.p">Atur besar dan arah sudut vektor $\vec{A}$ serta $\vec{B}$, lalu amati diagonal jajaran genjang $\vec{R} = \vec{A} + \vec{B}$ berubah secara langsung.</p>
         <div class="widget-card reveal" id="widget-vektor-fisika">
           <div class="widget-head">
@@ -873,6 +889,7 @@
         </div>
         <div class="footer-col">
           <h4 data-i18n="foot.col2">Pengayaan &amp; Olimpiade</h4>
+          <a href="kemajuan.html" data-i18n="foot.kemajuan">Dashboard Kemajuan &amp; Tryout</a>
           <a href="olimpiade.html" data-i18n="foot.olim">Jalur Olimpiade (OSN–IPhO)</a>
           <a href="olimpiade.html#rak-buku" data-i18n="foot.books">Rekomendasi Buku Olimpiade</a>
           <a href="tokoh.html" data-i18n="foot.tokoh">Kisah &amp; Eksperimen Agung</a>
@@ -896,9 +913,9 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-<script src="i18n/common.js?v=20261216a"></script>
-<script src="i18n/fundamental.js?v=20261216a"></script>
-<script src="i18n/hints.js?v=20261216a"></script>
-<script src="script.js?v=20261216a"></script>
+<script src="i18n/common.js?v=20261217a"></script>
+<script src="i18n/fundamental.js?v=20261217a"></script>
+<script src="i18n/hints.js?v=20261217a"></script>
+<script src="script.js?v=20261217a"></script>
 </body>
 </html>

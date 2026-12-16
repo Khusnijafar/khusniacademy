@@ -61,10 +61,12 @@ document.addEventListener('DOMContentLoaded', () => {
   initGerakLurus();
   initGedanken();
   initParabolaFisika();
+  initAlatUkurLab();
   initDimensiLab();
   initVektorFisika();
   initBidangMiring();
   initOlimpiadePlanner();
+  initKemajuanHub();
   initGradeFilter();
   initTema();
   initGlosarium();
@@ -2602,6 +2604,927 @@ function initBidangMiring() {
 }
 
 /* ==========================================================================
+   SIMULASI FISIKA 6 — Laboratorium Jangka Sorong & Mikrometer Sekrup
+   (fundamental.html)
+   Simulator presisi SVG dengan Kaca Pembesar 3x, koreksi galat nol (zero
+   error), mode Eksplorasi + Tantangan Baca Skala Acak ber-diagnostik angka
+   penting (s.f.) & satuan, serta 3 Misi Eksperimen Terpandu.
+   ========================================================================== */
+function initAlatUkurLab() {
+  const host = document.getElementById('widget-alat-ukur');
+  if (!host) return;
+  const mount = host.querySelector('.widget-mount');
+  if (!mount) return;
+
+  const isEn = () => window.KA_getLang && window.KA_getLang() === 'en';
+  const fmt = (val, dec) => {
+    const s = Number(val).toFixed(dec);
+    return isEn() ? s : s.replace('.', ',');
+  };
+  const fmtSigned = (val, dec) => {
+    if (Math.abs(val) < 1e-9) return fmt(0, dec);
+    return (val > 0 ? '+' : '\u2212') + fmt(Math.abs(val), dec);
+  };
+  const countSF = str => {
+    const clean = str.trim().replace(/^[-+]/, '').replace(',', '.');
+    if (!/^\d+(\.\d+)?$/.test(clean)) return 0;
+    if (clean.includes('.')) {
+      const stripped = clean.replace(/^0+/, '').replace('.', '');
+      const noLeadAfterDot = clean.startsWith('0.') ? clean.slice(2).replace(/^0+/, '') : stripped;
+      return noLeadAfterDot.length || 1;
+    }
+    const stripped = clean.replace(/^0+/, '').replace(/0+$/, '');
+    return stripped.length || 1;
+  };
+
+  let tool = 'vernier';       // 'vernier' | 'micrometer'
+  let mode = 'explore';       // 'explore' | 'challenge'
+  let vernierTicks = 237;     // 2.37 cm (range 20..450)
+  let microTicks = 473;       // 4.73 mm (range 50..1200)
+  let zeroTicks = 0;          // 0, +2, -2 (in 0.01 cm or 0.01 mm)
+  let showGuide = true;
+  let challengeRevealed = false;
+  let challengeSolvedThis = false;
+  let challengeWithZero = false;
+  let solvedCount = KAStore.get('ka-alat-ukur-solved', 0) || 0;
+  let streak = 0;
+
+  const W = 560, H = 262;
+  const svg = svgEl('svg', {
+    viewBox: '0 0 ' + W + ' ' + H,
+    class: 'au-svg',
+    role: 'img',
+    'aria-label': 'Simulasi interaktif skala Jangka Sorong dan Mikrometer Sekrup'
+  });
+
+  // Top bar: instrument tabs & mode tabs
+  const topBar = elDiv('au-topbar');
+  const toolTabs = elDiv('chips au-tool-tabs');
+  const btnVern = document.createElement('button');
+  btnVern.type = 'button'; btnVern.className = 'chip active';
+  const btnMic = document.createElement('button');
+  btnMic.type = 'button'; btnMic.className = 'chip';
+  toolTabs.appendChild(btnVern); toolTabs.appendChild(btnMic);
+
+  const modeTabs = elDiv('chips au-mode-tabs');
+  const btnExp = document.createElement('button');
+  btnExp.type = 'button'; btnExp.className = 'chip active';
+  const btnChal = document.createElement('button');
+  btnChal.type = 'button'; btnChal.className = 'chip';
+  modeTabs.appendChild(btnExp); modeTabs.appendChild(btnChal);
+
+  topBar.appendChild(toolTabs);
+  topBar.appendChild(modeTabs);
+
+  const canvas = elDiv('widget-canvas au-canvas');
+  canvas.appendChild(svg);
+
+  // Controls container
+  const controls = elDiv('widget-controls au-controls');
+
+  // --- Explore panel ---
+  const expBox = elDiv('au-explore-box');
+  const slRow = elDiv('ctrl-row');
+  const slLabel = document.createElement('label');
+  const slOut = document.createElement('output');
+  slRow.appendChild(slLabel); slRow.appendChild(slOut);
+  const slider = document.createElement('input');
+  slider.type = 'range';
+  expBox.appendChild(slRow);
+  expBox.appendChild(slider);
+
+  const nudgeRow = elDiv('au-nudge-row');
+  const nudgeBtns = [
+    { delta: -10, el: document.createElement('button') },
+    { delta: -1, el: document.createElement('button') },
+    { delta: 1, el: document.createElement('button') },
+    { delta: 10, el: document.createElement('button') }
+  ];
+  nudgeBtns.forEach(nb => {
+    nb.el.type = 'button';
+    nb.el.className = 'au-nudge-btn';
+    nb.el.addEventListener('click', () => {
+      const step = tool === 'micrometer' && Math.abs(nb.delta) === 10 ? nb.delta * 5 : nb.delta;
+      setCurrentTicks(getCurrentTicks() + step);
+      render();
+    });
+    nudgeRow.appendChild(nb.el);
+  });
+  expBox.appendChild(nudgeRow);
+
+  // Zero error selector & guide toggle
+  const zeroRow = elDiv('au-zero-row');
+  const zeroLbl = document.createElement('span');
+  zeroLbl.className = 'au-mini-lbl';
+  const zeroChips = elDiv('chips au-zero-chips');
+  const zeroOpts = [0, 2, -2].map(z => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (z === 0 ? ' active' : '');
+    b.dataset.zero = String(z);
+    b.addEventListener('click', () => {
+      zeroTicks = z;
+      zeroOpts.forEach(o => o.btn.classList.toggle('active', o.z === z));
+      render();
+    });
+    zeroChips.appendChild(b);
+    return { z, btn: b };
+  });
+  zeroRow.appendChild(zeroLbl);
+  zeroRow.appendChild(zeroChips);
+  expBox.appendChild(zeroRow);
+
+  const guideLabel = document.createElement('label');
+  guideLabel.className = 'au-check-lbl';
+  const guideChk = document.createElement('input');
+  guideChk.type = 'checkbox';
+  guideChk.checked = true;
+  const guideSpan = document.createElement('span');
+  guideLabel.appendChild(guideChk);
+  guideLabel.appendChild(guideSpan);
+  guideChk.addEventListener('change', () => { showGuide = guideChk.checked; render(); });
+  expBox.appendChild(guideLabel);
+
+  const readout = elDiv('readout au-readout',
+    '<div><span data-r="l_su"></span><b data-r="su"></b></div>' +
+    '<div><span data-r="l_sn"></span><b data-r="sn"></b></div>' +
+    '<div><span data-r="l_raw"></span><b data-r="raw"></b></div>' +
+    '<div><span data-r="l_sf"></span><b data-r="sf"></b></div>' +
+    '<div class="full"><span data-r="l_sci"></span><b data-r="sci"></b></div>');
+  expBox.appendChild(readout);
+
+  // --- Challenge panel ---
+  const chalBox = elDiv('au-challenge-box');
+  chalBox.hidden = true;
+  const chalHead = elDiv('au-chal-head');
+  const chalTitle = document.createElement('strong');
+  const chalBadge = document.createElement('span');
+  chalBadge.className = 'au-streak-badge';
+  chalHead.appendChild(chalTitle);
+  chalHead.appendChild(chalBadge);
+  chalBox.appendChild(chalHead);
+
+  const chalPrompt = document.createElement('p');
+  chalPrompt.className = 'au-chal-prompt';
+  chalBox.appendChild(chalPrompt);
+
+  const chalZeroNotice = elDiv('au-chal-zero');
+  chalZeroNotice.hidden = true;
+  chalBox.appendChild(chalZeroNotice);
+
+  const chalForm = document.createElement('form');
+  chalForm.className = 'au-chal-form';
+  const chalInput = document.createElement('input');
+  chalInput.type = 'text';
+  chalInput.inputMode = 'decimal';
+  chalInput.autocomplete = 'off';
+  chalInput.className = 'au-input';
+  const chalUnit = document.createElement('select');
+  chalUnit.className = 'au-unit-select';
+  chalUnit.innerHTML = '<option value="cm">cm</option><option value="mm">mm</option>';
+  const chalSubmit = document.createElement('button');
+  chalSubmit.type = 'submit';
+  chalSubmit.className = 'au-submit-btn';
+  chalForm.appendChild(chalInput);
+  chalForm.appendChild(chalUnit);
+  chalForm.appendChild(chalSubmit);
+  chalBox.appendChild(chalForm);
+
+  const chalActions = elDiv('au-chal-actions');
+  const btnNextChal = document.createElement('button');
+  btnNextChal.type = 'button';
+  btnNextChal.className = 'au-sec-btn';
+  const btnRevealChal = document.createElement('button');
+  btnRevealChal.type = 'button';
+  btnRevealChal.className = 'au-sec-btn';
+  const chalZeroLbl = document.createElement('label');
+  chalZeroLbl.className = 'au-check-lbl';
+  const chalZeroChk = document.createElement('input');
+  chalZeroChk.type = 'checkbox';
+  const chalZeroSpan = document.createElement('span');
+  chalZeroLbl.appendChild(chalZeroChk);
+  chalZeroLbl.appendChild(chalZeroSpan);
+  chalActions.appendChild(btnNextChal);
+  chalActions.appendChild(btnRevealChal);
+  chalActions.appendChild(chalZeroLbl);
+  chalBox.appendChild(chalActions);
+
+  const chalFeedback = elDiv('au-chal-fb');
+  chalFeedback.hidden = true;
+  chalBox.appendChild(chalFeedback);
+
+  const note = elDiv('w-note');
+
+  controls.appendChild(expBox);
+  controls.appendChild(chalBox);
+  controls.appendChild(note);
+
+  const body = elDiv('widget-body au-body');
+  body.appendChild(canvas);
+  body.appendChild(controls);
+
+  mount.innerHTML = '';
+  mount.appendChild(topBar);
+  mount.appendChild(body);
+
+  const q = sel => readout.querySelector(sel);
+
+  function getCurrentTicks() { return tool === 'vernier' ? vernierTicks : microTicks; }
+  function setCurrentTicks(v) {
+    if (tool === 'vernier') {
+      vernierTicks = Math.max(20, Math.min(450, Math.round(v)));
+    } else {
+      microTicks = Math.max(50, Math.min(1200, Math.round(v)));
+    }
+  }
+
+  function configureSlider() {
+    if (tool === 'vernier') {
+      slider.min = '20'; slider.max = '450'; slider.step = '1';
+      slider.value = String(vernierTicks);
+    } else {
+      slider.min = '50'; slider.max = '1200'; slider.step = '1';
+      slider.value = String(microTicks);
+    }
+  }
+
+  function newChallenge() {
+    challengeRevealed = false;
+    challengeSolvedThis = false;
+    chalFeedback.hidden = true;
+    chalFeedback.className = 'au-chal-fb';
+    chalFeedback.innerHTML = '';
+    chalInput.value = '';
+    chalUnit.value = tool === 'vernier' ? 'cm' : 'mm';
+
+    if (challengeWithZero) {
+      const zPool = [2, -2, 3, -3, 0];
+      zeroTicks = zPool[Math.floor(Math.random() * zPool.length)];
+    } else {
+      zeroTicks = 0;
+    }
+
+    if (tool === 'vernier') {
+      const mainMm = 6 + Math.floor(Math.random() * 35);
+      const sn = Math.random() < 0.14 ? 0 : (1 + Math.floor(Math.random() * 9));
+      vernierTicks = mainMm * 10 + sn;
+    } else {
+      const baseMm = 1 + Math.floor(Math.random() * 9);
+      const half = Math.random() < 0.55 ? 50 : 0;
+      const th = Math.random() < 0.12 ? 0 : (2 + Math.floor(Math.random() * 46));
+      microTicks = baseMm * 100 + half + th;
+    }
+    configureSlider();
+    render();
+    chalInput.focus();
+  }
+
+  function switchTool(nextTool) {
+    tool = nextTool;
+    btnVern.classList.toggle('active', tool === 'vernier');
+    btnMic.classList.toggle('active', tool === 'micrometer');
+    configureSlider();
+    if (mode === 'challenge') newChallenge();
+    else { syncLabels(); render(); }
+  }
+
+  function switchMode(nextMode) {
+    mode = nextMode;
+    btnExp.classList.toggle('active', mode === 'explore');
+    btnChal.classList.toggle('active', mode === 'challenge');
+    expBox.hidden = mode !== 'explore';
+    chalBox.hidden = mode !== 'challenge';
+    if (mode === 'challenge') {
+      newChallenge();
+    } else {
+      zeroTicks = 0;
+      zeroOpts.forEach(o => o.btn.classList.toggle('active', o.z === 0));
+      syncLabels();
+      render();
+    }
+  }
+
+  btnVern.addEventListener('click', () => switchTool('vernier'));
+  btnMic.addEventListener('click', () => switchTool('micrometer'));
+  btnExp.addEventListener('click', () => switchMode('explore'));
+  btnChal.addEventListener('click', () => switchMode('challenge'));
+  btnNextChal.addEventListener('click', newChallenge);
+  btnRevealChal.addEventListener('click', () => {
+    challengeRevealed = true;
+    const en = isEn();
+    const rawTicks = getCurrentTicks();
+    const trueTicks = rawTicks - zeroTicks;
+    const unit = tool === 'vernier' ? 'cm' : 'mm';
+    const suStr = tool === 'vernier'
+      ? fmt(Math.floor(rawTicks / 10) / 10, 1) + ' cm'
+      : fmt(Math.floor(rawTicks / 50) * 0.5, 1) + ' mm';
+    const snDiv = tool === 'vernier' ? (rawTicks % 10) : (rawTicks % 50);
+    const snVal = fmt(snDiv * 0.01, 2) + ' ' + unit;
+    const zNote = zeroTicks !== 0
+      ? (en
+          ? ' Subtract zero error (' + fmtSigned(zeroTicks / 100, 2) + ' ' + unit + ') \u2192 <strong>' + fmt(trueTicks / 100, 2) + ' ' + unit + '</strong>.'
+          : ' Kurangkan galat nol (' + fmtSigned(zeroTicks / 100, 2) + ' ' + unit + ') \u2192 <strong>' + fmt(trueTicks / 100, 2) + ' ' + unit + '</strong>.')
+      : '';
+    chalFeedback.hidden = false;
+    chalFeedback.className = 'au-chal-fb is-info';
+    chalFeedback.innerHTML = en
+      ? '<strong>Scale Breakdown:</strong> Main scale = ' + suStr + ', coincidental division = ' + snDiv + ' (+' + snVal + ') \u2192 reading = <strong>' + fmt(rawTicks / 100, 2) + ' ' + unit + '</strong>.' + zNote + ' Alignment line highlighted above.'
+      : '<strong>Pembahasan Skala:</strong> Skala Utama = ' + suStr + ', garis nonius/putar ke-' + snDiv + ' (+' + snVal + ') \u2192 bacaan = <strong>' + fmt(rawTicks / 100, 2) + ' ' + unit + '</strong>.' + zNote + ' Garis berimpit telah disorot di atas.';
+    render();
+  });
+  chalZeroChk.addEventListener('change', () => {
+    challengeWithZero = chalZeroChk.checked;
+    newChallenge();
+  });
+  slider.addEventListener('input', () => {
+    setCurrentTicks(parseInt(slider.value, 10));
+    render();
+  });
+
+  chalForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const en = isEn();
+    const rawStr = chalInput.value.trim();
+    const cleaned = rawStr.replace(',', '.');
+    const parsed = parseFloat(cleaned);
+    if (!rawStr || Number.isNaN(parsed) || !/^-?\d+(\.\d+)?$/.test(cleaned)) {
+      chalFeedback.hidden = false;
+      chalFeedback.className = 'au-chal-fb is-warn';
+      chalFeedback.innerHTML = en
+        ? '<strong>Enter a valid number</strong> (e.g. <code>2.37</code> or <code>4.73</code>).'
+        : '<strong>Masukkan angka yang valid</strong> (contoh: <code>2,37</code> atau <code>4,73</code>).';
+      return;
+    }
+
+    const pickedUnit = chalUnit.value;
+    const rawTicks = getCurrentTicks();
+    const trueTicks = rawTicks - zeroTicks;
+    const nativeUnit = tool === 'vernier' ? 'cm' : 'mm';
+
+    let expectedVal, expectedDec, rawValInUnit;
+    if (tool === 'vernier') {
+      if (pickedUnit === 'cm') {
+        expectedVal = trueTicks / 100;
+        rawValInUnit = rawTicks / 100;
+        expectedDec = 2;
+      } else {
+        expectedVal = trueTicks / 10;
+        rawValInUnit = rawTicks / 10;
+        expectedDec = 1;
+      }
+    } else {
+      if (pickedUnit === 'mm') {
+        expectedVal = trueTicks / 100;
+        rawValInUnit = rawTicks / 100;
+        expectedDec = 2;
+      } else {
+        expectedVal = trueTicks / 1000;
+        rawValInUnit = rawTicks / 1000;
+        expectedDec = 3;
+      }
+    }
+
+    const decMatch = cleaned.includes('.') ? cleaned.split('.')[1].length : 0;
+    const isExactVal = Math.abs(parsed - expectedVal) < 1e-6;
+
+    chalFeedback.hidden = false;
+
+    if (isExactVal) {
+      if (decMatch !== expectedDec) {
+        const rightFmt = fmt(expectedVal, expectedDec);
+        chalFeedback.className = 'au-chal-fb is-warn';
+        chalFeedback.innerHTML = en
+          ? '<strong>Value right, check significant figures!</strong> This gauge resolves to <code>' + (expectedDec === 2 ? '0.01' : expectedDec === 1 ? '0.1' : '0.001') + ' ' + pickedUnit + '</code>, so write <strong>' + expectedDec + ' decimal place(s)</strong>: <code>' + rightFmt + ' ' + pickedUnit + '</code> (including any trailing zero!). Fix &amp; re-check.'
+          : '<strong>Angkamu tepat, cek angka penting (s.f.)!</strong> Ketelitian alat dalam ' + pickedUnit + ' mensyaratkan tepat <strong>' + expectedDec + ' angka di belakang koma</strong>: tulis <code>' + rightFmt + ' ' + pickedUnit + '</code> (nol di akhir wajib ditulis!). Perbaiki lalu cek lagi.';
+        return;
+      }
+
+      challengeRevealed = true;
+      if (!challengeSolvedThis) {
+        challengeSolvedThis = true;
+        solvedCount++;
+        streak++;
+        KAStore.set('ka-alat-ukur-solved', solvedCount);
+      }
+      const unc = tool === 'vernier'
+        ? (pickedUnit === 'cm' ? '0.005' : '0.05')
+        : (pickedUnit === 'mm' ? '0.005' : '0.0005');
+      const uncShow = en ? unc : unc.replace('.', ',');
+      const fullValShow = fmt(expectedVal, expectedDec + 1);
+      chalFeedback.className = 'au-chal-fb is-ok';
+      chalFeedback.innerHTML = en
+        ? '<strong>\u2713 Spot on &amp; proper s.f.!</strong> Full scientific report: <code>(' + fullValShow + ' \u00b1 ' + uncShow + ') ' + pickedUnit + '</code> (' + countSF(cleaned) + ' s.f.). Click <em>Next Random Scale</em> to keep your streak going!'
+        : '<strong>\u2713 Tepat &amp; Angka Penting Sah!</strong> Penulisan ilmiah lengkap: <code>(' + fullValShow + ' \u00b1 ' + uncShow + ') ' + pickedUnit + '</code> (' + countSF(cleaned) + ' angka penting). Klik <em>Soal Acak Berikutnya</em> untuk lanjut!';
+      render();
+      return;
+    }
+
+    streak = 0;
+    if (zeroTicks !== 0 && Math.abs(parsed - rawValInUnit) < 1e-6) {
+      chalFeedback.className = 'au-chal-fb is-err';
+      chalFeedback.innerHTML = en
+        ? '<strong>Forgot zero-error correction!</strong> You read the raw scale accurately (' + fmt(rawValInUnit, expectedDec) + ' ' + pickedUnit + '), but remember: <code>x_true = x_read \u2212 x\u2080</code> (zero error is ' + fmtSigned(zeroTicks / 100, 2) + ' ' + nativeUnit + '). Try again!'
+        : '<strong>Lupa koreksi Galat Nol!</strong> Pembacaan skalamu sudah benar (' + fmt(rawValInUnit, expectedDec) + ' ' + pickedUnit + '), tetapi ingat rumus kalibrasi: <code>x_sebenarnya = x_terbaca \u2212 x\u2080</code> (galat nol = ' + fmtSigned(zeroTicks / 100, 2) + ' ' + nativeUnit + '). Coba lagi!';
+    } else if (Math.abs(parsed - expectedVal * 10) < 1e-4 || Math.abs(parsed - expectedVal / 10) < 1e-4) {
+      chalFeedback.className = 'au-chal-fb is-err';
+      chalFeedback.innerHTML = en
+        ? '<strong>Check your unit (cm \u2194 mm)!</strong> Your digits are right, off by a factor of 10. Remember <code>1 cm = 10 mm</code> \u2014 check the unit dropdown beside the box.'
+        : '<strong>Periksa satuan (cm \u2194 mm)!</strong> Angkamu benar, hanya meleset faktor 10. Ingat <code>1 cm = 10 mm</code> \u2014 cek pilihan satuan di samping kolom jawaban.';
+    } else if (tool === 'micrometer' && Math.abs(Math.abs(parsed - expectedVal) - (pickedUnit === 'mm' ? 0.5 : 0.05)) < 1e-4) {
+      chalFeedback.className = 'au-chal-fb is-err';
+      chalFeedback.innerHTML = en
+        ? '<strong>Watch the 0.5 mm half-millimeter tick!</strong> Your answer is off by exactly <code>0.50 mm</code>. Look closely below the horizontal datum line on the sleeve: is a half-mm tick visible right before the thimble bevel?'
+        : '<strong>Hati-hati jebakan garis 0,5 mm!</strong> Jawabanmu meleset tepat <code>0,50 mm</code>. Perhatikan garis-garis di bagian <em>bawah</em> garis horizontal skala utama: apakah garis setengah milimeter tampak sebelum selubung putar?';
+    } else {
+      chalFeedback.className = 'au-chal-fb is-err';
+      chalFeedback.innerHTML = en
+        ? '<strong>Not quite yet.</strong> Read the last visible main-scale mark first, then add the vernier/thimble line aligning cleanly (each division = 0.01 ' + nativeUnit + '). Try again or click <em>Show Breakdown</em>.'
+        : '<strong>Belum tepat.</strong> Baca dulu garis skala utama terakhir di kiri (sebelum nol nonius / tepi selubung), lalu tambahkan garis nonius/putar yang berimpit lurus (\u00d7 0,01 ' + nativeUnit + '). Coba lagi atau klik <em>Lihat Pembahasan</em>.';
+    }
+    syncChallengeBadge();
+  });
+
+  function syncChallengeBadge() {
+    const en = isEn();
+    chalBadge.textContent = en
+      ? 'Solved: ' + solvedCount + ' \u00b7 Streak: ' + streak
+      : 'Benar: ' + solvedCount + ' \u00b7 Beruntun: ' + streak;
+  }
+
+  function renderVernierSVG() {
+    const en = isEn();
+    const rawTicks = vernierTicks;
+    const rawCm = rawTicks / 100;
+    const suMm = Math.floor(rawTicks / 10);
+    const sn = rawTicks % 10;
+    const guideOn = mode === 'explore' ? showGuide : challengeRevealed;
+
+    svg.innerHTML = '';
+    const defs = svgEl('defs', {}, svg);
+    const gSteel = svgEl('linearGradient', { id: 'au-steel', x1: '0', y1: '0', x2: '0', y2: '1' }, defs);
+    svgEl('stop', { offset: '0%', 'stop-color': 'var(--au-metal-hi)' }, gSteel);
+    svgEl('stop', { offset: '55%', 'stop-color': 'var(--au-metal-mid)' }, gSteel);
+    svgEl('stop', { offset: '100%', 'stop-color': 'var(--au-metal-lo)' }, gSteel);
+
+    const gBrass = svgEl('linearGradient', { id: 'au-brass', x1: '0', y1: '0', x2: '1', y2: '0' }, defs);
+    svgEl('stop', { offset: '0%', 'stop-color': '#8c6232' }, gBrass);
+    svgEl('stop', { offset: '45%', 'stop-color': '#c99b5b' }, gBrass);
+    svgEl('stop', { offset: '100%', 'stop-color': '#6e4a20' }, gBrass);
+
+    const clipZoom = svgEl('clipPath', { id: 'au-zoom-clip' }, defs);
+    svgEl('rect', { x: 18, y: 118, width: 524, height: 132, rx: 6 }, clipZoom);
+
+    const ovStartX = 76;
+    const ovPxPerCm = 80;
+    const jawX = ovStartX + rawCm * ovPxPerCm;
+
+    svgEl('rect', {
+      x: ovStartX, y: 58, width: Math.max(8, jawX - ovStartX), height: 34, rx: 3,
+      fill: 'url(#au-brass)', stroke: '#5d3d18', 'stroke-width': 1
+    }, svg);
+    const specTxt = svgEl('text', {
+      x: (ovStartX + jawX) / 2, y: 79, class: 'au-spec-lbl', 'text-anchor': 'middle'
+    }, svg);
+    specTxt.textContent = (jawX - ovStartX > 44) ? (en ? 'Object' : 'Benda') : '';
+
+    svgEl('path', {
+      d: 'M 42 18 L 538 18 L 538 48 L 76 48 L 76 102 L 62 102 L 42 64 Z',
+      fill: 'url(#au-steel)', stroke: 'var(--au-stroke)', 'stroke-width': 1.2
+    }, svg);
+    for (let mm = 0; mm <= 55; mm++) {
+      const tx = ovStartX + mm * (ovPxPerCm / 10);
+      if (tx > 532) break;
+      const len = mm % 10 === 0 ? 11 : (mm % 5 === 0 ? 7.5 : 4.5);
+      svgEl('line', { x1: tx, y1: 48, x2: tx, y2: 48 - len, class: 'au-tick-ov' }, svg);
+      if (mm % 10 === 0) {
+        const lb = svgEl('text', { x: tx, y: 31, class: 'au-num-ov', 'text-anchor': 'middle' }, svg);
+        lb.textContent = String(mm / 10);
+      }
+    }
+    const cmLbl = svgEl('text', { x: 528, y: 31, class: 'au-num-ov', 'text-anchor': 'end' }, svg);
+    cmLbl.textContent = 'cm';
+
+    const vW = 0.9 * ovPxPerCm;
+    svgEl('path', {
+      d: 'M ' + jawX + ' 102 L ' + (jawX + 14) + ' 102 L ' + (jawX + 32) + ' 66 L ' + (jawX + vW + 18) + ' 66 L ' + (jawX + vW + 18) + ' 48 L ' + jawX + ' 48 Z',
+      fill: 'var(--au-vern-fill)', stroke: 'var(--au-stroke)', 'stroke-width': 1.2
+    }, svg);
+    for (let n = 0; n <= 10; n++) {
+      const vx = jawX + n * (0.09 * ovPxPerCm);
+      svgEl('line', { x1: vx, y1: 48, x2: vx, y2: 55, class: 'au-tick-ov' }, svg);
+    }
+
+    svgEl('rect', {
+      x: Math.max(46, jawX - 16), y: 20, width: vW + 38, height: 48, rx: 4,
+      fill: 'none', stroke: 'var(--signal)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3'
+    }, svg);
+    svgEl('line', { x1: Math.max(46, jawX - 16), y1: 68, x2: 24, y2: 118, class: 'au-loupe-ray' }, svg);
+    svgEl('line', { x1: Math.min(536, jawX + vW + 22), y1: 68, x2: 536, y2: 118, class: 'au-loupe-ray' }, svg);
+
+    svgEl('rect', {
+      x: 18, y: 118, width: 524, height: 132, rx: 6,
+      class: 'au-zoom-bg'
+    }, svg);
+
+    const gZoom = svgEl('g', { 'clip-path': 'url(#au-zoom-clip)' }, svg);
+    const pxPerMm = 28;
+    const winStartMm = Math.max(-1.2, Math.floor(rawCm * 10) - 4.2);
+    const xOfMm = mm => 36 + (mm - winStartMm) * pxPerMm;
+
+    svgEl('rect', { x: 18, y: 118, width: 524, height: 66, fill: 'url(#au-steel)' }, gZoom);
+    const vernX0 = xOfMm(rawCm * 10);
+    svgEl('rect', {
+      x: vernX0 - 16, y: 184, width: 9 * pxPerMm + 32, height: 64,
+      fill: 'var(--au-vern-fill)', stroke: 'var(--au-stroke)', 'stroke-width': 1
+    }, gZoom);
+
+    svgEl('line', { x1: 18, y1: 184, x2: 542, y2: 184, stroke: 'var(--au-stroke)', 'stroke-width': 1.4 }, gZoom);
+
+    const mmMin = Math.max(0, Math.floor(winStartMm));
+    const mmMax = Math.ceil(winStartMm + 19);
+    for (let mm = mmMin; mm <= mmMax; mm++) {
+      const tx = xOfMm(mm);
+      const isCm = mm % 10 === 0;
+      const isHalf = mm % 5 === 0;
+      const len = isCm ? 30 : (isHalf ? 22 : 14);
+      const isSU = guideOn && mm === suMm;
+      svgEl('line', {
+        x1: tx, y1: 184, x2: tx, y2: 184 - len,
+        class: isSU ? 'au-tick-hi-su' : (isCm ? 'au-tick-maj' : 'au-tick-min')
+      }, gZoom);
+      if (isCm) {
+        const lbl = svgEl('text', { x: tx, y: 147, class: 'au-num-maj', 'text-anchor': 'middle' }, gZoom);
+        lbl.textContent = String(mm / 10);
+      } else if (isHalf) {
+        const lbl = svgEl('text', { x: tx, y: 156, class: 'au-num-sub', 'text-anchor': 'middle' }, gZoom);
+        lbl.textContent = (mm / 10).toFixed(1).replace('.', en ? '.' : ',');
+      }
+    }
+
+    for (let n = 0; n <= 10; n++) {
+      const posMm = rawCm * 10 + n * 0.9;
+      const vx = xOfMm(posMm);
+      const isMaj = n === 0 || n === 5 || n === 10;
+      const len = isMaj ? 24 : 16;
+      const isHit = guideOn && n === sn;
+      svgEl('line', {
+        x1: vx, y1: 184, x2: vx, y2: 184 + len,
+        class: isHit ? 'au-tick-hi-sn' : (isMaj ? 'au-tick-maj' : 'au-tick-min')
+      }, gZoom);
+      const vlbl = svgEl('text', {
+        x: vx, y: isMaj ? 224 : 216,
+        class: isHit ? 'au-num-hi' : (isMaj ? 'au-num-v-maj' : 'au-num-v-min'),
+        'text-anchor': 'middle'
+      }, gZoom);
+      vlbl.textContent = String(n);
+    }
+
+    if (guideOn) {
+      const hitX = xOfMm(suMm + sn);
+      svgEl('line', {
+        x1: hitX, y1: 124, x2: hitX, y2: 244,
+        class: 'au-align-line'
+      }, gZoom);
+
+      const suX = xOfMm(suMm);
+      const badgeSU = svgEl('text', { x: suX, y: 133, class: 'au-badge-su', 'text-anchor': 'middle' }, gZoom);
+      badgeSU.textContent = 'SU ' + fmt(suMm / 10, 1);
+
+      const badgeSN = svgEl('text', { x: hitX, y: 242, class: 'au-badge-sn', 'text-anchor': 'middle' }, gZoom);
+      badgeSN.textContent = (en ? 'Align: ' : 'Berimpit: ') + sn;
+    }
+
+    const tagW = en ? 158 : 164;
+    svgEl('rect', { x: 536 - tagW, y: 123, width: tagW, height: 18, rx: 3, class: 'au-zoom-tag-bg' }, svg);
+    const zTag = svgEl('text', { x: 530, y: 135, class: 'au-zoom-tag', 'text-anchor': 'end' }, svg);
+    zTag.textContent = en ? '3\u00d7 SCALE MAGNIFIER (cm)' : 'PEMBESARAN SKALA 3\u00d7 (cm)';
+
+    svgEl('rect', {
+      x: 18, y: 118, width: 524, height: 132, rx: 6,
+      fill: 'none', stroke: 'var(--signal)', 'stroke-width': 1.4
+    }, svg);
+  }
+
+  function renderMicrometerSVG() {
+    const en = isEn();
+    const rawTicks = microTicks;
+    const rawMm = rawTicks / 100;
+    const suHalf = Math.floor(rawTicks / 50) * 0.5;
+    const thDiv = rawTicks % 50;
+    const guideOn = mode === 'explore' ? showGuide : challengeRevealed;
+
+    svg.innerHTML = '';
+    const defs = svgEl('defs', {}, svg);
+    const gCyl = svgEl('linearGradient', { id: 'au-cyl', x1: '0', y1: '0', x2: '0', y2: '1' }, defs);
+    svgEl('stop', { offset: '0%', 'stop-color': 'var(--au-metal-lo)' }, gCyl);
+    svgEl('stop', { offset: '28%', 'stop-color': 'var(--au-metal-hi)' }, gCyl);
+    svgEl('stop', { offset: '55%', 'stop-color': 'var(--au-metal-mid)' }, gCyl);
+    svgEl('stop', { offset: '100%', 'stop-color': 'var(--au-metal-lo)' }, gCyl);
+
+    const gThimb = svgEl('linearGradient', { id: 'au-thimb', x1: '0', y1: '0', x2: '0', y2: '1' }, defs);
+    svgEl('stop', { offset: '0%', 'stop-color': 'var(--au-thimb-lo)' }, gThimb);
+    svgEl('stop', { offset: '30%', 'stop-color': 'var(--au-thimb-hi)' }, gThimb);
+    svgEl('stop', { offset: '70%', 'stop-color': 'var(--au-thimb-mid)' }, gThimb);
+    svgEl('stop', { offset: '100%', 'stop-color': 'var(--au-thimb-lo)' }, gThimb);
+
+    const gBrass = svgEl('linearGradient', { id: 'au-brass-m', x1: '0', y1: '0', x2: '1', y2: '0' }, defs);
+    svgEl('stop', { offset: '0%', 'stop-color': '#8c6232' }, gBrass);
+    svgEl('stop', { offset: '50%', 'stop-color': '#d2a564' }, gBrass);
+    svgEl('stop', { offset: '100%', 'stop-color': '#6e4a20' }, gBrass);
+
+    const clipTh = svgEl('clipPath', { id: 'au-th-clip' }, defs);
+    svgEl('rect', { x: 20, y: 82, width: 520, height: 162, rx: 6 }, clipTh);
+
+    svgEl('rect', { x: 18, y: 10, width: 524, height: 58, rx: 5, class: 'au-zoom-bg' }, svg);
+    svgEl('rect', { x: 34, y: 27, width: 26, height: 22, rx: 2, fill: 'url(#au-cyl)', stroke: 'var(--au-stroke)' }, svg);
+    const specW = Math.max(8, Math.min(72, rawMm * 5.8));
+    svgEl('rect', { x: 60, y: 22, width: specW, height: 32, rx: 2, fill: 'url(#au-brass-m)', stroke: '#5d3d18' }, svg);
+    svgEl('rect', { x: 60 + specW, y: 29, width: 128 - specW, height: 18, fill: 'url(#au-cyl)', stroke: 'var(--au-stroke)' }, svg);
+    svgEl('rect', { x: 188, y: 23, width: 82, height: 30, rx: 2, fill: 'url(#au-cyl)', stroke: 'var(--au-stroke)' }, svg);
+    const thMiniX = 246 + rawMm * 2.1;
+    svgEl('rect', { x: thMiniX, y: 18, width: 70, height: 40, rx: 3, fill: 'url(#au-thimb)', stroke: 'var(--au-stroke)' }, svg);
+    svgEl('rect', { x: thMiniX + 70, y: 25, width: 22, height: 26, rx: 3, fill: 'url(#au-cyl)', stroke: 'var(--au-stroke)' }, svg);
+    const schLbl = svgEl('text', { x: 528, y: 42, class: 'au-num-ov', 'text-anchor': 'end' }, svg);
+    schLbl.textContent = en ? 'Anvil \u2192 Wire \u2192 Spindle \u2192 Thimble' : 'Poros Tetap \u2192 Benda \u2192 Poros Geser';
+
+    svgEl('rect', { x: 18, y: 78, width: 524, height: 172, rx: 6, class: 'au-zoom-bg' }, svg);
+
+    const gMain = svgEl('g', { 'clip-path': 'url(#au-th-clip)' }, svg);
+    const cy = 158;
+    const pxPerMm = 32;
+    const winStartMm = rawMm <= 8.0 ? 0 : Math.floor(rawMm - 7.5);
+    const xOfMm = mm => 42 + (mm - winStartMm) * pxPerMm;
+    const edgeX = xOfMm(rawMm) + 4;
+
+    svgEl('rect', {
+      x: 24, y: cy - 38, width: Math.max(40, edgeX - 24 + 8), height: 76,
+      fill: 'url(#au-cyl)', stroke: 'var(--au-stroke)', 'stroke-width': 1.2
+    }, gMain);
+
+    svgEl('line', {
+      x1: 24, y1: cy, x2: edgeX, y2: cy,
+      class: 'au-datum-line'
+    }, gMain);
+
+    const startInt = Math.max(0, Math.floor(winStartMm));
+    const endInt = Math.ceil(rawMm) + 1;
+    for (let m = startInt; m <= endInt; m++) {
+      if (m <= rawMm + 1e-6) {
+        const tx = xOfMm(m);
+        const isFive = m % 5 === 0;
+        const isLastSU = guideOn && Math.abs(m - suHalf) < 1e-6;
+        svgEl('line', {
+          x1: tx, y1: cy, x2: tx, y2: cy - (isFive ? 24 : 17),
+          class: isLastSU ? 'au-tick-hi-su' : (isFive ? 'au-tick-maj' : 'au-tick-min')
+        }, gMain);
+        const lb = svgEl('text', {
+          x: tx, y: cy - (isFive ? 28 : 22),
+          class: isLastSU ? 'au-badge-su' : (isFive ? 'au-num-maj' : 'au-num-sub'),
+          'text-anchor': 'middle'
+        }, gMain);
+        lb.textContent = String(m);
+      }
+      const mh = m + 0.5;
+      if (mh <= rawMm + 1e-6) {
+        const hx = xOfMm(mh);
+        const isLastSU = guideOn && Math.abs(mh - suHalf) < 1e-6;
+        svgEl('line', {
+          x1: hx, y1: cy, x2: hx, y2: cy + 18,
+          class: isLastSU ? 'au-tick-hi-su' : 'au-tick-half'
+        }, gMain);
+        if (isLastSU) {
+          const hlb = svgEl('text', { x: hx, y: cy + 32, class: 'au-badge-su', 'text-anchor': 'middle' }, gMain);
+          hlb.textContent = fmt(mh, 1);
+        }
+      }
+    }
+
+    const bevelW = 32;
+    const drumW = 148;
+    const thHalfH = 56;
+    svgEl('path', {
+      d: 'M ' + edgeX + ' ' + (cy - 39) +
+         ' L ' + (edgeX + bevelW) + ' ' + (cy - thHalfH) +
+         ' L ' + (edgeX + bevelW + drumW) + ' ' + (cy - thHalfH) +
+         ' L ' + (edgeX + bevelW + drumW) + ' ' + (cy + thHalfH) +
+         ' L ' + (edgeX + bevelW) + ' ' + (cy + thHalfH) +
+         ' L ' + edgeX + ' ' + (cy + 39) + ' Z',
+      fill: 'url(#au-thimb)', stroke: 'var(--au-stroke)', 'stroke-width': 1.3
+    }, gMain);
+
+    svgEl('line', {
+      x1: edgeX + bevelW, y1: cy - thHalfH, x2: edgeX + bevelW, y2: cy + thHalfH,
+      stroke: 'var(--au-stroke)', 'stroke-width': 0.9, opacity: '0.55'
+    }, gMain);
+
+    for (let kx = edgeX + bevelW + 52; kx < edgeX + bevelW + drumW - 6; kx += 7) {
+      svgEl('line', {
+        x1: kx, y1: cy - (thHalfH - 5), x2: kx, y2: cy + (thHalfH - 5),
+        stroke: 'var(--au-stroke)', 'stroke-width': 0.6, opacity: '0.18'
+      }, gMain);
+    }
+
+    const pxPerDiv = 7.0;
+    for (let off = -6; off <= 6; off++) {
+      const d = ((thDiv + off) % 50 + 50) % 50;
+      const y = cy - off * pxPerDiv;
+      const isFive = d % 5 === 0;
+      const isHit = guideOn && off === 0;
+      const tickLen = isFive ? 23 : 14;
+      svgEl('line', {
+        x1: edgeX + 1, y1: y, x2: edgeX + 1 + tickLen, y2: y,
+        class: isHit ? 'au-tick-hi-sn' : (isFive ? 'au-tick-maj' : 'au-tick-min')
+      }, gMain);
+      if (isFive || isHit) {
+        const tlb = svgEl('text', {
+          x: edgeX + 29 + (isFive ? 0 : 18), y: y + 3.5,
+          class: isHit ? 'au-num-hi' : 'au-num-maj',
+          'text-anchor': 'start'
+        }, gMain);
+        tlb.textContent = String(d).padStart(2, '0');
+      }
+    }
+
+    if (guideOn) {
+      svgEl('line', {
+        x1: edgeX - 8, y1: cy, x2: edgeX + 25, y2: cy,
+        class: 'au-align-line'
+      }, gMain);
+      const suTag = svgEl('text', { x: 30, y: 238, class: 'au-badge-su', 'text-anchor': 'start' }, svg);
+      suTag.textContent = (en ? 'Sleeve (SU): ' : 'Skala Utama: ') + fmt(suHalf, 1) + ' mm';
+      const snTag = svgEl('text', { x: 530, y: 238, class: 'au-badge-sn', 'text-anchor': 'end' }, svg);
+      snTag.textContent = (en ? 'Thimble: ' : 'Skala Putar: ') + thDiv + ' (\u00d70,01 = ' + fmt(thDiv * 0.01, 2) + ' mm)';
+    }
+
+    svgEl('rect', { x: 24, y: 84, width: en ? 182 : 196, height: 18, rx: 3, class: 'au-zoom-tag-bg' }, svg);
+    const zTag = svgEl('text', { x: 30, y: 96, class: 'au-zoom-tag' }, svg);
+    zTag.textContent = en ? 'MICROMETER SCALE (0.01 mm)' : 'SKALA MIKROMETER (0,01 mm)';
+
+    svgEl('rect', {
+      x: 18, y: 78, width: 524, height: 172, rx: 6,
+      fill: 'none', stroke: 'var(--signal)', 'stroke-width': 1.4
+    }, svg);
+  }
+
+  function syncLabels() {
+    const en = isEn();
+    btnVern.textContent = en ? 'Vernier Caliper (0.01 cm)' : 'Jangka Sorong (0,01 cm)';
+    btnMic.textContent = en ? 'Micrometer (0.01 mm)' : 'Mikrometer Sekrup (0,01 mm)';
+    btnExp.textContent = en ? 'Explore' : 'Eksplorasi';
+    btnChal.textContent = en ? 'Scale-Reading Drill' : 'Tantangan Baca Skala';
+
+    slLabel.textContent = tool === 'vernier'
+      ? (en ? 'Slide movable jaw (cm)' : 'Geser rahang sorong (cm)')
+      : (en ? 'Rotate thimble (mm)' : 'Putar selubung mikrometer (mm)');
+
+    if (tool === 'vernier') {
+      nudgeBtns[0].el.textContent = en ? '\u22120.10 cm' : '\u22120,10 cm';
+      nudgeBtns[1].el.textContent = en ? '\u22120.01 cm' : '\u22120,01 cm';
+      nudgeBtns[2].el.textContent = en ? '+0.01 cm' : '+0,01 cm';
+      nudgeBtns[3].el.textContent = en ? '+0.10 cm' : '+0,10 cm';
+    } else {
+      nudgeBtns[0].el.textContent = en ? '\u22120.50 mm' : '\u22120,50 mm';
+      nudgeBtns[1].el.textContent = en ? '\u22120.01 mm' : '\u22120,01 mm';
+      nudgeBtns[2].el.textContent = en ? '+0.01 mm' : '+0,01 mm';
+      nudgeBtns[3].el.textContent = en ? '+0.50 mm' : '+0,50 mm';
+    }
+
+    const u = tool === 'vernier' ? 'cm' : 'mm';
+    zeroLbl.textContent = en ? 'Zero Error (x\u2080):' : 'Galat Nol (x\u2080):';
+    zeroOpts.forEach(o => {
+      o.btn.textContent = o.z === 0
+        ? (en ? '0 (Ideal)' : '0 (Ideal)')
+        : fmtSigned(o.z / 100, 2) + ' ' + u;
+    });
+    guideSpan.textContent = en ? 'Highlight main & coincident lines' : 'Sorot garis skala utama & berimpit';
+
+    q('[data-r="l_su"]').textContent = en ? 'Main scale (SU)' : 'Skala Utama (SU)';
+    q('[data-r="l_sn"]').textContent = tool === 'vernier'
+      ? (en ? 'Vernier scale (SN)' : 'Skala Nonius (SN)')
+      : (en ? 'Thimble scale (SP)' : 'Skala Putar (SP)');
+    q('[data-r="l_raw"]').textContent = zeroTicks === 0
+      ? (en ? 'Scale reading' : 'Hasil terbaca')
+      : (en ? 'Raw \u2192 Calibrated' : 'Terbaca \u2192 Sebenarnya');
+    q('[data-r="l_sf"]').textContent = en ? 'Significant figures' : 'Angka Penting (s.f.)';
+    q('[data-r="l_sci"]').textContent = en ? 'Scientific report (x \u00b1 \u00bd NST)' : 'Penulisan ilmiah (x \u00b1 \u00bd NST)';
+
+    chalTitle.textContent = en ? 'Read the Scale Above!' : 'Baca Skala di Atas!';
+    chalPrompt.textContent = tool === 'vernier'
+      ? (en ? 'Enter the true measurement with proper decimal precision (2 d.p. in cm or 1 d.p. in mm).'
+            : 'Ketik hasil pengukuran dengan jumlah desimal tepat (2 angka di belakang koma untuk cm, atau 1 untuk mm).')
+      : (en ? 'Watch the bottom 0.5 mm ticks! Enter the true reading with 2 decimal places in mm.'
+            : 'Perhatikan garis 0,5 mm di bawah garis referensi! Ketik bacaan dengan 2 angka di belakang koma (mm).');
+    chalInput.placeholder = tool === 'vernier'
+      ? (en ? 'e.g. 2.37' : 'mis. 2,37')
+      : (en ? 'e.g. 4.73' : 'mis. 4,73');
+    chalSubmit.textContent = en ? 'Check Reading' : 'Periksa';
+    btnNextChal.textContent = en ? '\u21bb Next Random Scale' : '\u21bb Soal Acak Berikutnya';
+    btnRevealChal.textContent = en ? 'Show Breakdown' : 'Lihat Pembahasan';
+    chalZeroSpan.textContent = en ? 'Include zero-error drills' : 'Sertakan latihan Galat Nol';
+    syncChallengeBadge();
+  }
+
+  function render() {
+    const en = isEn();
+    const rawTicks = getCurrentTicks();
+    const trueTicks = rawTicks - zeroTicks;
+    const u = tool === 'vernier' ? 'cm' : 'mm';
+
+    configureSlider();
+    syncLabels();
+
+    if (tool === 'vernier') {
+      renderVernierSVG();
+      const suVal = Math.floor(rawTicks / 10) / 10;
+      const snDiv = rawTicks % 10;
+      slOut.textContent = fmt(rawTicks / 100, 2) + ' cm';
+      q('[data-r="su"]').textContent = fmt(suVal, 1) + ' cm';
+      q('[data-r="sn"]').textContent = snDiv + ' \u00d7 0,01 = ' + fmt(snDiv * 0.01, 2) + ' cm';
+    } else {
+      renderMicrometerSVG();
+      const suVal = Math.floor(rawTicks / 50) * 0.5;
+      const thDiv = rawTicks % 50;
+      slOut.textContent = fmt(rawTicks / 100, 2) + ' mm';
+      q('[data-r="su"]').textContent = fmt(suVal, 1) + ' mm';
+      q('[data-r="sn"]').textContent = thDiv + ' \u00d7 0,01 = ' + fmt(thDiv * 0.01, 2) + ' mm';
+    }
+
+    const rawStr = fmt(rawTicks / 100, 2);
+    const trueStr = fmt(trueTicks / 100, 2);
+    q('[data-r="raw"]').textContent = zeroTicks === 0
+      ? (trueStr + ' ' + u)
+      : (rawStr + ' \u2192 ' + trueStr + ' ' + u);
+    const sfNum = countSF((trueTicks / 100).toFixed(2));
+    q('[data-r="sf"]').textContent = sfNum + (en ? ' s.f.' : ' AP');
+    const uncTxt = en ? '0.005' : '0,005';
+    q('[data-r="sci"]').textContent = '(' + fmt(trueTicks / 100, 3) + ' \u00b1 ' + uncTxt + ') ' + u +
+      (tool === 'vernier' ? '  =  (' + fmt(trueTicks / 10, 2) + ' \u00b1 ' + (en ? '0.05' : '0,05') + ') mm' : '');
+
+    if (mode === 'challenge' && zeroTicks !== 0) {
+      chalZeroNotice.hidden = false;
+      chalZeroNotice.innerHTML = en
+        ? '<strong>\u26a0 Zero Error Active:</strong> <code>x\u2080 = ' + fmtSigned(zeroTicks / 100, 2) + ' ' + u + '</code>. Subtract x\u2080 from the scale reading!'
+        : '<strong>\u26a0 Galat Nol Aktif:</strong> <code>x\u2080 = ' + fmtSigned(zeroTicks / 100, 2) + ' ' + u + '</code>. Ingat: x_sebenarnya = x_terbaca \u2212 x\u2080!';
+    } else {
+      chalZeroNotice.hidden = true;
+    }
+
+    if (mode === 'explore') {
+      if (zeroTicks !== 0) {
+        note.innerHTML = en
+          ? '<strong>Systematic Error Demo:</strong> A zero error of ' + fmtSigned(zeroTicks / 100, 2) + ' ' + u + ' shifts every reading by the same offset. Averaging repeated trials will NOT remove it \u2014 you must calibrate via x<sub>true</sub> = x<sub>read</sub> \u2212 x<sub>0</sub>.'
+          : '<strong>Demo Galat Sistematis:</strong> Galat nol ' + fmtSigned(zeroTicks / 100, 2) + ' ' + u + ' menggeser seluruh bacaan ke satu arah. Merata-ratakan ulangan TIDAK menghilangkannya \u2014 wajib dikoreksi lewat x<sub>sebenarnya</sub> = x<sub>terbaca</sub> \u2212 x<sub>0</sub>.';
+      } else if (tool === 'vernier') {
+        note.innerHTML = en
+          ? '<strong>Reading Tip:</strong> Find the last main-scale mark just left of Vernier <code>0</code> (SU), then look along the 3\u00d7 window for the ONE Vernier tick aligned dead-on with a main-scale tick (SN \u00d7 0.01 cm).'
+          : '<strong>Kunci Membaca:</strong> Cari garis skala utama tepat di kiri angka <code>0</code> nonius (SU), lalu cari di jendela 3\u00d7 SATU garis nonius yang paling lurus berimpit dengan skala utama (SN \u00d7 0,01 cm).';
+      } else {
+        note.innerHTML = en
+          ? '<strong>Half-Millimeter Watch:</strong> Top ticks mark whole millimeters (0, 1, 2, \u2026); bottom ticks mark <code>0.5 mm</code> increments! Always check whether a bottom tick is uncovered before adding the thimble reading.'
+          : '<strong>Waspada Garis 0,5 mm:</strong> Garis atas bernilai bilangan bulat mm (0, 1, 2, \u2026); garis bawah bernilai <code>0,5 mm</code>! Selalu cek apakah garis bawah terlihat sebelum menambahkan skala putar.';
+      }
+    } else {
+      note.innerHTML = en
+        ? '<strong>Exam Habit:</strong> Both Kurikulum Merdeka and Cambridge Paper 3 award marks for matching decimal places to the instrument’s resolution (e.g. write <code>2.30 cm</code>, never <code>2.3 cm</code>).'
+        : '<strong>Kebiasaan Ujian:</strong> Di ulangan Merdeka maupun Cambridge Paper 3, jumlah angka di belakang koma wajib sesuai ketelitian alat (tulis <code>2,30 cm</code>, bukan <code>2,3 cm</code>).';
+    }
+
+    missions.check({ tool, mode, vernierTicks, microTicks, zeroTicks, solvedCount });
+  }
+
+  const missions = createLabMissions(host, 'alat-ukur', [
+    {
+      id: 'm1',
+      idTxt: 'Misi 1 (Jangka Sorong): Di mode Eksplorasi (galat nol 0), atur rahang hingga terbaca tepat 2,46 cm (SU 2,4 cm + nonius ke-6).',
+      en: 'Mission 1 (Vernier Caliper): In Explore mode (zero error 0), set the jaw to read exactly 2.46 cm (main 2.4 cm + vernier line 6).',
+      hintId: 'Pilih Jangka Sorong \u2192 Eksplorasi, pastikan Galat Nol = 0, lalu gunakan slider atau tombol +0,01 / \u22120,01 cm sampai tepat 2,46 cm.',
+      hintEn: 'Select Vernier Caliper \u2192 Explore, keep Zero Error = 0, and use the slider or \u00b10.01 cm buttons until it reads 2.46 cm.',
+      test: s => s.tool === 'vernier' && s.mode === 'explore' && s.zeroTicks === 0 && s.vernierTicks === 246
+    },
+    {
+      id: 'm2',
+      idTxt: 'Misi 2 (Mikrometer Sekrup): Beralih ke Mikrometer (galat nol 0) dan atur tepat ke 5,78 mm — amati garis bawah 5,5 mm ikut muncul!',
+      en: 'Mission 2 (Micrometer): Switch to Micrometer (zero error 0) and dial exactly 5.78 mm \u2014 watch the bottom 5.5 mm tick appear!',
+      hintId: 'Klik tab Mikrometer Sekrup, atur slider atau tombol +0,50 / +0,01 mm hingga Skala Utama 5,5 mm dan Skala Putar 28 (5,5 + 0,28 = 5,78 mm).',
+      hintEn: 'Click Micrometer, adjust with the slider or \u00b10.50 / \u00b10.01 mm buttons until Sleeve = 5.5 mm and Thimble = 28 (5.5 + 0.28 = 5.78 mm).',
+      test: s => s.tool === 'micrometer' && s.mode === 'explore' && s.zeroTicks === 0 && s.microTicks === 578
+    },
+    {
+      id: 'm3',
+      idTxt: 'Misi 3 (Uji Ketelitian): Masuk ke Mode Tantangan Baca Skala dan jawab benar 2 skala acak lengkap dengan angka penting yang sah!',
+      en: 'Mission 3 (Precision Drill): Switch to Scale-Reading Drill and answer 2 randomized readings correctly with valid significant figures!',
+      hintId: 'Klik "Tantangan Baca Skala", baca skala di jendela pembesaran, lalu ketik hasil tepat 2 angka di belakang koma (mis. 2,30 cm atau 4,75 mm).',
+      hintEn: 'Click "Scale-Reading Drill", read the magnified scale carefully, and enter your value with 2 decimal places (e.g. 2.30 cm or 4.75 mm).',
+      test: s => s.solvedCount >= 2
+    }
+  ]);
+
+  configureSlider();
+  render();
+  window.addEventListener('ka:langchange', render);
+}
+
+/* ==========================================================================
    PERENCANA BELAJAR OLIMPIADE FISIKA INTERAKTIF (olimpiade.html)
    ========================================================================== */
 function initOlimpiadePlanner() {
@@ -3154,4 +4077,1283 @@ function initProgressiveHints() {
       mountHintControl(ms.parentNode, ms, p2Map[page], true);
     }
   }
+}
+
+/* ==========================================================================
+   PUSAT EVALUASI: DASHBOARD KEMAJUAN, BANK SOAL SALAH & TRYOUT BERWAKTU
+   (kemajuan.html)
+   Mengagregasi progres latihan Bab 00-02 (ka:quiz:*), 18 misi 6 laboratorium
+   (ka-lab-missions), checklist OSN (ka:check:osn-fisika), riwayat tryout
+   (ka-tryout-history), dan bank soal salah (ka-tryout-mistakes).
+   ========================================================================== */
+function initKemajuanHub() {
+  const tabsWrap = document.getElementById('kmj-tabs');
+  const qbank = window.KA_QBANK;
+  const topics = window.KA_TOPICS;
+  if (!tabsWrap || !Array.isArray(qbank) || !Array.isArray(topics)) return;
+
+  const isEn = () => window.KA_getLang && window.KA_getLang() === 'en';
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const chapterQs = qbank.filter(q => !q.tryoutOnly);
+  const qById = Object.create(null);
+  qbank.forEach(q => { qById[q.qid] = q; });
+
+  const CHAPTERS = [
+    { key: 'fundamental', code: '00', href: 'fundamental.html', id: 'Cara Berpikir Fisika', en: 'Thinking Like a Physicist' },
+    { key: 'kinematika',  code: '01', href: 'kinematika.html',  id: 'Kinematika Gerak',     en: 'Kinematics' },
+    { key: 'dinamika',    code: '02', href: 'dinamika.html',    id: 'Dinamika Newton',      en: 'Newtonian Dynamics' }
+  ];
+
+  const TIERS = [
+    { key: 'mudah',     id: 'Mudah',     en: 'Easy' },
+    { key: 'sedang',    id: 'Sedang',    en: 'Medium' },
+    { key: 'sulit',     id: 'Sulit',     en: 'Hard' },
+    { key: 'olimpiade', id: 'Olimpiade', en: 'Olympiad' },
+    { key: 'teka-teki', id: 'Teka-Teki', en: 'Riddles' }
+  ];
+
+  const LABS = [
+    { key: 'alat-ukur',     href: 'fundamental.html#lab-alat-ukur',   ch: '00', id: 'Jangka Sorong & Mikrometer', en: 'Caliper & Micrometer Gauge' },
+    { key: 'dimensi',       href: 'fundamental.html#lab-dimensi',     ch: '00', id: 'Mesin Penebak Rumus',        en: 'Dimensional Formula-Finder' },
+    { key: 'vektor',        href: 'fundamental.html#lab-vektor',      ch: '00', id: 'Meja Vektor 2D',             en: '2D Vector Addition Table' },
+    { key: 'gerak-lurus',   href: 'kinematika.html#lab-gerak',        ch: '01', id: 'Grafik x\u2013t & v\u2013t Gerak Lurus', en: 'Linear Motion x\u2013t & v\u2013t Graphs' },
+    { key: 'parabola',      href: 'kinematika.html#lab-parabola',     ch: '01', id: 'Gerak Parabola & Planet',    en: 'Projectile & Planetary Gravity' },
+    { key: 'bidang-miring', href: 'dinamika.html#lab-bidang-miring',  ch: '02', id: 'Bidang Miring & Gaya Gesek', en: 'Inclined Plane & Friction' }
+  ];
+
+  const PRESETS = [
+    {
+      id: 'sprint', count: 10, mins: 12,
+      tagId: 'Pemanasan Cepat', tagEn: 'Quick Warmup',
+      titleId: 'Kuis Kilat Lintas Bab', titleEn: 'Cross-Chapter Quick Sprint',
+      descId: '10 soal acak tingkat Mudah & Sedang dari Bab 00\u201302 untuk menjaga ketajaman konsep dasar.',
+      descEn: '10 randomized Easy & Medium questions across Ch 00\u201302 to keep core concepts sharp.',
+      filter: q => !q.tryoutOnly && (q.tier === 'mudah' || q.tier === 'sedang')
+    },
+    {
+      id: 'pas', count: 15, mins: 20,
+      tagId: 'PAS / UTBK-SNBT', tagEn: 'Term Exam / UTBK',
+      titleId: 'Simulasi PAS & UTBK Fisika', titleEn: 'High-School Term & Entrance Mock',
+      descId: '15 soal campuran proporsional Bab 00, 01, dan 02 meliputi pengukuran, grafik, SUVAT, dan dinamika.',
+      descEn: '15 balanced questions spanning Ch 00, 01, and 02 covering measurement, graphs, SUVAT, and dynamics.',
+      filter: () => true
+    },
+    {
+      id: 'cambridge', count: 15, mins: 20,
+      tagId: 'Cambridge AS 9702', tagEn: 'Cambridge AS 9702',
+      titleId: 'Simulasi Cambridge Paper 1', titleEn: 'Cambridge Paper 1 Style Mock',
+      descId: '15 soal bergaya Paper 1 (mengutamakan alat ukur presisi, rambat galat, grafik, dan miskonsepsi gaya).',
+      descEn: '15 Paper 1–style items prioritizing precision gauges, uncertainty propagation, graphs, and force concepts.',
+      prioritize: q => !!q.tryoutOnly || q.topic === 'ukur' || q.topic === 'gerak-grafik' || q.topic === 'newton-dbb'
+    },
+    {
+      id: 'osnk', count: 12, mins: 25,
+      tagId: 'Tantangan Tinggi', tagEn: 'High Challenge',
+      titleId: 'Tryout Pra-OSN-K Fisika', titleEn: 'Pre-Olympiad (OSN-K) Sprint',
+      descId: '12 soal khusus tingkat Sulit, Olimpiade, dan Teka-Teki (analisis dimensi lanjut, katrol, baji & skaling).',
+      descEn: '12 Hard, Olympiad, and Riddle problems covering advanced scaling, pulleys, wedges, and symmetry.',
+      filter: q => q.tier === 'sulit' || q.tier === 'olimpiade' || q.tier === 'teka-teki'
+    }
+  ];
+
+  // State
+  let activeTab = 'dashboard';
+  let mistakeFilter = 'all';
+  let exam = null; // active or finished tryout session
+  let timerId = null;
+  let reviewFilter = 'all';
+
+  // DOM refs
+  const tabBtns = Array.from(tabsWrap.querySelectorAll('[data-kmj-tab]'));
+  const panels = Array.from(document.querySelectorAll('[data-kmj-panel]'));
+  const badgeMistake = document.getElementById('kmj-mistake-count');
+  const kpiHost = document.getElementById('kmj-kpis');
+  const bannerHost = document.getElementById('kmj-action-banner');
+  const chHost = document.getElementById('kmj-chapters');
+  const tpHost = document.getElementById('kmj-topics');
+  const labHost = document.getElementById('kmj-labs');
+  const histHost = document.getElementById('kmj-history');
+  const backupHost = document.getElementById('kmj-backup');
+  const mistakesHost = document.getElementById('kmj-mistakes-mount');
+  const trySetup = document.getElementById('tryout-setup');
+  const tryPresets = document.getElementById('tr-presets');
+  const tryCustom = document.getElementById('tr-custom-mount');
+  const tryActive = document.getElementById('tryout-active');
+  const tryResult = document.getElementById('tryout-result');
+
+  /* ---- Data aggregation helpers ---- */
+  function getChapterQuizState() {
+    let answered = 0, correct = 0, wrong = 0;
+    const byChapter = {};
+    CHAPTERS.forEach(c => {
+      byChapter[c.key] = { total: 0, answered: 0, correct: 0, wrong: 0, tiers: {} };
+      TIERS.forEach(t => { byChapter[c.key].tiers[t.key] = { total: 0, answered: 0, correct: 0 }; });
+    });
+    const byTopic = {};
+    topics.forEach(t => { byTopic[t.key] = { meta: t, total: 0, answered: 0, correct: 0, wrong: 0 }; });
+
+    const wrongList = [];
+    const seenWrong = new Set();
+
+    chapterQs.forEach(q => {
+      const saved = KAStore.get('ka:quiz:' + q.qid, null);
+      const isAns = typeof saved === 'string' && saved.length > 0;
+      const isOk = isAns && saved === q.answer;
+      const isErr = isAns && saved !== q.answer;
+
+      byChapter[q.chapter].total++;
+      byChapter[q.chapter].tiers[q.tier].total++;
+      if (byTopic[q.topic]) byTopic[q.topic].total++;
+
+      if (isAns) {
+        answered++;
+        byChapter[q.chapter].answered++;
+        byChapter[q.chapter].tiers[q.tier].answered++;
+        if (byTopic[q.topic]) byTopic[q.topic].answered++;
+      }
+      if (isOk) {
+        correct++;
+        byChapter[q.chapter].correct++;
+        byChapter[q.chapter].tiers[q.tier].correct++;
+        if (byTopic[q.topic]) byTopic[q.topic].correct++;
+      }
+      if (isErr) {
+        wrong++;
+        byChapter[q.chapter].wrong++;
+        if (byTopic[q.topic]) byTopic[q.topic].wrong++;
+        wrongList.push({ q, prevChoice: saved, source: 'chapter' });
+        seenWrong.add(q.qid);
+      }
+    });
+
+    // Also include recorded Tryout mistakes not already listed (or solved in chapter)
+    const tryMistakes = KAStore.get('ka-tryout-mistakes', {}) || {};
+    Object.keys(tryMistakes).forEach(qid => {
+      if (seenWrong.has(qid) || !qById[qid]) return;
+      const q = qById[qid];
+      // If it's a chapter question that was later answered right, skip it
+      if (!q.tryoutOnly && KAStore.get('ka:quiz:' + qid, null) === q.answer) return;
+      wrongList.push({ q, prevChoice: tryMistakes[qid].chosen || '', source: 'tryout' });
+      seenWrong.add(qid);
+    });
+
+    // Also incorporate bonus tryout answers into topic stats if any in history? Keep topic stats clean from chapterQs + tryMistakes
+    const labStore = KAStore.get('ka-lab-missions', {}) || {};
+    let labsDone = 0;
+    const labStats = LABS.map(l => {
+      const m = labStore[l.key] || {};
+      const cnt = ['m1', 'm2', 'm3'].filter(k => !!m[k]).length;
+      labsDone += cnt;
+      return { lab: l, done: cnt, total: 3 };
+    });
+
+    const olimCheck = KAStore.get('ka:check:osn-fisika', {}) || {};
+    const olimDone = Object.values(olimCheck).filter(Boolean).length;
+    const history = KAStore.get('ka-tryout-history', []) || [];
+    const bestTryout = history.length ? Math.max(...history.map(h => h.pct)) : null;
+    const auSolved = KAStore.get('ka-alat-ukur-solved', 0) || 0;
+
+    return {
+      total: chapterQs.length, answered, correct, wrong,
+      byChapter, byTopic, wrongList,
+      labsDone, labsTotal: LABS.length * 3, labStats,
+      olimDone, olimTotal: 10, history, bestTryout, auSolved
+    };
+  }
+
+  function syncChapterSummaryToStore(chapter, tier) {
+    const qs = chapterQs.filter(q => q.chapter === chapter && q.tier === tier);
+    if (!qs.length) return;
+    let ans = 0, ok = 0;
+    qs.forEach(q => {
+      const s = KAStore.get('ka:quiz:' + q.qid, null);
+      if (typeof s === 'string' && s) {
+        ans++;
+        if (s === q.answer) ok++;
+      }
+    });
+    const all = KAStore.get('ka-latihan', {}) || {};
+    const hal = all[chapter] || {};
+    const prev = hal[tier] || {};
+    hal[tier] = {
+      best: Math.max(prev.best || 0, ok),
+      total: qs.length,
+      done: (prev.done || false) || (ans === qs.length && ok === qs.length),
+      dijawab: Math.max(prev.dijawab || 0, ans)
+    };
+    all[chapter] = hal;
+    KAStore.set('ka-latihan', all);
+  }
+
+  /* ---- Tab Switching ---- */
+  function setTab(name, updateHash) {
+    if (!['dashboard', 'salah', 'tryout'].includes(name)) name = 'dashboard';
+    activeTab = name;
+    tabBtns.forEach(b => {
+      const on = b.dataset.kmjTab === name;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    panels.forEach(p => {
+      const on = p.dataset.kmjPanel === name;
+      p.classList.toggle('active', on);
+      p.hidden = !on;
+    });
+    if (updateHash && window.history && history.replaceState) {
+      history.replaceState(null, '', '#' + name);
+    }
+    if (name === 'dashboard') renderDashboard();
+    else if (name === 'salah') renderMistakes();
+    else if (name === 'tryout') renderTryout();
+  }
+
+  tabBtns.forEach(b => b.addEventListener('click', () => setTab(b.dataset.kmjTab, true)));
+
+  function updateMistakeBadge(count) {
+    if (!badgeMistake) return;
+    badgeMistake.textContent = String(count);
+    badgeMistake.hidden = count <= 0;
+  }
+
+  /* ---- RENDER PANEL 1: DASHBOARD ---- */
+  function renderDashboard() {
+    const en = isEn();
+    const st = getChapterQuizState();
+    updateMistakeBadge(st.wrongList.length);
+
+    const acc = st.answered > 0 ? Math.round((st.correct / st.answered) * 100) : 0;
+    const chPct = Math.round((st.correct / st.total) * 100);
+    const labPct = Math.round((st.labsDone / st.labsTotal) * 100);
+
+    // 1. KPI Cards
+    kpiHost.innerHTML =
+      '<div class="kmj-kpi">' +
+        '<span class="kmj-kpi-lbl">' + (en ? 'Chapter Quizzes Mastered' : 'Latihan Bab Tuntas') + '</span>' +
+        '<strong class="kmj-kpi-val">' + st.correct + '<em>/' + st.total + '</em></strong>' +
+        '<div class="kmj-bar"><i style="width:' + chPct + '%"></i></div>' +
+        '<span class="kmj-kpi-sub">' + (st.answered > 0
+          ? (en ? st.answered + ' attempted \u00b7 ' + acc + '% accuracy' : st.answered + ' dikerjakan \u00b7 akurasi ' + acc + '%')
+          : (en ? 'Start Chapter 00 to track mastery' : 'Mulai latihan Bab 00 untuk mencatat skor')) + '</span>' +
+      '</div>' +
+      '<div class="kmj-kpi">' +
+        '<span class="kmj-kpi-lbl">' + (en ? 'Lab Inquiry Missions' : 'Misi Laboratorium') + '</span>' +
+        '<strong class="kmj-kpi-val">' + st.labsDone + '<em>/' + st.labsTotal + '</em></strong>' +
+        '<div class="kmj-bar"><i style="width:' + labPct + '%"></i></div>' +
+        '<span class="kmj-kpi-sub">' + (en ? 'Across 6 interactive labs' : 'Dari 6 laboratorium fisika interaktif') + '</span>' +
+      '</div>' +
+      '<div class="kmj-kpi">' +
+        '<span class="kmj-kpi-lbl">' + (en ? 'Best Mock Exam Score' : 'Skor Terbaik Tryout') + '</span>' +
+        '<strong class="kmj-kpi-val">' + (st.bestTryout !== null ? st.bestTryout + '<em>%</em>' : '\u2014') + '</strong>' +
+        '<div class="kmj-bar"><i style="width:' + (st.bestTryout || 0) + '%"></i></div>' +
+        '<span class="kmj-kpi-sub">' + (st.history.length > 0
+          ? (en ? st.history.length + ' timed session(s) logged' : st.history.length + ' sesi tryout tercatat')
+          : (en ? 'No timed tryout completed yet' : 'Belum ada sesi tryout berwaktu')) + '</span>' +
+      '</div>' +
+      '<div class="kmj-kpi">' +
+        '<span class="kmj-kpi-lbl">' + (en ? 'Olympiad Readiness' : 'Kesiapan Olimpiade') + '</span>' +
+        '<strong class="kmj-kpi-val">' + st.olimDone + '<em>/' + st.olimTotal + '</em></strong>' +
+        '<div class="kmj-bar"><i style="width:' + Math.round((st.olimDone / st.olimTotal) * 100) + '%"></i></div>' +
+        '<span class="kmj-kpi-sub"><a href="olimpiade.html#checklist">' + (en ? 'Open OSN checklist \u2192' : 'Buka checklist OSN \u2192') + '</a></span>' +
+      '</div>';
+
+    // 2. Smart Action Banner
+    if (st.wrongList.length > 0) {
+      bannerHost.innerHTML =
+        '<div class="kmj-banner is-alert">' +
+          '<div>' +
+            '<strong>' + (en
+              ? st.wrongList.length + ' missed question(s) waiting for review'
+              : 'Ada ' + st.wrongList.length + ' soal yang masih keliru menunggu diperbaiki') + '</strong>' +
+            '<p>' + (en
+              ? 'Redoing your own mistakes with 2-step progressive hints is the fastest way to lock concepts into long-term memory.'
+              : 'Mengulang khusus soal yang pernah salah dengan petunjuk bertahap adalah cara tercepat memperkuat retensi konsep.') + '</p>' +
+          '</div>' +
+          '<div class="kmj-banner-acts">' +
+            '<button type="button" class="btn-bronze" data-go-tab="salah">' + (en ? 'Redo Missed Questions \u2192' : 'Ulangi Soal Salah Saja \u2192') + '</button>' +
+            '<button type="button" class="btn-vellum" data-go-tab="tryout">' + (en ? 'Start Timed Tryout' : 'Mulai Tryout Berwaktu') + '</button>' +
+          '</div>' +
+        '</div>';
+    } else {
+      bannerHost.innerHTML =
+        '<div class="kmj-banner">' +
+          '<div>' +
+            '<strong>' + (st.answered > 0
+              ? (en ? 'Zero unresolved mistakes! Ready for a timed exam?' : 'Nol soal salah tersisa! Siap uji kecepatan di Tryout?')
+              : (en ? 'Welcome to your personal Physics Mastery Hub' : 'Selamat datang di Pusat Kemajuan & Tryout Fisika')) + '</strong>' +
+            '<p>' + (en
+              ? 'Test yourself under real exam pressure with Cambridge Paper 1, PAS/UTBK, or Pre-OSN-K timed mock exams.'
+              : 'Uji ketahananmu menghadapi waktu lewat simulasi PAS/UTBK, Cambridge Paper 1, atau Pra-OSN-K berwaktu.') + '</p>' +
+          '</div>' +
+          '<div class="kmj-banner-acts">' +
+            '<button type="button" class="btn-bronze" data-go-tab="tryout">' + (en ? 'Launch Timed Mock Exam \u2192' : 'Mulai Tryout Berwaktu \u2192') + '</button>' +
+            '<a href="fundamental.html#lab-alat-ukur" class="btn-vellum">' + (en ? 'Try Caliper & Micrometer Lab' : 'Coba Lab Jangka Sorong') + '</a>' +
+          '</div>' +
+        '</div>';
+    }
+    bannerHost.querySelectorAll('[data-go-tab]').forEach(b => {
+      b.addEventListener('click', () => setTab(b.dataset.goTab, true));
+    });
+
+    // 3. Per-chapter cards
+    chHost.innerHTML = CHAPTERS.map(ch => {
+      const c = st.byChapter[ch.key];
+      const pct = Math.round((c.correct / c.total) * 100);
+      const tierHtml = TIERS.map(t => {
+        const ts = c.tiers[t.key];
+        const cls = ts.correct === ts.total && ts.total > 0 ? ' is-done' : (ts.answered > 0 ? ' is-part' : '');
+        return '<span class="kmj-tier-pill' + cls + '">' + esc(en ? t.en : t.id) + ' <b>' + ts.correct + '/' + ts.total + '</b></span>';
+      }).join('');
+      return '<article class="kmj-ch-card">' +
+        '<div class="kmj-ch-top">' +
+          '<span class="kmj-ch-code">' + (en ? 'Ch ' : 'Bab ') + ch.code + '</span>' +
+          '<span class="kmj-ch-pct">' + pct + '%</span>' +
+        '</div>' +
+        '<h3>' + esc(en ? ch.en : ch.id) + '</h3>' +
+        '<div class="kmj-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<p class="kmj-ch-meta">' + c.correct + '/' + c.total + (en ? ' correct' : ' benar') +
+          (c.wrong > 0 ? ' \u00b7 <span class="kmj-err-txt">' + c.wrong + (en ? ' wrong' : ' salah') + '</span>' : '') + '</p>' +
+        '<div class="kmj-tier-row">' + tierHtml + '</div>' +
+        '<div class="kmj-ch-foot">' +
+          '<a href="' + ch.href + '" class="kmj-link">' + (en ? 'Read chapter' : 'Baca materi') + '</a>' +
+          '<a href="' + ch.href + '#latihan" class="kmj-link strong">' + (en ? 'Practice quizzes \u2192' : 'Kerjakan latihan \u2192') + '</a>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+
+    // 4. 9 Subtopic Weakness Diagnostics
+    tpHost.innerHTML = topics.map(t => {
+      const ts = st.byTopic[t.key];
+      const hasAns = ts.answered > 0;
+      const pct = hasAns ? Math.round((ts.correct / ts.answered) * 100) : 0;
+      let statusCls = 'is-idle', statusTxt = en ? 'Not tried' : 'Belum dicoba';
+      if (hasAns) {
+        if (pct >= 80) { statusCls = 'is-good'; statusTxt = en ? 'Solid (' + pct + '%)' : 'Kokoh (' + pct + '%)'; }
+        else if (pct >= 50) { statusCls = 'is-mid'; statusTxt = en ? 'Developing (' + pct + '%)' : 'Berkembang (' + pct + '%)'; }
+        else { statusCls = 'is-weak'; statusTxt = en ? 'Priority Review (' + pct + '%)' : 'Prioritas Review (' + pct + '%)'; }
+      }
+      return '<div class="kmj-tp-card ' + statusCls + '">' +
+        '<div class="kmj-tp-head">' +
+          '<strong>' + esc(en ? t.en : t.id) + '</strong>' +
+          '<span class="kmj-tp-tag ' + statusCls + '">' + statusTxt + '</span>' +
+        '</div>' +
+        '<div class="kmj-bar sm"><i style="width:' + (hasAns ? pct : 0) + '%"></i></div>' +
+        '<div class="kmj-tp-foot">' +
+          '<span>' + ts.correct + '/' + ts.answered + (en ? ' right (' + ts.total + ' in bank)' : ' benar (dari ' + ts.total + ' soal bab)') + '</span>' +
+          '<a href="' + t.href + '">' + (en ? 'Review section \u2192' : 'Pelajari ulang \u2192') + '</a>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    // 5. 6 Interactive Labs Tracker
+    labHost.innerHTML = st.labStats.map(item => {
+      const allOk = item.done === item.total;
+      const dots = [0, 1, 2].map(i => '<i class="' + (i < item.done ? 'on' : '') + '"></i>').join('');
+      const extra = item.lab.key === 'alat-ukur' && st.auSolved > 0
+        ? ' \u00b7 ' + st.auSolved + (en ? ' scale drills solved' : ' tantangan skala benar')
+        : '';
+      return '<a href="' + item.lab.href + '" class="kmj-lab-card' + (allOk ? ' is-done' : '') + '">' +
+        '<div class="kmj-lab-top">' +
+          '<span class="kmj-ch-code">' + (en ? 'Ch ' : 'Bab ') + item.lab.ch + '</span>' +
+          '<span class="kmj-lab-dots" aria-hidden="true">' + dots + '</span>' +
+        '</div>' +
+        '<h4>' + esc(en ? item.lab.en : item.lab.id) + '</h4>' +
+        '<span class="kmj-lab-meta">' + item.done + '/' + item.total + (en ? ' missions' : ' misi') + extra + '</span>' +
+      '</a>';
+    }).join('');
+
+    // 6. Tryout History
+    if (!st.history.length) {
+      histHost.innerHTML = '<div class="kmj-empty">' +
+        '<p>' + (en
+          ? 'No timed mock exams taken yet. Switch to the <strong>Timed Mock Exam</strong> tab to run your first simulation!'
+          : 'Belum ada riwayat simulasi tryout berwaktu. Buka tab <strong>Mode Tryout Berwaktu</strong> untuk mencoba paket pertamamu!') + '</p>' +
+        '<button type="button" class="btn-bronze" data-go-tryout>' + (en ? 'Start First Tryout \u2192' : 'Mulai Tryout Pertama \u2192') + '</button>' +
+      '</div>';
+      const goBtn = histHost.querySelector('[data-go-tryout]');
+      if (goBtn) goBtn.addEventListener('click', () => setTab('tryout', true));
+    } else {
+      histHost.innerHTML = '<div class="table-scroll"><table class="math-table kmj-hist-table"><thead><tr>' +
+        '<th>' + (en ? 'Date' : 'Tanggal') + '</th>' +
+        '<th>' + (en ? 'Exam Preset' : 'Paket Ujian') + '</th>' +
+        '<th>' + (en ? 'Score' : 'Skor') + '</th>' +
+        '<th>' + (en ? 'Accuracy' : 'Akurasi') + '</th>' +
+        '<th>' + (en ? 'Time Used' : 'Durasi') + '</th>' +
+        '</tr></thead><tbody>' +
+        st.history.map(h => {
+          const dt = new Date(h.ts);
+          const dateStr = dt.toLocaleDateString(en ? 'en-US' : 'id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+          const mm = Math.floor(h.usedSec / 60), ss = h.usedSec % 60;
+          const dur = String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0');
+          const cls = h.pct >= 80 ? 'is-good' : (h.pct >= 60 ? 'is-mid' : 'is-weak');
+          return '<tr>' +
+            '<td>' + esc(dateStr) + '</td>' +
+            '<td><strong>' + esc(en ? h.titleEn : h.titleId) + '</strong></td>' +
+            '<td>' + h.score + '/' + h.total + '</td>' +
+            '<td><span class="kmj-tp-tag ' + cls + '">' + h.pct + '%</span></td>' +
+            '<td><code>' + dur + '</code></td>' +
+          '</tr>';
+        }).join('') +
+        '</tbody></table></div>';
+    }
+
+    // 7. Backup & Restore Progress
+    renderBackupBox();
+  }
+
+  function collectProgressBackup() {
+    const data = {};
+    try {
+      for (let i = 0; i < window.localStorage.length; i++) {
+        const k = window.localStorage.key(i);
+        if (k && (/^ka:quiz:/.test(k) || /^ka:check:/.test(k) ||
+            ['ka-latihan', 'ka-lab-missions', 'ka-tryout-history', 'ka-tryout-mistakes', 'ka-alat-ukur-solved'].includes(k))) {
+          data[k] = window.localStorage.getItem(k);
+        }
+      }
+    } catch (e) {}
+    return { app: 'khusni-academy', version: 2, exportedAt: new Date().toISOString(), data };
+  }
+
+  function applyProgressBackup(rawText) {
+    const parsed = JSON.parse(rawText);
+    if (!parsed || parsed.app !== 'khusni-academy' || typeof parsed.data !== 'object') {
+      throw new Error('Invalid format');
+    }
+    let count = 0;
+    Object.keys(parsed.data).forEach(k => {
+      if (/^ka:quiz:/.test(k) || /^ka:check:/.test(k) ||
+          ['ka-latihan', 'ka-lab-missions', 'ka-tryout-history', 'ka-tryout-mistakes', 'ka-alat-ukur-solved'].includes(k)) {
+        window.localStorage.setItem(k, String(parsed.data[k]));
+        count++;
+      }
+    });
+    return count;
+  }
+
+  function renderBackupBox() {
+    const en = isEn();
+    backupHost.innerHTML =
+      '<div class="kmj-bk-actions">' +
+        '<button type="button" class="au-sec-btn" data-bk="download">' + (en ? '\u2b07 Download JSON Backup' : '\u2b07 Unduh Cadangan (.json)') + '</button>' +
+        '<button type="button" class="au-sec-btn" data-bk="copy">' + (en ? '\u29c9 Copy Backup Code' : '\u29c9 Salin Kode Cadangan') + '</button>' +
+        '<label class="au-sec-btn kmj-file-lbl">' + (en ? '\u2b06 Import JSON File' : '\u2b06 Impor File JSON') + '<input type="file" accept=".json,application/json" data-bk="file" hidden></label>' +
+        '<button type="button" class="au-sec-btn kmj-danger-btn" data-bk="reset">' + (en ? '\u21bb Reset All Progress' : '\u21bb Reset Semua Progres') + '</button>' +
+      '</div>' +
+      '<div class="kmj-bk-status" data-bk="status" hidden></div>';
+
+    const statusEl = backupHost.querySelector('[data-bk="status"]');
+    const showMsg = (txt, ok) => {
+      statusEl.hidden = false;
+      statusEl.className = 'kmj-bk-status ' + (ok ? 'is-ok' : 'is-err');
+      statusEl.textContent = txt;
+    };
+
+    backupHost.querySelector('[data-bk="download"]').addEventListener('click', () => {
+      const payload = JSON.stringify(collectProgressBackup(), null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'khusni-academy-progress-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showMsg(en ? 'Backup file downloaded!' : 'File cadangan JSON berhasil diunduh!', true);
+    });
+
+    backupHost.querySelector('[data-bk="copy"]').addEventListener('click', () => {
+      const payload = JSON.stringify(collectProgressBackup());
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(payload).then(
+          () => showMsg(en ? 'Progress JSON copied to clipboard!' : 'Kode cadangan JSON berhasil disalin!', true),
+          () => showMsg(en ? 'Clipboard blocked — use Download JSON instead.' : 'Clipboard diblokir — gunakan tombol Unduh Cadangan.', false)
+        );
+      } else {
+        showMsg(en ? 'Use Download JSON to save your backup.' : 'Gunakan tombol Unduh Cadangan untuk menyimpan.', false);
+      }
+    });
+
+    backupHost.querySelector('[data-bk="file"]').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const n = applyProgressBackup(String(reader.result || ''));
+          showMsg(en ? 'Restored ' + n + ' progress entries successfully!' : 'Berhasil memulihkan ' + n + ' data progres!', true);
+          renderDashboard();
+        } catch (err) {
+          showMsg(en ? 'Invalid Khusni Academy backup file.' : 'File cadangan tidak valid.', false);
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    const resetBtn = backupHost.querySelector('[data-bk="reset"]');
+    let armed = false;
+    let armTimer = null;
+    resetBtn.addEventListener('click', () => {
+      if (!armed) {
+        armed = true;
+        resetBtn.textContent = en ? 'Click again to confirm wipe' : 'Yakin hapus semua? Klik lagi';
+        resetBtn.classList.add('is-armed');
+        armTimer = setTimeout(() => {
+          armed = false;
+          resetBtn.classList.remove('is-armed');
+          resetBtn.textContent = en ? '\u21bb Reset All Progress' : '\u21bb Reset Semua Progres';
+        }, 5000);
+        return;
+      }
+      clearTimeout(armTimer);
+      try {
+        const toDel = [];
+        for (let i = 0; i < window.localStorage.length; i++) {
+          const k = window.localStorage.key(i);
+          if (k && (/^ka:quiz:/.test(k) || /^ka:check:/.test(k) ||
+              ['ka-latihan', 'ka-lab-missions', 'ka-tryout-history', 'ka-tryout-mistakes', 'ka-alat-ukur-solved'].includes(k))) {
+            toDel.push(k);
+          }
+        }
+        toDel.forEach(k => window.localStorage.removeItem(k));
+      } catch (e) {}
+      renderDashboard();
+    });
+  }
+
+  /* ---- RENDER PANEL 2: BANK SOAL SALAH (SMART MISTAKE REVIEW) ---- */
+  function renderMistakes() {
+    const en = isEn();
+    const st = getChapterQuizState();
+    updateMistakeBadge(st.wrongList.length);
+
+    if (!st.wrongList.length) {
+      mistakesHost.innerHTML =
+        '<div class="kmj-empty">' +
+          '<h3>' + (st.answered > 0
+            ? (en ? '\u2713 Zero Unresolved Mistakes!' : '\u2713 Tidak Ada Soal Salah Tersisa!')
+            : (en ? 'No Missed Questions Yet' : 'Belum Ada Soal Salah Tercatat')) + '</h3>' +
+          '<p>' + (st.answered > 0
+            ? (en ? 'Every question you attempted has been answered correctly. Ready to push further with a timed mock exam?' : 'Seluruh soal yang pernah kamu kerjakan sudah berhasil dijawab benar. Siap menantang diri di Mode Tryout Berwaktu?')
+            : (en ? 'Practice quizzes inside Chapters 00\u201302 or try a Timed Mock Exam \u2014 any wrong answer will appear right here for targeted drilling.' : 'Kerjakan latihan soal di Bab 00\u201302 atau coba Mode Tryout Berwaktu \u2014 setiap soal yang keliru akan otomatis terkumpul di sini untuk dilatih ulang.')) + '</p>' +
+          '<div class="kmj-empty-acts">' +
+            '<button type="button" class="btn-bronze" data-go-tryout>' + (en ? 'Try Timed Mock Exam \u2192' : 'Coba Tryout Berwaktu \u2192') + '</button>' +
+            '<a href="fundamental.html#latihan" class="btn-vellum">' + (en ? 'Practice Chapter 00' : 'Latihan Bab 00') + '</a>' +
+          '</div>' +
+        '</div>';
+      const b = mistakesHost.querySelector('[data-go-tryout]');
+      if (b) b.addEventListener('click', () => setTab('tryout', true));
+      return;
+    }
+
+    const filtered = mistakeFilter === 'all'
+      ? st.wrongList
+      : st.wrongList.filter(item => item.q.chapter === mistakeFilter);
+
+    const filterBtns = [
+      ['all', (en ? 'All' : 'Semua') + ' (' + st.wrongList.length + ')'],
+      ['fundamental', (en ? 'Ch 00' : 'Bab 00') + ' (' + st.wrongList.filter(x => x.q.chapter === 'fundamental').length + ')'],
+      ['kinematika',  (en ? 'Ch 01' : 'Bab 01') + ' (' + st.wrongList.filter(x => x.q.chapter === 'kinematika').length + ')'],
+      ['dinamika',    (en ? 'Ch 02' : 'Bab 02') + ' (' + st.wrongList.filter(x => x.q.chapter === 'dinamika').length + ')']
+    ];
+
+    mistakesHost.innerHTML =
+      '<div class="chips kmj-ms-filters">' +
+        filterBtns.map(f => '<button type="button" class="chip' + (mistakeFilter === f[0] ? ' active' : '') + '" data-mf="' + f[0] + '">' + esc(f[1]) + '</button>').join('') +
+      '</div>' +
+      '<div class="kmj-ms-list" id="kmj-ms-cards"></div>';
+
+    mistakesHost.querySelectorAll('[data-mf]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        mistakeFilter = btn.dataset.mf;
+        renderMistakes();
+      });
+    });
+
+    const listEl = mistakesHost.querySelector('#kmj-ms-cards');
+    if (!filtered.length) {
+      listEl.innerHTML = '<div class="kmj-empty"><p>' + (en ? 'No mistakes in this chapter!' : 'Tidak ada soal salah di bab ini!') + '</p></div>';
+      return;
+    }
+
+    const hintsMap = window.KA_QUIZ_HINTS || {};
+    const chLabel = key => {
+      const c = CHAPTERS.find(x => x.key === key);
+      return c ? ((en ? 'Ch ' : 'Bab ') + c.code + ' \u00b7 ' + (en ? c.en : c.id)) : key;
+    };
+    const tierLabel = key => {
+      const t = TIERS.find(x => x.key === key);
+      return t ? (en ? t.en : t.id) : key;
+    };
+
+    filtered.forEach((item, idx) => {
+      const q = item.q;
+      const loc = en ? q.en : q.id;
+      const card = document.createElement('article');
+      card.className = 'quiz-card kmj-ms-card';
+
+      const metaBar = elDiv('kmj-ms-meta',
+        '<span class="kmj-ch-code">' + esc(chLabel(q.chapter)) + '</span>' +
+        '<span class="kmj-tier-pill">' + esc(tierLabel(q.tier)) + '</span>' +
+        (item.prevChoice ? '<span class="kmj-prev-wrong">' + (en ? 'Previous pick: ' : 'Jawaban sebelumnya: ') + esc(item.prevChoice) + '</span>' : ''));
+      card.appendChild(metaBar);
+
+      const qHead = elDiv('quiz-head', '<span class="quiz-number">' + (idx + 1) + '</span><p class="quiz-question">' + loc.q + '</p>');
+      card.appendChild(qHead);
+
+      const optsWrap = elDiv('quiz-options');
+      ['A', 'B', 'C', 'D'].forEach(letter => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'quiz-option';
+        b.dataset.option = letter;
+        b.innerHTML = loc.opts[letter];
+        optsWrap.appendChild(b);
+      });
+      card.appendChild(optsWrap);
+
+      // Progressive Hints (2 steps!)
+      const hObj = hintsMap[q.qid];
+      if (hObj) {
+        let hLvl = 0;
+        const hBar = elDiv('hint-bar');
+        const hBtn = document.createElement('button');
+        hBtn.type = 'button';
+        hBtn.className = 'hint-btn';
+        hBtn.textContent = en ? '\ud83d\udca1 Need a Hint? (1/2)' : '\ud83d\udca1 Butuh Petunjuk? (1/2)';
+        hBar.appendChild(hBtn);
+        const hSteps = elDiv('hint-steps');
+        hSteps.hidden = true;
+        hBtn.addEventListener('click', () => {
+          const arr = (en ? hObj.en : hObj.id) || [];
+          if (hLvl < arr.length) hLvl++;
+          hSteps.hidden = false;
+          hSteps.innerHTML = arr.slice(0, hLvl).map((t, i) =>
+            '<div class="hint-step"><strong>' + (en ? 'Hint ' : 'Petunjuk ') + (i + 1) + '</strong>' + t + '</div>'
+          ).join('');
+          if (hLvl >= arr.length) {
+            hBtn.disabled = true;
+            hBtn.textContent = en ? '\u2713 All hints revealed' : '\u2713 Semua petunjuk terbuka';
+          } else {
+            hBtn.textContent = en ? '\ud83d\udca1 Next Hint (2/2)' : '\ud83d\udca1 Petunjuk Lanjutan (2/2)';
+          }
+          if (window.KA_renderMath) window.KA_renderMath(hSteps);
+        });
+        card.appendChild(hBar);
+        card.appendChild(hSteps);
+      }
+
+      const fb = elDiv('quiz-feedback');
+      fb.hidden = true;
+      card.appendChild(fb);
+
+      optsWrap.querySelectorAll('.quiz-option').forEach(opt => {
+        opt.addEventListener('click', () => {
+          if (card.dataset.answered === 'true') return;
+          const pick = opt.dataset.option;
+          const isOk = pick === q.answer;
+          card.dataset.answered = 'true';
+          optsWrap.querySelectorAll('.quiz-option').forEach(o => {
+            o.disabled = true;
+            if (o.dataset.option === q.answer) o.classList.add(o.dataset.option === pick ? 'correct' : 'reveal-correct');
+            else if (o.dataset.option === pick) o.classList.add('incorrect');
+          });
+
+          fb.hidden = false;
+          fb.classList.remove('is-correct', 'is-incorrect');
+          fb.classList.add(isOk ? 'is-correct' : 'is-incorrect');
+
+          if (isOk) {
+            // Mark mastered in localStorage!
+            if (!q.tryoutOnly) {
+              KAStore.set('ka:quiz:' + q.qid, q.answer);
+              syncChapterSummaryToStore(q.chapter, q.tier);
+            }
+            const tm = KAStore.get('ka-tryout-mistakes', {}) || {};
+            if (tm[q.qid]) {
+              delete tm[q.qid];
+              KAStore.set('ka-tryout-mistakes', tm);
+            }
+            card.classList.add('is-resolved');
+            fb.innerHTML = '<strong>' + (en ? '\u2713 Mastered &amp; Cleared!' : '\u2713 Tuntas &amp; Progres Diperbarui!') + '</strong> ' + loc.exp;
+            updateMistakeBadge(getChapterQuizState().wrongList.length);
+          } else {
+            fb.innerHTML = '<strong>' + (en ? 'Still off \u2014 read carefully:' : 'Masih keliru \u2014 pahami alurnya:') + '</strong> ' + loc.exp +
+              ' <button type="button" class="kmj-retry-inline">' + (en ? 'Try again' : 'Coba lagi') + '</button>';
+            const retryBtn = fb.querySelector('.kmj-retry-inline');
+            if (retryBtn) {
+              retryBtn.addEventListener('click', () => {
+                delete card.dataset.answered;
+                optsWrap.querySelectorAll('.quiz-option').forEach(o => {
+                  o.disabled = false;
+                  o.classList.remove('correct', 'incorrect', 'reveal-correct');
+                });
+                fb.hidden = true;
+              });
+            }
+          }
+          if (window.KA_renderMath) window.KA_renderMath(fb);
+        });
+      });
+
+      listEl.appendChild(card);
+    });
+
+    if (window.KA_renderMath) window.KA_renderMath(listEl);
+  }
+
+  /* ---- RENDER PANEL 3: MODE TRYOUT BERWAKTU ---- */
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function formatClock(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60), r = s % 60;
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+
+  function clearTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+  }
+
+  function startTryout(cfg) {
+    clearTimer();
+    const pool = cfg.questions;
+    if (!pool.length) return;
+
+    exam = {
+      id: cfg.id,
+      titleId: cfg.titleId,
+      titleEn: cfg.titleEn,
+      questions: pool,
+      answers: {},       // { [idx]: 'A'|'B'|'C'|'D' }
+      flags: {},         // { [idx]: true }
+      current: 0,
+      limitSec: cfg.mins > 0 ? cfg.mins * 60 : 0,
+      remainSec: cfg.mins > 0 ? cfg.mins * 60 : 0,
+      elapsedSec: 0,
+      finished: false,
+      result: null
+    };
+    reviewFilter = 'all';
+
+    trySetup.hidden = true;
+    tryResult.hidden = true;
+    tryActive.hidden = false;
+
+    timerId = setInterval(() => {
+      if (!exam || exam.finished) { clearTimer(); return; }
+      exam.elapsedSec++;
+      if (exam.limitSec > 0) {
+        exam.remainSec = Math.max(0, exam.limitSec - exam.elapsedSec);
+        syncTimerEl();
+        if (exam.remainSec <= 0) {
+          finishTryout(true);
+        }
+      } else {
+        syncTimerEl();
+      }
+    }, 1000);
+
+    renderActiveExam();
+    window.scrollTo({ top: Math.max(0, tabsWrap.offsetTop - 90), behavior: REDUCE_MOTION ? 'auto' : 'smooth' });
+  }
+
+  function syncTimerEl() {
+    const el = tryActive.querySelector('[data-tr-clock]');
+    if (!el || !exam) return;
+    if (exam.limitSec > 0) {
+      el.textContent = formatClock(exam.remainSec);
+      el.classList.toggle('is-warn', exam.remainSec <= 120 && exam.remainSec > 30);
+      el.classList.toggle('is-crit', exam.remainSec <= 30);
+    } else {
+      el.textContent = formatClock(exam.elapsedSec);
+      el.classList.remove('is-warn', 'is-crit');
+    }
+  }
+
+  function finishTryout(byTimeout) {
+    if (!exam || exam.finished) return;
+    clearTimer();
+    exam.finished = true;
+
+    let score = 0;
+    const byChapter = {};
+    const byTopic = {};
+    const tryMistakes = KAStore.get('ka-tryout-mistakes', {}) || {};
+
+    exam.questions.forEach((q, idx) => {
+      const pick = exam.answers[idx] || '';
+      const ok = pick === q.answer;
+      if (ok) score++;
+      else {
+        // Record in mistake bank for future targeted drilling
+        tryMistakes[q.qid] = { chosen: pick || '\u2014', ts: Date.now() };
+      }
+
+      if (!byChapter[q.chapter]) byChapter[q.chapter] = { right: 0, total: 0 };
+      byChapter[q.chapter].total++;
+      if (ok) byChapter[q.chapter].right++;
+
+      if (!byTopic[q.topic]) byTopic[q.topic] = { right: 0, total: 0 };
+      byTopic[q.topic].total++;
+      if (ok) byTopic[q.topic].right++;
+    });
+
+    KAStore.set('ka-tryout-mistakes', tryMistakes);
+
+    const total = exam.questions.length;
+    const pct = Math.round((score / total) * 100);
+    const entry = {
+      id: Date.now(),
+      ts: Date.now(),
+      presetId: exam.id,
+      titleId: exam.titleId,
+      titleEn: exam.titleEn,
+      score, total, pct,
+      usedSec: exam.elapsedSec,
+      limitSec: exam.limitSec,
+      byTimeout: !!byTimeout
+    };
+    const hist = KAStore.get('ka-tryout-history', []) || [];
+    hist.unshift(entry);
+    KAStore.set('ka-tryout-history', hist.slice(0, 10));
+
+    exam.result = { score, total, pct, byChapter, byTopic, byTimeout: !!byTimeout };
+    updateMistakeBadge(getChapterQuizState().wrongList.length);
+
+    tryActive.hidden = true;
+    tryResult.hidden = false;
+    renderTryoutResult();
+    window.scrollTo({ top: Math.max(0, tabsWrap.offsetTop - 90), behavior: REDUCE_MOTION ? 'auto' : 'smooth' });
+  }
+
+  function renderTryoutSetup() {
+    const en = isEn();
+    const st = getChapterQuizState();
+
+    // 1. Preset Cards
+    tryPresets.innerHTML = PRESETS.map(p =>
+      '<article class="tr-preset-card">' +
+        '<span class="tr-preset-tag">' + esc(en ? p.tagEn : p.tagId) + '</span>' +
+        '<h4>' + esc(en ? p.titleEn : p.titleId) + '</h4>' +
+        '<p>' + esc(en ? p.descEn : p.descId) + '</p>' +
+        '<div class="tr-preset-meta">' +
+          '<span>' + p.count + (en ? ' questions' : ' soal') + '</span>' +
+          '<span>\u00b7</span>' +
+          '<span>' + p.mins + (en ? ' min' : ' menit') + '</span>' +
+        '</div>' +
+        '<button type="button" class="btn-bronze tr-start-btn" data-preset="' + p.id + '">' + (en ? 'Start Exam \u2192' : 'Mulai Simulasi \u2192') + '</button>' +
+      '</article>'
+    ).join('');
+
+    tryPresets.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS.find(x => x.id === btn.dataset.preset);
+        if (!p) return;
+        let selected;
+        if (p.prioritize) {
+          const prio = shuffle(qbank.filter(p.prioritize));
+          const rest = shuffle(qbank.filter(q => !p.prioritize(q)));
+          selected = shuffle(prio.concat(rest).slice(0, p.count));
+        } else {
+          selected = shuffle(qbank.filter(p.filter)).slice(0, p.count);
+        }
+        startTryout({ id: p.id, titleId: p.titleId, titleEn: p.titleEn, questions: selected, mins: p.mins });
+      });
+    });
+
+    // 2. Custom Session Builder
+    tryCustom.innerHTML =
+      '<div class="tr-custom-grid">' +
+        '<label><span>' + (en ? 'Chapter scope' : 'Cakupan Bab') + '</span>' +
+          '<select id="tr-c-ch">' +
+            '<option value="all">' + (en ? 'All Chapters (00\u201302)' : 'Semua Bab (00\u201302)') + '</option>' +
+            '<option value="fundamental">' + (en ? 'Ch 00 \u00b7 Thinking Like a Physicist' : 'Bab 00 \u00b7 Cara Berpikir Fisika') + '</option>' +
+            '<option value="kinematika">' + (en ? 'Ch 01 \u00b7 Kinematics' : 'Bab 01 \u00b7 Kinematika') + '</option>' +
+            '<option value="dinamika">' + (en ? 'Ch 02 \u00b7 Newtonian Dynamics' : 'Bab 02 \u00b7 Dinamika Newton') + '</option>' +
+          '</select>' +
+        '</label>' +
+        '<label><span>' + (en ? 'Difficulty focus' : 'Fokus Tingkat') + '</span>' +
+          '<select id="tr-c-lvl">' +
+            '<option value="all">' + (en ? 'Mixed All Levels' : 'Campuran Semua Tingkat') + '</option>' +
+            '<option value="core">' + (en ? 'Easy & Medium' : 'Dasar & Menengah (Mudah\u2013Sedang)') + '</option>' +
+            '<option value="adv">' + (en ? 'Hard, Olympiad & Riddles' : 'Tantangan Tinggi (Sulit\u2013Olimpiade)') + '</option>' +
+            '<option value="wrong"' + (st.wrongList.length ? '' : ' disabled') + '>' +
+              (en ? 'Missed Questions Only (' + st.wrongList.length + ')' : 'Khusus Soal Salah (' + st.wrongList.length + ')') +
+            '</option>' +
+          '</select>' +
+        '</label>' +
+        '<label><span>' + (en ? 'Question count' : 'Jumlah Soal') + '</span>' +
+          '<select id="tr-c-cnt">' +
+            '<option value="5">5 ' + (en ? 'questions' : 'soal') + '</option>' +
+            '<option value="10" selected>10 ' + (en ? 'questions' : 'soal') + '</option>' +
+            '<option value="15">15 ' + (en ? 'questions' : 'soal') + '</option>' +
+            '<option value="20">20 ' + (en ? 'questions' : 'soal') + '</option>' +
+          '</select>' +
+        '</label>' +
+        '<label><span>' + (en ? 'Time limit' : 'Batas Waktu') + '</span>' +
+          '<select id="tr-c-time">' +
+            '<option value="8">8 ' + (en ? 'min' : 'menit') + '</option>' +
+            '<option value="12" selected>12 ' + (en ? 'min' : 'menit') + '</option>' +
+            '<option value="20">20 ' + (en ? 'min' : 'menit') + '</option>' +
+            '<option value="30">30 ' + (en ? 'min' : 'menit') + '</option>' +
+            '<option value="0">' + (en ? 'Untimed (Practice)' : 'Tanpa Batas Waktu') + '</option>' +
+          '</select>' +
+        '</label>' +
+      '</div>' +
+      '<div class="tr-custom-foot">' +
+        '<span class="tr-custom-hint" id="tr-c-info"></span>' +
+        '<button type="button" class="btn-bronze" id="tr-c-start">' + (en ? 'Launch Custom Tryout \u2192' : 'Mulai Tryout Kustom \u2192') + '</button>' +
+      '</div>';
+
+    const selCh = tryCustom.querySelector('#tr-c-ch');
+    const selLvl = tryCustom.querySelector('#tr-c-lvl');
+    const selCnt = tryCustom.querySelector('#tr-c-cnt');
+    const selTime = tryCustom.querySelector('#tr-c-time');
+    const infoEl = tryCustom.querySelector('#tr-c-info');
+    const startBtn = tryCustom.querySelector('#tr-c-start');
+
+    function getCustomPool() {
+      const ch = selCh.value, lvl = selLvl.value;
+      let pool;
+      if (lvl === 'wrong') {
+        pool = getChapterQuizState().wrongList.map(x => x.q);
+      } else {
+        pool = qbank.slice();
+        if (lvl === 'core') pool = pool.filter(q => q.tier === 'mudah' || q.tier === 'sedang');
+        else if (lvl === 'adv') pool = pool.filter(q => q.tier === 'sulit' || q.tier === 'olimpiade' || q.tier === 'teka-teki');
+      }
+      if (ch !== 'all') pool = pool.filter(q => q.chapter === ch);
+      return pool;
+    }
+
+    function updateInfo() {
+      const pool = getCustomPool();
+      const want = parseInt(selCnt.value, 10) || 10;
+      const actual = Math.min(want, pool.length);
+      infoEl.textContent = en
+        ? actual + ' question(s) ready from ' + pool.length + ' matching items.'
+        : actual + ' soal siap diacak dari ' + pool.length + ' soal yang cocok.';
+      startBtn.disabled = actual === 0;
+    }
+
+    [selCh, selLvl, selCnt].forEach(s => s.addEventListener('change', updateInfo));
+    updateInfo();
+
+    startBtn.addEventListener('click', () => {
+      const pool = shuffle(getCustomPool());
+      const want = parseInt(selCnt.value, 10) || 10;
+      const mins = parseInt(selTime.value, 10) || 0;
+      const picked = pool.slice(0, Math.min(want, pool.length));
+      if (!picked.length) return;
+      startTryout({
+        id: 'custom',
+        titleId: 'Tryout Kustom (' + picked.length + ' Soal)',
+        titleEn: 'Custom Mock Exam (' + picked.length + ' Qs)',
+        questions: picked,
+        mins
+      });
+    });
+  }
+
+  function renderActiveExam() {
+    if (!exam || exam.finished) return;
+    const en = isEn();
+    const total = exam.questions.length;
+    const idx = exam.current;
+    const q = exam.questions[idx];
+    const loc = en ? q.en : q.id;
+    const answeredCount = Object.keys(exam.answers).length;
+    const chObj = CHAPTERS.find(c => c.key === q.chapter);
+    const tierObj = TIERS.find(t => t.key === q.tier);
+
+    tryActive.innerHTML =
+      '<div class="tr-hud">' +
+        '<div class="tr-hud-left">' +
+          '<span class="tr-hud-title">' + esc(en ? exam.titleEn : exam.titleId) + '</span>' +
+          '<span class="tr-hud-prog">' + answeredCount + '/' + total + (en ? ' answered' : ' terjawab') + '</span>' +
+        '</div>' +
+        '<div class="tr-hud-right">' +
+          '<div class="tr-clock" data-tr-clock>' + formatClock(exam.limitSec > 0 ? exam.remainSec : exam.elapsedSec) + '</div>' +
+          '<button type="button" class="btn-bronze tr-submit-btn" data-tr-submit>' + (en ? 'Submit Exam' : 'Kumpulkan') + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="tr-workspace">' +
+        '<div class="tr-stage">' +
+          '<div class="tr-q-meta">' +
+            '<span class="kmj-ch-code">' + (en ? 'Question ' : 'Soal ') + (idx + 1) + ' / ' + total + '</span>' +
+            '<span class="kmj-tier-pill">' + esc(chObj ? ((en ? 'Ch ' : 'Bab ') + chObj.code) : '') + ' \u00b7 ' + esc(tierObj ? (en ? tierObj.en : tierObj.id) : '') + '</span>' +
+            '<button type="button" class="tr-flag-btn' + (exam.flags[idx] ? ' active' : '') + '" data-tr-flag>' +
+              (exam.flags[idx]
+                ? (en ? '\u2691 Flagged' : '\u2691 Ditandai Ragu')
+                : (en ? '\u2690 Flag for Review' : '\u2690 Tandai Ragu-Ragu')) +
+            '</button>' +
+          '</div>' +
+          '<p class="tr-question">' + loc.q + '</p>' +
+          '<div class="quiz-options tr-options">' +
+            ['A', 'B', 'C', 'D'].map(letter =>
+              '<button type="button" class="quiz-option' + (exam.answers[idx] === letter ? ' selected' : '') + '" data-option="' + letter + '">' + loc.opts[letter] + '</button>'
+            ).join('') +
+          '</div>' +
+          '<div class="tr-nav-row">' +
+            '<button type="button" class="au-sec-btn" data-tr-prev' + (idx === 0 ? ' disabled' : '') + '>' + (en ? '\u2190 Previous' : '\u2190 Sebelumnya') + '</button>' +
+            '<button type="button" class="au-sec-btn tr-abort-btn" data-tr-abort>' + (en ? 'Exit Exam' : 'Batalkan') + '</button>' +
+            (idx < total - 1
+              ? '<button type="button" class="btn-bronze" data-tr-next>' + (en ? 'Next \u2192' : 'Berikutnya \u2192') + '</button>'
+              : '<button type="button" class="btn-bronze" data-tr-submit2>' + (en ? 'Finish &amp; Submit \u2713' : 'Selesai &amp; Kumpulkan \u2713') + '</button>') +
+          '</div>' +
+        '</div>' +
+        '<aside class="tr-sidebar">' +
+          '<div class="tr-side-head">' + (en ? 'Question Navigator' : 'Navigasi Soal') + '</div>' +
+          '<div class="tr-grid">' +
+            exam.questions.map((_, i) => {
+              const cls = (i === idx ? ' current' : '') +
+                (exam.answers[i] ? ' answered' : '') +
+                (exam.flags[i] ? ' flagged' : '');
+              return '<button type="button" class="tr-num' + cls + '" data-tr-jump="' + i + '">' + (i + 1) + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div class="tr-legend">' +
+            '<span><i class="dot answered"></i>' + (en ? 'Answered' : 'Terjawab') + '</span>' +
+            '<span><i class="dot flagged"></i>' + (en ? 'Flagged' : 'Ragu-ragu') + '</span>' +
+            '<span><i class="dot empty"></i>' + (en ? 'Blank' : 'Kosong') + '</span>' +
+          '</div>' +
+          '<p class="tr-booklet-tip">' + (en
+            ? 'Tip: You can open <strong>Formulas</strong> in the top bar anytime, just like Cambridge Paper 1.'
+            : 'Tips: Kamu tetap bisa membuka <strong>Rumus</strong> di navbar kapan saja, seperti Data Booklet Cambridge.') + '</p>' +
+        '</aside>' +
+      '</div>';
+
+    syncTimerEl();
+
+    tryActive.querySelectorAll('.tr-options .quiz-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        exam.answers[idx] = btn.dataset.option;
+        renderActiveExam();
+      });
+    });
+
+    tryActive.querySelector('[data-tr-flag]').addEventListener('click', () => {
+      if (exam.flags[idx]) delete exam.flags[idx];
+      else exam.flags[idx] = true;
+      renderActiveExam();
+    });
+
+    const prevBtn = tryActive.querySelector('[data-tr-prev]');
+    if (prevBtn) prevBtn.addEventListener('click', () => { if (exam.current > 0) { exam.current--; renderActiveExam(); } });
+    const nextBtn = tryActive.querySelector('[data-tr-next]');
+    if (nextBtn) nextBtn.addEventListener('click', () => { if (exam.current < total - 1) { exam.current++; renderActiveExam(); } });
+
+    tryActive.querySelectorAll('[data-tr-jump]').forEach(b => {
+      b.addEventListener('click', () => {
+        exam.current = parseInt(b.dataset.trJump, 10) || 0;
+        renderActiveExam();
+      });
+    });
+
+    // Two-click submit if blanks remain
+    const handleSubmit = btn => {
+      const blanks = total - Object.keys(exam.answers).length;
+      if (blanks > 0 && btn.dataset.armed !== '1') {
+        btn.dataset.armed = '1';
+        btn.textContent = en
+          ? blanks + ' blank \u2014 Confirm Submit?'
+          : blanks + ' kosong \u2014 Yakin Kumpulkan?';
+        return;
+      }
+      finishTryout(false);
+    };
+    const sub1 = tryActive.querySelector('[data-tr-submit]');
+    const sub2 = tryActive.querySelector('[data-tr-submit2]');
+    if (sub1) sub1.addEventListener('click', () => handleSubmit(sub1));
+    if (sub2) sub2.addEventListener('click', () => handleSubmit(sub2));
+
+    // Two-click abort
+    const abortBtn = tryActive.querySelector('[data-tr-abort]');
+    if (abortBtn) {
+      abortBtn.addEventListener('click', () => {
+        if (abortBtn.dataset.armed !== '1') {
+          abortBtn.dataset.armed = '1';
+          abortBtn.textContent = en ? 'Click again to exit' : 'Klik lagi untuk keluar';
+          return;
+        }
+        clearTimer();
+        exam = null;
+        tryActive.hidden = true;
+        tryResult.hidden = true;
+        trySetup.hidden = false;
+        renderTryoutSetup();
+      });
+    }
+
+    if (window.KA_renderMath) window.KA_renderMath(tryActive);
+  }
+
+  function renderTryoutResult() {
+    if (!exam || !exam.result) return;
+    const en = isEn();
+    const r = exam.result;
+    let bandId, bandEn, bandCls;
+    if (r.pct >= 85) { bandId = 'Sangat Siap \u00b7 Setara Grade A* / Lolos OSN-K'; bandEn = 'Outstanding \u00b7 Grade A* / Olympiad Ready'; bandCls = 'is-good'; }
+    else if (r.pct >= 70) { bandId = 'Mantap \u00b7 Setara Grade A\u2013B'; bandEn = 'Strong \u00b7 Grade A\u2013B Readiness'; bandCls = 'is-good'; }
+    else if (r.pct >= 50) { bandId = 'Cukup Baik \u00b7 Perkuat Topik Lemah'; bandEn = 'Developing \u00b7 Reinforce Weak Topics'; bandCls = 'is-mid'; }
+    else { bandId = 'Bangun Fondasi Konsep Dulu'; bandEn = 'Rebuild Core Foundations First'; bandCls = 'is-weak'; }
+
+    const topicRows = Object.keys(r.byTopic).map(tKey => {
+      const m = topics.find(x => x.key === tKey);
+      const d = r.byTopic[tKey];
+      const p = Math.round((d.right / d.total) * 100);
+      const cls = p >= 80 ? 'is-good' : (p >= 50 ? 'is-mid' : 'is-weak');
+      return '<div class="kmj-tp-card ' + cls + '">' +
+        '<div class="kmj-tp-head">' +
+          '<strong>' + esc(m ? (en ? m.en : m.id) : tKey) + '</strong>' +
+          '<span class="kmj-tp-tag ' + cls + '">' + d.right + '/' + d.total + ' (' + p + '%)</span>' +
+        '</div>' +
+        '<div class="kmj-bar sm"><i style="width:' + p + '%"></i></div>' +
+        (m ? '<div class="kmj-tp-foot"><span></span><a href="' + m.href + '">' + (en ? 'Study section \u2192' : 'Pelajari subbab \u2192') + '</a></div>' : '') +
+      '</div>';
+    }).join('');
+
+    const wrongTotal = r.total - r.score;
+    const flagTotal = Object.keys(exam.flags).length;
+
+    const filteredReview = exam.questions.map((q, idx) => ({ q, idx, pick: exam.answers[idx] || '', ok: exam.answers[idx] === q.answer, flagged: !!exam.flags[idx] }))
+      .filter(row => {
+        if (reviewFilter === 'wrong') return !row.ok;
+        if (reviewFilter === 'right') return row.ok;
+        if (reviewFilter === 'flagged') return row.flagged;
+        return true;
+      });
+
+    tryResult.innerHTML =
+      '<div class="tr-res-hero">' +
+        '<div>' +
+          '<span class="tr-preset-tag">' + esc(en ? exam.titleEn : exam.titleId) + (r.byTimeout ? (en ? ' \u00b7 Time Up' : ' \u00b7 Waktu Habis') : '') + '</span>' +
+          '<h2>' + r.score + ' / ' + r.total + ' <span>(' + r.pct + '%)</span></h2>' +
+          '<span class="kmj-tp-tag ' + bandCls + '">' + (en ? bandEn : bandId) + '</span>' +
+          '<p class="tr-res-meta">' + (en ? 'Time taken: ' : 'Waktu pengerjaan: ') + '<code>' + formatClock(exam.elapsedSec) + '</code>' +
+            (wrongTotal > 0 ? (en ? ' \u00b7 ' + wrongTotal + ' missed question(s) added to your Mistake Bank.' : ' \u00b7 ' + wrongTotal + ' soal salah otomatis masuk ke Bank Soal Salah.') : '') + '</p>' +
+        '</div>' +
+        '<div class="tr-res-acts">' +
+          '<button type="button" class="btn-bronze" data-tr-again>' + (en ? 'New Mock Exam \u2192' : 'Simulasi Baru \u2192') + '</button>' +
+          (wrongTotal > 0 ? '<button type="button" class="btn-vellum" data-tr-go-salah>' + (en ? 'Drill Missed Questions' : 'Ulangi Soal Salah') + '</button>' : '') +
+          '<button type="button" class="btn-vellum" data-tr-go-dash>' + (en ? 'Open Dashboard' : 'Lihat Dashboard') + '</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="kmj-block">' +
+        '<h3 class="kmj-subhead">' + (en ? 'Performance by Physics Subtopic' : 'Diagnostik Hasil per Subtopik') + '</h3>' +
+        '<div class="kmj-topic-grid">' + topicRows + '</div>' +
+      '</div>' +
+
+      '<div class="kmj-block">' +
+        '<div class="tr-rev-head">' +
+          '<h3 class="kmj-subhead">' + (en ? 'Full Answer &amp; Explanation Review' : 'Pembahasan Lengkap Jawaban') + '</h3>' +
+          '<div class="chips">' +
+            '<button type="button" class="chip' + (reviewFilter === 'all' ? ' active' : '') + '" data-rf="all">' + (en ? 'All' : 'Semua') + ' (' + r.total + ')</button>' +
+            '<button type="button" class="chip' + (reviewFilter === 'wrong' ? ' active' : '') + '" data-rf="wrong">' + (en ? 'Wrong' : 'Salah') + ' (' + wrongTotal + ')</button>' +
+            '<button type="button" class="chip' + (reviewFilter === 'right' ? ' active' : '') + '" data-rf="right">' + (en ? 'Correct' : 'Benar') + ' (' + r.score + ')</button>' +
+            (flagTotal > 0 ? '<button type="button" class="chip' + (reviewFilter === 'flagged' ? ' active' : '') + '" data-rf="flagged">' + (en ? 'Flagged' : 'Ditandai') + ' (' + flagTotal + ')</button>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="tr-rev-list">' +
+          (filteredReview.length ? filteredReview.map(row => {
+            const loc = en ? row.q.en : row.q.id;
+            const badge = row.ok
+              ? '<span class="kmj-tp-tag is-good">' + (en ? '\u2713 Correct' : '\u2713 Benar') + '</span>'
+              : '<span class="kmj-tp-tag is-weak">' + (en ? '\u2717 Wrong' : '\u2717 Salah') + '</span>';
+            return '<article class="quiz-card tr-rev-card ' + (row.ok ? 'is-ok' : 'is-err') + '">' +
+              '<div class="kmj-ms-meta">' +
+                '<span class="kmj-ch-code">#' + (row.idx + 1) + '</span>' +
+                badge +
+                (row.flagged ? '<span class="kmj-tier-pill">\u2691 ' + (en ? 'Flagged' : 'Ragu') + '</span>' : '') +
+              '</div>' +
+              '<p class="quiz-question">' + loc.q + '</p>' +
+              '<div class="tr-rev-picks">' +
+                '<span>' + (en ? 'Your answer: ' : 'Jawabanmu: ') + '<strong>' + (row.pick ? row.pick + '. ' + loc.opts[row.pick] : (en ? '(Blank)' : '(Kosong)')) + '</strong></span>' +
+                (!row.ok ? '<span>' + (en ? 'Correct key: ' : 'Kunci benar: ') + '<strong class="tr-key-ok">' + row.q.answer + '. ' + loc.opts[row.q.answer] + '</strong></span>' : '') +
+              '</div>' +
+              '<div class="quiz-feedback ' + (row.ok ? 'is-correct' : 'is-incorrect') + '"><strong>' + (en ? 'Explanation:' : 'Pembahasan:') + '</strong> ' + loc.exp + '</div>' +
+            '</article>';
+          }).join('') : '<div class="kmj-empty"><p>' + (en ? 'No questions match this filter.' : 'Tidak ada soal pada filter ini.') + '</p></div>') +
+        '</div>' +
+      '</div>';
+
+    tryResult.querySelector('[data-tr-again]').addEventListener('click', () => {
+      exam = null;
+      tryResult.hidden = true;
+      trySetup.hidden = false;
+      renderTryoutSetup();
+    });
+    const goSalah = tryResult.querySelector('[data-tr-go-salah]');
+    if (goSalah) goSalah.addEventListener('click', () => setTab('salah', true));
+    tryResult.querySelector('[data-tr-go-dash]').addEventListener('click', () => setTab('dashboard', true));
+    tryResult.querySelectorAll('[data-rf]').forEach(b => {
+      b.addEventListener('click', () => {
+        reviewFilter = b.dataset.rf;
+        renderTryoutResult();
+      });
+    });
+
+    if (window.KA_renderMath) window.KA_renderMath(tryResult);
+  }
+
+  function renderTryout() {
+    if (exam && !exam.finished) {
+      trySetup.hidden = true;
+      tryResult.hidden = true;
+      tryActive.hidden = false;
+      renderActiveExam();
+    } else if (exam && exam.finished) {
+      trySetup.hidden = true;
+      tryActive.hidden = true;
+      tryResult.hidden = false;
+      renderTryoutResult();
+    } else {
+      tryActive.hidden = true;
+      tryResult.hidden = true;
+      trySetup.hidden = false;
+      renderTryoutSetup();
+    }
+  }
+
+  // Keyboard shortcuts during active timed exam
+  document.addEventListener('keydown', e => {
+    if (activeTab !== 'tryout' || !exam || exam.finished) return;
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/i.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight' && exam.current < exam.questions.length - 1) {
+      exam.current++; renderActiveExam();
+    } else if (e.key === 'ArrowLeft' && exam.current > 0) {
+      exam.current--; renderActiveExam();
+    } else if (/^[1-4]$/.test(e.key)) {
+      exam.answers[exam.current] = ['A', 'B', 'C', 'D'][parseInt(e.key, 10) - 1];
+      renderActiveExam();
+    } else if (/^[a-d]$/i.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      exam.answers[exam.current] = e.key.toUpperCase();
+      renderActiveExam();
+    }
+  });
+
+  // Initial route from hash (#tryout / #salah / #dashboard)
+  const syncFromHash = () => {
+    const h = (location.hash || '').replace('#', '').toLowerCase();
+    if (h === 'tryout' || h === 'salah' || h === 'dashboard') setTab(h, false);
+    else setTab('dashboard', false);
+  };
+
+  window.addEventListener('hashchange', syncFromHash);
+  window.addEventListener('ka:langchange', () => {
+    if (activeTab === 'dashboard') renderDashboard();
+    else if (activeTab === 'salah') renderMistakes();
+    else if (activeTab === 'tryout') renderTryout();
+  });
+
+  syncFromHash();
 }

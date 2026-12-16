@@ -18,6 +18,7 @@
     'fnd.nav1': 'Objectives &amp; Intro',
     'fnd.nav2': 'Base Quantities &amp; Dimensions',
     'fnd.nav2b': 'Instruments &amp; Uncertainties',
+    'fnd.nav2c': 'Caliper &amp; Micrometer Lab',
     'fnd.nav3': 'The Power of Dimensional Analysis',
     'fnd.nav4': 'Formula-Finder Lab',
     'fnd.nav5': 'The Art of Estimation (Fermi)',
@@ -143,8 +144,15 @@
     'fnd.s3.sp1': 'In 1947, the U.S. government released a sequence of high-speed photographs of the first <em>Trinity</em> nuclear test in New Mexico &mdash; printed with a distance scale (meters) and timestamps (milliseconds), while <strong>its explosive energy yield ($E$) remained a top-secret state secret</strong>.',
     'fnd.s3.sp2': 'British physicist Sir Geoffrey Ingram Taylor realized the fireball radius $R$ could depend only on the initial energy $E$, elapsed time $t$, and surrounding air density $\\rho$. Using the exact same dimensional analysis we just did, he found $R \\propto \\left(\\dfrac{E\\,t^2}{\\rho}\\right)^{1/5}$. Reading $R$ and $t$ straight off the magazine pages, he published an estimate of roughly $20\\text{ kilotons of TNT}$ &mdash; stunning U.S. military officials with its uncanny accuracy!',
 
+    // Section 2c: Lab Jangka Sorong & Mikrometer Sekrup
+    'fnd.au.h': 'Lab 1: Vernier Caliper &amp; Micrometer Screw Gauge',
+    'fnd.au.p': 'Train your eye on the two precision instruments tested most often in Grade 10, UTBK, and Cambridge Paper 3/6. In <strong>Explore</strong> mode, slide the jaw or turn the thimble to see how vernier lines coincide and how <em>zero error</em> shifts readings. Then switch to <strong>Scale-Reading Challenge</strong> to enter randomized readings with automatic significant-figure and unit checks!',
+    'fnd.au.wt': 'Practical Lab &middot; Precision Gauges &amp; Significant Figures',
+    'fnd.au.wh': 'Vernier Caliper ($0.01\\text{ cm}$) &amp; Micrometer Screw Gauge ($0.01\\text{ mm}$) Simulator',
+    'fnd.au.wp': 'Switch instruments, test zero-error calibration, and tackle randomized scale-reading drills with instant diagnostics.',
+
     // Section 4: Lab Dimensi
-    'fnd.s4.h': 'Lab 1: Dimensional Formula-Finder',
+    'fnd.s4.h': 'Lab 2: Dimensional Formula-Finder',
     'fnd.s4.p': 'Now it is your turn to be G.I. Taylor! Pick one of the three physical phenomena below and adjust each variable’s exponent until the right-hand dimensions match the target exactly.',
     'fnd.s4.wt': 'Interactive Simulation &middot; Dimensional Analysis',
     'fnd.s4.wh': 'Discover Formulas from Dimensional Homogeneity',
@@ -174,7 +182,7 @@
     'fnd.s6.wp': 'In geometry’s law of cosines you see $-2ab\\cos C$, but in physics’ parallelogram resultant the sign is <strong>$+2AB\\cos\\alpha$</strong> (where $\\alpha$ is the tail-to-tail angle). Quick limiting-case test: when parallel ($\\alpha = 0^\\circ$, $\\cos 0^\\circ = 1$), the formula must yield $\\sqrt{A^2 + B^2 + 2AB} = A + B$. Instant proof the sign must be plus!',
 
     // Section 7: Lab Vektor
-    'fnd.s7.h': 'Lab 2: 2D Vector Addition Table',
+    'fnd.s7.h': 'Lab 3: 2D Vector Addition Table',
     'fnd.s7.p': 'Adjust the magnitudes and angles of vectors $\\vec{A}$ and $\\vec{B}$, and watch the parallelogram diagonal $\\vec{R} = \\vec{A} + \\vec{B}$ update live.',
     'fnd.s7.wt': 'Interactive Simulation &middot; Vectors',
     'fnd.s7.wh': 'Force Table &amp; Parallelogram Resultant',

@@ -694,6 +694,86 @@
         'Because the box is AIRTIGHT, treat the box + air + bird together as one closed system!',
         'To hover steadily, the bird’s wings must push air downward with an average force equal to its weight $mg$, which presses right onto the box floor!'
       ]
+    },
+    'try-1': {
+      id: [
+        'Skala Utama dibaca tepat di kiri angka $0$ nonius ($3{,}4\\text{ cm}$), lalu tambahkan garis nonius yang berimpit ($7 \\times 0{,}01\\text{ cm}$).',
+        'Ketidakpastian tunggal jangka sorong adalah $\\tfrac12 \\text{NST} = 0{,}005\\text{ cm}$ (3 desimal); samakan jumlah desimal nilai pusat dengannya!'
+      ],
+      en: [
+        'Read the main scale left of Vernier zero ($3.4\\text{ cm}$), then add the aligned Vernier division ($7 \\times 0.01\\text{ cm}$).',
+        'Single-reading uncertainty is $\\tfrac12\\text{ resolution} = 0.005\\text{ cm}$ (3 d.p.); match the central value’s decimal places to it!'
+      ]
+    },
+    'try-2': {
+      id: [
+        'Jangan lupa garis bawah $0{,}5\\text{ mm}$ sesudah $4\\text{ mm}$: skala utama terbaca $4{,}5\\text{ mm}$ sebelum ditambah skala putar $28 \\times 0{,}01\\text{ mm}$.',
+        'Koreksi galat nol sistematis menggunakan $x_{\\text{sebenarnya}} = x_{\\text{terbaca}} - x_0$ (kurangkan $+0{,}03\\text{ mm}$).'
+      ],
+      en: [
+        'Include the lower $0.5\\text{ mm}$ mark past $4\\text{ mm}$: sleeve reads $4.5\\text{ mm}$ before adding thimble $28 \\times 0.01\\text{ mm}$.',
+        'Correct systematic zero error via $x_{\\text{true}} = x_{\\text{read}} - x_0$ (subtract $+0.03\\text{ mm}$).'
+      ]
+    },
+    'try-3': {
+      id: [
+        'Bedakan <em>presisi</em> (seberapa rapat data berulang satu sama lain) dengan <em>akurasi</em> (seberapa dekat rata-rata ke nilai sebenarnya).',
+        'Keterlambatan tetap $+0{,}20\\text{ s}$ adalah galat sistematis: sebaran datanya sempit (presisi tinggi), tetapi bergeser dari $2{,}00\\text{ s}$ (akurasi rendah).'
+      ],
+      en: [
+        'Separate <em>precision</em> (tight cluster of repeats) from <em>accuracy</em> (closeness to the true value).',
+        'A constant $+0.20\\text{ s}$ lag is systematic error: narrow spread (high precision) yet shifted away from $2.00\\text{ s}$ (low accuracy).'
+      ]
+    },
+    'try-4': {
+      id: [
+        'Pada perkalian/pembagian berpangkat $Q = k A^m B^n$, ketidakpastian persentase dijumlahkan dengan mengalikan masing-masing eksponennya.',
+        'Karena $g = 4\\pi^2 L \\cdot T^{-2}$, maka $\\dfrac{\\Delta g}{g} = \\dfrac{\\Delta L}{L} + 2\\,\\dfrac{\\Delta T}{T}$ (tanda mutlak pada pangkat!).'
+      ],
+      en: [
+        'For power products $Q = k A^m B^n$, add percentage uncertainties weighted by the magnitude of each exponent.',
+        'Since $g = 4\\pi^2 L \\cdot T^{-2}$, use $\\dfrac{\\Delta g}{g} = \\dfrac{\\Delta L}{L} + 2\\,\\dfrac{\\Delta T}{T}$ (take absolute values of exponents!).'
+      ]
+    },
+    'try-5': {
+      id: [
+        'Pada grafik $v$&ndash;$t$, perpindahan adalah luas bertanda (bisa positif dan negatif), sedangkan jarak tempuh adalah jumlah luas mutlak.',
+        'Tentukan kapan $v = 0$ ($t = 2\\text{ s}$), lalu hitung luas segitiga atas ($0\\text{–}2\\text{ s}$) dan segitiga bawah ($2\\text{–}4\\text{ s}$).'
+      ],
+      en: [
+        'On a $v$&ndash;$t$ graph, displacement is signed area while distance is the sum of absolute areas.',
+        'Find where $v = 0$ ($t = 2\\text{ s}$), then compute the positive triangle ($0\\text{–}2\\text{ s}$) and negative triangle ($2\\text{–}4\\text{ s}$).'
+      ]
+    },
+    'try-6': {
+      id: [
+        'Pisahkan gerak parabola menjadi sumbu-$x$ (GLB, $v_x$ konstan) dan sumbu-$y$ (GLBB ke bawah, $a_y = -g$).',
+        'Di titik puncak hanya $v_y$ yang nol, sementara $v_x$ tetap tidak nol dan gravitasi tetap menarik benda ke bawah dengan percepatan $g$.'
+      ],
+      en: [
+        'Split projectile motion into horizontal ($v_x$ constant) and vertical ($a_y = -g$ downward).',
+        'At the apex only $v_y = 0$; $v_x$ stays non-zero and gravity still accelerates the ball downward at $g$.'
+      ]
+    },
+    'try-7': {
+      id: [
+        'Apa arti fisis “kecepatan konstan” menurut Hukum I dan II Newton ($\\Sigma F = ma$)?',
+        'Kecepatan konstan berarti $a = 0 \\implies \\Sigma F = 0$, sehingga gaya hambat udara ke atas harus tepat menyamai gaya berat ke bawah.'
+      ],
+      en: [
+        'What does “constant velocity” tell you via Newton’s 1st & 2nd Laws ($\\Sigma F = ma$)?',
+        'Constant velocity means $a = 0 \\implies \\Sigma F = 0$, so upward air drag exactly balances downward weight.'
+      ]
+    },
+    'try-8': {
+      id: [
+        'Tuliskan syarat balok tepat mulai meluncur di bidang miring: komponen berat sejajar bidang tepat menyamai gaya gesek statis maksimum.',
+        'Dari $mg\\sin\\theta_c = \\mu_s mg\\cos\\theta_c$, lihat apakah massa $m$ masih muncul setelah kedua ruas disederhanakan!'
+      ],
+      en: [
+        'Write the onset-of-slipping condition on an incline: down-slope gravity balances maximum static friction.',
+        'From $mg\\sin\\theta_c = \\mu_s mg\\cos\\theta_c$, check whether mass $m$ survives after simplifying both sides!'
+      ]
     }
   };
 

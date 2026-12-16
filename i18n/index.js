@@ -11,12 +11,12 @@
     'idx.renHeroAlt': 'Renaissance-style oil painting of a classical observatory terrace with brass armillary sphere, crystal prism, dividers, and parchment scrolls',
     'idx.eyebrow': 'Indonesian National Curriculum &times; Cambridge Approach',
     'idx.h1': 'Understanding the Universe from First Principles',
-    'idx.sub': 'Uniting <strong>Indonesia’s National Curriculum (Kurikulum Merdeka Phase E&ndash;F)</strong> with the depth of the <strong>Cambridge Approach (IGCSE 0625 &amp; AS/A Level 9702)</strong>: measurable learning objectives, measurement &amp; uncertainty inquiry, 5 visual laboratories, and structured command-word reasoning &mdash; fully bilingual (ID &amp; EN).',
+    'idx.sub': 'Uniting <strong>Indonesia’s National Curriculum (Kurikulum Merdeka Phase E&ndash;F)</strong> with the depth of the <strong>Cambridge Approach (IGCSE 0625 &amp; AS/A Level 9702)</strong>: measurable learning objectives, measurement &amp; uncertainty inquiry, 6 visual laboratories, and structured command-word reasoning &mdash; fully bilingual (ID &amp; EN).',
     'idx.cta1': 'Start Chapter 00 &rarr;',
     'idx.cta2': 'Explore Curriculum',
     'idx.b1': 'Kurikulum Merdeka Phase E–F',
     'idx.b2': 'Cambridge 0625 / 9702',
-    'idx.b3': '5 Interactive Labs',
+    'idx.b3': '6 Interactive Labs',
     'idx.b4': 'Bilingual ID &amp; EN &middot; Free',
 
     // Band 2: Framed Classical Gallery Cards
@@ -52,7 +52,7 @@
     'idx.phil.c2h': 'Practical Inquiry &amp; Uncertainties',
     'idx.phil.c2p': 'Builds authentic lab skills: Vernier calipers &amp; micrometers, accuracy vs precision, uncertainty propagation, lines of best fit, and control variables.',
     'idx.phil.c3h': 'Visual Labs &amp; Paper 2 Practice',
-    'idx.phil.c3p': 'Five interactive simulations paired with <em>Cambridge Paper 2</em>-style structured questions complete with collapsible <em>Mark Scheme</em> rubrics.',
+    'idx.phil.c3p': 'Six interactive simulations paired with <em>Cambridge Paper 2</em>-style structured questions complete with collapsible <em>Mark Scheme</em> rubrics.',
     'idx.phil.c4h': 'Bilingual &amp; Olympiad Bridge',
     'idx.phil.c4p': 'Switch ID &harr; EN anytime, bridge GLBB &harr; SUVAT notations, search a 78-term glossary, and climb smoothly toward OSN, APhO, and IPhO.',
 

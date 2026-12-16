@@ -35,6 +35,7 @@
     'nav.ch06Soon': '06 &middot; Waves, Thermodynamics &amp; Electricity <i>Soon</i>',
     'nav.olim': 'Olympiad Track',
     'nav.tokoh': 'Physicists',
+    'nav.kemajuan': 'Tryout &amp; Progress',
     'nav.ref': 'Resources',
     'nav.ctaOlim': '&#9733; OSN / IPhO',
     'nav.ctaPlanner': '&#9733; Study Planner',
@@ -69,6 +70,7 @@
     'foot.ch02': '02 &middot; Newtonian Dynamics',
     'foot.ch03Soon': '03 &middot; Work &amp; Energy (Soon)',
     'foot.col2': 'Enrichment &amp; Olympiad',
+    'foot.kemajuan': 'Progress Dashboard &amp; Tryout',
     'foot.olim': 'Olympiad Track (OSN–IPhO)',
     'foot.books': 'Olympiad Book Recommendations',
     'foot.tokoh': 'Stories &amp; Great Experiments',
@@ -88,7 +90,7 @@
   window.KA_PAGE_META_EN = {
     index: {
       title: 'Khusni Academy — Indonesian National Curriculum Physics with the Cambridge Approach (ID & EN)',
-      desc: 'Free bilingual high-school physics platform pairing Indonesia’s Kurikulum Merdeka (Phase E–F) with the Cambridge Approach (IGCSE 0625 & AS/A Level 9702): Learning Objectives, uncertainties & practical inquiry, 5 interactive labs, and Olympiad prep.'
+      desc: 'Free bilingual high-school physics platform pairing Indonesia’s Kurikulum Merdeka (Phase E–F) with the Cambridge Approach (IGCSE 0625 & AS/A Level 9702): Learning Objectives, uncertainties & practical inquiry, 6 interactive labs, timed mock exams, and Olympiad prep.'
     },
     fundamental: {
       title: 'Measurement, Uncertainties, Dimensions & Vectors (Phase E/F · Cambridge 9702 §1) | Khusni Academy',
@@ -109,6 +111,10 @@
     tokoh: {
       title: 'Great Physicists & Landmark Experiments — History of Scientific Inquiry | Khusni Academy',
       desc: 'Inspiring stories of 8 great physicists and their landmark experiments: Archimedes, Ibn al-Haytham (Alhazen), Galileo Galilei, Isaac Newton, Michael Faraday, Albert Einstein, Emmy Noether, and Richard Feynman.'
+    },
+    kemajuan: {
+      title: 'Learning Progress Dashboard & Timed Physics Mock Exams | Khusni Academy',
+      desc: 'Track high-school physics mastery across chapters, subtopics, and 6 interactive labs, redo missed questions with 2-step hints, and take timed Cambridge Paper 1 / PAS / OSN-K mock exams.'
     }
   };
 
