@@ -28,6 +28,8 @@
     'nav.ch00': '<strong>00 &middot; Thinking Like a Physicist</strong><em>Measurement, uncertainties, dimensions &amp; vectors (Phase E/F &middot; 9702 §1)</em>',
     'nav.ch01': '<strong>01 &middot; Kinematics</strong><em>Linear motion, SUVAT, graphs &amp; projectiles (Phase F &middot; 9702 §2)</em>',
     'nav.ch02': '<strong>02 &middot; Newtonian Dynamics</strong><em>Newton’s laws, drag, FBD &amp; friction (Phase F &middot; 9702 §3)</em>',
+    'nav.ch03': '<strong>03 &middot; Work, Energy &amp; Conservation</strong><em>Work–energy theorem, springs, power &amp; efficiency (Phase F &middot; 9702 §5)</em>',
+    'nav.ch04': '<strong>04 &middot; Momentum &amp; Collisions</strong><em>Impulse, conservation of momentum, elastic vs inelastic (Phase F &middot; 9702 §3.3)</em>',
     'nav.soonLabel': 'Coming Soon',
     'nav.ch03Soon': '03 &middot; Work, Energy &amp; Conservation <i>Soon</i>',
     'nav.ch04Soon': '04 &middot; Momentum &amp; Collisions <i>Soon</i>',
@@ -43,6 +45,8 @@
     'nav.glosAria': 'Open Indonesian–English Physics Glossary',
     'nav.formulas': 'Formulas',
     'nav.formulasAria': 'Open Physics Data Booklet & Formula Sheet',
+    'nav.search': 'Search',
+    'nav.searchAria': 'Search lessons, labs, formulas, or glossary (Ctrl+K)',
     'nav.openMenu': 'Open menu',
     'nav.pagerChapter': 'Chapter navigation',
     'nav.pagerPage': 'Page navigation',
@@ -68,6 +72,8 @@
     'foot.ch00': '00 &middot; Thinking Like a Physicist',
     'foot.ch01': '01 &middot; Kinematics',
     'foot.ch02': '02 &middot; Newtonian Dynamics',
+    'foot.ch03': '03 &middot; Work &amp; Energy',
+    'foot.ch04': '04 &middot; Momentum &amp; Collisions',
     'foot.ch03Soon': '03 &middot; Work &amp; Energy (Soon)',
     'foot.col2': 'Enrichment &amp; Olympiad',
     'foot.kemajuan': 'Progress Dashboard &amp; Tryout',
@@ -83,14 +89,16 @@
     'href.phet.all': 'https://phet.colorado.edu/en/simulations/filter?subjects=physics&type=html',
     'href.phet.vec': 'https://phet.colorado.edu/en/simulations/vector-addition',
     'href.phet.proj': 'https://phet.colorado.edu/en/simulations/projectile-motion',
-    'href.phet.force': 'https://phet.colorado.edu/en/simulations/forces-and-motion-basics'
+    'href.phet.force': 'https://phet.colorado.edu/en/simulations/forces-and-motion-basics',
+    'href.phet.energy': 'https://phet.colorado.edu/en/simulations/energy-skate-park',
+    'href.phet.coll': 'https://phet.colorado.edu/en/simulations/collision-lab'
   });
 
   // Page titles & meta descriptions in English
   window.KA_PAGE_META_EN = {
     index: {
       title: 'Khusni Academy — Indonesian National Curriculum Physics with the Cambridge Approach (ID & EN)',
-      desc: 'Free bilingual high-school physics platform pairing Indonesia’s Kurikulum Merdeka (Phase E–F) with the Cambridge Approach (IGCSE 0625 & AS/A Level 9702): Learning Objectives, uncertainties & practical inquiry, 6 interactive labs, timed mock exams, and Olympiad prep.'
+      desc: 'Free bilingual high-school physics platform pairing Indonesia’s Kurikulum Merdeka (Phase E–F) with the Cambridge Approach (IGCSE 0625 & AS/A Level 9702): 5 full mechanics chapters, 8 interactive labs, timed mock exams, offline PWA, and Olympiad prep.'
     },
     fundamental: {
       title: 'Measurement, Uncertainties, Dimensions & Vectors (Phase E/F · Cambridge 9702 §1) | Khusni Academy',
@@ -103,6 +111,14 @@
     dinamika: {
       title: 'Dynamics & Newton’s Laws — Momentum, Drag, FBD & Friction (Phase F · Cambridge 9702 §3) | Khusni Academy',
       desc: 'Kurikulum Merdeka Phase F Dynamics with Cambridge 0625/9702 Approach: Newton’s Laws via momentum rate, drag & terminal velocity, Free-Body Diagrams, friction inquiry variables, Atwood machine & Paper 2 structured practice.'
+    },
+    energi: {
+      title: 'Work, Energy & Conservation — Work–Energy Theorem, Power & Roller Coaster (Phase F · Cambridge 9702 §5) | Khusni Academy',
+      desc: 'Kurikulum Merdeka Phase F Work & Energy with Cambridge 0625/9702 Approach: work as F·s and F–x area, Work–Energy theorem, spring & gravitational potential energy, roller coaster lab, power & efficiency, Paper 2 practice & Olympiad loop-the-loop.'
+    },
+    momentum: {
+      title: 'Linear Momentum, Impulse & Collisions — Elastic, Inelastic & Rockets (Phase F · Cambridge 9702 §3.3) | Khusni Academy',
+      desc: 'Kurikulum Merdeka Phase F Momentum & Collisions with Cambridge 0625/9702 Approach: impulse & airbags, conservation of momentum, elastic vs inelastic collisions, 1D collision bench lab, ballistic pendulum, center-of-mass frame & Tsiolkovsky rocket equation.'
     },
     olimpiade: {
       title: 'Physics Olympiad Preparation (OSN to IPhO) — Bridging Merdeka, Cambridge & Competition | Khusni Academy',
@@ -416,6 +432,8 @@
       fundamental: 'Bab 00 \u00b7 Pengukuran & Vektor',
       kinematika: 'Bab 01 \u00b7 Kinematika',
       dinamika: 'Bab 02 \u00b7 Dinamika',
+      energi: 'Bab 03 \u00b7 Usaha & Energi',
+      momentum: 'Bab 04 \u00b7 Momentum',
       math: 'Alat Matematika',
       constTitle: 'Konstanta Fisika Standar (Cambridge 9702 & SI)',
       prefTitle: 'Awalan Satuan SI',
@@ -436,6 +454,8 @@
       fundamental: 'Ch 00 \u00b7 Measurement & Vectors',
       kinematika: 'Ch 01 \u00b7 Kinematics',
       dinamika: 'Ch 02 \u00b7 Dynamics',
+      energi: 'Ch 03 \u00b7 Work & Energy',
+      momentum: 'Ch 04 \u00b7 Momentum',
       math: 'Math Toolkit',
       constTitle: 'Standard Physical Constants (Cambridge 9702 & SI)',
       prefTitle: 'SI Unit Prefixes',
@@ -469,14 +489,14 @@
 
   window.KA_FORMULAS = [
     // --- BAB 00: PENGUKURAN, KETIDAKPASTIAN & VEKTOR ---
-    { cat: 'fundamental', href: 'fundamental.html#alat-ukur',
+    { cat: 'fundamental', href: 'fundamental.html#pengukuran-cambridge',
       id: 'Ketidakpastian Tunggal & Persentase', en: 'Single-Reading & Percentage Uncertainty',
       tex: '$$\\Delta x = \\tfrac{1}{2}\\,\\text{NST} \\qquad \\%\\Delta x = \\frac{\\Delta x}{x}\\times 100\\%$$',
       validId: 'Pengukuran tunggal memakai alat berskala analog (mistar, jangka sorong, mikrometer).',
       validEn: 'Single measurements with analog-scale instruments (ruler, caliper, micrometer).',
       trapId: 'Selalu bulatkan \u0394x ke 1 angka penting, lalu samakan jumlah angka desimal nilai utama x dengan \u0394x!',
       trapEn: 'Round \u0394x to 1 s.f. first, then match the decimal places of the central value x to \u0394x!' },
-    { cat: 'fundamental', href: 'fundamental.html#alat-ukur',
+    { cat: 'fundamental', href: 'fundamental.html#pengukuran-cambridge',
       id: 'Rambat Ketidakpastian (Penjumlahan & Pangkat)', en: 'Uncertainty Propagation (Sums & Powers)',
       tex: '$$Q = A \\pm B \\Rightarrow \\Delta Q = \\Delta A + \\Delta B$$$$Q = kA^nB^m \\Rightarrow \\frac{\\Delta Q}{Q} = |n|\\frac{\\Delta A}{A} + |m|\\frac{\\Delta B}{B}$$',
       validId: 'Galat independen kecil (standar praktikum Kurikulum Merdeka & Cambridge 9702).',
@@ -529,41 +549,80 @@
       trapEn: 'Watch direction signs: two cars approaching head-on have relative speed v_A + v_B because v_B is negative!' },
 
     // --- BAB 02: DINAMIKA NEWTON ---
-    { cat: 'dinamika', href: 'dinamika.html#hukum-newton',
+    { cat: 'dinamika', href: 'dinamika.html#newton2',
       id: 'Hukum II Newton (Momentum & Gaya Resultan)', en: 'Newton\u2019s Second Law (Momentum Form)',
       tex: '$$\\sum\\vec{F} = \\frac{d\\vec{p}}{dt} \\xrightarrow{m\\text{ tetap}} \\sum\\vec{F} = m\\vec{a}$$',
       validId: 'Di kerangka acuan inersial. Bentuk F = dp/dt tetap berlaku untuk massa berubah (mis. roket).',
       validEn: 'In an inertial reference frame. F = dp/dt remains valid even for variable mass (e.g. rockets).',
       trapId: 'ma bukanlah gaya tambahan di Diagram Benda Bebas! Gambar hanya gaya nyata (mg, N, T, f), lalu samakan jumlahnya dengan ma.',
       trapEn: 'ma is NOT an extra force on a Free-Body Diagram! Draw only real forces (mg, N, T, f), then equate their sum to ma.' },
-    { cat: 'dinamika', href: 'dinamika.html#gesekan',
+    { cat: 'dinamika', href: 'dinamika.html#gesek',
       id: 'Gaya Gesek Statis vs Kinetis', en: 'Static vs Kinetic Friction',
       tex: '$$0 \\le f_s \\le \\mu_s N \\qquad f_k = \\mu_k N$$',
       validId: 'Permukaan kontak kering; f_s menyesuaikan besar gaya tarik hingga batas maksimum \u03bc_s N.',
       validEn: 'Dry contacting surfaces; f_s self-adjusts to match the applied pull up to \u03bc_s N.',
       trapId: 'Kesalahan tersering: langsung memakai f_s = \u03bc_s N padahal benda diam dengan gaya tarik kecil! Cek dulu apakah F_tarik > \u03bc_s N.',
       trapEn: 'Classic mistake: setting f_s = \u03bc_s N when the block is at rest under a smaller pull! Always test F_pull > \u03bc_s N first.' },
-    { cat: 'dinamika', href: 'dinamika.html#bidang-miring',
+    { cat: 'dinamika', href: 'dinamika.html#lab-miring',
       id: 'Bidang Miring & Sudut Kritis Tergelincir', en: 'Inclined Plane & Critical Slip Angle',
       tex: '$$N = mg\\cos\\theta, \\qquad F_{\\parallel} = mg\\sin\\theta$$$$\\tan\\theta_c = \\mu_s$$',
       validId: 'Balok di bidang miring tanpa gaya luar miring lain; tepat akan meluncur saat \u03b8 = \u03b8_c.',
       validEn: 'Block on an incline with no other angled external forces; impending slip at \u03b8 = \u03b8_c.',
       trapId: 'Gaya normal N pada bidang miring BUKAN mg, melainkan mg cos \u03b8! Dan sudut kritis \u03b8_c tidak bergantung pada massa balok.',
       trapEn: 'Normal force on an incline is mg cos \u03b8, NOT mg! Also, the critical slip angle \u03b8_c is independent of mass.' },
-    { cat: 'dinamika', href: 'dinamika.html#atwood',
+    { cat: 'dinamika', href: 'dinamika.html#bedah-soal',
       id: 'Timbangan Lift & Mesin Atwood Ideal', en: 'Elevator Scale & Ideal Atwood Machine',
       tex: '$$N_{\\text{lift}} = m(g \\pm a)$$$$a = \\frac{m_2 - m_1}{m_1 + m_2}\\,g, \\qquad T = \\frac{2m_1 m_2}{m_1 + m_2}\\,g$$',
       validId: 'Lift (+a dipercepat naik / diperlambat turun); Atwood untuk katrol tak bermassa & licin, m\u2082 > m\u2081.',
       validEn: 'Elevator (+a accelerating up / decelerating down); Atwood for massless frictionless pulley, m\u2082 > m\u2081.',
       trapId: 'Pada Atwood, tegangan tali T selalu berada DI ANTARA m\u2081g dan m\u2082g \u2014 tidak pernah sama dengan berat salah satunya jika a \u2260 0.',
       trapEn: 'In Atwood, tension T always lies strictly BETWEEN m\u2081g and m\u2082g \u2014 never equal to either weight when a \u2260 0.' },
-    { cat: 'dinamika', href: 'dinamika.html#drag',
+    { cat: 'dinamika', href: 'dinamika.html#newton2',
       id: 'Kecepatan Terminal di Fluida', en: 'Terminal Velocity in a Fluid',
       tex: '$$\\sum F = mg - F_{\\text{drag}} = 0 \\implies a = 0,\\; v = v_T = \\text{konstan}$$',
       validId: 'Benda jatuh cukup lama di udara/fluida hingga gaya hambat menyamai gaya berat.',
       validEn: 'Object falling long enough through air/fluid that upward drag equals downward weight.',
       trapId: 'Benda pada kecepatan terminal TIDAK berhenti di udara \u2014 percepatannya yang nol, sementara kelajuannya tetap maksimum konstan!',
       trapEn: 'At terminal velocity the object does NOT stop in mid-air \u2014 its acceleration is zero while falling at constant max speed!' },
+
+    // --- BAB 03: USAHA, ENERGI & KEKEKALAN ---
+    { cat: 'energi', href: 'energi.html#energi',
+      id: 'Usaha & Teorema Usaha\u2013Energi Kinetik', en: 'Work & the Work\u2013Energy Theorem',
+      tex: '$$W = F\\,s\\cos\\theta = \\text{Luas } F\\text{\u2013}x$$$$W_{\\text{net}} = \\Delta E_k = \\tfrac{1}{2}m(v^2 - v_0^2)$$',
+      validId: 'W_net = \u0394E_k berlaku UMUM untuk semua gaya (konservatif maupun gesekan); F s cos \u03b8 khusus gaya konstan.',
+      validEn: 'W_net = \u0394E_k holds UNIVERSALLY for all forces (conservative & friction); F s cos \u03b8 is for constant force.',
+      trapId: 'Gaya tegak lurus gerak (normal, tegangan tali bandul, sentripetal) melakukan usaha NOL! Juga hati-hati: v\u00b2 \u2212 v\u2080\u00b2 \u2260 (v \u2212 v\u2080)\u00b2.',
+      trapEn: 'Forces perpendicular to motion (normal, pendulum tension, centripetal) do ZERO work! Also v\u00b2 \u2212 v\u2080\u00b2 \u2260 (v \u2212 v\u2080)\u00b2.' },
+    { cat: 'energi', href: 'energi.html#kekekalan',
+      id: 'Energi Potensial & Kekekalan Energi Mekanik', en: 'Potential Energy & Mechanical Conservation',
+      tex: '$$E_p = mgh, \\qquad E_{p,\\text{pegas}} = \\tfrac{1}{2}kx^2$$$$E_{k1} + E_{p1} = E_{k2} + E_{p2} + E_{\\text{termal}}$$',
+      validId: 'Tanpa gesekan (E_termal = 0), E_m kekal penuh. Dengan gesekan, E_termal = f_k s.',
+      validEn: 'Frictionless (E_thermal = 0) conserves E_m strictly; with friction, E_thermal = f_k s.',
+      trapId: 'Pada benda jatuh menimpa pegas vertikal, jarak turun total adalah (h + x), BUKAN hanya h!',
+      trapEn: 'When a block drops onto a vertical spring, total drop is (h + x), NOT just h!' },
+    { cat: 'energi', href: 'energi.html#daya',
+      id: 'Daya Sesaat & Efisiensi Mesin', en: 'Instantaneous Power & Machine Efficiency',
+      tex: '$$P = \\frac{W}{t} = F\\,v\\cos\\theta \\qquad \\eta = \\frac{P_{\\text{out}}}{P_{\\text{in}}}\\times 100\\%$$',
+      validId: 'P = Fv berlaku untuk daya sesaat pada kelajuan v (terutama saat mobil mencapai kelajuan puncak tetap).',
+      validEn: 'P = Fv gives instantaneous power at speed v (especially when a vehicle reaches steady top speed).',
+      trapId: 'Efisiensi selalu \u2264 100%: daya masukan P_in selalu LEBIH BESAR daripada daya keluaran berguna P_out.',
+      trapEn: 'Efficiency is always \u2264 100%: input power P_in is always LARGER than useful output power P_out.' },
+
+    // --- BAB 04: MOMENTUM & TUMBUKAN ---
+    { cat: 'momentum', href: 'momentum.html#impuls',
+      id: 'Momentum Linear & Teorema Impuls\u2013Momentum', en: 'Linear Momentum & Impulse\u2013Momentum Theorem',
+      tex: '$$\\vec{p} = m\\vec{v} \\qquad \\vec{J} = \\bar{F}\\,\\Delta t = \\Delta\\vec{p} = m(\\vec{v}_2 - \\vec{v}_1)$$',
+      validId: 'Berlaku untuk segala tumbukan dan gaya berubah (J = luas di bawah grafik F\u2013t).',
+      validEn: 'Valid for all impacts and varying forces (J = area under the F\u2013t graph).',
+      trapId: 'Momentum adalah VEKTOR! Saat bola memantul balik, v\u2082 bertanda NEGATIF sehingga |v\u2082 \u2212 v\u2081| = v\u2081 + v\u2082 (dijumlahkan!).',
+      trapEn: 'Momentum is a VECTOR! On rebound, v\u2082 is NEGATIVE so |v\u2082 \u2212 v\u2081| = v\u2081 + v\u2082 (magnitudes add!).' },
+    { cat: 'momentum', href: 'momentum.html#kekekalan-p',
+      id: 'Kekekalan Momentum & Koefisien Restitusi', en: 'Conservation of Momentum & Restitution',
+      tex: '$$m_1\\vec{v}_1 + m_2\\vec{v}_2 = m_1\\vec{v}_1\' + m_2\\vec{v}_2\'$$$$e = -\\frac{v_2\' - v_1\'}{v_2 - v_1} \\quad (e=1\\text{ elastis},\\; e=0\\text{ menyatu})$$',
+      validId: 'Sistem terisolasi tanpa gaya eksternal neto (\u03a3F_eks = 0); berlaku untuk SEMUA jenis tumbukan!',
+      validEn: 'Isolated system with zero net external force (\u03a3F_ext = 0); holds for ALL collision types!',
+      trapId: 'Jangan pakai kekekalan energi kinetik pada tumbukan menyatu (e = 0) atau bandul balistik \u2014 E_k hilang jadi panas saat tumbukan!',
+      trapEn: 'Never apply kinetic energy conservation across a sticking collision (e = 0) or ballistic impact \u2014 E_k turns into heat!' },
 
     // --- ALAT MATEMATIKA FISIKA ---
     { cat: 'math', href: 'fundamental.html#vektor',
@@ -573,12 +632,51 @@
       validEn: 'The 3\u20134\u20135 right triangle appears constantly in high-school mechanics problems.',
       trapId: 'Pastikan kalkulator berada pada mode DEG (derajat), bukan RAD, saat memasukkan sudut seperti 37\u00b0 atau 45\u00b0!',
       trapEn: 'Always verify your calculator is in DEG mode, not RAD, before evaluating angles like 37\u00b0 or 45\u00b0!' },
-    { cat: 'math', href: 'fundamental.html#olimpiade',
+    { cat: 'math', href: 'fundamental.html#jembatan',
       id: 'Aproksimasi Sudut Kecil & Kalkulus Dasar', en: 'Small-Angle Approximation & Core Calculus',
       tex: '$$\\sin\\theta \\approx \\tan\\theta \\approx \\theta, \\quad \\cos\\theta \\approx 1 - \\tfrac{\\theta^2}{2}$$$$\\frac{d}{dt}(t^n) = nt^{n-1}, \\quad \\int t^n\\,dt = \\frac{t^{n+1}}{n+1}$$',
       validId: 'Sudut \u03b8 WAJIB dalam RADIAN dan kecil (\u03b8 \u2272 0,2 rad \u2248 11\u00b0).',
       validEn: 'Angle \u03b8 MUST be in RADIANS and small (\u03b8 \u2272 0.2 rad \u2248 11\u00b0).',
       trapId: 'Memasukkan derajat ke \u201csin \u03b8 \u2248 \u03b8\u201d (mis. sin 5\u00b0 \u2248 5) adalah kesalahan fatal \u2014 ubah dulu ke radian (\u00d7 \u03c0/180)!',
       trapEn: 'Plugging degrees into \u201csin \u03b8 \u2248 \u03b8\u201d (e.g. sin 5\u00b0 \u2248 5) fails completely \u2014 convert to radians (\u00d7 \u03c0/180) first!' }
+  ];
+
+  // =========================================================================
+  // INDEKS PENCARIAN GLOBAL LINTAS BAB (Ctrl+K / Cmd+K)
+  // =========================================================================
+  window.KA_SEARCH_INDEX = [
+    // --- 8 Laboratorium Interaktif ---
+    { type: 'lab', href: 'fundamental.html#lab-alat-ukur', id: 'Lab Jangka Sorong & Mikrometer Sekrup', en: 'Vernier Caliper & Micrometer Gauge Lab', subId: 'Bab 00 \u00b7 Kaca pembesar 3\u00d7, galat nol & tantangan angka penting', subEn: 'Ch 00 \u00b7 3\u00d7 magnifier, zero error & s.f. drills', kw: 'vernier caliper micrometer nst alat ukur zero error skala nonius' },
+    { type: 'lab', href: 'fundamental.html#lab-dimensi', id: 'Lab Mesin Penebak Rumus (Analisis Dimensi)', en: 'Dimensional Formula-Finder Lab', subId: 'Bab 00 \u00b7 Bandul, gelombang dawai & bola api G.I. Taylor', subEn: 'Ch 00 \u00b7 Pendulum, string wave & G.I. Taylor fireball', kw: 'dimensi m l t homogenitas taylor bandul' },
+    { type: 'lab', href: 'fundamental.html#lab-vektor', id: 'Lab Meja Penjumlahan Vektor 2D', en: '2D Vector Addition Table Lab', subId: 'Bab 00 \u00b7 Penguraian komponen Fx Fy & resultan', subEn: 'Ch 00 \u00b7 Component resolution Fx Fy & resultant', kw: 'vektor vector resultan kosinus sudut jajaran genjang' },
+    { type: 'lab', href: 'kinematika.html#lab-gerak', id: 'Lab Grafik Gerak Lurus (x\u2013t & v\u2013t)', en: 'Linear Motion x\u2013t & v\u2013t Graph Lab', subId: 'Bab 01 \u00b7 GLB, GLBB, titik balik & penanda waktu', subEn: 'Ch 01 \u00b7 Constant velocity, SUVAT & turning point probe', kw: 'grafik glb glbb suvat percepatan kecepatan perpindahan' },
+    { type: 'lab', href: 'kinematika.html#lab-parabola', id: 'Lab Gerak Parabola & Gravitasi Planet', en: 'Projectile Motion & Planetary Gravity Lab', subId: 'Bab 01 \u00b7 Sudut komplemen, Bumi/Mars/Bulan & vektor vx vy', subEn: 'Ch 01 \u00b7 Complementary angles, Earth/Mars/Moon & vx vy', kw: 'parabola peluru jangkauan elevasi gravitasi bulan mars' },
+    { type: 'lab', href: 'dinamika.html#lab-miring', id: 'Lab Bidang Miring & Gaya Gesek', en: 'Inclined Plane & Friction Lab', subId: 'Bab 02 \u00b7 Sudut kritis tan \u03b8 = \u03bcs, DBB & invariansi massa', subEn: 'Ch 02 \u00b7 Critical angle tan \u03b8 = \u03bcs, FBD & mass invariance', kw: 'bidang miring gesek statis kinetis normal dbb fbd newton' },
+    { type: 'lab', href: 'energi.html#lab-energi', id: 'Lab Roller Coaster Konservasi Energi', en: 'Energy Conservation Roller Coaster Lab', subId: 'Bab 03 \u00b7 Diagram batang live Ek, Ep, E_termal & gesekan', subEn: 'Ch 03 \u00b7 Live Ek, Ep, E_thermal bars & track friction', kw: 'roller coaster energi kinetik potensial termal kekekalan usaha' },
+    { type: 'lab', href: 'momentum.html#lab-tumbukan', id: 'Lab Meja Tumbukan 1D (Elastis vs Tak Elastis)', en: '1D Collision Bench Lab (Elastic vs Inelastic)', subId: 'Bab 04 \u00b7 Rel udara, restitusi e, pusat massa & neraca Ek', subEn: 'Ch 04 \u00b7 Air track, restitution e, center of mass & Ek', kw: 'tumbukan collision elastis lenting menyatu momentum impuls restitusi' },
+
+    // --- Halaman Evaluasi & Hub ---
+    { type: 'page', href: 'kemajuan.html#tryout', id: 'Mode Tryout Berwaktu (Paper 1 / PAS / OSN-K)', en: 'Timed Mock Exam Mode (Paper 1 / Term / OSN-K)', subId: 'Simulasi ujian berwaktu lintas Bab 00\u201304 dengan diagnostik topik', subEn: 'Timed cross-chapter exam (Ch 00\u201304) with topic diagnostics', kw: 'tryout ujian mock exam paper 1 pas utbk osn timer' },
+    { type: 'page', href: 'kemajuan.html', id: 'Dashboard Kemajuan & Bank Soal Salah', en: 'Learning Progress Dashboard & Mistake Bank', subId: 'Pantau 105 soal bab, 24 misi lab & ulangi soal yang salah saja', subEn: 'Track 105 quizzes, 24 lab missions & redo missed questions', kw: 'dashboard kemajuan progres bank soal salah backup json' },
+    { type: 'page', href: 'olimpiade.html', id: 'Jalur Ambis Olimpiade Fisika (OSN \u2013 IPhO)', en: 'Physics Olympiad Roadmap (OSN \u2013 IPhO)', subId: 'Perencana jadwal belajar, rak buku Morin/Irodov & checklist', subEn: 'Study planner, Morin/Irodov booklist & readiness checklist', kw: 'olimpiade osn osnk osnp apho ipho morin irodov kalda halliday' },
+    { type: 'page', href: 'tokoh.html', id: 'Kisah 8 Fisikawan & Eksperimen Agung', en: '8 Great Physicists & Landmark Experiments', subId: 'Archimedes, Ibn al-Haytham, Galileo, Newton, Faraday, Einstein, Noether, Feynman', subEn: 'Archimedes, Ibn al-Haytham, Galileo, Newton, Faraday, Einstein, Noether, Feynman', kw: 'tokoh sejarah fisikawan galileo newton einstein feynman noether faraday archimedes' },
+
+    // --- Subbab Materi Bab 00–04 ---
+    { type: 'materi', href: 'fundamental.html#satuan', id: 'Bab 00 \u00b7 Tujuh Besaran Pokok SI & Dimensi', en: 'Ch 00 \u00b7 Seven SI Base Quantities & Dimensions', subId: 'Panjang, massa, waktu, ampere, kelvin, mol & kandela', subEn: 'Length, mass, time, ampere, kelvin, mole & candela', kw: 'satuan pokok si dimensi mars climate orbiter' },
+    { type: 'materi', href: 'fundamental.html#pengukuran-cambridge', id: 'Bab 00 \u00b7 Akurasi vs Presisi, Galat & Rambat Ketidakpastian', en: 'Ch 00 \u00b7 Accuracy vs Precision, Errors & Uncertainty Propagation', subId: 'Galat acak vs sistematis, angka penting (s.f.) & Cambridge Paper 2', subEn: 'Random vs systematic errors, significant figures & Paper 2', kw: 'akurasi presisi galat ketidakpastian rambat angka penting sf' },
+    { type: 'materi', href: 'fundamental.html#analisis-dimensi', id: 'Bab 00 \u00b7 Analisis Dimensi & Estimasi Fermi', en: 'Ch 00 \u00b7 Dimensional Analysis & Fermi Estimation', subId: 'Homogenitas dimensi, penurunan periode bandul & taksiran orde', subEn: 'Dimensional homogeneity, pendulum derivation & order estimation', kw: 'analisis dimensi fermi bandul taylor bom atom' },
+    { type: 'materi', href: 'fundamental.html#vektor', id: 'Bab 00 \u00b7 Skalar, Vektor 2D, Dot & Cross Product', en: 'Ch 00 \u00b7 Scalars, 2D Vectors, Dot & Cross Product', subId: 'Penguraian komponen Fx Fy, resultan & vektor satuan i j', subEn: 'Component resolution Fx Fy, resultant & unit vectors i j', kw: 'skalar vektor dot cross komponen cos sin' },
+    { type: 'materi', href: 'kinematika.html#glbb', id: 'Bab 01 \u00b7 Persamaan GLBB \u2194 Cambridge SUVAT', en: 'Ch 01 \u00b7 UAM Equations (GLBB \u2194 SUVAT Bridge)', subId: 'Jembatan notasi v0/vt/x dengan u/v/s & gerak jatuh bebas', subEn: 'Notation bridge & vertical free-fall kinematics', kw: 'glbb suvat jatuh bebas percepatan kinematika' },
+    { type: 'materi', href: 'kinematika.html#grafik', id: 'Bab 01 \u00b7 Membaca Grafik x\u2013t, v\u2013t & Ticker-Timer', en: 'Ch 01 \u00b7 Reading x\u2013t, v\u2013t Graphs & Ticker-Timer', subId: 'Gradien sebagai kecepatan/percepatan & luas sebagai perpindahan', subEn: 'Slope as velocity/acceleration & area as displacement', kw: 'grafik gradien luas ticker timer perpindahan jarak' },
+    { type: 'materi', href: 'kinematika.html#parabola', id: 'Bab 01 \u00b7 Gerak Parabola 2D & Hambatan Udara', en: 'Ch 01 \u00b7 2D Projectile Motion & Air Drag', subId: 'Pemisahan sumbu x–y, jangkauan maksimum 45\u00b0 & Paper 2', subEn: 'Axis independence, 45\u00b0 max range & Paper 2 practice', kw: 'parabola proyektil peluru sudut elevasi puncak' },
+    { type: 'materi', href: 'dinamika.html#newton1', id: 'Bab 02 \u00b7 Hukum I, II, III Newton & Kecepatan Terminal', en: 'Ch 02 \u00b7 Newton\u2019s Laws I\u2013III & Terminal Velocity', subId: 'Inersia Galileo, F = dp/dt, pasangan aksi-reaksi & terjun payung', subEn: 'Galilean inertia, F = dp/dt, action-reaction & skydiving drag', kw: 'newton hukum 1 2 3 inersia aksi reaksi kecepatan terminal drag' },
+    { type: 'materi', href: 'dinamika.html#dbb', id: 'Bab 02 \u00b7 Diagram Benda Bebas (DBB) & Timbangan di Lift', en: 'Ch 02 \u00b7 Free-Body Diagrams (FBD) & Elevator Scales', subId: 'Aturan isolasi gaya nyata & berat semu N = m(g \u00b1 a)', subEn: 'Isolating real forces & apparent weight N = m(g \u00b1 a)', kw: 'dbb fbd diagram benda bebas lift timbangan berat semu normal' },
+    { type: 'materi', href: 'dinamika.html#gesek', id: 'Bab 02 \u00b7 Gaya Gesek Statis vs Kinetis & Mesin Atwood', en: 'Ch 02 \u00b7 Static vs Kinetic Friction & Atwood Machine', subId: 'Perbedaan \u03bcs vs \u03bck, sistem katrol & bedah soal terpandu', subEn: 'Static vs kinetic friction, pulley systems & worked Atwood', kw: 'gesek statis kinetis atwood katrol tegangan tali' },
+    { type: 'materi', href: 'energi.html#usaha', id: 'Bab 03 \u00b7 Usaha (Work), Grafik F\u2013x & Energi Pegas', en: 'Ch 03 \u00b7 Work, F\u2013x Graphs & Spring Energy', subId: 'W = Fs cos \u03b8, usaha nol gaya tegak lurus & Hukum Hooke \u00bd kx\u00b2', subEn: 'W = Fs cos \u03b8, zero work & Hooke’s law \u00bd kx\u00b2', kw: 'usaha work hooke pegas grafik fx skalar' },
+    { type: 'materi', href: 'energi.html#energi', id: 'Bab 03 \u00b7 Teorema Usaha\u2013Energi & Kekekalan Energi Mekanik', en: 'Ch 03 \u00b7 Work\u2013Energy Theorem & Conservation', subId: 'Penurunan \u00bd mv\u00b2, energi potensial mgh, gesekan & eksperimen Joule', subEn: 'Deriving \u00bd mv\u00b2, mgh, friction dissipation & Joule’s paddle wheel', kw: 'energi kinetik potensial kekekalan mekanik joule kalor termal' },
+    { type: 'materi', href: 'energi.html#daya', id: 'Bab 03 \u00b7 Daya (P = Fv), Efisiensi & Loop-the-Loop \u221a5gR', en: 'Ch 03 \u00b7 Power (P = Fv), Efficiency & \u221a5gR Loop-the-Loop', subId: 'Cambridge Paper 2 mobil listrik, kurva U(x) & kesetimbangan stabil', subEn: 'Cambridge Paper 2 EV climb, U(x) curves & stable equilibrium', kw: 'daya power watt efisiensi loop lingkaran kurva potensial stabil' },
+    { type: 'materi', href: 'momentum.html#impuls', id: 'Bab 04 \u00b7 Momentum Linear, Impuls & Fisika Airbag', en: 'Ch 04 \u00b7 Linear Momentum, Impulse & Airbag Physics', subId: 'p = mv, luas grafik F\u2013t, tanda vektor pantulan & keselamatan', subEn: 'p = mv, F\u2013t area, rebound sign trap & crash safety', kw: 'momentum impuls airbag grafik ft pantulan vektor' },
+    { type: 'materi', href: 'momentum.html#kekekalan-p', id: 'Bab 04 \u00b7 Kekekalan Momentum, Restitusi & Bandul Balistik', en: 'Ch 04 \u00b7 Conservation of Momentum, Restitution & Ballistic Pendulum', subId: 'Elastis (e=1), tak elastis (e=0), rekoil & soal Cambridge Paper 2', subEn: 'Elastic (e=1), inelastic (e=0), recoil & Paper 2 practice', kw: 'kekekalan momentum restitusi tumbukan elastis lenting bandul balistik rekoil' },
+    { type: 'materi', href: 'momentum.html#pusat-massa', id: 'Bab 04 \u00b7 Kerangka Pusat Massa, Biliar 90\u00b0 & Roket Tsiolkovsky', en: 'Ch 04 \u00b7 Center-of-Mass Frame, 90\u00b0 Billiards & Tsiolkovsky Rocket', subId: 'Trik v_cm Olimpiade, tumbukan 2D & gaya dorong roket', subEn: 'Olympiad CM shortcut, 2D elastic billiards & rocket thrust', kw: 'pusat massa cm biliar 90 derajat roket tsiolkovsky thrust' }
   ];
 })();

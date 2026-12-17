@@ -257,8 +257,8 @@
 
     'din.pg1s': '&larr; Previous Chapter',
     'din.pg1b': 'Ch 01 &middot; Kinematics',
-    'din.pg2s': 'Next Step &rarr;',
-    'din.pg2b': 'Physics Olympiad Track',
+    'din.pg2s': 'Next Chapter &rarr;',
+    'din.pg2b': 'Ch 03 &middot; Work, Energy &amp; Conservation',
     // Video Pembelajaran (English) - kurasi YouTube selaras Cambridge
     'din.navVid': 'English Video Lessons',
     'din.vid.h': 'Video Lessons (English)',

@@ -65,12 +65,16 @@ document.addEventListener('DOMContentLoaded', () => {
   initDimensiLab();
   initVektorFisika();
   initBidangMiring();
+  initEnergiLab();
+  initTumbukanLab();
   initOlimpiadePlanner();
   initKemajuanHub();
   initGradeFilter();
   initTema();
   initGlosarium();
   initFormulaBooklet();
+  initGlobalSearch();
+  initPWA();
   initTokoh();
   initKatex();
 });
@@ -1056,6 +1060,7 @@ function initGlosarium() {
     if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
   }
 
+  window.KA_openFormulas = open;
   btns.forEach(b => b.addEventListener('click', () => open(b)));
   window.KA_openGlossary = open;
   backdrop.addEventListener('click', close);
@@ -3854,6 +3859,8 @@ function initFormulaBooklet() {
       ['fundamental', u.fundamental],
       ['kinematika', u.kinematika],
       ['dinamika', u.dinamika],
+      ['energi', u.energi],
+      ['momentum', u.momentum],
       ['math', u.math]
     ];
     catsWrap.innerHTML = cats.map(c =>
@@ -3945,6 +3952,7 @@ function initFormulaBooklet() {
     if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
   }
 
+  window.KA_openFormulas = open;
   btns.forEach(b => b.addEventListener('click', () => open(b)));
   backdrop.addEventListener('click', close);
   closeBtn.addEventListener('click', close);
@@ -4101,7 +4109,9 @@ function initKemajuanHub() {
   const CHAPTERS = [
     { key: 'fundamental', code: '00', href: 'fundamental.html', id: 'Cara Berpikir Fisika', en: 'Thinking Like a Physicist' },
     { key: 'kinematika',  code: '01', href: 'kinematika.html',  id: 'Kinematika Gerak',     en: 'Kinematics' },
-    { key: 'dinamika',    code: '02', href: 'dinamika.html',    id: 'Dinamika Newton',      en: 'Newtonian Dynamics' }
+    { key: 'dinamika',    code: '02', href: 'dinamika.html',    id: 'Dinamika Newton',      en: 'Newtonian Dynamics' },
+    { key: 'energi',      code: '03', href: 'energi.html',      id: 'Usaha & Energi',       en: 'Work & Energy' },
+    { key: 'momentum',    code: '04', href: 'momentum.html',    id: 'Momentum & Tumbukan',  en: 'Momentum & Collisions' }
   ];
 
   const TIERS = [
@@ -4113,12 +4123,14 @@ function initKemajuanHub() {
   ];
 
   const LABS = [
-    { key: 'alat-ukur',     href: 'fundamental.html#lab-alat-ukur',   ch: '00', id: 'Jangka Sorong & Mikrometer', en: 'Caliper & Micrometer Gauge' },
-    { key: 'dimensi',       href: 'fundamental.html#lab-dimensi',     ch: '00', id: 'Mesin Penebak Rumus',        en: 'Dimensional Formula-Finder' },
-    { key: 'vektor',        href: 'fundamental.html#lab-vektor',      ch: '00', id: 'Meja Vektor 2D',             en: '2D Vector Addition Table' },
-    { key: 'gerak-lurus',   href: 'kinematika.html#lab-gerak',        ch: '01', id: 'Grafik x\u2013t & v\u2013t Gerak Lurus', en: 'Linear Motion x\u2013t & v\u2013t Graphs' },
-    { key: 'parabola',      href: 'kinematika.html#lab-parabola',     ch: '01', id: 'Gerak Parabola & Planet',    en: 'Projectile & Planetary Gravity' },
-    { key: 'bidang-miring', href: 'dinamika.html#lab-bidang-miring',  ch: '02', id: 'Bidang Miring & Gaya Gesek', en: 'Inclined Plane & Friction' }
+    { key: 'alat-ukur',     href: 'fundamental.html#lab-alat-ukur',  ch: '00', id: 'Jangka Sorong & Mikrometer', en: 'Caliper & Micrometer Gauge' },
+    { key: 'dimensi',       href: 'fundamental.html#lab-dimensi',    ch: '00', id: 'Mesin Penebak Rumus',        en: 'Dimensional Formula-Finder' },
+    { key: 'vektor',        href: 'fundamental.html#lab-vektor',     ch: '00', id: 'Meja Vektor 2D',             en: '2D Vector Addition Table' },
+    { key: 'gerak-lurus',   href: 'kinematika.html#lab-gerak',       ch: '01', id: 'Grafik x\u2013t & v\u2013t Gerak Lurus', en: 'Linear Motion x\u2013t & v\u2013t Graphs' },
+    { key: 'parabola',      href: 'kinematika.html#lab-parabola',    ch: '01', id: 'Gerak Parabola & Planet',    en: 'Projectile & Planetary Gravity' },
+    { key: 'bidang-miring', href: 'dinamika.html#lab-miring',        ch: '02', id: 'Bidang Miring & Gaya Gesek', en: 'Inclined Plane & Friction' },
+    { key: 'energi',        href: 'energi.html#lab-energi',          ch: '03', id: 'Roller Coaster Energi',      en: 'Energy Roller Coaster' },
+    { key: 'tumbukan',      href: 'momentum.html#lab-tumbukan',      ch: '04', id: 'Meja Tumbukan 1D',           en: '1D Collision Bench' }
   ];
 
   const PRESETS = [
@@ -4126,32 +4138,32 @@ function initKemajuanHub() {
       id: 'sprint', count: 10, mins: 12,
       tagId: 'Pemanasan Cepat', tagEn: 'Quick Warmup',
       titleId: 'Kuis Kilat Lintas Bab', titleEn: 'Cross-Chapter Quick Sprint',
-      descId: '10 soal acak tingkat Mudah & Sedang dari Bab 00\u201302 untuk menjaga ketajaman konsep dasar.',
-      descEn: '10 randomized Easy & Medium questions across Ch 00\u201302 to keep core concepts sharp.',
+      descId: '10 soal acak tingkat Mudah & Sedang dari Bab 00\u201304 untuk menjaga ketajaman konsep dasar Mekanika.',
+      descEn: '10 randomized Easy & Medium questions across Ch 00\u201304 to keep core Mechanics concepts sharp.',
       filter: q => !q.tryoutOnly && (q.tier === 'mudah' || q.tier === 'sedang')
     },
     {
       id: 'pas', count: 15, mins: 20,
       tagId: 'PAS / UTBK-SNBT', tagEn: 'Term Exam / UTBK',
       titleId: 'Simulasi PAS & UTBK Fisika', titleEn: 'High-School Term & Entrance Mock',
-      descId: '15 soal campuran proporsional Bab 00, 01, dan 02 meliputi pengukuran, grafik, SUVAT, dan dinamika.',
-      descEn: '15 balanced questions spanning Ch 00, 01, and 02 covering measurement, graphs, SUVAT, and dynamics.',
+      descId: '15 soal campuran proporsional Bab 00\u201304 meliputi pengukuran, SUVAT, dinamika, energi, dan tumbukan.',
+      descEn: '15 balanced questions spanning Ch 00\u201304 covering measurement, SUVAT, dynamics, energy, and collisions.',
       filter: () => true
     },
     {
       id: 'cambridge', count: 15, mins: 20,
       tagId: 'Cambridge AS 9702', tagEn: 'Cambridge AS 9702',
       titleId: 'Simulasi Cambridge Paper 1', titleEn: 'Cambridge Paper 1 Style Mock',
-      descId: '15 soal bergaya Paper 1 (mengutamakan alat ukur presisi, rambat galat, grafik, dan miskonsepsi gaya).',
-      descEn: '15 Paper 1–style items prioritizing precision gauges, uncertainty propagation, graphs, and force concepts.',
-      prioritize: q => !!q.tryoutOnly || q.topic === 'ukur' || q.topic === 'gerak-grafik' || q.topic === 'newton-dbb'
+      descId: '15 soal bergaya Paper 1 (mengutamakan alat ukur presisi, rambat galat, grafik, daya, dan momentum).',
+      descEn: '15 Paper 1–style items prioritizing precision gauges, uncertainties, graphs, power, and momentum.',
+      prioritize: q => !!q.tryoutOnly || q.topic === 'ukur' || q.topic === 'gerak-grafik' || q.topic === 'newton-dbb' || q.topic === 'kekekalan-energi' || q.topic === 'tumbukan'
     },
     {
       id: 'osnk', count: 12, mins: 25,
       tagId: 'Tantangan Tinggi', tagEn: 'High Challenge',
       titleId: 'Tryout Pra-OSN-K Fisika', titleEn: 'Pre-Olympiad (OSN-K) Sprint',
-      descId: '12 soal khusus tingkat Sulit, Olimpiade, dan Teka-Teki (analisis dimensi lanjut, katrol, baji & skaling).',
-      descEn: '12 Hard, Olympiad, and Riddle problems covering advanced scaling, pulleys, wedges, and symmetry.',
+      descId: '12 soal khusus tingkat Sulit, Olimpiade, dan Teka-Teki (loop-the-loop, bandul balistik, baji, katrol & skaling).',
+      descEn: '12 Hard, Olympiad, and Riddle problems covering loop-the-loop, ballistic pendulums, wedges, pulleys, and scaling.',
       filter: q => q.tier === 'sulit' || q.tier === 'olimpiade' || q.tier === 'teka-teki'
     }
   ];
@@ -4339,7 +4351,7 @@ function initKemajuanHub() {
         '<span class="kmj-kpi-lbl">' + (en ? 'Lab Inquiry Missions' : 'Misi Laboratorium') + '</span>' +
         '<strong class="kmj-kpi-val">' + st.labsDone + '<em>/' + st.labsTotal + '</em></strong>' +
         '<div class="kmj-bar"><i style="width:' + labPct + '%"></i></div>' +
-        '<span class="kmj-kpi-sub">' + (en ? 'Across 6 interactive labs' : 'Dari 6 laboratorium fisika interaktif') + '</span>' +
+        '<span class="kmj-kpi-sub">' + (en ? 'Across 8 interactive labs' : 'Dari 8 laboratorium fisika interaktif') + '</span>' +
       '</div>' +
       '<div class="kmj-kpi">' +
         '<span class="kmj-kpi-lbl">' + (en ? 'Best Mock Exam Score' : 'Skor Terbaik Tryout') + '</span>' +
@@ -4654,7 +4666,9 @@ function initKemajuanHub() {
       ['all', (en ? 'All' : 'Semua') + ' (' + st.wrongList.length + ')'],
       ['fundamental', (en ? 'Ch 00' : 'Bab 00') + ' (' + st.wrongList.filter(x => x.q.chapter === 'fundamental').length + ')'],
       ['kinematika',  (en ? 'Ch 01' : 'Bab 01') + ' (' + st.wrongList.filter(x => x.q.chapter === 'kinematika').length + ')'],
-      ['dinamika',    (en ? 'Ch 02' : 'Bab 02') + ' (' + st.wrongList.filter(x => x.q.chapter === 'dinamika').length + ')']
+      ['dinamika',    (en ? 'Ch 02' : 'Bab 02') + ' (' + st.wrongList.filter(x => x.q.chapter === 'dinamika').length + ')'],
+      ['energi',      (en ? 'Ch 03' : 'Bab 03') + ' (' + st.wrongList.filter(x => x.q.chapter === 'energi').length + ')'],
+      ['momentum',    (en ? 'Ch 04' : 'Bab 04') + ' (' + st.wrongList.filter(x => x.q.chapter === 'momentum').length + ')']
     ];
 
     mistakesHost.innerHTML =
@@ -4974,10 +4988,12 @@ function initKemajuanHub() {
       '<div class="tr-custom-grid">' +
         '<label><span>' + (en ? 'Chapter scope' : 'Cakupan Bab') + '</span>' +
           '<select id="tr-c-ch">' +
-            '<option value="all">' + (en ? 'All Chapters (00\u201302)' : 'Semua Bab (00\u201302)') + '</option>' +
+            '<option value="all">' + (en ? 'All Chapters (00\u201304)' : 'Semua Bab (00\u201304)') + '</option>' +
             '<option value="fundamental">' + (en ? 'Ch 00 \u00b7 Thinking Like a Physicist' : 'Bab 00 \u00b7 Cara Berpikir Fisika') + '</option>' +
             '<option value="kinematika">' + (en ? 'Ch 01 \u00b7 Kinematics' : 'Bab 01 \u00b7 Kinematika') + '</option>' +
             '<option value="dinamika">' + (en ? 'Ch 02 \u00b7 Newtonian Dynamics' : 'Bab 02 \u00b7 Dinamika Newton') + '</option>' +
+            '<option value="energi">' + (en ? 'Ch 03 \u00b7 Work &amp; Energy' : 'Bab 03 \u00b7 Usaha &amp; Energi') + '</option>' +
+            '<option value="momentum">' + (en ? 'Ch 04 \u00b7 Momentum &amp; Collisions' : 'Bab 04 \u00b7 Momentum &amp; Tumbukan') + '</option>' +
           '</select>' +
         '</label>' +
         '<label><span>' + (en ? 'Difficulty focus' : 'Fokus Tingkat') + '</span>' +
@@ -5356,4 +5372,1241 @@ function initKemajuanHub() {
   });
 
   syncFromHash();
+}
+
+/* ==========================================================================
+   SIMULASI FISIKA 7 — Laboratorium Roller Coaster Konservasi Energi
+   (energi.html)
+   Simulasi lintasan kurva C1 dengan diagram batang energi live (Ek, Ep,
+   E_termal, E_total), integrasi gesekan realistis, scrubber posisi,
+   animasi rAF, dan 3 Misi Eksperimen Terpandu.
+   ========================================================================== */
+function initEnergiLab() {
+  const host = document.getElementById('widget-energi');
+  if (!host) return;
+  const mount = host.querySelector('.widget-mount');
+  if (!mount) return;
+
+  const isEn = () => window.KA_getLang && window.KA_getLang() === 'en';
+  const fmt = (v, dec = 1) => {
+    const s = Number(v).toFixed(dec);
+    return isEn() ? s : s.replace('.', ',');
+  };
+
+  // Track profile functions f(u) in [0, 1] for u in [0, 1] (track length Lx = 24 m)
+  const TRACKS = {
+    bukit: {
+      id: 'Lembah & Bukit', en: 'Valley & Hill',
+      f: u => {
+        if (u <= 0.42) return 0.5 * (1 + Math.cos(Math.PI * u / 0.42));
+        if (u <= 0.78) return 0.80 * 0.5 * (1 - Math.cos(Math.PI * (u - 0.42) / 0.36));
+        return 0.32 + 0.48 * 0.5 * (1 + Math.cos(Math.PI * (u - 0.78) / 0.22));
+      }
+    },
+    lembah: {
+      id: 'Mangkuk Galileo', en: 'Galileo U-Bowl',
+      f: u => Math.pow(2 * u - 1, 2)
+    },
+    gelombang: {
+      id: 'Bukit Berganda', en: 'Double Hills',
+      f: u => {
+        if (u <= 0.30) return 0.04 + 0.96 * 0.5 * (1 + Math.cos(Math.PI * u / 0.30));
+        if (u <= 0.55) return 0.04 + 0.58 * 0.5 * (1 - Math.cos(Math.PI * (u - 0.30) / 0.25));
+        if (u <= 0.78) return 0.12 + 0.50 * 0.5 * (1 + Math.cos(Math.PI * (u - 0.55) / 0.23));
+        return 0.12 + 0.78 * 0.5 * (1 - Math.cos(Math.PI * (u - 0.78) / 0.22));
+      }
+    }
+  };
+
+  const Lx = 24; // meters horizontal span
+  let trackKey = 'bukit';
+  let mass = 4;
+  let h0 = 10;
+  let g = 10;
+  let mu = 0;
+
+  // Dynamic simulation state
+  let u = 0.01;
+  let dir = 1;       // +1 right, -1 left
+  let eTherm = 0;
+  let playing = false;
+  let animId = null;
+  let lastTs = 0;
+
+  // Track mission 2 mass-invariance visits (low mass & high mass with mu=0)
+  let sawLowMassV = false;
+  let sawHighMassV = false;
+
+  const hAt = uu => h0 * TRACKS[trackKey].f(Math.max(0, Math.min(1, uu)));
+  const slopeAt = uu => {
+    const eps = 0.002;
+    const u1 = Math.max(0, uu - eps), u2 = Math.min(1, uu + eps);
+    return (hAt(u2) - hAt(u1)) / ((u2 - u1) * Lx);
+  };
+
+  function getEnergies() {
+    const eTot = mass * g * h0;
+    const h = hAt(u);
+    const ep = mass * g * h;
+    const eth = Math.max(0, Math.min(eTot, eTherm));
+    const ek = Math.max(0, eTot - ep - eth);
+    const speed = Math.sqrt((2 * ek) / mass);
+    return { eTot, h, ep, ek, eth, speed };
+  }
+
+  // Integrate exact path from u=0.01 to targetU when user scrubs the position slider
+  function scrubTo(targetU) {
+    stopAnim();
+    const tgt = Math.max(0.01, Math.min(0.99, targetU));
+    const steps = 160;
+    const eTot = mass * g * h0;
+    let curU = 0.01;
+    let th = 0;
+    for (let i = 0; i < steps; i++) {
+      const nextU = 0.01 + (tgt - 0.01) * ((i + 1) / steps);
+      const midU = (curU + nextU) * 0.5;
+      const dx = (nextU - curU) * Lx;
+      const dh = hAt(nextU) - hAt(curU);
+      const ds = Math.hypot(dx, dh);
+      const cosA = ds > 1e-9 ? Math.abs(dx) / ds : 1;
+      const dTh = mu * mass * g * cosA * ds;
+      const nextEp = mass * g * hAt(nextU);
+      if (th + dTh + nextEp > eTot) {
+        // Cart runs out of kinetic energy before reaching targetU!
+        th = Math.max(0, eTot - mass * g * hAt(curU));
+        u = curU;
+        eTherm = th;
+        dir = 1;
+        render();
+        return;
+      }
+      th += dTh;
+      curU = nextU;
+    }
+    u = curU;
+    eTherm = th;
+    dir = 1;
+    render();
+  }
+
+  function resetCart() {
+    stopAnim();
+    u = 0.01;
+    dir = 1;
+    eTherm = 0;
+    render();
+  }
+
+  function stopAnim() {
+    playing = false;
+    if (animId) { cancelAnimationFrame(animId); animId = null; }
+    syncPlayBtn();
+  }
+
+  function stepPhysics(dtSec) {
+    const sub = 6;
+    const dt = Math.min(0.04, dtSec) / sub;
+    const eTot = mass * g * h0;
+    for (let k = 0; k < sub; k++) {
+      const sl = slopeAt(u);
+      const cosA = 1 / Math.sqrt(1 + sl * sl);
+      const sinA = sl * cosA;
+      const ep = mass * g * hAt(u);
+      let ek = Math.max(0, eTot - ep - eTherm);
+      let vMag = Math.sqrt((2 * ek) / mass);
+
+      // Kickstart gently if sitting at start crest with slope downward
+      if (vMag < 0.04) {
+        const gravPush = -g * sinA;
+        if (Math.abs(gravPush) <= mu * g * cosA + 0.02) {
+          stopAnim();
+          return;
+        }
+        dir = gravPush >= 0 ? 1 : -1;
+        vMag = Math.abs(gravPush) * dt * 2.5;
+      }
+
+      const ds = vMag * dt;
+      const du = (dir * ds * cosA) / Lx;
+      const nextU = u + du;
+
+      if (nextU <= 0.008 || nextU >= 0.992) {
+        u = Math.max(0.008, Math.min(0.992, nextU));
+        dir = -dir;
+        continue;
+      }
+
+      const dTh = mu * mass * g * cosA * ds;
+      const nextEp = mass * g * hAt(nextU);
+      if (eTherm + dTh + nextEp >= eTot) {
+        // Reached turning point! Reverse direction if slope pulls back
+        eTherm = Math.min(eTot, eTherm + dTh * 0.5);
+        dir = -dir;
+        const slRev = slopeAt(u);
+        if (Math.abs(slRev) <= mu + 0.015) {
+          stopAnim();
+          return;
+        }
+      } else {
+        eTherm += dTh;
+        u = nextU;
+      }
+    }
+  }
+
+  function tick(ts) {
+    if (!playing) return;
+    if (!lastTs) lastTs = ts;
+    const dt = (ts - lastTs) / 1000;
+    lastTs = ts;
+    stepPhysics(dt);
+    render();
+    if (playing) animId = requestAnimationFrame(tick);
+  }
+
+  function togglePlay() {
+    if (playing) {
+      stopAnim();
+      return;
+    }
+    const en = getEnergies();
+    if (en.ek < 0.05 && Math.abs(slopeAt(u)) <= mu + 0.02) {
+      u = 0.01; dir = 1; eTherm = 0;
+    }
+    playing = true;
+    lastTs = 0;
+    syncPlayBtn();
+    animId = requestAnimationFrame(tick);
+  }
+
+  // --- Build DOM & SVG ---
+  const W = 560, H = 258;
+  const svg = svgEl('svg', {
+    viewBox: '0 0 ' + W + ' ' + H,
+    class: 'gl-svg rc-svg',
+    role: 'img',
+    'aria-label': 'Simulasi Roller Coaster Konservasi Energi dengan diagram batang energi kinetik, potensial, dan termal'
+  });
+
+  const topBar = elDiv('au-topbar');
+  const trackChips = elDiv('chips');
+  const trackBtns = Object.keys(TRACKS).map((key, idx) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (idx === 0 ? ' active' : '');
+    b.addEventListener('click', () => {
+      trackKey = key;
+      trackBtns.forEach(tb => tb.btn.classList.toggle('active', tb.key === key));
+      resetCart();
+    });
+    trackChips.appendChild(b);
+    return { key, btn: b };
+  });
+
+  const gravChips = elDiv('chips');
+  const gravOpts = [
+    { g: 10, id: 'Bumi (10)', en: 'Earth (10)' },
+    { g: 3.7, id: 'Mars (3,7)', en: 'Mars (3.7)' },
+    { g: 1.6, id: 'Bulan (1,6)', en: 'Moon (1.6)' }
+  ].map((item, idx) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (idx === 0 ? ' active' : '');
+    b.addEventListener('click', () => {
+      g = item.g;
+      gravOpts.forEach(o => o.btn.classList.toggle('active', o.g === g));
+      resetCart();
+    });
+    gravChips.appendChild(b);
+    return Object.assign({}, item, { btn: b });
+  });
+  topBar.appendChild(trackChips);
+  topBar.appendChild(gravChips);
+
+  const canvas = elDiv('widget-canvas au-canvas');
+  canvas.appendChild(svg);
+
+  const controls = elDiv('widget-controls');
+  const actRow = elDiv('rc-actions');
+  const btnPlay = document.createElement('button');
+  btnPlay.type = 'button'; btnPlay.className = 'au-submit-btn';
+  btnPlay.addEventListener('click', togglePlay);
+  const btnReset = document.createElement('button');
+  btnReset.type = 'button'; btnReset.className = 'au-sec-btn';
+  btnReset.addEventListener('click', resetCart);
+  actRow.appendChild(btnPlay);
+  actRow.appendChild(btnReset);
+  controls.appendChild(actRow);
+
+  const sl = {};
+  [
+    ['pos', 'Posisi kereta sepanjang rel', 'Cart position along track', 1, 99, 1, 1],
+    ['mass', 'Massa kereta m (kg)', 'Cart mass m (kg)', 1, 10, 1, 4],
+    ['h0', 'Tinggi puncak awal h\u2080 (m)', 'Initial crest height h\u2080 (m)', 4, 12, 1, 10],
+    ['mu', 'Koefisien gesek rel \u03bc\u2096', 'Track friction \u03bc\u2096', 0, 0.30, 0.02, 0]
+  ].forEach(cfg => {
+    const row = elDiv('ctrl-row');
+    const l = document.createElement('label');
+    const out = document.createElement('output');
+    row.appendChild(l); row.appendChild(out);
+    controls.appendChild(row);
+    const inp = document.createElement('input');
+    inp.type = 'range'; inp.min = String(cfg[3]); inp.max = String(cfg[4]); inp.step = String(cfg[5]); inp.value = String(cfg[6]);
+    controls.appendChild(inp);
+    sl[cfg[0]] = { input: inp, out, label: l, idTxt: cfg[1], enTxt: cfg[2] };
+    inp.addEventListener('input', () => {
+      if (cfg[0] === 'pos') {
+        scrubTo(parseInt(inp.value, 10) / 100);
+      } else {
+        if (cfg[0] === 'mass') mass = parseFloat(inp.value);
+        if (cfg[0] === 'h0') h0 = parseFloat(inp.value);
+        if (cfg[0] === 'mu') mu = parseFloat(inp.value);
+        // Re-evaluate friction loss consistently up to current position
+        scrubTo(u);
+      }
+    });
+  });
+
+  const readout = elDiv('readout',
+    '<div><span data-r="l_v"></span><b data-r="v"></b></div>' +
+    '<div><span data-r="l_h"></span><b data-r="h"></b></div>' +
+    '<div><span data-r="l_ek"></span><b data-r="ek"></b></div>' +
+    '<div><span data-r="l_ep"></span><b data-r="ep"></b></div>' +
+    '<div><span data-r="l_eth"></span><b data-r="eth"></b></div>' +
+    '<div><span data-r="l_etot"></span><b data-r="etot"></b></div>');
+  controls.appendChild(readout);
+  const note = elDiv('w-note');
+  controls.appendChild(note);
+
+  const body = elDiv('widget-body au-body');
+  body.appendChild(canvas);
+  body.appendChild(controls);
+
+  mount.innerHTML = '';
+  mount.appendChild(topBar);
+  mount.appendChild(body);
+
+  const q = sel => readout.querySelector(sel);
+
+  function syncPlayBtn() {
+    const en = isEn();
+    btnPlay.textContent = playing
+      ? (en ? '\u23f8 Pause' : '\u23f8 Jeda')
+      : (en ? '\u25b6 Release Cart' : '\u25b6 Lepaskan Kereta');
+    btnReset.textContent = en ? '\u21ba Reset Crest' : '\u21ba Ulang dari Puncak';
+  }
+
+  function syncLabels() {
+    const en = isEn();
+    trackBtns.forEach(tb => { tb.btn.textContent = en ? TRACKS[tb.key].en : TRACKS[tb.key].id; });
+    gravOpts.forEach(o => { o.btn.textContent = en ? o.en : o.id; });
+    Object.values(sl).forEach(s => { s.label.textContent = en ? s.enTxt : s.idTxt; });
+    syncPlayBtn();
+    q('[data-r="l_v"]').textContent = en ? 'Speed v' : 'Kelajuan v';
+    q('[data-r="l_h"]').textContent = en ? 'Height h' : 'Ketinggian h';
+    q('[data-r="l_ek"]').textContent = en ? 'Kinetic (E_k)' : 'Kinetik (E_k)';
+    q('[data-r="l_ep"]').textContent = en ? 'Potential (E_p)' : 'Potensial (E_p)';
+    q('[data-r="l_eth"]').textContent = en ? 'Thermal (heat)' : 'Termal (kalor)';
+    q('[data-r="l_etot"]').textContent = en ? 'Total Energy' : 'Energi Total';
+  }
+
+  function render() {
+    const en = isEn();
+    syncLabels();
+    const st = getEnergies();
+
+    sl.pos.input.value = String(Math.round(u * 100));
+    sl.pos.out.textContent = fmt(u * Lx, 1) + ' m';
+    sl.mass.out.textContent = fmt(mass, 0) + ' kg';
+    sl.h0.out.textContent = fmt(h0, 0) + ' m';
+    sl.mu.out.textContent = fmt(mu, 2);
+
+    q('[data-r="v"]').textContent = fmt(st.speed, 2) + ' m/s';
+    q('[data-r="h"]').textContent = fmt(st.h, 2) + ' m';
+    q('[data-r="ek"]').textContent = fmt(st.ek, 1) + ' J';
+    q('[data-r="ep"]').textContent = fmt(st.ep, 1) + ' J';
+    q('[data-r="eth"]').textContent = fmt(st.eth, 1) + ' J';
+    q('[data-r="etot"]').textContent = fmt(st.eTot, 1) + ' J';
+
+    // Track Mission 2 mass invariance (low mass <=2 & high mass >=8 at valley bottom with mu=0)
+    if (mu === 0 && st.ek >= 0.80 * st.eTot) {
+      if (mass <= 2) sawLowMassV = true;
+      if (mass >= 8) sawHighMassV = true;
+    }
+
+    // --- Render SVG ---
+    svg.innerHTML = '';
+    const TL = 36, TR = 360, TT = 28, TB = 224;
+    const pxX = uu => TL + uu * (TR - TL);
+    const pxY = hh => TB - (hh / 13) * (TB - TT);
+
+    // Track background panel
+    svgEl('rect', { x: 10, y: 10, width: 364, height: 238, rx: 5, class: 'au-zoom-bg' }, svg);
+
+    // Height gridlines (0, 4, 8, 12 m)
+    [0, 4, 8, 12].forEach(hh => {
+      const y = pxY(hh);
+      svgEl('line', { x1: TL, y1: y, x2: TR, y2: y, class: hh === 0 ? 'gl-axis' : 'gl-grid' }, svg);
+      const lb = svgEl('text', { x: TL - 6, y: y + 3, class: 'gl-tick', 'text-anchor': 'end' }, svg);
+      lb.textContent = hh + 'm';
+    });
+
+    // Reference h0 dashed line
+    const yH0 = pxY(h0);
+    svgEl('line', { x1: TL, y1: yH0, x2: TR, y2: yH0, stroke: 'var(--medal)', 'stroke-width': 1, 'stroke-dasharray': '4 3', opacity: '0.7' }, svg);
+    const h0Tag = svgEl('text', { x: TR - 2, y: yH0 - 4, class: 'au-badge-su', 'text-anchor': 'end' }, svg);
+    h0Tag.textContent = 'h\u2080 = ' + fmt(h0, 0) + ' m';
+
+    // Build track path + shaded support area
+    let dTrack = '';
+    for (let i = 0; i <= 80; i++) {
+      const uu = i / 80;
+      const x = pxX(uu), y = pxY(hAt(uu));
+      dTrack += (i === 0 ? 'M ' : ' L ') + x.toFixed(1) + ' ' + y.toFixed(1);
+    }
+    svgEl('path', {
+      d: dTrack + ' L ' + TR + ' ' + TB + ' L ' + TL + ' ' + TB + ' Z',
+      fill: 'var(--signal-soft)', opacity: '0.45'
+    }, svg);
+    svgEl('path', {
+      d: dTrack, fill: 'none', stroke: 'var(--signal)', 'stroke-width': 3.2, 'stroke-linecap': 'round'
+    }, svg);
+
+    // Cart on track
+    const cx = pxX(u), cy = pxY(st.h);
+    const slp = slopeAt(u);
+    const angDeg = Math.atan(-slp * ((TB - TT) / 13) / ((TR - TL) / Lx)) * 180 / Math.PI;
+    const gCart = svgEl('g', { transform: 'translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ') rotate(' + angDeg.toFixed(1) + ')' }, svg);
+    svgEl('rect', { x: -11, y: -15, width: 22, height: 11, rx: 3, fill: 'var(--signal)', stroke: 'var(--chalk)', 'stroke-width': 1 }, gCart);
+    svgEl('circle', { cx: -6, cy: -3, r: 3, fill: 'var(--chalk)' }, gCart);
+    svgEl('circle', { cx: 6, cy: -3, r: 3, fill: 'var(--chalk)' }, gCart);
+    svg.appendChild(gCart);
+
+    // Speed callout above cart
+    const vLbl = svgEl('text', { x: Math.max(TL + 28, Math.min(TR - 28, cx)), y: Math.max(24, cy - 22), class: 'au-badge-sn', 'text-anchor': 'middle' }, svg);
+    vLbl.textContent = 'v = ' + fmt(st.speed, 1) + ' m/s';
+
+    // --- Right Panel: Live Energy Bar Chart ---
+    svgEl('rect', { x: 382, y: 10, width: 168, height: 238, rx: 5, class: 'au-zoom-bg' }, svg);
+    const chTitle = svgEl('text', { x: 466, y: 27, class: 'au-zoom-tag', 'text-anchor': 'middle' }, svg);
+    chTitle.textContent = en ? 'LIVE ENERGY BARS (J)' : 'DIAGRAM ENERGI (J)';
+
+    const bTop = 44, bBot = 212, bH = bBot - bTop;
+    const maxE = Math.max(1, st.eTot);
+    // Total energy horizontal ceiling line
+    svgEl('line', { x1: 392, y1: bTop, x2: 540, y2: bTop, stroke: 'var(--chalk-dim)', 'stroke-width': 1, 'stroke-dasharray': '3 3' }, svg);
+
+    const bars = [
+      { lbl: 'Ek', val: st.ek, color: 'var(--au-good)' },
+      { lbl: 'Ep', val: st.ep, color: 'var(--signal)' },
+      { lbl: 'Eth', val: st.eth, color: 'var(--au-err)' },
+      { lbl: 'Tot', val: st.eTot, color: 'var(--medal)' }
+    ];
+    bars.forEach((b, i) => {
+      const bx = 398 + i * 36;
+      const bh = Math.max(0, (b.val / maxE) * bH);
+      const by = bBot - bh;
+      svgEl('rect', { x: bx, y: bTop, width: 24, height: bH, rx: 2, fill: 'var(--ink-raised)', stroke: 'var(--ink-line-soft)', 'stroke-width': 0.8 }, svg);
+      if (bh > 0.5) {
+        svgEl('rect', { x: bx, y: by, width: 24, height: bh, rx: 2, fill: b.color }, svg);
+      }
+      const lb = svgEl('text', { x: bx + 12, y: bBot + 14, class: 'au-num-sub', 'text-anchor': 'middle' }, svg);
+      lb.textContent = b.lbl;
+      const vl = svgEl('text', { x: bx + 12, y: Math.max(bTop - 4, by - 4), class: 'au-num-ov', 'text-anchor': 'middle' }, svg);
+      vl.textContent = String(Math.round(b.val));
+    });
+
+    if (mu === 0) {
+      note.innerHTML = en
+        ? '<strong>Pure Conservation (\u03bc\u2096 = 0):</strong> Notice <code>E_k + E_p = E_tot</code> stays constant everywhere! Maximum speed at the valley bottom depends only on height drop: <code>v = \u221a(2gh\u2080) = ' + fmt(Math.sqrt(2 * g * h0), 2) + ' m/s</code> \u2014 completely independent of mass!'
+        : '<strong>Konservasi Murni (\u03bc\u2096 = 0):</strong> Amati bahwa <code>E_k + E_p = E_total</code> selalu tetap! Kelajuan maksimum di dasar lembah hanya bergantung pada tinggi awal: <code>v = \u221a(2gh\u2080) = ' + fmt(Math.sqrt(2 * g * h0), 2) + ' m/s</code> \u2014 sama sekali tak bergantung massa!';
+    } else {
+      note.innerHTML = en
+        ? '<strong>Thermal Dissipation (\u03bc\u2096 = ' + fmt(mu, 2) + '):</strong> Friction converts mechanical energy into heat (red bar <code>E_th</code>). Total energy <code>E_k + E_p + E_th</code> is STILL conserved, so the cart can no longer climb back to height h\u2080.'
+        : '<strong>Disipasi Kalor (\u03bc\u2096 = ' + fmt(mu, 2) + '):</strong> Gesekan mengubah energi mekanik menjadi kalor (batang merah <code>E_th</code>). Total <code>E_k + E_p + E_th</code> TETAP kekal, tetapi kereta tak lagi sanggup mencapai tinggi h\u2080.';
+    }
+
+    missions.check({
+      mu, mass, eTot: st.eTot, ek: st.ek, eth: st.eth,
+      sawLowMassV, sawHighMassV
+    });
+  }
+
+  const missions = createLabMissions(host, 'energi', [
+    {
+      id: 'm1',
+      idTxt: 'Misi 1 (Konservasi Murni): Dengan rel licin (\u03bc\u2096 = 0), luncurkan atau geser kereta ke dasar lembah hingga E_k \u2265 85% dari E_total dan E_termal = 0.',
+      en: 'Mission 1 (Pure Conservation): With a frictionless track (\u03bc\u2096 = 0), roll or scrub the cart to the valley bottom so E_k \u2265 85% of E_total and E_thermal = 0.',
+      hintId: 'Pastikan gesekan \u03bc\u2096 = 0,00 lalu klik "Lepaskan Kereta" atau geser slider Posisi ke sekitar tengah lembah (~10 m).',
+      hintEn: 'Keep friction \u03bc\u2096 = 0.00, then click "Release Cart" or scrub Position near the valley bottom (~10 m).',
+      test: s => s.mu === 0 && s.eth < 0.01 && s.ek >= 0.85 * s.eTot
+    },
+    {
+      id: 'm2',
+      idTxt: 'Misi 2 (Invariansi Massa): Pada \u03bc\u2096 = 0 di dasar lembah, uji massa ringan (m \u2264 2 kg) lalu massa berat (m \u2265 8 kg) \u2014 buktikan kelajuan v tetap identik!',
+      en: 'Mission 2 (Mass Invariance): At \u03bc\u2096 = 0 in the valley bottom, test a light cart (m \u2264 2 kg) then a heavy cart (m \u2265 8 kg) \u2014 see speed v stay identical!',
+      hintId: 'Tahan kereta di dasar lembah (\u03bc\u2096 = 0), geser Massa ke 2 kg (amati v), lalu geser Massa ke 8\u201310 kg (E_k naik 4\u20135\u00d7 tapi v tetap sama!).',
+      hintEn: 'Place the cart in the valley bottom (\u03bc\u2096 = 0), set Mass to 2 kg (note v), then slide Mass to 8\u201310 kg (E_k multiplies yet v stays unchanged!).',
+      test: s => s.sawLowMassV && s.sawHighMassV
+    },
+    {
+      id: 'm3',
+      idTxt: 'Misi 3 (Energi Termal): Aktifkan gesekan (\u03bc\u2096 \u2265 0,14) dan luncurkan kereta hingga energi kalor mencapai E_termal \u2265 35% dari E_total.',
+      en: 'Mission 3 (Thermal Dissipation): Enable friction (\u03bc\u2096 \u2265 0.14) and roll the cart until thermal energy reaches E_thermal \u2265 35% of E_total.',
+      hintId: 'Geser koefisien gesek \u03bc\u2096 ke 0,16 atau lebih, lalu tekan "Lepaskan Kereta" (atau geser Posisi jauh ke kanan) hingga batang merah E_th melebihi sepertiga E_total.',
+      hintEn: 'Slide friction \u03bc\u2096 to 0.16 or higher, then press "Release Cart" (or scrub right) until the red E_th bar exceeds 35% of E_total.',
+      test: s => s.mu >= 0.14 && s.eth >= 0.35 * s.eTot
+    }
+  ]);
+
+  render();
+  window.addEventListener('ka:langchange', render);
+}
+
+/* ==========================================================================
+   SIMULASI FISIKA 8 — Laboratorium Tumbukan 1D (Elastis vs Tak Elastis)
+   (momentum.html)
+   Rel udara licin dua kereta luncur dengan koefisien restitusi e [0..1],
+   tanda pusat massa konstan, neraca momentum & energi kinetik Sebelum vs
+   Sesudah, serta 3 Misi Eksperimen Terpandu.
+   ========================================================================== */
+function initTumbukanLab() {
+  const host = document.getElementById('widget-tumbukan');
+  if (!host) return;
+  const mount = host.querySelector('.widget-mount');
+  if (!mount) return;
+
+  const isEn = () => window.KA_getLang && window.KA_getLang() === 'en';
+  const fmt = (v, dec = 2) => {
+    const r = Math.abs(v) < 1e-9 ? 0 : v;
+    const s = Number(r).toFixed(dec).replace('-', '\u2212');
+    return isEn() ? s : s.replace('.', ',');
+  };
+  const fmtSign = (v, dec = 2) => {
+    if (Math.abs(v) < 1e-6) return fmt(0, dec);
+    return (v > 0 ? '+' : '\u2212') + fmt(Math.abs(v), dec);
+  };
+
+  // Parameters
+  let m1 = 2, v1 = 4;
+  let m2 = 2, v2 = 0;
+  let eRest = 1.0;
+
+  // Dynamic positions on normalized track [-10..+10 m]
+  let x1 = -4.2, x2 = 2.2;
+  let cv1 = v1, cv2 = v2;
+  let collided = false;
+  let sparkT = 0;
+  let playing = false;
+  let animId = null;
+  let lastTs = 0;
+
+  const halfW = m => 0.58 + Math.sqrt(m) * 0.20; // meters half-width of block
+
+  function calcAfter() {
+    const canHit = v1 > v2 + 1e-6;
+    if (!canHit) return { canHit: false, v1p: v1, v2p: v2 };
+    const v1p = (m1 * v1 + m2 * v2 - m2 * eRest * (v1 - v2)) / (m1 + m2);
+    const v2p = (m1 * v1 + m2 * v2 + m1 * eRest * (v1 - v2)) / (m1 + m2);
+    return { canHit: true, v1p, v2p };
+  }
+
+  function stopAnim() {
+    playing = false;
+    if (animId) { cancelAnimationFrame(animId); animId = null; }
+    syncPlayBtn();
+  }
+
+  function resetTrack() {
+    stopAnim();
+    x1 = -4.2; x2 = 2.2;
+    cv1 = v1; cv2 = v2;
+    collided = false;
+    sparkT = 0;
+    render();
+  }
+
+  function tick(ts) {
+    if (!playing) return;
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.035, (ts - lastTs) / 1000);
+    lastTs = ts;
+
+    if (sparkT > 0) sparkT = Math.max(0, sparkT - dt * 2.4);
+
+    const w1 = halfW(m1), w2 = halfW(m2);
+    let nx1 = x1 + cv1 * dt;
+    let nx2 = x2 + cv2 * dt;
+
+    if (!collided && (nx1 + w1 >= nx2 - w2) && cv1 > cv2) {
+      // Exact impact time & position
+      const gap = (x2 - w2) - (x1 + w1);
+      const tHit = Math.max(0, Math.min(dt, gap / (cv1 - cv2)));
+      x1 += cv1 * tHit;
+      x2 += cv2 * tHit;
+      const res = calcAfter();
+      cv1 = res.v1p;
+      cv2 = res.v2p;
+      collided = true;
+      sparkT = 1.0;
+      const rem = dt - tHit;
+      x1 += cv1 * rem;
+      x2 += cv2 * rem;
+      if (Math.abs(eRest) < 1e-6) {
+        // Keep glued seamlessly
+        const mid = (x1 + w1 + x2 - w2) / 2;
+        x1 = mid - w1;
+        x2 = mid + w2;
+      }
+    } else {
+      x1 = nx1;
+      x2 = nx2;
+    }
+
+    // Stop gracefully at track walls [-9.5, +9.5]
+    if (x1 - w1 < -9.4 || x2 + w2 > 9.4 || (collided && Math.abs(cv1) < 0.02 && Math.abs(cv2) < 0.02 && sparkT <= 0.05)) {
+      stopAnim();
+    }
+    render();
+    if (playing) animId = requestAnimationFrame(tick);
+  }
+
+  function togglePlay() {
+    if (playing) { stopAnim(); return; }
+    if (collided || x1 - halfW(m1) < -9.2 || x2 + halfW(m2) > 9.2) {
+      x1 = -4.2; x2 = 2.2; cv1 = v1; cv2 = v2; collided = false; sparkT = 0;
+    }
+    playing = true;
+    lastTs = 0;
+    syncPlayBtn();
+    animId = requestAnimationFrame(tick);
+  }
+
+  const W = 560, H = 250;
+  const svg = svgEl('svg', {
+    viewBox: '0 0 ' + W + ' ' + H,
+    class: 'gl-svg',
+    role: 'img',
+    'aria-label': 'Simulasi rel udara tumbukan 1D dua benda dengan grafik kekekalan momentum dan energi kinetik'
+  });
+
+  // Preset scenario chips
+  const topBar = elDiv('au-topbar');
+  const scenChips = elDiv('chips');
+  const SCENS = [
+    { id: 'Bola Biliar (e=1)', en: 'Billiards (e=1)', m1: 2, v1: 5, m2: 2, v2: 0, e: 1 },
+    { id: 'Menyatu (e=0)', en: 'Stick Together (e=0)', m1: 3, v1: 4, m2: 3, v2: -2, e: 0 },
+    { id: 'Truk vs Mobil', en: 'Truck vs Car', m1: 8, v1: 4, m2: 2, v2: -2, e: 0.6 },
+    { id: 'Henti Total', en: 'Dead Stop', m1: 4, v1: 3, m2: 2, v2: -6, e: 0 }
+  ].map((sc, idx) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (idx === 0 ? ' active' : '');
+    b.addEventListener('click', () => {
+      m1 = sc.m1; v1 = sc.v1; m2 = sc.m2; v2 = sc.v2; eRest = sc.e;
+      sl.m1.input.value = String(m1); sl.v1.input.value = String(v1);
+      sl.m2.input.value = String(m2); sl.v2.input.value = String(v2);
+      sl.e.input.value = String(eRest);
+      scenChips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === b));
+      resetTrack();
+    });
+    scenChips.appendChild(b);
+    return Object.assign({}, sc, { btn: b });
+  });
+  topBar.appendChild(scenChips);
+
+  const canvas = elDiv('widget-canvas au-canvas');
+  canvas.appendChild(svg);
+
+  const controls = elDiv('widget-controls');
+  const actRow = elDiv('rc-actions');
+  const btnPlay = document.createElement('button');
+  btnPlay.type = 'button'; btnPlay.className = 'au-submit-btn';
+  btnPlay.addEventListener('click', togglePlay);
+  const btnReset = document.createElement('button');
+  btnReset.type = 'button'; btnReset.className = 'au-sec-btn';
+  btnReset.addEventListener('click', resetTrack);
+  actRow.appendChild(btnPlay);
+  actRow.appendChild(btnReset);
+  controls.appendChild(actRow);
+
+  const slGrid = elDiv('cl-slider-grid');
+  const sl = {};
+  [
+    ['m1', 'Massa m\u2081 (kg)', 'Mass m\u2081 (kg)', 1, 10, 1, 2],
+    ['v1', 'Kecepatan v\u2081 (m/s)', 'Velocity v\u2081 (m/s)', -8, 8, 1, 4],
+    ['m2', 'Massa m\u2082 (kg)', 'Mass m\u2082 (kg)', 1, 10, 1, 2],
+    ['v2', 'Kecepatan v\u2082 (m/s)', 'Velocity v\u2082 (m/s)', -8, 8, 1, 0],
+    ['e', 'Koefisien restitusi e', 'Restitution e', 0, 1, 0.05, 1]
+  ].forEach(cfg => {
+    const box = elDiv(cfg[0] === 'e' ? 'cl-sl-full' : 'cl-sl-item');
+    const row = elDiv('ctrl-row');
+    const l = document.createElement('label');
+    const out = document.createElement('output');
+    row.appendChild(l); row.appendChild(out);
+    box.appendChild(row);
+    const inp = document.createElement('input');
+    inp.type = 'range'; inp.min = String(cfg[3]); inp.max = String(cfg[4]); inp.step = String(cfg[5]); inp.value = String(cfg[6]);
+    box.appendChild(inp);
+    slGrid.appendChild(box);
+    sl[cfg[0]] = { input: inp, out, label: l, idTxt: cfg[1], enTxt: cfg[2] };
+    inp.addEventListener('input', () => {
+      m1 = parseFloat(sl.m1.input.value);
+      v1 = parseFloat(sl.v1.input.value);
+      m2 = parseFloat(sl.m2.input.value);
+      v2 = parseFloat(sl.v2.input.value);
+      eRest = parseFloat(sl.e.input.value);
+      scenChips.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      resetTrack();
+    });
+  });
+  controls.appendChild(slGrid);
+
+  const readout = elDiv('readout',
+    '<div><span data-r="l_va"></span><b data-r="va"></b></div>' +
+    '<div><span data-r="l_vb"></span><b data-r="vb"></b></div>' +
+    '<div><span data-r="l_p"></span><b data-r="p"></b></div>' +
+    '<div><span data-r="l_vcm"></span><b data-r="vcm"></b></div>' +
+    '<div><span data-r="l_ek"></span><b data-r="ek"></b></div>' +
+    '<div><span data-r="l_dek"></span><b data-r="dek"></b></div>');
+  controls.appendChild(readout);
+  const note = elDiv('w-note');
+  controls.appendChild(note);
+
+  const body = elDiv('widget-body au-body');
+  body.appendChild(canvas);
+  body.appendChild(controls);
+
+  mount.innerHTML = '';
+  mount.appendChild(topBar);
+  mount.appendChild(body);
+
+  const q = sel => readout.querySelector(sel);
+
+  function syncPlayBtn() {
+    const en = isEn();
+    btnPlay.textContent = playing
+      ? (en ? '\u23f8 Pause' : '\u23f8 Jeda')
+      : (collided ? (en ? '\u25b6 Replay Collision' : '\u25b6 Ulangi Tabrakan') : (en ? '\u25b6 Collide!' : '\u25b6 Tabrakkan!'));
+    btnReset.textContent = en ? '\u21ba Reset' : '\u21ba Reset Posisi';
+  }
+
+  function syncLabels() {
+    const en = isEn();
+    SCENS.forEach(s => { s.btn.textContent = en ? s.en : s.id; });
+    Object.values(sl).forEach(s => { s.label.textContent = en ? s.enTxt : s.idTxt; });
+    syncPlayBtn();
+    q('[data-r="l_va"]').textContent = en ? 'After impact v\u2081\'' : 'Sesudah v\u2081\'';
+    q('[data-r="l_vb"]').textContent = en ? 'After impact v\u2082\'' : 'Sesudah v\u2082\'';
+    q('[data-r="l_p"]').textContent = en ? 'Total p (before = after)' : 'Momentum total p';
+    q('[data-r="l_vcm"]').textContent = en ? 'Center of Mass v_cm' : 'Pusat Massa v_cm';
+    q('[data-r="l_ek"]').textContent = en ? 'E_k before \u2192 after' : 'E_k awal \u2192 akhir';
+    q('[data-r="l_dek"]').textContent = en ? 'Kinetic energy lost' : 'Energi kinetik hilang';
+  }
+
+  function render() {
+    const en = isEn();
+    syncLabels();
+    const res = calcAfter();
+    const pBefore = m1 * v1 + m2 * v2;
+    const pAfter = m1 * res.v1p + m2 * res.v2p;
+    const vcm = pBefore / (m1 + m2);
+    const ekBefore = 0.5 * m1 * v1 * v1 + 0.5 * m2 * v2 * v2;
+    const ekAfter = 0.5 * m1 * res.v1p * res.v1p + 0.5 * m2 * res.v2p * res.v2p;
+    const ekLost = Math.max(0, ekBefore - ekAfter);
+
+    sl.m1.out.textContent = fmt(m1, 0) + ' kg';
+    sl.v1.out.textContent = fmtSign(v1, 0) + ' m/s';
+    sl.m2.out.textContent = fmt(m2, 0) + ' kg';
+    sl.v2.out.textContent = fmtSign(v2, 0) + ' m/s';
+    sl.e.out.textContent = fmt(eRest, 2);
+
+    q('[data-r="va"]').textContent = res.canHit ? (fmtSign(res.v1p, 2) + ' m/s') : (en ? 'No hit' : 'Tak bertemu');
+    q('[data-r="vb"]').textContent = res.canHit ? (fmtSign(res.v2p, 2) + ' m/s') : (en ? 'No hit' : 'Tak bertemu');
+    q('[data-r="p"]').textContent = fmtSign(pBefore, 1) + ' kg\u00b7m/s';
+    q('[data-r="vcm"]').textContent = fmtSign(vcm, 2) + ' m/s';
+    q('[data-r="ek"]').textContent = fmt(ekBefore, 1) + ' \u2192 ' + fmt(ekAfter, 1) + ' J';
+    q('[data-r="dek"]').textContent = fmt(ekLost, 1) + ' J (' + (ekBefore > 1e-6 ? Math.round((ekLost / ekBefore) * 100) : 0) + '%)';
+
+    // --- Render SVG ---
+    svg.innerHTML = '';
+    const defs = svgEl('defs', {}, svg);
+    const mkArr = (id, col) => {
+      const m = svgEl('marker', { id, viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '5.5', markerHeight: '5.5', orient: 'auto-start-reverse' }, defs);
+      svgEl('path', { d: 'M 0 1.5 L 9 5 L 0 8.5 z', fill: col }, m);
+    };
+    mkArr('cl-arr1', '#74532d');
+    mkArr('cl-arr2', '#2f6c42');
+
+    // Top Air-Track Bench
+    svgEl('rect', { x: 14, y: 10, width: 532, height: 120, rx: 5, class: 'au-zoom-bg' }, svg);
+    const trackY = 104;
+    const xOfM = xm => 280 + xm * 25.5;
+
+    // Track rail & ticks
+    svgEl('rect', { x: 24, y: trackY, width: 512, height: 8, rx: 2, fill: 'var(--au-metal-mid)', stroke: 'var(--au-stroke)', 'stroke-width': 1 }, svg);
+    for (let xm = -9; xm <= 9; xm += 3) {
+      const tx = xOfM(xm);
+      svgEl('line', { x1: tx, y1: trackY + 8, x2: tx, y2: trackY + 13, class: 'au-tick-ov' }, svg);
+      const lb = svgEl('text', { x: tx, y: trackY + 22, class: 'au-num-ov', 'text-anchor': 'middle' }, svg);
+      lb.textContent = String(xm);
+    }
+
+    // Center of mass diamond on track
+    const xcm = (m1 * x1 + m2 * x2) / (m1 + m2);
+    const cmX = xOfM(xcm);
+    svgEl('polygon', {
+      points: cmX + ',' + (trackY - 4) + ' ' + (cmX + 5) + ',' + (trackY + 4) + ' ' + cmX + ',' + (trackY + 12) + ' ' + (cmX - 5) + ',' + (trackY + 4),
+      fill: 'var(--medal)', stroke: 'var(--chalk)', 'stroke-width': 0.8
+    }, svg);
+    const cmLbl = svgEl('text', { x: cmX, y: trackY + 22, class: 'au-badge-su', 'text-anchor': 'middle' }, svg);
+    cmLbl.textContent = 'CM';
+
+    // Draw Glider 1 & Glider 2
+    const drawGlider = (xm, massKg, vel, fill, stroke, lbl, arrId) => {
+      const hwPx = halfW(massKg) * 25.5;
+      const hPx = 32 + Math.sqrt(massKg) * 4.5;
+      const gx = xOfM(xm);
+      const gy = trackY - hPx;
+      svgEl('rect', { x: gx - hwPx, y: gy, width: hwPx * 2, height: hPx, rx: 4, fill, stroke, 'stroke-width': 1.4 }, svg);
+      const t1 = svgEl('text', { x: gx, y: gy + hPx * 0.44, class: 'au-spec-lbl', 'text-anchor': 'middle' }, svg);
+      t1.textContent = lbl;
+      const t2 = svgEl('text', { x: gx, y: gy + hPx * 0.78, class: 'au-spec-sub', 'text-anchor': 'middle' }, svg);
+      t2.textContent = massKg + ' kg';
+
+      if (Math.abs(vel) >= 0.1) {
+        const len = Math.max(18, Math.min(72, Math.abs(vel) * 8.5));
+        const dirV = vel > 0 ? 1 : -1;
+        const ay = gy - 11;
+        svgEl('line', {
+          x1: gx, y1: ay, x2: gx + dirV * len, y2: ay,
+          stroke: stroke, 'stroke-width': 2.2, 'marker-end': 'url(#' + arrId + ')'
+        }, svg);
+        const vt = svgEl('text', { x: gx + dirV * (len * 0.5), y: ay - 5, class: 'au-num-sub', 'text-anchor': 'middle' }, svg);
+        vt.textContent = fmtSign(vel, 1);
+      }
+    };
+    drawGlider(x1, m1, cv1, '#8c6232', '#4c3214', 'm\u2081', 'cl-arr1');
+    drawGlider(x2, m2, cv2, '#3b6944', '#23442a', 'm\u2082', 'cl-arr2');
+
+    // Impact spark ring
+    if (sparkT > 0.02) {
+      const sx = xOfM(x1 + halfW(m1));
+      svgEl('circle', {
+        cx: sx, cy: trackY - 22, r: 6 + (1 - sparkT) * 18,
+        fill: 'none', stroke: 'var(--medal)', 'stroke-width': 2.5 * sparkT, opacity: String(sparkT)
+      }, svg);
+    }
+
+    const statusTag = svgEl('text', { x: 24, y: 26, class: 'au-zoom-tag' }, svg);
+    statusTag.textContent = collided
+      ? (en ? 'POST-COLLISION STATE' : 'KEADAAN SESUDAH TUMBUKAN')
+      : (res.canHit ? (en ? 'READY TO COLLIDE' : 'SIAP BERTUMBUKAN') : (en ? 'GLIDERS MOVING APART (NO COLLISION)' : 'TIDAK AKAN BERTEMU (v\u2081 \u2264 v\u2082)'));
+
+    // --- Bottom Panel: Momentum & Kinetic Energy Comparison Bars ---
+    // Left box: Momentum
+    svgEl('rect', { x: 14, y: 138, width: 260, height: 102, rx: 5, class: 'au-zoom-bg' }, svg);
+    const pHead = svgEl('text', { x: 24, y: 155, class: 'au-zoom-tag' }, svg);
+    pHead.textContent = en ? 'TOTAL MOMENTUM (CONSERVED!)' : 'MOMENTUM TOTAL (SELALU KEKAL!)';
+
+    const pMax = Math.max(10, Math.abs(pBefore) * 1.25, Math.abs(m1 * v1) + Math.abs(m2 * v2));
+    const pMid = 144;
+    svgEl('line', { x1: pMid, y1: 164, x2: pMid, y2: 230, class: 'gl-axis' }, svg);
+    const drawPBar = (y, val, lbl, col) => {
+      const bw = Math.min(104, (Math.abs(val) / pMax) * 104);
+      const bx = val >= 0 ? pMid : pMid - bw;
+      if (bw > 0.5) svgEl('rect', { x: bx, y, width: bw, height: 18, rx: 2, fill: col }, svg);
+      const l = svgEl('text', { x: 24, y: y + 13, class: 'au-num-ov' }, svg); l.textContent = lbl;
+      const v = svgEl('text', { x: 264, y: y + 13, class: 'au-num-ov', 'text-anchor': 'end' }, svg); v.textContent = fmtSign(val, 1);
+    };
+    drawPBar(170, pBefore, en ? 'Before' : 'Awal', 'var(--signal)');
+    drawPBar(202, pAfter, en ? 'After' : 'Akhir', 'var(--au-good)');
+
+    // Right box: Kinetic Energy
+    svgEl('rect', { x: 286, y: 138, width: 260, height: 102, rx: 5, class: 'au-zoom-bg' }, svg);
+    const kHead = svgEl('text', { x: 296, y: 155, class: 'au-zoom-tag' }, svg);
+    kHead.textContent = en ? 'KINETIC ENERGY (BEFORE vs AFTER)' : 'ENERGI KINETIK (AWAL vs AKHIR)';
+
+    const kMax = Math.max(10, ekBefore * 1.15);
+    const drawKBar = (y, val, lostVal, lbl, col) => {
+      const x0 = 352, maxW = 140;
+      const bw = Math.min(maxW, (val / kMax) * maxW);
+      if (bw > 0.5) svgEl('rect', { x: x0, y, width: bw, height: 18, rx: 2, fill: col }, svg);
+      if (lostVal > 0.2) {
+        const lw = Math.min(maxW - bw, (lostVal / kMax) * maxW);
+        svgEl('rect', { x: x0 + bw, y, width: lw, height: 18, rx: 2, fill: 'var(--au-err)', opacity: '0.45' }, svg);
+      }
+      const l = svgEl('text', { x: 296, y: y + 13, class: 'au-num-ov' }, svg); l.textContent = lbl;
+      const v = svgEl('text', { x: 536, y: y + 13, class: 'au-num-ov', 'text-anchor': 'end' }, svg); v.textContent = fmt(val, 1) + ' J';
+    };
+    drawKBar(170, ekBefore, 0, en ? 'Before' : 'Awal', 'var(--signal)');
+    drawKBar(202, ekAfter, ekLost, en ? 'After' : 'Akhir', 'var(--au-good)');
+
+    if (!res.canHit) {
+      note.innerHTML = en
+        ? '<strong>No Collision:</strong> Since <code>v\u2081 \u2264 v\u2082</code>, the left glider never catches the right glider. Increase v\u2081 or make v\u2082 smaller/negative!'
+        : '<strong>Tidak Bertumbukan:</strong> Karena <code>v\u2081 \u2264 v\u2082</code>, benda kiri tak akan mengejar benda kanan. Naikkan v\u2081 atau kecilkan/negatifkan v\u2082!';
+    } else if (Math.abs(eRest - 1) < 1e-6) {
+      note.innerHTML = en
+        ? '<strong>Elastic Collision (e = 1):</strong> BOTH momentum and kinetic energy are 100% conserved! Notice relative speed of approach <code>' + fmt(v1 - v2, 1) + ' m/s</code> equals relative speed of separation <code>' + fmt(res.v2p - res.v1p, 1) + ' m/s</code>.'
+        : '<strong>Lenting Sempurna (e = 1):</strong> Momentum DAN energi kinetik keduanya kekal 100%! Kelajuan pendekatan <code>' + fmt(v1 - v2, 1) + ' m/s</code> tepat sama dengan kelajuan perpisahan <code>' + fmt(res.v2p - res.v1p, 1) + ' m/s</code>.';
+    } else if (Math.abs(eRest) < 1e-6) {
+      note.innerHTML = en
+        ? '<strong>Completely Inelastic (e = 0):</strong> Both gliders stick together at <code>v\' = v_cm = ' + fmtSign(vcm, 2) + ' m/s</code>. Momentum is 100% conserved while <code>' + fmt(ekLost, 1) + ' J</code> turns into heat &amp; sound!'
+        : '<strong>Tidak Lenting Sama Sekali (e = 0):</strong> Kedua benda menyatu dengan kecepatan <code>v\' = v_cm = ' + fmtSign(vcm, 2) + ' m/s</code>. Momentum 100% kekal, sementara <code>' + fmt(ekLost, 1) + ' J</code> berubah menjadi kalor &amp; bunyi!';
+    } else {
+      note.innerHTML = en
+        ? '<strong>Partially Inelastic (e = ' + fmt(eRest, 2) + '):</strong> Momentum remains strictly conserved while <code>' + fmt(ekLost, 1) + ' J</code> of kinetic energy dissipates.'
+        : '<strong>Lenting Sebagian (e = ' + fmt(eRest, 2) + '):</strong> Momentum tetap kekal persis sementara <code>' + fmt(ekLost, 1) + ' J</code> energi kinetik hilang menjadi kalor.';
+    }
+
+    missions.check({
+      collided, eRest, m1, m2, v1, v2, v1p: res.v1p, v2p: res.v2p, pBefore, ekLost
+    });
+  }
+
+  const missions = createLabMissions(host, 'tumbukan', [
+    {
+      id: 'm1',
+      idTxt: 'Misi 1 (Bola Biliar / Newton’s Cradle): Atur e = 1, m\u2081 = m\u2082, v\u2081 > 0, v\u2082 = 0, lalu tekan "Tabrakkan!" dan amati pertukaran kecepatan sempurna (v\u2081\' = 0).',
+      en: 'Mission 1 (Billiard Swap): Set e = 1, m\u2081 = m\u2082, v\u2081 > 0, v\u2082 = 0, then hit "Collide!" and watch the exact velocity swap (v\u2081\' = 0).',
+      hintId: 'Klik preset "Bola Biliar (e=1)" (atau atur m\u2081=m\u2082, v\u2081=4, v\u2082=0, e=1) lalu tekan tombol "Tabrakkan!".',
+      hintEn: 'Click "Billiards (e=1)" (or set m\u2081=m\u2082, v\u2081=4, v\u2082=0, e=1) and press "Collide!".',
+      test: s => s.collided && Math.abs(s.eRest - 1) < 1e-6 && s.m1 === s.m2 && s.v1 > 0 && s.v2 === 0 && Math.abs(s.v1p) < 0.05
+    },
+    {
+      id: 'm2',
+      idTxt: 'Misi 2 (Tumbukan Menyatu e = 0): Tabrakkan dua benda berlawanan arah (v\u2081 > 0, v\u2082 < 0) dengan e = 0; amati p kekal namun E_k berkurang!',
+      en: 'Mission 2 (Completely Inelastic e = 0): Collide two opposing gliders (v\u2081 > 0, v\u2082 < 0) at e = 0; verify p stays conserved while E_k drops!',
+      hintId: 'Atur restitusi e = 0,00, v\u2081 positif dan v\u2082 negatif (mis. klik preset "Menyatu (e=0)"), lalu tekan "Tabrakkan!".',
+      hintEn: 'Set restitution e = 0.00, v\u2081 positive and v\u2082 negative (or click "Stick Together"), then hit "Collide!".',
+      test: s => s.collided && Math.abs(s.eRest) < 1e-6 && s.v1 > 0 && s.v2 < 0 && s.ekLost > 0.5
+    },
+    {
+      id: 'm3',
+      idTxt: 'Misi 3 (Henti Sempurna): Dengan e = 0 dan v\u2081 > 0, v\u2082 < 0, cari kombinasi m\u2081v\u2081 + m\u2082v\u2082 = 0 lalu tabrakkan hingga keduanya berhenti diam (v\' = 0)!',
+      en: 'Mission 3 (Dead Stop): With e = 0 and v\u2081 > 0, v\u2082 < 0, balance m\u2081v\u2081 + m\u2082v\u2082 = 0 and collide so both stop dead (v\' = 0)!',
+      hintId: 'Agar momentum total nol, buat m\u2081\u00b7v\u2081 = \u2212m\u2082\u00b7v\u2082 (mis. m\u2081=4, v\u2081=+3 dan m\u2082=2, v\u2082=\u22126, e=0), lalu klik "Tabrakkan!".',
+      hintEn: 'Balance total momentum to zero via m\u2081\u00b7v\u2081 = \u2212m\u2082\u00b7v\u2082 (e.g. m\u2081=4, v\u2081=+3 and m\u2082=2, v\u2082=\u22126, e=0), then click "Collide!".',
+      test: s => s.collided && Math.abs(s.eRest) < 1e-6 && s.v1 > 0 && s.v2 < 0 && Math.abs(s.pBefore) < 0.05 && Math.abs(s.v1p) < 0.05
+    }
+  ]);
+
+  render();
+  window.addEventListener('ka:langchange', render);
+}
+
+/* ==========================================================================
+   PENCARIAN GLOBAL LINTAS BAB (Ctrl+K / Cmd+K Command Palette)
+   Mencari instan di seluruh 5 Bab (subbab), 8 Laboratorium, 20 Rumus
+   Data Booklet, 78 Istilah Kamus ID-EN, serta halaman evaluasi & olimpiade.
+   ========================================================================== */
+function initGlobalSearch() {
+  const triggers = document.querySelectorAll('.search-btn, [data-open-search]');
+  const baseIndex = window.KA_SEARCH_INDEX || [];
+  if (!triggers.length && !baseIndex.length) return;
+
+  const isEn = () => window.KA_getLang && window.KA_getLang() === 'en';
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  let activeCat = 'all';
+  let query = '';
+  let selIdx = 0;
+  let lastTrigger = null;
+
+  const backdrop = document.createElement('div');
+  backdrop.className = 'gs-backdrop';
+  backdrop.hidden = true;
+
+  const modal = document.createElement('div');
+  modal.className = 'gs-modal';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-labelledby', 'gs-label');
+  modal.hidden = true;
+
+  modal.innerHTML =
+    '<div class="gs-head">' +
+      '<svg class="gs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+      '<label id="gs-label" class="sr-only" for="gs-input">Cari lintas bab</label>' +
+      '<input id="gs-input" type="search" class="gs-input" autocomplete="off" spellcheck="false">' +
+      '<kbd class="gs-kbd">ESC</kbd>' +
+    '</div>' +
+    '<div class="gs-cats" data-gs="cats"></div>' +
+    '<div class="gs-list" data-gs="list" role="listbox"></div>' +
+    '<div class="gs-foot" data-gs="foot"></div>';
+
+  document.body.appendChild(backdrop);
+  document.body.appendChild(modal);
+
+  const input = modal.querySelector('#gs-input');
+  const catsEl = modal.querySelector('[data-gs="cats"]');
+  const listEl = modal.querySelector('[data-gs="list"]');
+  const footEl = modal.querySelector('[data-gs="foot"]');
+
+  function buildAllItems() {
+    const items = baseIndex.map(x => ({
+      type: x.type || 'materi',
+      id: x.id,
+      en: x.en,
+      subId: x.subId || '',
+      subEn: x.subEn || '',
+      kw: x.kw || '',
+      href: x.href
+    }));
+
+    // Merge Data Booklet formulas
+    (window.KA_FORMULAS || []).forEach(f => {
+      items.push({
+        type: 'rumus',
+        id: f.id,
+        en: f.en,
+        subId: f.validId,
+        subEn: f.validEn,
+        kw: f.tex + ' ' + f.trapId + ' ' + f.trapEn,
+        href: f.href,
+        action: 'formula'
+      });
+    });
+
+    // Merge Bilingual Glossary terms
+    (window.KA_GLOS || []).forEach(g => {
+      items.push({
+        type: 'kamus',
+        id: g.id + ' (' + g.en + ')',
+        en: g.en + ' (' + g.id + ')',
+        subId: g.defId || '',
+        subEn: g.defEn || '',
+        kw: (g.sym || '') + ' ' + (g.cat || ''),
+        href: null,
+        action: 'glossary'
+      });
+    });
+    return items;
+  }
+
+  let cachedItems = null;
+  let visibleResults = [];
+
+  function scoreItem(it, tokens) {
+    const hayTitle = (it.id + ' ' + it.en).toLowerCase();
+    const hayAll = (hayTitle + ' ' + it.subId + ' ' + it.subEn + ' ' + it.kw).toLowerCase();
+    for (let i = 0; i < tokens.length; i++) {
+      if (!hayAll.includes(tokens[i])) return 0;
+    }
+    let sc = 1;
+    tokens.forEach(tok => {
+      if (hayTitle.startsWith(tok)) sc += 8;
+      else if (hayTitle.includes(tok)) sc += 4;
+      else sc += 1;
+    });
+    if (it.type === 'lab') sc += 1.5;
+    if (it.type === 'materi') sc += 1;
+    return sc;
+  }
+
+  function typeMeta(type, en) {
+    const m = {
+      materi: { id: 'Materi', en: 'Lesson' },
+      lab:    { id: 'Lab',    en: 'Lab' },
+      rumus:  { id: 'Rumus',  en: 'Formula' },
+      kamus:  { id: 'Kamus',  en: 'Glossary' },
+      page:   { id: 'Halaman', en: 'Hub' }
+    }[type] || { id: 'Materi', en: 'Lesson' };
+    return en ? m.en : m.id;
+  }
+
+  function render() {
+    if (!cachedItems) cachedItems = buildAllItems();
+    const en = isEn();
+    input.placeholder = en
+      ? 'Search lessons, labs, formulas, or glossary (e.g. Atwood, SUVAT, impulse)...'
+      : 'Cari materi, lab, rumus, atau istilah (mis. Atwood, roller coaster, impuls, SUVAT)...';
+
+    const cats = [
+      ['all',    en ? 'All' : 'Semua'],
+      ['materi', en ? 'Lessons' : 'Materi'],
+      ['lab',    en ? '8 Labs' : '8 Lab'],
+      ['rumus',  en ? 'Formulas' : 'Rumus'],
+      ['kamus',  en ? 'Glossary' : 'Kamus']
+    ];
+    catsEl.innerHTML = cats.map(c =>
+      '<button type="button" class="glos-cat' + (activeCat === c[0] ? ' active' : '') + '" data-gc="' + c[0] + '">' + esc(c[1]) + '</button>'
+    ).join('');
+    catsEl.querySelectorAll('[data-gc]').forEach(b => {
+      b.addEventListener('click', () => { activeCat = b.dataset.gc; selIdx = 0; render(); input.focus(); });
+    });
+
+    const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let pool = cachedItems.filter(it => activeCat === 'all' || it.type === activeCat || (activeCat === 'materi' && it.type === 'page'));
+
+    if (tokens.length) {
+      pool = pool
+        .map(it => ({ it, sc: scoreItem(it, tokens) }))
+        .filter(x => x.sc > 0)
+        .sort((a, b) => b.sc - a.sc)
+        .slice(0, 18)
+        .map(x => x.it);
+    } else {
+      // Curated quick jumps when query is empty
+      pool = pool.filter(it => it.type === 'lab' || it.type === 'page' || it.type === 'materi').slice(0, 12);
+    }
+
+    visibleResults = pool;
+    if (selIdx >= visibleResults.length) selIdx = Math.max(0, visibleResults.length - 1);
+
+    if (!visibleResults.length) {
+      listEl.innerHTML = '<div class="gs-empty">' + (en
+        ? 'No matches for &ldquo;' + esc(query) + '&rdquo;. Try keywords like <em>caliper</em>, <em>SUVAT</em>, <em>energy</em>, or <em>momentum</em>.'
+        : 'Tidak ditemukan hasil untuk &ldquo;' + esc(query) + '&rdquo;. Coba kata kunci seperti <em>jangka sorong</em>, <em>SUVAT</em>, <em>energi</em>, atau <em>tumbukan</em>.') + '</div>';
+    } else {
+      listEl.innerHTML = visibleResults.map((it, idx) => {
+        const title = en ? it.en : it.id;
+        const sub = en ? it.subEn : it.subId;
+        return '<button type="button" class="gs-item' + (idx === selIdx ? ' active' : '') + '" role="option" aria-selected="' + String(idx === selIdx) + '" data-gi="' + idx + '">' +
+          '<span class="gs-type is-' + it.type + '">' + esc(typeMeta(it.type, en)) + '</span>' +
+          '<span class="gs-body"><strong>' + esc(title) + '</strong>' +
+            (sub ? '<em>' + esc(sub.length > 110 ? sub.slice(0, 108) + '\u2026' : sub) + '</em>' : '') +
+          '</span>' +
+          '<span class="gs-go" aria-hidden="true">\u21b5</span>' +
+        '</button>';
+      }).join('');
+      listEl.querySelectorAll('[data-gi]').forEach(btn => {
+        btn.addEventListener('click', () => activate(parseInt(btn.dataset.gi, 10) || 0));
+        btn.addEventListener('mouseenter', () => {
+          selIdx = parseInt(btn.dataset.gi, 10) || 0;
+          listEl.querySelectorAll('.gs-item').forEach((el, i) => el.classList.toggle('active', i === selIdx));
+        });
+      });
+    }
+
+    footEl.innerHTML = en
+      ? '<span><kbd>\u2191\u2193</kbd> Navigate &middot; <kbd>\u21b5</kbd> Open &middot; <kbd>Ctrl+K</kbd> Toggle</span><span>' + visibleResults.length + ' result(s)</span>'
+      : '<span><kbd>\u2191\u2193</kbd> Pilih &middot; <kbd>\u21b5</kbd> Buka &middot; <kbd>Ctrl+K</kbd> Pintasan</span><span>' + visibleResults.length + ' hasil</span>';
+  }
+
+  function activate(idx) {
+    const it = visibleResults[idx];
+    if (!it) return;
+    close();
+    if (it.action === 'glossary' && typeof window.KA_openGlossary === 'function') {
+      setTimeout(() => window.KA_openGlossary(lastTrigger), 80);
+    } else if (it.href) {
+      window.location.href = it.href;
+    } else if (it.action === 'formula' && typeof window.KA_openFormulas === 'function') {
+      setTimeout(() => window.KA_openFormulas(lastTrigger), 80);
+    }
+  }
+
+  function open(trigger) {
+    lastTrigger = trigger || null;
+    query = '';
+    input.value = '';
+    selIdx = 0;
+    render();
+    backdrop.hidden = false;
+    modal.hidden = false;
+    requestAnimationFrame(() => {
+      backdrop.classList.add('open');
+      modal.classList.add('open');
+    });
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => input.focus(), 40);
+  }
+
+  function close() {
+    backdrop.classList.remove('open');
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(() => {
+      if (!modal.classList.contains('open')) {
+        backdrop.hidden = true;
+        modal.hidden = true;
+      }
+    }, 180);
+    if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+  }
+
+  triggers.forEach(b => b.addEventListener('click', () => open(b)));
+  backdrop.addEventListener('click', close);
+  input.addEventListener('input', () => { query = input.value; selIdx = 0; render(); });
+
+  document.addEventListener('keydown', e => {
+    // Ctrl+K or Cmd+K toggles Global Search
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (modal.hidden) open(null);
+      else close();
+      return;
+    }
+    // '/' shortcut when not typing in any field
+    if (e.key === '/' && modal.hidden && !(e.target && /^(INPUT|TEXTAREA|SELECT)$/i.test(e.target.tagName))) {
+      e.preventDefault();
+      open(null);
+      return;
+    }
+    if (modal.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (visibleResults.length) {
+        selIdx = (selIdx + 1) % visibleResults.length;
+        render();
+        const cur = listEl.querySelector('.gs-item.active');
+        if (cur) cur.scrollIntoView({ block: 'nearest' });
+      }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (visibleResults.length) {
+        selIdx = (selIdx - 1 + visibleResults.length) % visibleResults.length;
+        render();
+        const cur = listEl.querySelector('.gs-item.active');
+        if (cur) cur.scrollIntoView({ block: 'nearest' });
+      }
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      activate(selIdx);
+    }
+  });
+
+  window.addEventListener('ka:langchange', () => { if (!modal.hidden) render(); });
+}
+
+/* ==========================================================================
+   DUKUNGAN OFFLINE PWA (Service Worker Registration + Offline Banner)
+   ========================================================================== */
+function initPWA() {
+  const isEn = () => window.KA_getLang && window.KA_getLang() === 'en';
+
+  // Daftarkan Service Worker pada origin aman (HTTPS / localhost / 127.0.0.1)
+  if ('serviceWorker' in navigator &&
+      (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  // Indikator non-intrusif saat perangkat sedang offline
+  let bar = null;
+  function syncOnline() {
+    const offline = typeof navigator.onLine === 'boolean' && !navigator.onLine;
+    if (!offline) {
+      if (bar) bar.hidden = true;
+      return;
+    }
+    if (!bar) {
+      bar = elDiv('pwa-offline-bar');
+      bar.setAttribute('role', 'status');
+      document.body.appendChild(bar);
+    }
+    bar.hidden = false;
+    bar.textContent = isEn()
+      ? 'Offline Mode \u2014 Cached physics lessons, labs & quizzes remain available.'
+      : 'Mode Offline \u2014 Materi, lab & latihan fisika yang tersimpan tetap bisa dipakai.';
+  }
+
+  window.addEventListener('online', syncOnline);
+  window.addEventListener('offline', syncOnline);
+  window.addEventListener('ka:langchange', syncOnline);
+  syncOnline();
 }

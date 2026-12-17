@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Momentum Linear, Impuls &amp; Tumbukan — Elastis, Tak Elastis &amp; Roket (Fase F &middot; Cambridge 9702 §3.3) | Khusni Academy</title>
+<meta name="description" content="Materi Momentum Linear, Impuls, Teorema Impuls-Momentum, Hukum Kekekalan Momentum, Tumbukan Elastis vs Tak Elastis, Koefisien Restitusi, dan Persamaan Roket Fisika SMA Kurikulum Merdeka (Fase F) dengan Pendekatan Cambridge (IGCSE 0625 §1.6 &amp; AS Level 9702 §3.3), Lab Tumbukan 1D interaktif, dan soal Paper 2.">
+<meta name="keywords" content="momentum dan impuls fisika SMA, hukum kekekalan momentum, tumbukan lenting sempurna, tumbukan tidak lenting sama sekali, koefisien restitusi, lab tumbukan interaktif, Cambridge 9702 linear momentum, soal OSN momentum tumbukan">
+<meta name="author" content="Khusni Academy">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#f3eadb">
+<link rel="canonical" href="https://khusniacademy.netlify.app/momentum.html">
+<link rel="alternate" hreflang="id" href="https://khusniacademy.netlify.app/momentum.html">
+<link rel="alternate" hreflang="en" href="https://khusniacademy.netlify.app/momentum.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://khusniacademy.netlify.app/momentum.html">
+<link rel="manifest" href="site.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Khusni Academy">
+<meta property="og:title" content="Bab 04: Momentum Linear &amp; Tumbukan — Khusni Academy">
+<meta property="og:description" content="Kuasai impuls, kekekalan momentum, tiga jenis tumbukan, bandul balistik, dan Laboratorium Tumbukan 1D interaktif.">
+<meta property="og:url" content="https://khusniacademy.netlify.app/momentum.html">
+<meta property="og:image" content="https://khusniacademy.netlify.app/img/og-cover.png">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2374532d'/%3E%3Ctext x='50' y='69' font-size='56' font-family='Georgia, serif' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<script>try{if(localStorage.getItem("ka-tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap");var _p=new URLSearchParams(location.search).get("lang"),_b=_p==="en"||_p==="id"?_p:localStorage.getItem("ka-bahasa");if(_b==="en"){document.documentElement.lang="en";document.documentElement.setAttribute("data-bahasa","en");document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending");},450);}}catch(e){}</script>
+<link rel="stylesheet" href="style.css?v=20261217b">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://khusniacademy.netlify.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Bab 04: Momentum & Tumbukan", "item": "https://khusniacademy.netlify.app/momentum.html" }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "name": "Bab 04: Momentum Linear, Impuls & Tumbukan",
+      "description": "Materi Momentum dan Tumbukan Fisika SMA Kurikulum Merdeka Fase F x Cambridge 9702 §3.3 lengkap dengan Laboratorium Tumbukan 1D dan 19 latihan soal bertingkat.",
+      "url": "https://khusniacademy.netlify.app/momentum.html",
+      "inLanguage": "id-ID",
+      "isAccessibleForFree": true,
+      "learningResourceType": ["Lesson", "Interactive Simulation", "Practice Problems"],
+      "educationalLevel": "SMA Kelas 10–11 & Persiapan OSN Fisika",
+      "author": { "@type": "Organization", "name": "Khusni Academy", "url": "https://khusniacademy.netlify.app/" }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="momentum">
+
+<a class="skip-link" href="#konten" data-i18n="ui.skip">Langsung ke konten</a>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 28.5C7.6 25.4 5.2 20 6 14.1c.6-4.1 2.9-7.5 6.4-9.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><path d="M23.5 28.5c4.9-3.1 7.3-8.5 6.5-14.4-.6-4.1-2.9-7.5-6.4-9.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><path d="M7.6 22.8c-2-.9-2.8-2.6-2.4-4.2 1.7.3 3 1.4 3.4 3M6.4 17.5c-1.8-1.2-2.2-3-1.4-4.5 1.6.6 2.6 1.9 2.7 3.5M8.2 12c-1.3-1.6-1.2-3.4.1-4.6 1.4 1 2 2.4 1.7 4M11.6 7.8c-.7-1.6-.1-3.1 1.3-3.9.9 1.2 1 2.5.4 3.7" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.4 22.8c2-.9 2.8-2.6 2.4-4.2-1.7.3-3 1.4-3.4 3M29.6 17.5c1.8-1.2 2.2-3 1.4-4.5-1.6.6-2.6 1.9-2.7 3.5M27.8 12c1.3-1.6 1.2-3.4-.1-4.6-1.4 1-2 2.4-1.7 4M24.4 7.8c.7-1.6.1-3.1-1.3-3.9-.9 1.2-1 2.5-.4 3.7" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.2 29.8c2.3.8 5.3.8 7.6 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><text x="18" y="21.5" text-anchor="middle" font-family="Georgia,serif" font-size="11.5" font-weight="600" fill="currentColor">K</text></svg></span><span class="brand-text"><span class="brand-name">Khusni Academy</span><span class="brand-sub" data-i18n="brand.sub">Fisika &middot; Merdeka &times; Cambridge</span></span></a>
+    <div class="nav-links">
+      <a href="index.html" data-i18n="nav.home">Beranda</a>
+      <div class="nav-drop">
+        <button class="nav-drop-btn active" type="button" aria-expanded="false" aria-haspopup="true"><span data-i18n="nav.materi">Materi</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-drop-menu">
+          <span class="nav-drop-label" data-i18n="nav.avail">Tersedia &mdash; Fase E–F Merdeka &times; Cambridge</span>
+          <div class="nav-drop-group">
+            <a href="fundamental.html" data-i18n="nav.ch00"><strong>00 &middot; Cara Berpikir Fisika</strong><em>Pengukuran, ketidakpastian, dimensi &amp; vektor (Fase E/F &middot; 9702 §1)</em></a>
+            <a href="kinematika.html" data-i18n="nav.ch01"><strong>01 &middot; Kinematika</strong><em>Gerak lurus, SUVAT, grafik &amp; parabola (Fase F &middot; 9702 §2)</em></a>
+            <a href="dinamika.html" data-i18n="nav.ch02"><strong>02 &middot; Dinamika Newton</strong><em>Hukum Newton, hambatan udara, DBB &amp; gesekan (Fase F &middot; 9702 §3)</em></a>
+            <a href="energi.html" data-i18n="nav.ch03"><strong>03 &middot; Usaha, Energi &amp; Kekekalan</strong><em>Teorema usaha-energi, pegas, daya &amp; efisiensi (Fase F &middot; 9702 §5)</em></a>
+            <a href="momentum.html" class="active" data-i18n="nav.ch04"><strong>04 &middot; Momentum &amp; Tumbukan</strong><em>Impuls, kekekalan momentum, elastis vs tak elastis (Fase F &middot; 9702 §3.3)</em></a>
+          </div>
+          <div class="nav-drop-sep"></div>
+          <span class="nav-drop-label" data-i18n="nav.soonLabel">Segera Menyusul</span>
+          <span class="nav-drop-soon" data-i18n="nav.ch05Soon">05 &middot; Rotasi Benda Tegar &amp; Gravitasi <i>Segera</i></span>
+          <span class="nav-drop-soon" data-i18n="nav.ch06Soon">06 &middot; Gelombang, Termodinamika &amp; Listrik <i>Segera</i></span>
+        </div>
+      </div>
+      <a href="olimpiade.html" data-i18n="nav.olim">Jalur Olimpiade</a>
+      <a href="tokoh.html" data-i18n="nav.tokoh">Kisah &amp; Tokoh</a>
+      <a href="kemajuan.html" data-i18n="nav.kemajuan">Tryout &amp; Progres</a>
+    </div>
+    <div class="nav-cta">
+      <a href="olimpiade.html" class="nav-cta-olim" data-i18n="nav.ctaOlim">&#9733; Ambis OSN</a>
+      <div class="nav-tools">
+        <button class="tool-btn search-btn" type="button" aria-label="Cari materi, rumus, atau lab (Ctrl+K)" data-i18n-aria="nav.searchAria" title="Cari Lintas Bab (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="search-btn-lbl" data-i18n="nav.search">Cari</span>
+        </button>
+        <button class="tool-btn lang-btn" type="button" aria-label="Switch to English" title="Indonesia / English">
+          <span data-bahasa="id" class="aktif">ID</span><span class="lang-sep" aria-hidden="true">/</span><span data-bahasa="en">EN</span>
+        </button>
+        <button class="tool-btn glos-btn" type="button" aria-label="Buka Kamus Istilah Fisika ID–EN" data-i18n-aria="nav.glosAria" title="Kamus Fisika ID ↔ EN">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M9 7h6M9 11h4"/></svg>
+          <span class="glos-btn-lbl" data-i18n="nav.glos">Kamus</span>
+        </button>
+        <button class="tool-btn formula-btn" type="button" aria-label="Buka Lembar Rumus & Konstanta Fisika" data-i18n-aria="nav.formulasAria" title="Lembar Rumus & Konstanta (Data Booklet)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5H7l6 7-6 7h11"/></svg>
+          <span class="formula-btn-lbl" data-i18n="nav.formulas">Rumus</span>
+        </button>
+        <button class="tool-btn tema-btn" type="button" aria-pressed="false" aria-label="Aktifkan tema gelap">
+          <svg class="ikon-gelap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="ikon-terang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>
+        </button>
+      </div>
+      <button class="nav-toggle" aria-label="Buka menu" data-i18n-aria="nav.openMenu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero" id="konten">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html" data-i18n="bc.home">Beranda</a><span>/</span><a href="index.html#materi" data-i18n="bc.materi">Materi</a><span>/</span><span data-i18n="mom.bc">Bab 04 &middot; Momentum &amp; Tumbukan</span></div>
+    <span class="eyebrow" data-i18n="mom.eye">Bab 04 &middot; Mekanika Klasik</span>
+    <h1 data-i18n="mom.h1">Momentum Linear, Impuls &amp; Tumbukan</h1>
+    <p class="hero-sub" data-i18n="mom.sub">Saat dua benda bertabrakan keras, gaya kontak melonjak ribuan Newton dalam seperseribu detik dan sebagian energi mekanik hilang menjadi bunyi serta panas. Namun satu besaran vektor tetap bertahan tanpa cacat sedikit pun: <strong>Momentum Linear ($\vec{p} = m\vec{v}$)</strong>.</p>
+    <div class="curr-bar">
+      <span class="curr-pill merdeka" data-i18n="mom.cpM">Kurikulum Merdeka &middot; Fase F (Kelas XI)</span>
+      <span class="curr-pill cambridge" data-i18n="mom.cpC">Pendekatan Cambridge &middot; IGCSE 0625 §1.6 &amp; AS Level 9702 §3.3</span>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container lesson-layout">
+    <aside class="lesson-nav">
+      <div class="lesson-nav-title" data-i18n="mom.navTitle">Isi Bab 04</div>
+      <a href="#pengantar" data-i18n="mom.nav1">Kuantitas Gerak Newton</a>
+      <a href="#impuls" data-i18n="mom.nav2">Impuls &amp; Airbag</a>
+      <a href="#kekekalan-p" data-i18n="mom.nav3">Kekekalan &amp; Tumbukan</a>
+      <a href="#lab-tumbukan" data-i18n="mom.nav4">Lab Tumbukan 1D</a>
+      <a href="#balistik" data-i18n="mom.nav5">Bandul Balistik &amp; Paper 2</a>
+      <a href="#pusat-massa" data-i18n="mom.nav6">Jembatan Olimpiade</a>
+      <a href="#latihan" data-i18n="mom.nav7">Latihan Bertingkat</a>
+      <a href="#teka-teki" data-i18n="mom.nav8">Teka-Teki Momentum</a>
+      <a href="#rujukan-bab" data-i18n="mom.nav9">Rujukan Lanjut</a>
+    </aside>
+
+    <div class="lesson">
+
+      <div class="lesson-section" id="pengantar">
+        <div class="epigraph">
+          <blockquote data-i18n="mom.epi.q">&ldquo;Kuantitas gerak adalah ukuran gerak yang timbul dari kecepatan dan massa materi secara bersama-sama; perubahan kuantitas gerak selalu sebanding dengan gaya penggerak yang dikenakan.&rdquo;</blockquote>
+          <cite data-i18n="mom.epi.c">Isaac Newton &middot; Philosophiae Naturalis Principia Mathematica (1687)</cite>
+        </div>
+
+        <div class="lo-box">
+          <div class="lo-head">
+            <span class="lo-kicker" data-i18n="mom.lo.k">Tujuan Pembelajaran &middot; Learning Objectives</span>
+            <span class="lo-code" data-i18n="mom.lo.c">CP Fase F &times; Cambridge 0625 §1.6 / 9702 §3.1 &amp; §3.3</span>
+          </div>
+          <p class="lo-cp" data-i18n="mom.lo.cp"><strong>Capaian Kurikulum Merdeka:</strong> Menerapkan konsep momentum linear, impuls, dan hukum kekekalan momentum untuk menganalisis berbagai jenis tumbukan (lenting sempurna, lenting sebagian, tidak lenting sama sekali) serta teknologi keselamatan dan propulsi roket.</p>
+          <ul class="lo-list">
+            <li data-i18n="mom.lo.1"><span class="cmd-tag">Define</span><span>Mendefinisikan momentum linear ($\vec{p} = m\vec{v}$) dan impuls ($\vec{J} = \bar{F}\Delta t = \Delta\vec{p}$) beserta sifat vektornya (tanda $+$ dan $-$ wajib konsisten!).</span></li>
+            <li data-i18n="mom.lo.2"><span class="cmd-tag">Explain</span><span>Menjelaskan cara kerja <em>airbag</em>, zona remuk mobil, dan menekuk lutut saat mendarat melalui grafik gaya&ndash;waktu ($F$&ndash;$t$).</span></li>
+            <li data-i18n="mom.lo.3"><span class="cmd-tag">Apply</span><span>Menerapkan Hukum Kekekalan Momentum Linear pada sistem terisolasi ($\sum \vec{F}_{\text{eks}} = 0$) termasuk rekoil dan bandul balistik.</span></li>
+            <li data-i18n="mom.lo.4"><span class="cmd-tag">Distinguish</span><span>Membedakan tumbukan elastis ($e=1$, $E_k$ kekal, kelajuan pendekatan = kelajuan perpisahan) vs tak elastis ($0 \le e &lt; 1$, $E_k$ berkurang).</span></li>
+          </ul>
+        </div>
+
+        <h2 data-i18n="mom.s1.h">Momentum: Seberapa Sulit Menghentikan Benda yang Bergerak?</h2>
+        <p class="drop-cap" data-i18n="mom.s1.p1">Sebuah truk bermuatan $10.000\text{ kg}$ yang merayap pelan $2\text{ m/s}$ sama sulitnya dihentikan dengan sebutir peluru cepat atau mobil balap ringan yang melesat kencang. Gabungan antara <strong>massa</strong> dan <strong>vektor kecepatan</strong> inilah yang oleh Newton disebut <em>quantitas motus</em> &mdash; <strong>Momentum Linear</strong>:</p>
+        <div class="box formula" data-i18n="mom.s1.f1">
+          <span class="box-label">Momentum Linear &amp; Bentuk Asli Hukum II Newton</span>
+          $$\vec{p} = m\vec{v} \quad (\text{satuan: }\text{kg}\cdot\text{m/s} \equiv \text{N}\cdot\text{s}) \qquad\text{dan}\qquad \sum\vec{F} = \frac{\Delta \vec{p}}{\Delta t}$$
+        </div>
+        <p data-i18n="mom.s1.p2">Ingat perbedaan krusial dengan Bab 03: energi kinetik $E_k = \tfrac12 mv^2$ adalah <strong>skalar</strong> (selalu $\ge 0$), sedangkan momentum $\vec{p} = m\vec{v}$ adalah <strong>vektor</strong>! Bola yang bergerak ke kanan ($+10\text{ kg}\cdot\text{m/s}$) dan bola identik ke kiri ($-10\text{ kg}\cdot\text{m/s}$) memiliki <strong>momentum total nol</strong>, meski energi kinetik totalnya besar!</p>
+      </div>
+
+      <div class="lesson-section" id="impuls">
+        <h2 data-i18n="mom.s2.h">Impuls, Grafik $F$&ndash;$t$ &amp; Fisika di Balik <em>Airbag</em></h2>
+        <p data-i18n="mom.s2.p1">Kalikan kedua ruas Hukum II Newton dengan selang waktu tumbukan $\Delta t$. Kita langsung memperoleh <strong>Teorema Impuls&ndash;Momentum</strong>:</p>
+        <div class="box formula" data-i18n="mom.s2.f1">
+          <span class="box-label">Teorema Impuls–Momentum &amp; Luas Grafik F–t</span>
+          $$\vec{J} = \bar{F}\,\Delta t = \text{Luas di bawah grafik } F\text{–}t = \Delta\vec{p} = m\vec{v}_2 - m\vec{v}_1$$
+        </div>
+        <p data-i18n="mom.s2.p2">Perhatikan keajaiban teknik keselamatan di persamaan $\bar{F} = \dfrac{\Delta p}{\Delta t}$! Saat mobil menabrak dinding, perubahan momentum pengemudi $\Delta p = 0 - mv_0$ sudah <em>tetap</em> (tidak bisa ditawar). Namun dengan memperpanjang durasi benturan $\Delta t$ dari $0{,}01\text{ s}$ (membentur setir keras) menjadi $0{,}10\text{ s}$ (membentur <em>airbag</em> empuk), gaya rata-rata $\bar{F}$ yang menghantam dada <strong>turun $10$ kali lipat</strong>! Prinsip persis sama bekerja pada sarung tinju, matras lompat tinggi, dan refleks menekuk lutut saat melompat dari tempat tinggi.</p>
+
+        <div class="box example">
+          <span class="box-label" data-i18n="mom.s2.exL">Hati-Hati Tanda Vektor! &middot; Bola Memantul dari Dinding</span>
+          <p data-i18n="mom.s2.ex1">Bola tenis bermassa $0{,}2\text{ kg}$ menumbuk dinding tegak lurus dengan kecepatan $+15\text{ m/s}$ (ke kanan) lalu memantul balik dengan kelajuan $10\text{ m/s}$ ke kiri dalam waktu kontak $0{,}02\text{ s}$. Berapa impuls dan gaya rata-rata dinding?</p>
+          <p style="margin-bottom:0;" data-i18n="mom.s2.ex2"><strong>Awas jebakan tanda!</strong> Karena berbalik arah, $v_2 = \mathbf{-10\text{ m/s}}$! Maka $J = m(v_2 - v_1) = 0{,}2(-10 - 15) = 0{,}2(-25) = \mathbf{-5{,}0\text{ N}\cdot\text{s}}$ (tanda minus = arah ke kiri). Gaya rata-rata: $|\bar{F}| = \dfrac{5{,}0}{0{,}02} = \mathbf{250\text{ N}}$! Pantulan memberi impuls jauh lebih besar daripada menempel diam.</p>
+        </div>
+      </div>
+
+      <div class="lesson-section" id="kekekalan-p">
+        <h2 data-i18n="mom.s3.h">Hukum Kekekalan Momentum &amp; Tiga Jenis Tumbukan</h2>
+        <p data-i18n="mom.s3.p1">Ketika benda 1 dan benda 2 bertumbukan tanpa ada gaya luar ($\sum\vec{F}_{\text{eks}} = 0$), menurut Hukum III Newton gaya interaksi mereka sama besar dan berlawanan arah ($\vec{F}_{12} = -\vec{F}_{21}$) dalam selang waktu $\Delta t$ yang persis sama. Akibatnya $\Delta\vec{p}_1 + \Delta\vec{p}_2 = \vec{0}$:</p>
+        <div class="box formula" data-i18n="mom.s3.f1">
+          <span class="box-label">Hukum Kekekalan Momentum Linear (Sistem Terisolasi)</span>
+          $$m_1\vec{v}_1 + m_2\vec{v}_2 = m_1\vec{v}_1' + m_2\vec{v}_2'$$
+        </div>
+        <p data-i18n="mom.s3.p2">Momentum total <strong>SELALU kekal</strong> pada semua jenis tumbukan terisolasi, entah lenting atau hancur menyatu! Yang membedakan jenis tumbukan adalah apakah <strong>Energi Kinetik</strong> ikut kekal, diukur oleh <strong>Koefisien Restitusi ($e$)</strong>:</p>
+        <div class="box formula" data-i18n="mom.s3.f2">
+          <span class="box-label">Koefisien Restitusi &amp; Aturan Cambridge Tumbukan Elastis</span>
+          $$e = -\frac{v_2' - v_1'}{v_2 - v_1} = \frac{\text{kelajuan perpisahan}}{\text{kelajuan pendekatan}} \qquad (0 \le e \le 1)$$
+        </div>
+
+        <div class="table-scroll">
+          <table class="math-table">
+            <thead>
+              <tr>
+                <th data-i18n="mom.t.h1">Jenis Tumbukan</th>
+                <th data-i18n="mom.t.h2">Nilai $e$</th>
+                <th data-i18n="mom.t.h3">Momentum ($\vec{p}$)</th>
+                <th data-i18n="mom.t.h4">Energi Kinetik ($E_k$)</th>
+                <th data-i18n="mom.t.h5">Ciri Khas &amp; Contoh</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-i18n="mom.t.r1a"><strong>Lenting Sempurna (<em>Elastic</em>)</strong></td><td>$e = 1$</td><td data-i18n="mom.t.cons"><strong>Kekal</strong></td><td data-i18n="mom.t.r1k"><strong>Kekal</strong> ($\Delta E_k = 0$)</td><td data-i18n="mom.t.r1e">$v_1 - v_2 = v_2' - v_1'$; tumbukan atom gas &amp; bola baja Newton’s Cradle.</td></tr>
+              <tr><td data-i18n="mom.t.r2a"><strong>Lenting Sebagian (<em>Inelastic</em>)</strong></td><td>$0 &lt; e &lt; 1$</td><td data-i18n="mom.t.cons"><strong>Kekal</strong></td><td data-i18n="mom.t.r2k">Berkurang (jadi panas/bunyi)</td><td data-i18n="mom.t.r2e">Bola basket memantul makin rendah di lantai ($e = \sqrt{h_2/h_1}$).</td></tr>
+              <tr><td data-i18n="mom.t.r3a"><strong>Tidak Lenting Sama Sekali (<em>Completely Inelastic</em>)</strong></td><td>$e = 0$</td><td data-i18n="mom.t.cons"><strong>Kekal</strong></td><td data-i18n="mom.t.r3k">Kehilangan $E_k$ maksimum</td><td data-i18n="mom.t.r3e">Kedua benda menyatu ($v_1' = v_2' = v'$); peluru bersarang di balok kayu.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lesson-section" id="lab-tumbukan">
+        <h2 data-i18n="mom.lab.h">Laboratorium: Meja Tumbukan 1D (Elastis vs Tak Elastis)</h2>
+        <p data-i18n="mom.lab.p">Uji sendiri hukum kekekalan momentum dan nasib energi kinetik! Atur massa dan kecepatan dua kereta luncur di rel udara tanpa gesekan, geser koefisien restitusi $e$ dari $1$ (lenting sempurna) ke $0$ (menyatu), lalu tekan <strong>Tabrakkan!</strong></p>
+        <div class="widget-card reveal" id="widget-tumbukan">
+          <div class="widget-head">
+            <span class="widget-tag" data-i18n="mom.lab.wt">Simulasi Interaktif &middot; Kekekalan Momentum &amp; Koefisien Restitusi</span>
+            <h3 data-i18n="mom.lab.wh">Rel Udara Tumbukan 1D &amp; Neraca Momentum–Energi Live</h3>
+            <p data-i18n="mom.lab.wp">Bandingkan momentum total ($p_{\text{tot}}$) dan energi kinetik ($E_k$) sebelum vs sesudah tumbukan, lalu tuntaskan ketiga misi di bawahnya.</p>
+          </div>
+          <div class="widget-mount">
+            <p class="w-fallback" data-i18n="w.fallback">Aktifkan JavaScript untuk memainkan laboratorium ini.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson-section" id="balistik">
+        <h2 data-i18n="mom.s4.h">Bandul Balistik: Saat Momentum &amp; Energi Bekerja Sama</h2>
+        <p data-i18n="mom.s4.p1">Salah satu soal favorit PAS, UTBK, Cambridge, dan OSN adalah <strong>Bandul Balistik</strong> (peluru ditembakkan menancap ke dalam balok gantung lalu keduanya berayun naik setinggi $h$). Jangan pernah mencampur kedua tahapnya dalam satu persamaan! Pecah selalu menjadi <strong>dua babak terpisah</strong>:</p>
+        <ol>
+          <li data-i18n="mom.s4.l1"><strong>Babak 1 (Saat Tumbukan $e=0$):</strong> Energi kinetik <em>TIDAK kekal</em> (panas gesekan peluru menembus kayu!), tetapi <strong>Momentum KEKAL</strong>: $m v_0 = (m + M)V \implies V = \dfrac{m}{m+M}v_0$.</li>
+          <li data-i18n="mom.s4.l2"><strong>Babak 2 (Saat Berayun Naik):</strong> Setelah menyatu, tali hanya membelokkan arah dan gravitasi konservatif, sehingga <strong>Energi Mekanik KEKAL</strong>: $\tfrac12(m+M)V^2 = (m+M)gh \implies V = \sqrt{2gh}$, maka $v_0 = \dfrac{m+M}{m}\sqrt{2gh}$!</li>
+        </ol>
+
+        <div class="box cambridge">
+          <span class="box-label" data-i18n="mom.p2.L">Latihan Terstruktur Bergaya Cambridge Paper 2 (Command Words)</span>
+          <p data-i18n="mom.p2.q">Kereta A bermassa $2{,}0\text{ kg}$ melaju ke kanan dengan kecepatan $+4{,}0\text{ m/s}$ menuju Kereta B bermassa $3{,}0\text{ kg}$ yang sedang diam di rel udara licin. Setelah bertumbukan lurus, keduanya bergerak menempel bersama.</p>
+          <ol style="margin-bottom:0.4rem;">
+            <li data-i18n="mom.p2.a"><span class="cmd-tag">State</span> prinsip kekekalan momentum linear dan syarat agar prinsip ini berlaku. <span class="ms-pts">[2]</span></li>
+            <li data-i18n="mom.p2.b"><span class="cmd-tag">Calculate</span> kecepatan bersama $V$ kedua kereta tepat setelah tumbukan. <span class="ms-pts">[2]</span></li>
+            <li data-i18n="mom.p2.c"><span class="cmd-tag">Show</span> secara kuantitatif apakah tumbukan ini elastis atau tidak elastis dengan menghitung perubahan energi kinetik totalnya. <span class="ms-pts">[2]</span></li>
+          </ol>
+          <details class="ms-details">
+            <summary data-i18n="mom.p2.msBtn">Buka Rubrik Penilaian (Cambridge Mark Scheme &middot; 6 Poin)</summary>
+            <div class="ms-body">
+              <p data-i18n="mom.p2.ms1"><strong>(a)</strong> Momentum linear total sistem benda selalu konstan <span class="ms-pts">[1]</span> asalkan tidak ada resultan gaya eksternal yang bekerja pada sistem ($\sum \vec{F}_{\text{eks}} = 0$) <span class="ms-pts">[1]</span>.</p>
+              <p data-i18n="mom.p2.ms2"><strong>(b)</strong> $p_{\text{awal}} = (2{,}0)(4{,}0) + (3{,}0)(0) = 8{,}0\text{ kg}\cdot\text{m/s}$ <span class="ms-pts">[1]</span>. Setelah menyatu: $(2{,}0 + 3{,}0)V = 8{,}0 \implies V = \mathbf{+1{,}6\text{ m/s}}$ ke kanan <span class="ms-pts">[1]</span>.</p>
+              <p data-i18n="mom.p2.ms3"><strong>(c)</strong> $E_{k,\text{awal}} = \tfrac12(2{,}0)(4{,}0)^2 = 16{,}0\text{ J}$; $E_{k,\text{akhir}} = \tfrac12(5{,}0)(1{,}6)^2 = 6{,}4\text{ J}$ <span class="ms-pts">[1]</span>. Karena $E_k$ berkurang sebesar $9{,}6\text{ J}$ (hilang menjadi kalor &amp; bunyi), tumbukan ini <strong>tidak elastis (<em>inelastic</em>)</strong> <span class="ms-pts">[1]</span>.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="lesson-section" id="pusat-massa">
+        <div class="olim-bridge">
+          <span class="olim-bridge-tag" data-i18n="mom.jb.tag">&#9733; Jembatan Olimpiade (OSN &middot; Kerangka Pusat Massa &amp; Roket)</span>
+          <h3 data-i18n="mom.jb.h">Kerangka Pusat Massa, Sudut $90^\circ$ Biliar &amp; Persamaan Roket Tsiolkovsky</h3>
+          <p data-i18n="mom.jb.p1">Tiga trik ampuh yang langsung membedakan peserta OSN-K dengan level SMA biasa:</p>
+          <ul>
+            <li data-i18n="mom.jb.l1"><strong>Kecepatan Pusat Massa ($v_{\text{cm}}$) Selalu Konstan:</strong> Untuk sistem terisolasi, $v_{\text{cm}} = \dfrac{m_1 v_1 + m_2 v_2}{m_1 + m_2}$ tidak pernah berubah sebelum, saat, maupun sesudah tumbukan! Pada tumbukan lenting sempurna ($e=1$), kecepatan tiap partikel di kerangka pusat massa cukup <strong>dibalik tandanya</strong>: $v_i' = 2v_{\text{cm}} - v_i$! (Uji sendiri: satu baris tanpa persamaan kuadrat!).</li>
+            <li data-i18n="mom.jb.l2"><strong>Sudut $90^\circ$ Bola Biliar 2D:</strong> Bila sebuah bola bermassa $m$ menumbuk secara elastis (miring, tidak sentral) bola identik bermassa $m$ yang diam, kedua bola <strong>selalu terpental saling tegak lurus ($90^\circ$)</strong>! Bukti 2 baris: $\vec{v}_0 = \vec{v}_1' + \vec{v}_2' \implies v_0^2 = v_1'^2 + v_2'^2 + 2\vec{v}_1'\cdot\vec{v}_2'$. Karena $E_k$ kekal ($v_0^2 = v_1'^2 + v_2'^2$), wajiblah $\vec{v}_1'\cdot\vec{v}_2' = 0 \implies \theta = 90^\circ$!</li>
+            <li data-i18n="mom.jb.l3"><strong>Persamaan Roket Tsiolkovsky (1903):</strong> Di ruang hampa tak ada udara untuk didorong; roket melesat karena menyemburkan gas buang bermassa $dm$ dengan kelajuan relatif $v_e$, memberi gaya dorong $F_{\text{dorong}} = v_e\,\left|\dfrac{dm}{dt}\right|$ dan tambahan kelajuan $\Delta v = v_e \ln\!\left(\dfrac{m_0}{m_f}\right)$.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- LATIHAN BERTINGKAT -->
+      <div class="lesson-section" id="latihan">
+        <h2 data-i18n="mom.lat.h">Latihan Soal Bertingkat</h2>
+        <p data-i18n="mom.lat.p">Asah ketelitian tanda vektor ($+$ dan $-$), analisis grafik $F$&ndash;$t$, tumbukan elastis, hingga kerangka pusat massa (gunakan $g = 10\text{ m/s}^2$).</p>
+
+        <div class="tier-group" data-tier-group>
+          <div class="tier-tabs">
+            <button class="tier-tab active" data-tier="mudah" type="button" data-i18n="quiz.easy"><span class="dot"></span>Mudah</button>
+            <button class="tier-tab" data-tier="sedang" type="button" data-i18n="quiz.medium"><span class="dot"></span>Sedang</button>
+            <button class="tier-tab" data-tier="sulit" type="button" data-i18n="quiz.hard"><span class="dot"></span>Sulit</button>
+            <button class="tier-tab" data-tier="olimpiade" type="button" data-i18n="quiz.olympiad"><span class="dot"></span>Olimpiade</button>
+          </div>
+
+          <!-- MUDAH -->
+          <div class="tier-panel active" data-tier="mudah">
+            <div class="tier-meta">
+              <div class="tier-score"><span data-i18n="quiz.score">Skor</span> <strong>0/4</strong></div>
+              <div class="tier-progress" aria-hidden="true"><i></i></div>
+              <button class="tier-reset" type="button" data-i18n="quiz.reset">&#8635; Ulangi</button>
+            </div>
+            <div class="quiz-card" data-answer="B" data-qid="mom-m1">
+              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question" data-i18n="mom.m1.q">Sebuah benda bermassa $3\text{ kg}$ bergerak ke timur dengan kecepatan $8\text{ m/s}$. Besar momentum linear benda tersebut adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$11\text{ kg}\cdot\text{m/s}$</button>
+                <button class="quiz-option" data-option="B">$24\text{ kg}\cdot\text{m/s}$</button>
+                <button class="quiz-option" data-option="C">$96\text{ kg}\cdot\text{m/s}$</button>
+                <button class="quiz-option" data-option="D">$2{,}67\text{ kg}\cdot\text{m/s}$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="mom.m1.fb"><strong></strong>$p = m v = 3 \times 8 = 24\text{ kg}\cdot\text{m/s}$ ke timur (jangan tertukar dengan $E_k = \tfrac12 mv^2 = 96\text{ J}$!).</div>
+            </div>
+            <div class="quiz-card" data-answer="A" data-qid="mom-m2">
+              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question" data-i18n="mom.m2.q">Mengapa <em>airbag</em> di dalam mobil secara drastis mengurangi risiko cedera saat tabrakan terjadi?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A" data-i18n="mom.m2.a">Memperpanjang selang waktu kontak $\Delta t$ sehingga gaya rata-rata $\bar{F} = \Delta p / \Delta t$ mengecil</button>
+                <button class="quiz-option" data-option="B" data-i18n="mom.m2.b">Mengurangi perubahan momentum total pengemudi menjadi nol</button>
+                <button class="quiz-option" data-option="C" data-i18n="mom.m2.c">Menghilangkan impuls yang diterima pengemudi sepenuhnya</button>
+                <button class="quiz-option" data-option="D" data-i18n="mom.m2.d">Mempercepat waktu berhenti pengemudi</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="mom.m2.fb"><strong></strong>Perubahan momentum $\Delta p$ (dan impuls $J$) pengemudi dari bergerak hingga diam adalah tetap! <em>Airbag</em> memperbesar $\Delta t$ sehingga gaya benturan rata-rata $\bar{F} = \Delta p/\Delta t$ turun tajam.</div>
+            </div>
+            <div class="quiz-card" data-answer="D" data-qid="mom-m3">
+              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question" data-i18n="mom.m3.q">Pada tumbukan <strong>tidak lenting sama sekali</strong> ($e = 0$) dalam sistem terisolasi, besaran manakah yang kekal dan manakah yang berkurang?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A" data-i18n="mom.m3.a">Momentum dan energi kinetik keduanya kekal</button>
+                <button class="quiz-option" data-option="B" data-i18n="mom.m3.b">Energi kinetik kekal, tetapi momentum berkurang</button>
+                <button class="quiz-option" data-option="C" data-i18n="mom.m3.c">Baik momentum maupun energi kinetik berkurang</button>
+                <button class="quiz-option" data-option="D" data-i18n="mom.m3.d">Momentum total kekal, sedangkan energi kinetik berkurang (berubah jadi panas/deformasi)</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="mom.m3.fb"><strong></strong>Dalam sistem terisolasi ($\sum F_{\text{eks}} = 0$), momentum total <em>selalu kekal</em> pada semua jenis tumbukan. Pada $e=0$, kedua benda menyatu dan kehilangan energi kinetik maksimum menjadi kalor/bunyi.</div>
+            </div>
+            <div class="quiz-card" data-answer="C" data-qid="mom-m4">
+              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question" data-i18n="mom.m4.q">Seorang pemain sepatu roda bermassa $50\text{ kg}$ berdiri diam di atas es licin lalu melempar bola $2\text{ kg}$ mendatar ke depan dengan kelajuan $10\text{ m/s}$. Kecepatan dorong balik (<em>recoil</em>) pemain tersebut adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A" data-i18n="mom.m4.a">$0{,}4\text{ m/s}$ ke depan</button>
+                <button class="quiz-option" data-option="B" data-i18n="mom.m4.b">$2{,}5\text{ m/s}$ ke belakang</button>
+                <button class="quiz-option" data-option="C" data-i18n="mom.m4.c">$0{,}4\text{ m/s}$ ke belakang</button>
+                <button class="quiz-option" data-option="D" data-i18n="mom.m4.d">$0\text{ m/s}$ (tetap diam)</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="mom.m4.fb"><strong></strong>Momentum awal $= 0 \implies 0 = m_{\text{bola}}v_{\text{bola}} + M v_{\text{recoil}} \implies 0 = 2(10) + 50 v_{\text{recoil}} \implies v_{\text{recoil}} = -0{,}4\text{ m/s}$ (ke belakang).</div>
+            </div>
+            <div class="tier-complete" hidden data-i18n="mom.m.done"><strong>Tingkat Mudah selesai!</strong> Kamu menjawab benar <span data-final>0 dari 4</span> soal.</div>
+          </div>
+
+          <!-- SEDANG -->
+          <div class="tier-panel" data-tier="sedang">
+            <div class="tier-meta">
+              <div class="tier-score"><span data-i18n="quiz.score">Skor</span> <strong>0/4</strong></div>
+              <div class="tier-progress" aria-hidden="true"><i></i></div>
+              <button class="tier-reset" type="button" data-i18n="quiz.reset">&#8635; Ulangi</button>
+            </div>
+            <div class="quiz-card" data-answer="C" data-qid="mom-s1">
+              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question" data-i18n="mom.s1.q">Bola $0{,}5\text{ kg}$ melaju $+12\text{ m/s}$ menabrak tembok lalu memantul balik berlawanan arah dengan kelajuan $8\text{ m/s}$. Besar impuls yang diterima bola dari tembok adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$2\text{ N}\cdot\text{s}$</button>
+                <button class="quiz-option" data-option="B">$6\text{ N}\cdot\text{s}$</button>
+                <button class="quiz-option" data-option="C">$10\text{ N}\cdot\text{s}$</button>
+                <button class="quiz-option" data-option="D">$20\text{ N}\cdot\text{s}$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="mom.s1.fb"><strong></strong>Perhatikan arah balik ($v_2 = -8\text{ m/s}$): $J = m(v_2 - v_1) = 0{,}5(-8 - 12) = 0{,}5(-20) = -10\text{ N}\cdot\text{s}$, jadi besar impulsnya $10\text{ N}\cdot\text{s}$.</div>
+            </div>
+            <div class="quiz-card" data-answer="A" data-qid="mom-s2">
+              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question" data-i18n="mom.s2.q">Gerbong A ($4\text{ kg}$, $v_A = +6\text{ m/s}$) menabrak gerbong B ($2\text{ kg}$, $v_B = -3\text{ m/s}$) yang bergerak berlawanan arah lalu keduanya saling mengait menyatu. Kecepatan bersama sesudah tumbukan adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$+3\text{ m/s}$</button>
+                <button class="quiz-option" data-option="B">$+5\text{ m/s}$</button>
+                <button class="quiz-option" data-option="C">$+1{,}5\text{ m/s}$</button>
+                <button class="quiz-option" data-option="D">$0\text{ m/s}$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="mom.s2.fb"><strong></strong>$p_{\text{awal}} = 4(6) + 2(-3) = 24 - 6 = +18\text{ kg}\cdot\text{m/s}$. Massa gabungan $6\text{ kg}$, sehingga $v' = \dfrac{+18}{6} = +3\text{ m/s}$.</div>
+            </div>
+            <div class="quiz-card" data-answer="B" data-qid="mom-s3">
+              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question" data-i18n="mom.s3.q">Grafik gaya terhadap waktu ($F$&ndash;$t$) pada bola $0{,}4\text{ kg}$ yang mula-mula diam berbentuk segitiga simetris beralas $0{,}05\text{ s}$ dan tinggi gaya puncak $160\text{ N}$. Kelajuan bola tepat setelah dorongan selesai adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$20\text{ m/s}$</button>
+                <button class="quiz-option" data-option="B">$10\text{ m/s}$</button>
+                <button class="quiz-option" data-option="C">$4\text{ m/s}$</button>
+                <button class="quiz-option" data-option="D">$40\text{ m/s}$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="mom.s3.fb"><strong></strong>Impuls = luas segitiga $F$&ndash;$t$: $J = \tfrac12(0{,}05)(160) = 4{,}0\text{ N}\cdot\text{s}$. Karena diam di awal, $v = J/m = 4{,}0 / 0{,}4 = 10\text{ m/s}$.</div>
+            </div>
+            <div class="quiz-card" data-answer="D" data-qid="mom-s4">
+              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question" data-i18n="mom.s4.q">Bola A bermassa $m$ melaju $+5\text{ m/s}$ menumbuk sentral secara <strong>lenting sempurna</strong> ($e=1$) bola B bermassa sama $m$ yang sedang diam. Kecepatan bola A dan bola B tepat sesudah tumbukan adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A" data-i18n="mom.s4.a">Keduanya bergerak $+2{,}5\text{ m/s}$</button>
+                <button class="quiz-option" data-option="B" data-i18n="mom.s4.b">$v_A' = -5\text{ m/s}$, $v_B' = 0$</button>
+                <button class="quiz-option" data-option="C" data-i18n="mom.s4.c">$v_A' = +2\text{ m/s}$, $v_B' = +3\text{ m/s}$</button>
+                <button class="quiz-option" data-option="D" data-i18n="mom.s4.d">$v_A' = 0\text{ m/s}$, $v_B' = +5\text{ m/s}$ (bertukar kecepatan sempurna!)</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="mom.s4.fb"><strong></strong>Sifat ikonik tumbukan elastis 1D dua benda bermassa identik ($m_1 = m_2$): kedua benda selalu <strong>bertukar kecepatan secara persis</strong> ($v_A' = v_B = 0$, $v_B' = v_A = +5\text{ m/s}$)!</div>
+            </div>
+            <div class="tier-complete" hidden data-i18n="mom.s.done"><strong>Tingkat Sedang selesai!</strong> Kamu menjawab benar <span data-final>0 dari 4</span> soal.</div>
+          </div>
+
+          <!-- SULIT -->
+          <div class="tier-panel" data-tier="sulit">
+            <div class="tier-meta">
+              <div class="tier-score"><span data-i18n="quiz.score">Skor</span> <strong>0/4</strong></div>
+              <div class="tier-progress" aria-hidden="true"><i></i></div>
+              <button class="tier-reset" type="button" data-i18n="quiz.reset">&#8635; Ulangi</button>
+            </div>
+            <div class="quiz-card" data-answer="B" data-qid="mom-x1">
+              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question" data-i18n="mom.x1.q">Peluru bermassa $10\text{ g}$ ditembakkan mendatar ke balok kayu gantung bermassa $0{,}99\text{ kg}$ (bandul balistik) dan bersarang di dalamnya, membuat balok terayun naik setinggi $h = 0{,}20\text{ m}$ ($g = 10\text{ m/s}^2$). Kelajuan awal peluru $v_0$ adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$100\text{ m/s}$</button>
+                <button class="quiz-option" data-option="B">$200\text{ m/s}$</button>
+                <button class="quiz-option" data-option="C">$20\text{ m/s}$</button>
+                <button class="quiz-option" data-option="D">$400\text{ m/s}$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="mom.x1.fb"><strong></strong>Babak 2 (energi): $V = \sqrt{2gh} = \sqrt{2(10)(0{,}20)} = 2\text{ m/s}$. Babak 1 (momentum): $m + M = 0{,}01 + 0{,}99 = 1{,}00\text{ kg}$, sehingga $v_0 = \dfrac{m+M}{m}V = \dfrac{1{,}00}{0{,}01}(2) = 200\text{ m/s}$.</div>
+            </div>
+            <div class="quiz-card" data-answer="C" data-qid="mom-x2">
+              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question" data-i18n="mom.x2.q">Sebuah bola karet dijatuhkan bebas dari ketinggian $h_0 = 4{,}0\text{ m}$ ke lantai datar dan memantul pertama kali hingga ketinggian $h_1 = 2{,}25\text{ m}$. Koefisien restitusi $e$ antara bola dan lantai adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$0{,}56$</button>
+                <button class="quiz-option" data-option="B">$0{,}60$</button>
+                <button class="quiz-option" data-option="C">$0{,}75$</button>
+                <button class="quiz-option" data-option="D">$0{,}85$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="mom.x2.fb"><strong></strong>Kelajuan jatuh $v_1 = \sqrt{2gh_0}$ dan pantul $v_1' = \sqrt{2gh_1}$, maka $e = \dfrac{v_1'}{v_1} = \sqrt{\dfrac{h_1}{h_0}} = \sqrt{\dfrac{2{,}25}{4{,}0}} = \dfrac{1{,}5}{2{,}0} = 0{,}75$.</div>
+            </div>
+            <div class="quiz-card" data-answer="A" data-qid="mom-x3">
+              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question" data-i18n="mom.x3.q">Benda $m_1 = 1\text{ kg}$ melaju $+6\text{ m/s}$ menumbuk sentral secara <strong>lenting sempurna</strong> ($e = 1$) benda $m_2 = 2\text{ kg}$ yang sedang diam. Kecepatan benda $m_1$ tepat sesudah tumbukan adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$-2\text{ m/s}$</button>
+                <button class="quiz-option" data-option="B">$+2\text{ m/s}$</button>
+                <button class="quiz-option" data-option="C">$-4\text{ m/s}$</button>
+                <button class="quiz-option" data-option="D">$0\text{ m/s}$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="mom.x3.fb"><strong></strong>Trik kerangka pusat massa! $v_{\text{cm}} = \dfrac{1(6) + 2(0)}{1+2} = +2\text{ m/s}$. Karena $e = 1$, $v_1' = 2v_{\text{cm}} - v_1 = 2(2) - 6 = -2\text{ m/s}$ (memantul balik!).</div>
+            </div>
+            <div class="quiz-card" data-answer="D" data-qid="mom-x4">
+              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question" data-i18n="mom.x4.q">Sebuah granat diam di udara meledak menjadi dua keping: keping ringan bermassa $m$ dan keping berat bermassa $3m$. Perbandingan energi kinetik keping ringan terhadap keping berat ($E_{k,\text{ringan}} : E_{k,\text{berat}}$) adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$1 : 3$</button>
+                <button class="quiz-option" data-option="B">$1 : 1$</button>
+                <button class="quiz-option" data-option="C">$9 : 1$</button>
+                <button class="quiz-option" data-option="D">$3 : 1$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="mom.x4.fb"><strong></strong>Karena diam di awal, kedua keping terpental dengan besar momentum <strong>sama persis</strong> ($p_1 = p_2 = p$). Pakai $E_k = \dfrac{p^2}{2m} \propto \dfrac{1}{m}$! Jadi keping yang $3\times$ lebih ringan membawa energi kinetik $3\times$ lebih besar ($3 : 1$)!</div>
+            </div>
+            <div class="tier-complete" hidden data-i18n="mom.x.done"><strong>Tingkat Sulit selesai!</strong> Kamu menjawab benar <span data-final>0 dari 4</span> soal.</div>
+          </div>
+
+          <!-- OLIMPIADE -->
+          <div class="tier-panel" data-tier="olimpiade">
+            <div class="tier-meta">
+              <div class="tier-score"><span data-i18n="quiz.score">Skor</span> <strong>0/4</strong></div>
+              <div class="tier-progress" aria-hidden="true"><i></i></div>
+              <button class="tier-reset" type="button" data-i18n="quiz.reset">&#8635; Ulangi</button>
+            </div>
+            <div class="quiz-card" data-answer="B" data-qid="mom-o1">
+              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question" data-i18n="mom.o1.q">Balok bermassa $m$ melaju dengan energi kinetik awal $K_0$ lalu menumbuk secara tak lenting sempurna ($e=0$) balok diam bermassa $M$. Fraksi energi kinetik awal yang <strong>hilang menjadi kalor</strong> adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$\dfrac{m}{m + M}$</button>
+                <button class="quiz-option" data-option="B">$\dfrac{M}{m + M}$</button>
+                <button class="quiz-option" data-option="C">$\dfrac{mM}{(m + M)^2}$</button>
+                <button class="quiz-option" data-option="D">$\dfrac{1}{2}$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="mom.o1.fb"><strong></strong>$V = \dfrac{m}{m+M}v_0 \implies K_{\text{akhir}} = \tfrac12(m+M)V^2 = \dfrac{m}{m+M}K_0$. Jadi fraksi yang <em>hilang</em> adalah $1 - \dfrac{m}{m+M} = \dfrac{M}{m+M}$! (Cek kasus batas: jika $M \gg m$, hampir $100\%$ hilang — cocok!).</div>
+            </div>
+            <div class="quiz-card" data-answer="C" data-qid="mom-o2">
+              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question" data-i18n="mom.o2.q">Sebuah keping biliar identik ($m$) menumbuk secara elastis ($e=1$) dan miring (<em>off-center</em>) keping identik kedua ($m$) yang diam di meja licin. Jika keping pertama menyimpang $35^\circ$ ke kiri garis gerak awal, sudut simpangan keping kedua ke kanan adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$35^\circ$</button>
+                <button class="quiz-option" data-option="B">$45^\circ$</button>
+                <button class="quiz-option" data-option="C">$55^\circ$</button>
+                <button class="quiz-option" data-option="D">$70^\circ$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="mom.o2.fb"><strong></strong>Pada tumbukan elastis 2D dua partikel bermassa sama (satu diam), sudut total antara kedua lintasan akhir <strong>selalu $90^\circ$</strong>! Jadi $\theta_2 = 90^\circ - 35^\circ = 55^\circ$.</div>
+            </div>
+            <div class="quiz-card" data-answer="A" data-qid="mom-o3">
+              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question" data-i18n="mom.o3.q">Sebuah roket di ruang hampa menyemburkan gas pembakaran dengan laju massa tetap $50\text{ kg/s}$ dan kelajuan relatif gas $v_e = 2.400\text{ m/s}$ terhadap badan roket. Besar gaya dorong (<em>thrust</em>) mesin roket tersebut adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$120\text{ kN}$</button>
+                <button class="quiz-option" data-option="B">$48\text{ N}$</button>
+                <button class="quiz-option" data-option="C">$60\text{ kN}$</button>
+                <button class="quiz-option" data-option="D">$240\text{ kN}$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="mom.o3.fb"><strong></strong>Dari bentuk asli Hukum II Newton ($F = dp/dt$), gaya dorong roket adalah $F_{\text{thrust}} = v_e\,\left|\dfrac{dm}{dt}\right| = 2400 \times 50 = 120.000\text{ N} = 120\text{ kN}$.</div>
+            </div>
+            <div class="quiz-card" data-answer="D" data-qid="mom-o4">
+              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question" data-i18n="mom.o4.q">Balok kecil $m$ meluncur dari puncak sebuah baji miring licin bermassa $M$ yang diletakkan bebas di atas lantai es licin (keduanya awalnya diam). Selama balok meluncur turun, besaran manakah yang kekal?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A" data-i18n="mom.o4.a">Momentum total sistem di arah mendatar DAN vertikal</button>
+                <button class="quiz-option" data-option="B" data-i18n="mom.o4.b">Hanya energi mekanik (momentum mendatar tidak kekal)</button>
+                <button class="quiz-option" data-option="C" data-i18n="mom.o4.c">Hanya momentum mendatar (energi mekanik tidak kekal)</button>
+                <button class="quiz-option" data-option="D" data-i18n="mom.o4.d">Momentum total arah <strong>mendatar</strong> ($p_x = 0$) dan <strong>energi mekanik</strong> sistem</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="mom.o4.fb"><strong></strong>Klasik OSN-P! Tidak ada gaya luar mendatar ($\sum F_x = 0 \implies p_x = 0$, baji terdorong mundur!), dan karena semua permukaan licin, energi mekanik sistem kekal. Di arah vertikal, gravitasi &amp; gaya normal lantai memberi resultan gaya luar sehingga $p_y$ tidak kekal.</div>
+            </div>
+            <div class="tier-complete" hidden data-i18n="mom.o.done"><strong>Tingkat Olimpiade selesai!</strong> Kamu menjawab benar <span data-final>0 dari 4</span> soal. Penguasaan momentum &amp; kerangka pusat massamu luar biasa!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEKA-TEKI MOMENTUM -->
+      <div class="lesson-section" id="teka-teki">
+        <h2 data-i18n="mom.tt.h">Teka-Teki Momentum &amp; Pusat Massa</h2>
+        <p data-i18n="mom.tt.p">Tiga paradoks klasik untuk menguji apakah kamu benar-benar melihat alam semesta lewat mata hukum kekekalan.</p>
+        <div class="tier-panel active" data-tier="teka-teki">
+          <div class="tier-meta">
+            <div class="tier-score"><span data-i18n="quiz.score">Skor</span> <strong>0/3</strong></div>
+            <div class="tier-progress" aria-hidden="true"><i></i></div>
+            <button class="tier-reset" type="button" data-i18n="quiz.reset">&#8635; Ulangi</button>
+          </div>
+          <div class="quiz-card" data-answer="B" data-qid="mom-tt1">
+            <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question" data-i18n="mom.tt1.q">Seorang pelaut terdampar di danau tenang tanpa angin. Ia menyalakan kipas angin raksasa di buritan perahu lalu mengarahkan tiupannya lurus ke layar perahunya sendiri (seluruh angin tertangkap layar dan terhenti). Ke manakah perahu bergerak?</p></div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-option="A" data-i18n="mom.tt1.a">Maju kencang ke depan karena layar tertiup angin</button>
+              <button class="quiz-option" data-option="B" data-i18n="mom.tt1.b">Tetap diam di tempat karena gaya dorong balik kipas dan dorongan angin pada layar adalah gaya internal yang saling meniadakan</button>
+              <button class="quiz-option" data-option="C" data-i18n="mom.tt1.c">Mundur cepat ke belakang</button>
+              <button class="quiz-option" data-option="D" data-i18n="mom.tt1.d">Berputar di tempat</button>
+            </div>
+            <div class="quiz-feedback" hidden data-i18n="mom.tt1.fb"><strong></strong>Tinjau perahu + kipas + layar sebagai satu sistem: kipas mendorong udara ke depan (reaksi mendorong perahu ke belakang $-F$), lalu layar menghentikan udara tersebut (gaya $+F$ ke depan). Resultannya nol! (Bonus trivia: perahu baru bisa maju pelan jika layar <em>memantulkan</em> angin berbalik ke belakang!).</div>
+          </div>
+          <div class="quiz-card" data-answer="A" data-qid="mom-tt2">
+            <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question" data-i18n="mom.tt2.q">Dua benda bermassa sama digantung: bola A dari tanah liat lunak (menempel saat membentur pintu) dan bola B dari karet super elastis (memantul balik dengan kelajuan hampir sama). Keduanya dilempar dengan kelajuan identik ke pintu yang setengah terbuka. Manakah yang <strong>lebih ampuh mendorong pintu menutup</strong>?</p></div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-option="A" data-i18n="mom.tt2.a">Bola karet elastis, karena perubahan momentumnya hampir $2\times$ lebih besar ($2mv$ vs $mv$)</button>
+              <button class="quiz-option" data-option="B" data-i18n="mom.tt2.b">Bola tanah liat, karena seluruh energinya terserap pintu</button>
+              <button class="quiz-option" data-option="C" data-i18n="mom.tt2.c">Sama kuat karena massa dan kelajuan awalnya identik</button>
+              <button class="quiz-option" data-option="D" data-i18n="mom.tt2.d">Keduanya tak sanggup menggerakkan pintu</button>
+            </div>
+            <div class="quiz-feedback" hidden data-i18n="mom.tt2.fb"><strong></strong>Tanah liat berhenti ($\Delta p = 0 - mv = -mv$), sehingga memberi impuls $+mv$ pada pintu. Karet memantul balik ($\Delta p = -mv - mv = -2mv$), sehingga memberi impuls hampir <strong>$+2mv$ (dua kali lipat!)</strong> pada pintu!</div>
+          </div>
+          <div class="quiz-card" data-answer="C" data-qid="mom-tt3">
+            <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question" data-i18n="mom.tt3.q">Pada mainan <em>Newton’s Cradle</em> (5 bola baja identik berjajar rapat), kamu menarik <strong>dua bola</strong> sekaligus di sisi kiri lalu melepaskannya. Mengapa yang terpental di sisi kanan selalu <strong>dua bola</strong> dengan kelajuan $v$, dan bukan satu bola saja dengan kelajuan $2v$?</p></div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-option="A" data-i18n="mom.tt3.a">Karena satu bola berkelajuan $2v$ melanggar Hukum Kekekalan Momentum</button>
+              <button class="quiz-option" data-option="B" data-i18n="mom.tt3.b">Karena massa bola di kanan terlalu berat</button>
+              <button class="quiz-option" data-option="C" data-i18n="mom.tt3.c">Momentumnya memang cocok ($2mv$), tetapi satu bola berkelajuan $2v$ memiliki energi kinetik $2\times$ lipat sehingga melanggar Hukum Kekekalan Energi!</button>
+              <button class="quiz-option" data-option="D" data-i18n="mom.tt3.d">Karena gaya magnet menahan bola tengah</button>
+            </div>
+            <div class="quiz-feedback" hidden data-i18n="mom.tt3.fb"><strong></strong>Perpaduan brilian Bab 03 &amp; Bab 04! Cek angkanya: $2$ bola berkelajuan $v$ memiliki $p = 2mv$ dan $E_k = 2(\tfrac12 mv^2) = mv^2$. Jika $1$ bola keluar berkelajuan $2v$, momentumnya sama ($m(2v)=2mv$), namun $E_k = \tfrac12 m(2v)^2 = \mathbf{2mv^2}$ &mdash; mencipta energi dari ketiadaan! Hanya $2$ bola berkelajuan $v$ yang memenuhi keduanya serempak.</div>
+          </div>
+          <div class="tier-complete" hidden data-i18n="mom.tt.done"><strong>Teka-Teki Momentum selesai!</strong> Kamu menjawab benar <span data-final>0 dari 3</span> soal.</div>
+        </div>
+      </div>
+
+      <div class="lesson-section" id="rujukan-bab">
+        <h2 data-i18n="mom.ref.h">Jelajahi Lebih Jauh</h2>
+        <div class="ext-grid">
+          <a class="ext-card" href="https://www.feynmanlectures.caltech.edu/I_10.html" target="_blank" rel="noopener noreferrer">
+            <div class="ext-head"><span class="ext-domain gold">feynmanlectures.caltech.edu</span><span class="ext-arrow">&#8599;</span></div>
+            <h4 data-i18n="mom.ref.c1h">Feynman Lectures Vol. I Bab 10: Conservation of Momentum</h4>
+            <p data-i18n="mom.ref.c1p">Penjelasan jernih Feynman mengapa hukum kekekalan momentum bertahan hingga ke dunia relativitas dan mekanika kuantum.</p>
+            <span class="ext-meta" data-i18n="mom.ref.c1m">Bacaan Klasik</span>
+          </a>
+          <a class="ext-card" href="https://phet.colorado.edu/in/simulations/collision-lab" data-i18n-href="href.phet.coll" target="_blank" rel="noopener noreferrer">
+            <div class="ext-head"><span class="ext-domain">phet.colorado.edu</span><span class="ext-arrow">&#8599;</span></div>
+            <h4 data-i18n="mom.ref.c2h">PhET: Laboratorium Tumbukan 1D &amp; 2D</h4>
+            <p data-i18n="mom.ref.c2p">Eksplorasi tumbukan dua dimensi dengan vektor momentum dan titik pusat massa yang terus melaju lurus tak terganggu.</p>
+            <span class="ext-meta" data-i18n="mom.ref.c2m">Lab Interaktif Luar</span>
+          </a>
+        </div>
+      </div>
+
+      <nav class="lesson-pager" aria-label="Navigasi antar bab" data-i18n-aria="nav.pagerChapter">
+        <a href="energi.html" class="pager-card">
+          <span data-i18n="mom.pg1s">&larr; Bab Sebelumnya</span>
+          <strong data-i18n="mom.pg1b">Bab 03 &middot; Usaha, Energi &amp; Kekekalan</strong>
+        </a>
+        <a href="kemajuan.html#tryout" class="pager-card next">
+          <span data-i18n="mom.pg2s">Uji Seluruh Mekanika &rarr;</span>
+          <strong data-i18n="mom.pg2b">Mode Tryout Berwaktu (Bab 00–04)</strong>
+        </a>
+      </nav>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 28.5C7.6 25.4 5.2 20 6 14.1c.6-4.1 2.9-7.5 6.4-9.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><path d="M23.5 28.5c4.9-3.1 7.3-8.5 6.5-14.4-.6-4.1-2.9-7.5-6.4-9.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><path d="M7.6 22.8c-2-.9-2.8-2.6-2.4-4.2 1.7.3 3 1.4 3.4 3M6.4 17.5c-1.8-1.2-2.2-3-1.4-4.5 1.6.6 2.6 1.9 2.7 3.5M8.2 12c-1.3-1.6-1.2-3.4.1-4.6 1.4 1 2 2.4 1.7 4M11.6 7.8c-.7-1.6-.1-3.1 1.3-3.9.9 1.2 1 2.5.4 3.7" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.4 22.8c2-.9 2.8-2.6 2.4-4.2-1.7.3-3 1.4-3.4 3M29.6 17.5c1.8-1.2 2.2-3 1.4-4.5-1.6.6-2.6 1.9-2.7 3.5M27.8 12c1.3-1.6 1.2-3.4-.1-4.6-1.4 1-2 2.4-1.7 4M24.4 7.8c.7-1.6.1-3.1-1.3-3.9-.9 1.2-1 2.5-.4 3.7" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.2 29.8c2.3.8 5.3.8 7.6 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><text x="18" y="21.5" text-anchor="middle" font-family="Georgia,serif" font-size="11.5" font-weight="600" fill="currentColor">K</text></svg></span><span class="brand-text"><span class="brand-name">Khusni Academy</span><span class="brand-sub" data-i18n="brand.sub">Fisika &middot; Merdeka &times; Cambridge</span></span></a>
+        <p data-i18n="foot.desc">Ruang belajar Fisika SMA bilingual berbasis Kurikulum Nasional (Kurikulum Merdeka) dengan Pendekatan Cambridge (IGCSE 0625 &amp; AS/A Level 9702) &mdash; memadukan ketelitian konsep, inkuiri eksperimen, simulasi interaktif, hingga jembatan Olimpiade Sains.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4 data-i18n="foot.col1">Materi Tersedia</h4>
+          <a href="fundamental.html" data-i18n="foot.ch00">00 &middot; Cara Berpikir Fisika</a>
+          <a href="kinematika.html" data-i18n="foot.ch01">01 &middot; Kinematika</a>
+          <a href="dinamika.html" data-i18n="foot.ch02">02 &middot; Dinamika Newton</a>
+          <a href="energi.html" data-i18n="foot.ch03">03 &middot; Usaha &amp; Energi</a>
+          <a href="momentum.html" data-i18n="foot.ch04">04 &middot; Momentum &amp; Tumbukan</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="foot.col2">Pengayaan &amp; Olimpiade</h4>
+          <a href="kemajuan.html" data-i18n="foot.kemajuan">Dashboard Kemajuan &amp; Tryout</a>
+          <a href="olimpiade.html" data-i18n="foot.olim">Jalur Olimpiade (OSN–IPhO)</a>
+          <a href="tokoh.html" data-i18n="foot.tokoh">Kisah &amp; Eksperimen Agung</a>
+          <a href="index.html#rujukan" data-i18n="foot.ref">Rujukan Belajar Dunia</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="foot.col3">Tentang</h4>
+          <span>Khusni Academy</span>
+          <span data-i18n="foot.free">Gratis untuk pelajar Indonesia</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Khusni Academy.</span>
+      <span data-i18n="foot.tagline">Memahami alam semesta, satu gagasan jernih dalam satu waktu.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" aria-label="Kembali ke atas" data-i18n-aria="ui.backTop">&uarr;</button>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script src="i18n/common.js?v=20261217b"></script>
+<script src="i18n/momentum.js?v=20261217b"></script>
+<script src="i18n/hints.js?v=20261217b"></script>
+<script src="script.js?v=20261217b"></script>
+</body>
+</html>

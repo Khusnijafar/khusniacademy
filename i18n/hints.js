@@ -774,6 +774,161 @@
         'Write the onset-of-slipping condition on an incline: down-slope gravity balances maximum static friction.',
         'From $mg\\sin\\theta_c = \\mu_s mg\\cos\\theta_c$, check whether mass $m$ survives after simplifying both sides!'
       ]
+    },
+    // --- BAB 03: USAHA & ENERGI (19 soal) ---
+    'eng-m1': {
+      id: ['Periksa sudut $\\theta$ antara arah gaya berat (vertikal ke bawah) dan arah perpindahan nampan (mendatar).', 'Masukkan $\\theta = 90^\\circ$ ke definisi usaha $W = F\\,s\\cos\\theta$!'],
+      en: ['Check the angle $\\theta$ between weight (straight down) and the tray’s horizontal displacement.', 'Plug $\\theta = 90^\\circ$ into $W = F\\,s\\cos\\theta$!']
+    },
+    'eng-m2': {
+      id: ['Hanya komponen gaya yang sejajar perpindahan yang melakukan usaha.', 'Gunakan $W = F\\,s\\cos 60^\\circ$ dengan $F = 20\\text{ N}$, $s = 5\\text{ m}$, dan $\\cos 60^\\circ = 0{,}5$.'],
+      en: ['Only the force component parallel to displacement does work.', 'Use $W = F\\,s\\cos 60^\\circ$ with $F = 20\\text{ N}$, $s = 5\\text{ m}$, and $\\cos 60^\\circ = 0.5$.']
+    },
+    'eng-m3': {
+      id: ['Tanpa gesekan udara, seluruh energi potensial awal $mgh$ berubah menjadi energi kinetik $\\tfrac12 mv^2$.', 'Coret massa $m$ di kedua ruas sehingga $v = \\sqrt{2gh}$ dengan $h = 20\\text{ m}$ dan $g = 10\\text{ m/s}^2$.'],
+      en: ['With negligible air drag, all initial $mgh$ turns into $\\tfrac12 mv^2$.', 'Cancel mass $m$ to obtain $v = \\sqrt{2gh}$ with $h = 20\\text{ m}$ and $g = 10\\text{ m/s}^2$.']
+    },
+    'eng-m4': {
+      id: ['Hitung dulu usaha menaikkan air setinggi $h$: $W = mgh$.', 'Daya rata-rata adalah usaha dibagi waktu: $P = W / t$.'],
+      en: ['First compute the work required to lift the water: $W = mgh$.', 'Average power is work divided by time: $P = W / t$.']
+    },
+    'eng-s1': {
+      id: ['Gunakan Teorema Usaha&ndash;Energi Kinetik: $W_{\\text{net}} = E_{k2} - E_{k1}$.', 'Hitung $\\tfrac12 m(v_2^2 - v_1^2)$ (ingat: kuadratkan masing-masing dulu, jangan $(v_2 - v_1)^2$!).'],
+      en: ['Apply the Work&ndash;Energy Theorem: $W_{\\text{net}} = E_{k2} - E_{k1}$.', 'Evaluate $\\tfrac12 m(v_2^2 - v_1^2)$ (square each speed first, never $(v_2 - v_1)^2$!).']
+    },
+    'eng-s2': {
+      id: ['Energi yang tersimpan di pegas tertekan adalah $E_{p,\\text{pegas}} = \\tfrac12 k x^2$.', 'Samakan dengan energi kinetik balok: $\\tfrac12 k x^2 = \\tfrac12 m v^2 \\implies v = \\sqrt{k x^2 / m}$.'],
+      en: ['Stored spring energy is $E_{p,\\text{spring}} = \\tfrac12 k x^2$.', 'Equate to kinetic energy: $\\tfrac12 k x^2 = \\tfrac12 m v^2 \\implies v = \\sqrt{k x^2 / m}$.']
+    },
+    'eng-s3': {
+      id: ['Bandingkan energi mekanik awal (di puncak, $E_p = mgh$) dengan energi mekanik akhir (di dasar, $E_k = \\tfrac12 mv^2$).', 'Selisih $E_{m1} - E_{m2}$ adalah energi yang hilang menjadi kalor akibat gesekan!'],
+      en: ['Compare initial mechanical energy at the top ($mgh$) with final kinetic energy at the bottom ($\\tfrac12 mv^2$).', 'The drop $E_{m1} - E_{m2}$ equals the thermal energy dissipated by friction!']
+    },
+    'eng-s4': {
+      id: ['Pada kelajuan maksimum tetap ($a = 0$), gaya dorong mesin tepat sama dengan gaya hambat total.', 'Gunakan hubungan daya sesaat $P = F\\,v$ (ubah $50\\text{ kW} = 50.000\\text{ W}$).'],
+      en: ['At constant top speed ($a = 0$), engine driving force equals total drag.', 'Apply instantaneous power $P = F\\,v$ (convert $50\\text{ kW} = 50{,}000\\text{ W}$).']
+    },
+    'eng-x1': {
+      id: ['Usaha oleh gaya yang berubah terhadap posisi sama dengan <strong>luas di bawah grafik $F$&ndash;$x$</strong>.', 'Jumlahkan luas segitiga ($0\\text{–}4\\text{ m}$) + persegi panjang ($4\\text{–}6\\text{ m}$), lalu samakan dengan $\\tfrac12 mv^2$.'],
+      en: ['Work by a position-varying force equals the <strong>area under the $F$&ndash;$x$ graph</strong>.', 'Sum the triangle ($0\\text{–}4\\text{ m}$) + rectangle ($4\\text{–}6\\text{ m}$) areas, then equate to $\\tfrac12 mv^2$.']
+    },
+    'eng-x2': {
+      id: ['Seluruh energi potensial di puncak ($mgh$) akhirnya habis oleh usaha gesekan di lantai datar ($f_k s = \\mu_k m g s$).', 'Dari $mgh = \\mu_k m g s$, sederhanakan $mg$ di kedua ruas untuk memperoleh $s = h / \\mu_k$!'],
+      en: ['All initial potential energy ($mgh$) is dissipated by floor friction ($\\mu_k m g s$).', 'Cancel $mg$ in $mgh = \\mu_k m g s$ to get $s = h / \\mu_k$!']
+    },
+    'eng-x3': {
+      id: ['Gaya tegangan tali selalu tegak lurus lintasan busur ($W_T = 0$), jadi energi mekanik kekal! Cari penurunan tinggi vertikal $h$ dulu.', 'Dari geometri segitiga siku-siku, $h = L - L\\cos 60^\\circ = L(1 - \\cos 60^\\circ)$, lalu $v = \\sqrt{2gh}$.'],
+      en: ['String tension is always perpendicular to motion ($W_T = 0$), so mechanical energy is conserved! Find vertical drop $h$ first.', 'Geometry gives $h = L(1 - \\cos 60^\\circ)$, then $v = \\sqrt{2gh}$.']
+    },
+    'eng-x4': {
+      id: ['Karena kecepatan naik tetap, gaya tarik motor harus mengimbangi berat lift DAN gaya gesek: $F = mg + f$.', 'Hitung daya keluaran $P_{\\text{out}} = Fv$, lalu bagi dengan efisiensi ($P_{\\text{in}} = P_{\\text{out}} / 0{,}75$).'],
+      en: ['At constant upward speed, lifting force overcomes both weight and friction: $F = mg + f$.', 'Compute useful power $P_{\\text{out}} = Fv$, then divide by efficiency ($P_{\\text{in}} = P_{\\text{out}} / 0.75$).']
+    },
+    'eng-o1': {
+      id: ['Agar tidak jatuh di puncak lingkaran ($y = 2R$), kereta masih butuh kelajuan minimum ($N = 0 \\implies mg = mv^2/R$).', 'Substitusikan $v_{\\text{atas}}^2 = gR$ ke kekekalan energi: $mgh_{\\min} = mg(2R) + \\tfrac12 m v_{\\text{atas}}^2$.'],
+      en: ['At the loop’s top ($y = 2R$), staying on track ($N = 0$) requires $mg = mv^2/R$.', 'Substitute $v_{\\text{top}}^2 = gR$ into energy conservation: $mgh_{\\min} = mg(2R) + \\tfrac12 m v_{\\text{top}}^2$.']
+    },
+    'eng-o2': {
+      id: ['Nyatakan tinggi bola dari pusat kubah sebagai $y = R\\cos\\theta$. Pakai kekekalan energi untuk mencari $v^2$ sebagai fungsi $\\theta$.', 'Bola tepat lepas saat gaya normal $N = 0 \\implies mg\\cos\\theta = mv^2/R$; gabungkan dengan $v^2 = 2gR(1-\\cos\\theta)$!'],
+      en: ['Write height above dome center as $y = R\\cos\\theta$ and use energy conservation for $v^2(\\theta)$.', 'Detachment occurs at $N = 0 \\implies mg\\cos\\theta = mv^2/R$; combine with $v^2 = 2gR(1-\\cos\\theta)$!']
+    },
+    'eng-o3': {
+      id: ['Titik kesetimbangan terjadi saat gaya neto nol: $F = -dU/dx = 0$.', 'Kesetimbangan <strong>stabil</strong> berada di titik minimum lokal (lembah), di mana turunan kedua $U\'\'(x) &gt; 0$!'],
+      en: ['Equilibrium points satisfy zero force: $F = -dU/dx = 0$.', '<strong>Stable</strong> equilibrium sits at a local minimum (valley) where $U\'\'(x) &gt; 0$!']
+    },
+    'eng-o4': {
+      id: ['Tentukan titik acuan ketinggian nol tepat di <em>posisi terendah</em> saat pegas tertekan penuh sejauh $x$.', 'Berapa total jarak vertikal yang ditempuh balok dari titik lepas sampai titik terendah? Bukan $h$, melainkan $(h + x)$!'],
+      en: ['Set zero gravitational potential height at the <em>lowest point</em> of maximum compression $x$.', 'What total vertical distance does the block drop? Not $h$, but $(h + x)$!']
+    },
+    'eng-tt1': {
+      id: ['Bandingkan dulu kelajuan akhirnya dengan kekekalan energi (apakah bentuk kurva memengaruhi $\\sqrt{2gh}$?).', 'Untuk waktu tiba, perhatikan siapa yang memperoleh kelajuan besar lebih awal sehingga kelajuan rata-ratanya lebih tinggi!'],
+      en: ['Compare final speeds first via energy conservation (does curve shape change $\\sqrt{2gh}$?).', 'For arrival time, see which ramp builds speed earlier, giving a higher average speed!']
+    },
+    'eng-tt2': {
+      id: ['Bahan bakar sebanding dengan tambahan <strong>energi kinetik</strong> $\\Delta E_k$, bukan sekadar tambahan kelajuan $\\Delta v$!', 'Hitung rasio $(40^2 - 20^2) : (20^2 - 0^2)$!'],
+      en: ['Fuel burned scales with gained <strong>kinetic energy</strong> $\\Delta E_k$, not $\\Delta v$!', 'Evaluate the ratio $(40^2 - 20^2) : (20^2 - 0^2)$!']
+    },
+    'eng-tt3': {
+      id: ['Jika dilepas dari diam, berapa energi mekanik awal bola boling? Mungkinkah energi mekaniknya bertambah sendiri di udara?', 'Karena sedikit energi hilang oleh hambatan udara, tinggi baliknya pasti lebih rendah dari $h_0$!'],
+      en: ['Released from rest, can the bowling ball’s mechanical energy ever increase on its own?', 'Tiny air drag ensures its return height stays slightly below $h_0$!']
+    },
+
+    // --- BAB 04: MOMENTUM & TUMBUKAN (19 soal) ---
+    'mom-m1': {
+      id: ['Ingat definisi momentum linear: hasil kali massa dengan kecepatan ($p = mv$).', 'Kalikan $m = 3\\text{ kg}$ dengan $v = 8\\text{ m/s}$ (jangan dikuadratkan seperti energi kinetik!).'],
+      en: ['Recall linear momentum: mass times velocity ($p = mv$).', 'Multiply $m = 3\\text{ kg}$ by $v = 8\\text{ m/s}$ (do not square $v$ like kinetic energy!).']
+    },
+    'mom-m2': {
+      id: ['Dari teorema impuls&ndash;momentum $\\bar{F}\\,\\Delta t = \\Delta p$, apakah $\\Delta p$ pengemudi dari melaju sampai berhenti berubah?', 'Karena $\\Delta p$ tetap, bagaimana hubungan gaya benturan $\\bar{F}$ jika selang waktu $\\Delta t$ diperbesar oleh <em>airbag</em>?'],
+      en: ['In $\\bar{F}\\,\\Delta t = \\Delta p$, is the driver’s total $\\Delta p$ from moving to rest fixed?', 'Since $\\Delta p$ is fixed, how does average impact force $\\bar{F}$ change when the airbag lengthens $\\Delta t$?']
+    },
+    'mom-m3': {
+      id: ['Dalam sistem terisolasi ($\\sum F_{\\text{eks}} = 0$), hukum kekekalan momentum berlaku pada SEMUA jenis tumbukan.', 'Pada tumbukan menyatu ($e=0$), energi kinetik berubah menjadi deformasi, panas, dan bunyi.'],
+      en: ['In any isolated system ($\\sum F_{\\text{ext}} = 0$), total momentum is conserved in ALL collisions.', 'When objects stick ($e=0$), kinetic energy turns into deformation, heat, and sound.']
+    },
+    'mom-m4': {
+      id: ['Awalnya pemain dan bola sama-sama diam, jadi momentum total awal $= 0$.', 'Gunakan $0 = m_{\\text{bola}}v_{\\text{bola}} + M v_{\\text{recoil}}$; tanda minus berarti arah berlawanan!'],
+      en: ['Initially both skater and ball are at rest, so total initial momentum $= 0$.', 'Solve $0 = m_{\\text{ball}}v_{\\text{ball}} + M v_{\\text{recoil}}$; the negative sign means backward!']
+    },
+    'mom-s1': {
+      id: ['Impuls adalah perubahan vektor momentum: $J = m(v_2 - v_1)$. Perhatikan arah pantulan!', 'Karena bola memantul berlawanan arah, masukkan $v_1 = +12\\text{ m/s}$ dan $v_2 = -8\\text{ m/s}$!'],
+      en: ['Impulse equals the vector momentum change: $J = m(v_2 - v_1)$. Mind the rebound direction!', 'Because the ball reverses direction, plug $v_1 = +12\\text{ m/s}$ and $v_2 = -8\\text{ m/s}$!']
+    },
+    'mom-s2': {
+      id: ['Jumlahkan momentum awal dengan tanda vektor konsisten ($v_A = +6$, $v_B = -3$).', 'Karena keduanya menyatu, bagi momentum total dengan massa gabungan $(m_A + m_B)$.'],
+      en: ['Sum initial momentum with consistent signs ($v_A = +6$, $v_B = -3$).', 'Since they lock together, divide total momentum by combined mass $(m_A + m_B)$.']
+    },
+    'mom-s3': {
+      id: ['Impuls sama dengan <strong>luas di bawah grafik $F$&ndash;$t$</strong> (berbentuk segitiga!).', 'Hitung $J = \\tfrac12 \\times \\text{alas} \\times \\text{tinggi}$, lalu cari $v = J / m$.'],
+      en: ['Impulse equals the <strong>area under the $F$&ndash;$t$ graph</strong> (a triangle!).', 'Compute $J = \\tfrac12 \\times \\text{base} \\times \\text{height}$, then $v = J / m$.']
+    },
+    'mom-s4': {
+      id: ['Pada tumbukan elastis 1D ($e=1$), momentum DAN energi kinetik keduanya kekal.', 'Untuk dua massa identik ($m_1 = m_2$), ingat sifat klasik Newton’s Cradle: keduanya langsung bertukar kecepatan!'],
+      en: ['In a 1D elastic collision ($e=1$), both momentum AND kinetic energy are conserved.', 'For equal masses ($m_1 = m_2$), recall Newton’s Cradle: they swap velocities completely!']
+    },
+    'mom-x1': {
+      id: ['Pecah bandul balistik menjadi 2 babak: pakai kekekalan <strong>energi</strong> saat berayun naik untuk mencari $V = \\sqrt{2gh}$ terlebih dahulu.', 'Lalu pakai kekekalan <strong>momentum</strong> saat tumbukan ($m v_0 = (m + M)V$) — ubah $10\\text{ g} = 0{,}01\\text{ kg}$!'],
+      en: ['Split into 2 stages: use <strong>energy</strong> on the swing to find $V = \\sqrt{2gh}$ first.', 'Then apply <strong>momentum</strong> across the impact ($m v_0 = (m + M)V$) — convert $10\\text{ g} = 0.01\\text{ kg}$!']
+    },
+    'mom-x2': {
+      id: ['Koefisien restitusi terhadap lantai diam adalah rasio kelajuan pantul terhadap kelajuan jatuh ($e = v_1\'/v_1$).', 'Karena $v = \\sqrt{2gh}$, maka $e = \\sqrt{h_1 / h_0}$!'],
+      en: ['Restitution against a fixed floor is the ratio of rebound speed to impact speed ($e = v_1\'/v_1$).', 'Since $v = \\sqrt{2gh}$, this simplifies cleanly to $e = \\sqrt{h_1 / h_0}$!']
+    },
+    'mom-x3': {
+      id: ['Pakai trik kecepatan pusat massa $v_{\\text{cm}} = (m_1 v_1 + m_2 v_2)/(m_1 + m_2)$ agar tak perlu kuadrat!', 'Untuk tumbukan elastis ($e=1$), kecepatan akhir cukup dicerminkan: $v_1\' = 2v_{\\text{cm}} - v_1$.'],
+      en: ['Use the center-of-mass velocity $v_{\\text{cm}} = (m_1 v_1 + m_2 v_2)/(m_1 + m_2)$ to avoid quadratics!', 'For elastic ($e=1$), reflect across $v_{\\text{cm}}$: $v_1\' = 2v_{\\text{cm}} - v_1$.']
+    },
+    'mom-x4': {
+      id: ['Karena granat diam sebelum meledak, kedua keping memiliki besar momentum yang <strong>sama persis</strong> ($p_1 = p_2 = p$).', 'Nyatakan energi kinetik dalam momentum: $E_k = p^2 / (2m) \\implies E_k \\propto 1/m$!'],
+      en: ['Starting from rest, both fragments fly apart with <strong>equal momentum magnitude</strong> ($p_1 = p_2 = p$).', 'Express kinetic energy via momentum: $E_k = p^2 / (2m) \\implies E_k \\propto 1/m$!']
+    },
+    'mom-o1': {
+      id: ['Cari kecepatan gabungan $V = \\dfrac{m}{m+M}v_0$, lalu nyatakan $K_{\\text{akhir}} = \\tfrac12(m+M)V^2$ dalam $K_0 = \\tfrac12 m v_0^2$.', 'Hati-hati: yang ditanyakan adalah fraksi yang <strong>hilang</strong>, yaitu $(K_0 - K_{\\text{akhir}})/K_0 = 1 - K_{\\text{akhir}}/K_0$!'],
+      en: ['Find joined speed $V = \\dfrac{m}{m+M}v_0$, then express $K_{\\text{after}} = \\tfrac12(m+M)V^2$ in terms of $K_0$.', 'Careful: the question asks for the fraction <strong>lost</strong>, i.e. $1 - K_{\\text{after}}/K_0$!']
+    },
+    'mom-o2': {
+      id: ['Tulis kekekalan momentum vektor $\\vec{v}_0 = \\vec{v}_1\' + \\vec{v}_2\'$ (massa $m$ dicoret) dan kekekalan energi $v_0^2 = v_1\'^2 + v_2\'^2$.', 'Kuadratkan persamaan vektor untuk melihat bahwa $\\vec{v}_1\' \\cdot \\vec{v}_2\' = 0 \\implies \\theta_1 + \\theta_2 = 90^\\circ$!'],
+      en: ['Write vector momentum $\\vec{v}_0 = \\vec{v}_1\' + \\vec{v}_2\'$ (equal $m$ cancels) and elastic energy $v_0^2 = v_1\'^2 + v_2\'^2$.', 'Square the vector sum to see $\\vec{v}_1\' \\cdot \\vec{v}_2\' = 0 \\implies \\theta_1 + \\theta_2 = 90^\\circ$!']
+    },
+    'mom-o3': {
+      id: ['Gaya dorong roket berasal dari laju momentum gas yang disemburkan keluar per detik ($F = dp/dt$).', 'Kalikan kelajuan relatif gas buang $v_e$ dengan laju massa $|dm/dt|$!'],
+      en: ['Rocket thrust equals the rate of momentum carried away by exhaust per second ($F = dp/dt$).', 'Multiply exhaust speed $v_e$ by mass ejection rate $|dm/dt|$!']
+    },
+    'mom-o4': {
+      id: ['Periksa adakah gaya eksternal pada sistem (balok + baji) di arah mendatar ($x$) vs arah vertikal ($y$)!', 'Di arah $x$ tidak ada gesekan lantai ($\\sum F_x = 0$), dan semua kontak licin; di arah $y$ balok dipercepat ke bawah sehingga $N_{\\text{lantai}} \\neq (m+M)g$.'],
+      en: ['Check whether external forces act on (block + wedge) along horizontal ($x$) vs vertical ($y$)!', 'Horizontally ice is frictionless ($\\sum F_x = 0$) and contacts are smooth; vertically $N_{\\text{floor}} \\neq (m+M)g$.']
+    },
+    'mom-tt1': {
+      id: ['Gabungkan perahu + kipas + layar sebagai satu sistem tertutup! Apakah ada udara yang disemburkan keluar meninggalkan sistem?', 'Gaya dorong balik kipas ($-F$) dan gaya angin menabrak layar ($+F$) adalah gaya internal yang saling meniadakan.'],
+      en: ['Treat boat + fan + sail as one closed system! Is any air permanently ejected out of the system?', 'The fan’s backward recoil ($-F$) and wind hitting the sail ($+F$) are internal forces that cancel out.']
+    },
+    'mom-tt2': {
+      id: ['Bandingkan besar perubahan momentum $|\\Delta p|$ bola yang menempel ($v_2 = 0$) vs bola yang memantul balik ($v_2 = -v$).', 'Impuls pada pintu sama besar dengan $|\\Delta p|$ bola: pantulan memberi $|\\Delta p| = 2mv$, dua kali lipat dari menempel!'],
+      en: ['Compare $|\\Delta p|$ for a sticking ball ($v_2 = 0$) vs a rebounding ball ($v_2 = -v$).', 'Impulse delivered to the door equals $|\\Delta p|$: bouncing gives $2mv$, twice as much as sticking!']
+    },
+    'mom-tt3': {
+      id: ['Hitung momentum DAN energi kinetik untuk (2 bola berkelajuan $v$) lalu bandingkan dengan (1 bola berkelajuan $2v$)!', 'Keduanya punya momentum sama ($2mv$), tetapi cek $E_k = \\tfrac12 m(2v)^2 = 2mv^2$ vs $2(\\tfrac12 mv^2) = mv^2$!'],
+      en: ['Compute BOTH momentum and kinetic energy for (2 balls at $v$) vs (1 ball at $2v$)!', 'Both have momentum $2mv$, yet compare $E_k = \\tfrac12 m(2v)^2 = 2mv^2$ vs $2(\\tfrac12 mv^2) = mv^2$!']
     }
   };
 
@@ -807,6 +962,26 @@
       en: [
         '<strong>Step 1 (Definitions & Weight):</strong> For <em>Define/State</em> (a), state $p = mv$ and Newton’s 2nd Law as the <em>rate of change of momentum</em>. For (b), find $W = mg$ first with $g = 9.81\\text{ m/s}^2$.',
         '<strong>Step 2 (Net Force & Terminal Speed):</strong> Downward acceleration gives $W - F_{\\text{drag}} = ma$ (3 s.f.). For (c), trace the causal chain: speed rises $\\to$ drag rises $\\to$ $\\sum F = 0$ $\\to$ $a = 0$.'
+      ]
+    },
+    energi: {
+      id: [
+        '<strong>Langkah 1 (Keseimbangan di Tanjakan):</strong> Kelajuan tetap berarti $a = 0$, sehingga gaya mesin $F$ harus mengimbangi komponen berat sejajar tanjakan ($mg\\sin\\theta$) DAN gaya hambat ($F_{\\text{hambat}}$).',
+        '<strong>Langkah 2 (Daya & Efisiensi):</strong> Hitung $P_{\\text{out}} = Fv$, lalu ingat efisiensi $\\eta = P_{\\text{out}} / P_{\\text{in}}$ sehingga $P_{\\text{in}} = P_{\\text{out}} / 0{,}80$ (pasti lebih besar dari $P_{\\text{out}}$!).'
+      ],
+      en: [
+        '<strong>Step 1 (Slope Equilibrium):</strong> Constant speed means $a = 0$, so driving force $F$ balances both down-slope weight ($mg\\sin\\theta$) AND resistive drag ($F_{\\text{drag}}$).',
+        '<strong>Step 2 (Power & Efficiency):</strong> Compute $P_{\\text{out}} = Fv$, then invert $\\eta = P_{\\text{out}} / P_{\\text{in}}$ to get $P_{\\text{in}} = P_{\\text{out}} / 0.80$.'
+      ]
+    },
+    momentum: {
+      id: [
+        '<strong>Langkah 1 (Syarat & Momentum):</strong> Untuk (a), wajib sebutkan syarat <em>tidak ada resultan gaya eksternal</em> ($\\sum F_{\\text{eks}} = 0$). Untuk (b), samakan $m_A v_A = (m_A + m_B)V$.',
+        '<strong>Langkah 2 (Uji Elastisitas Kuantitatif):</strong> Untuk <em>Show</em> (c), hitung eksplisit $E_{k,\\text{awal}} = \\tfrac12 m_A v_A^2$ dan $E_{k,\\text{akhir}} = \\tfrac12(m_A+m_B)V^2$, lalu simpulkan tidak elastis karena $E_k$ berkurang!'
+      ],
+      en: [
+        '<strong>Step 1 (Condition & Momentum):</strong> For (a), explicitly include <em>zero resultant external force</em> ($\\sum F_{\\text{ext}} = 0$). For (b), solve $m_A v_A = (m_A + m_B)V$.',
+        '<strong>Step 2 (Quantitative Elasticity Check):</strong> For <em>Show</em> (c), calculate $E_{k,\\text{before}}$ and $E_{k,\\text{after}}$ explicitly and conclude inelastic since $E_k$ decreases!'
       ]
     }
   };

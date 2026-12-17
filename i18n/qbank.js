@@ -1,6 +1,6 @@
 // ==========================================================================
 // KHUSNI ACADEMY — i18n/qbank.js
-// Bank soal Fisika SMA bilingual (ID <-> EN): 67 soal latihan Bab 00–02
+// Bank soal Fisika SMA bilingual (ID <-> EN): 105 soal latihan Bab 00–04
 // tersinkronisasi dengan ka:quiz:<qid> + 8 soal eksklusif Tryout Paper 1.
 // Dipakai oleh Dashboard Kemajuan, Bank Soal Salah, dan Mode Tryout Berwaktu.
 // ==========================================================================
@@ -54,23 +54,51 @@
   {
     "key": "newton-dbb",
     "chapter": "dinamika",
-    "href": "dinamika.html#tiga-hukum",
+    "href": "dinamika.html#newton2",
     "id": "Hukum Newton, Drag & DBB",
     "en": "Newton’s Laws, Drag & FBD"
   },
   {
     "key": "gesekan",
     "chapter": "dinamika",
-    "href": "dinamika.html#gesekan",
+    "href": "dinamika.html#gesek",
     "id": "Gaya Gesek & Bidang Miring",
     "en": "Friction & Inclined Planes"
   },
   {
     "key": "sistem-benda",
     "chapter": "dinamika",
-    "href": "dinamika.html#sistem",
+    "href": "dinamika.html#bedah-soal",
     "id": "Sistem Benda & Mesin Atwood",
     "en": "Coupled Systems & Atwood Machine"
+  },
+  {
+    "key": "usaha-daya",
+    "chapter": "energi",
+    "href": "energi.html#usaha",
+    "id": "Usaha, Grafik F–x, Daya & Efisiensi",
+    "en": "Work, F–x Graphs, Power & Efficiency"
+  },
+  {
+    "key": "kekekalan-energi",
+    "chapter": "energi",
+    "href": "energi.html#kekekalan",
+    "id": "Kekekalan Energi, Pegas & Loop",
+    "en": "Energy Conservation, Springs & Loops"
+  },
+  {
+    "key": "impuls-p",
+    "chapter": "momentum",
+    "href": "momentum.html#impuls",
+    "id": "Momentum Linear, Impuls & Roket",
+    "en": "Linear Momentum, Impulse & Rockets"
+  },
+  {
+    "key": "tumbukan",
+    "chapter": "momentum",
+    "href": "momentum.html#kekekalan-p",
+    "id": "Tumbukan Elastis/Tak Elastis & CM",
+    "en": "Elastic/Inelastic Collisions & CM"
   }
 ];
 
@@ -1882,6 +1910,1032 @@
         "D": "Drops to zero"
       },
       "exp": "To hover in mid-air ($a = 0$), the parrot’s wings must push air downward with a force equal to its weight $W_{\\text{bird}}$. Because the box is hermetically sealed, that downdraft strikes the bottom floor and presses down with the exact same force $W_{\\text{bird}}$! (Totally different story in an open wire cage where air escapes out the bottom!)"
+    }
+  },
+  {
+    "qid": "eng-m1",
+    "chapter": "energi",
+    "tier": "mudah",
+    "topic": "usaha-daya",
+    "answer": "C",
+    "id": {
+      "q": "Seorang pelayan membawa nampan bermassa $2\\text{ kg}$ berjalan mendatar sejauh $10\\text{ m}$ dengan kecepatan konstan di ketinggian tetap. Usaha yang dilakukan oleh <strong>gaya berat</strong> nampan selama perjalanan tersebut adalah&hellip;",
+      "opts": {
+        "A": "$200\\text{ J}$",
+        "B": "$20\\text{ J}$",
+        "C": "$0\\text{ J}$",
+        "D": "$-200\\text{ J}$"
+      },
+      "exp": "Gaya berat mengarah vertikal ke bawah, sedangkan perpindahan mengarah mendatar ($\\theta = 90^\\circ$). Karena $\\cos 90^\\circ = 0$, usaha gaya berat adalah $W = Fs\\cos 90^\\circ = 0\\text{ J}$."
+    },
+    "en": {
+      "q": "A waiter carries a $2\\text{ kg}$ tray horizontally for $10\\text{ m}$ at constant velocity and fixed height. The work done by the tray’s <strong>weight</strong> during this walk is&hellip;",
+      "opts": {
+        "A": "$200\\text{ J}$",
+        "B": "$20\\text{ J}$",
+        "C": "$0\\text{ J}$",
+        "D": "$-200\\text{ J}$"
+      },
+      "exp": "Weight points straight downward while displacement is horizontal ($\\theta = 90^\\circ$). Since $\\cos 90^\\circ = 0$, work by gravity is $W = Fs\\cos 90^\\circ = 0\\text{ J}$."
+    }
+  },
+  {
+    "qid": "eng-m2",
+    "chapter": "energi",
+    "tier": "mudah",
+    "topic": "usaha-daya",
+    "answer": "B",
+    "id": {
+      "q": "Gaya konstan $F = 20\\text{ N}$ menarik peti sejauh $5\\text{ m}$ pada lantai datar dengan arah tarikan membentuk sudut $60^\\circ$ terhadap lantai ($\\cos 60^\\circ = 0{,}5$). Usaha yang dilakukan gaya $F$ adalah&hellip;",
+      "opts": {
+        "A": "$100\\text{ J}$",
+        "B": "$50\\text{ J}$",
+        "C": "$86{,}6\\text{ J}$",
+        "D": "$25\\text{ J}$"
+      },
+      "exp": "Hanya komponen gaya yang sejajar perpindahan yang melakukan usaha: $W = F s \\cos 60^\\circ = 20 \\times 5 \\times 0{,}5 = 50\\text{ J}$."
+    },
+    "en": {
+      "q": "A constant force $F = 20\\text{ N}$ pulls a crate $5\\text{ m}$ across a flat floor at $60^\\circ$ above horizontal ($\\cos 60^\\circ = 0.5$). The work done by $F$ is&hellip;",
+      "opts": {
+        "A": "$100\\text{ J}$",
+        "B": "$50\\text{ J}$",
+        "C": "$86{,}6\\text{ J}$",
+        "D": "$25\\text{ J}$"
+      },
+      "exp": "Only the horizontal component does work: $W = F s \\cos 60^\\circ = 20 \\times 5 \\times 0.5 = 50\\text{ J}$."
+    }
+  },
+  {
+    "qid": "eng-m3",
+    "chapter": "energi",
+    "tier": "mudah",
+    "topic": "kekekalan-energi",
+    "answer": "D",
+    "id": {
+      "q": "Sebuah benda bermassa $2\\text{ kg}$ dijatuhkan bebas dari ketinggian $20\\text{ m}$ di atas tanah ($g = 10\\text{ m/s}^2$, gesekan udara diabaikan). Kelajuan benda tepat saat menyentuh tanah adalah&hellip;",
+      "opts": {
+        "A": "$10\\text{ m/s}$",
+        "B": "$14{,}1\\text{ m/s}$",
+        "C": "$40\\text{ m/s}$",
+        "D": "$20\\text{ m/s}$"
+      },
+      "exp": "Dari kekekalan energi mekanik: $mgh = \\tfrac12 m v^2 \\implies v = \\sqrt{2gh} = \\sqrt{2(10)(20)} = \\sqrt{400} = 20\\text{ m/s}$ (tidak bergantung pada massa!)."
+    },
+    "en": {
+      "q": "A $2\\text{ kg}$ object is dropped from rest from $20\\text{ m}$ above the ground ($g = 10\\text{ m/s}^2$, air drag negligible). Its speed just before impact is&hellip;",
+      "opts": {
+        "A": "$10\\text{ m/s}$",
+        "B": "$14{,}1\\text{ m/s}$",
+        "C": "$40\\text{ m/s}$",
+        "D": "$20\\text{ m/s}$"
+      },
+      "exp": "By mechanical energy conservation: $mgh = \\tfrac12 m v^2 \\implies v = \\sqrt{2gh} = \\sqrt{2(10)(20)} = 20\\text{ m/s}$ (independent of mass!)."
+    }
+  },
+  {
+    "qid": "eng-m4",
+    "chapter": "energi",
+    "tier": "mudah",
+    "topic": "usaha-daya",
+    "answer": "A",
+    "id": {
+      "q": "Sebuah pompa air mengangkat $60\\text{ kg}$ air ke bak penampungan setinggi $10\\text{ m}$ dalam waktu $15\\text{ detik}$ ($g = 10\\text{ m/s}^2$). Daya keluaran rata-rata pompa tersebut adalah&hellip;",
+      "opts": {
+        "A": "$400\\text{ W}$",
+        "B": "$600\\text{ W}$",
+        "C": "$900\\text{ W}$",
+        "D": "$6.000\\text{ W}$"
+      },
+      "exp": "Usaha menaikkan air $W = mgh = 60 \\times 10 \\times 10 = 6.000\\text{ J}$. Daya rata-rata $P = \\dfrac{W}{t} = \\dfrac{6.000}{15} = 400\\text{ W}$."
+    },
+    "en": {
+      "q": "A water pump lifts $60\\text{ kg}$ of water into a tank $10\\text{ m}$ high in $15\\text{ s}$ ($g = 10\\text{ m/s}^2$). Its average useful output power is&hellip;",
+      "opts": {
+        "A": "$400\\text{ W}$",
+        "B": "$600\\text{ W}$",
+        "C": "$900\\text{ W}$",
+        "D": "$6.000\\text{ W}$"
+      },
+      "exp": "Work to lift water $W = mgh = 60 \\times 10 \\times 10 = 6{,}000\\text{ J}$. Average power $P = W/t = 6000/15 = 400\\text{ W}$."
+    }
+  },
+  {
+    "qid": "eng-s1",
+    "chapter": "energi",
+    "tier": "sedang",
+    "topic": "usaha-daya",
+    "answer": "B",
+    "id": {
+      "q": "Balok $4\\text{ kg}$ awalnya bergerak dengan kelajuan $2\\text{ m/s}$ di lantai licin, lalu didorong gaya total hingga kelajuannya menjadi $6\\text{ m/s}$. Usaha total yang dilakukan pada balok adalah&hellip;",
+      "opts": {
+        "A": "$32\\text{ J}$",
+        "B": "$64\\text{ J}$",
+        "C": "$72\\text{ J}$",
+        "D": "$80\\text{ J}$"
+      },
+      "exp": "Gunakan Teorema Usaha&ndash;Energi: $W_{\\text{net}} = \\tfrac12 m(v_2^2 - v_1^2) = \\tfrac12(4)(6^2 - 2^2) = 2(36 - 4) = 64\\text{ J}$. Hati-hati: jangan menulis $(v_2 - v_1)^2$!"
+    },
+    "en": {
+      "q": "A $4\\text{ kg}$ block initially moving at $2\\text{ m/s}$ on a frictionless floor is accelerated to $6\\text{ m/s}$. The net work done on the block is&hellip;",
+      "opts": {
+        "A": "$32\\text{ J}$",
+        "B": "$64\\text{ J}$",
+        "C": "$72\\text{ J}$",
+        "D": "$80\\text{ J}$"
+      },
+      "exp": "Work&ndash;Energy Theorem: $W_{\\text{net}} = \\tfrac12 m(v_2^2 - v_1^2) = \\tfrac12(4)(36 - 4) = 64\\text{ J}$. Beware of computing $(v_2 - v_1)^2$!"
+    }
+  },
+  {
+    "qid": "eng-s2",
+    "chapter": "energi",
+    "tier": "sedang",
+    "topic": "kekekalan-energi",
+    "answer": "C",
+    "id": {
+      "q": "Pegas ideal berkonstanta $k = 400\\text{ N/m}$ ditekan sejauh $0{,}10\\text{ m}$ dari panjang alaminya, lalu dipakai melontarkan balok licin bermassa $0{,}5\\text{ kg}$ mendatar. Kelajuan balok sesaat setelah lepas dari pegas adalah&hellip;",
+      "opts": {
+        "A": "$2\\text{ m/s}$",
+        "B": "$4\\text{ m/s}$",
+        "C": "$2\\sqrt{2}\\text{ m/s}$",
+        "D": "$8\\text{ m/s}$"
+      },
+      "exp": "Energi potensial pegas berubah penuh menjadi energi kinetik: $\\tfrac12 k x^2 = \\tfrac12 m v^2 \\implies 400(0{,}01) = 0{,}5\\,v^2 \\implies v^2 = 8 \\implies v = 2\\sqrt{2}\\text{ m/s} \\approx 2{,}83\\text{ m/s}$."
+    },
+    "en": {
+      "q": "An ideal spring ($k = 400\\text{ N/m}$) is compressed $0.10\\text{ m}$ and launches a $0.5\\text{ kg}$ frictionless block horizontally. The block’s speed upon leaving the spring is&hellip;",
+      "opts": {
+        "A": "$2\\text{ m/s}$",
+        "B": "$4\\text{ m/s}$",
+        "C": "$2\\sqrt{2}\\text{ m/s}$",
+        "D": "$8\\text{ m/s}$"
+      },
+      "exp": "Spring energy converts fully to kinetic energy: $\\tfrac12 k x^2 = \\tfrac12 m v^2 \\implies 400(0.01) = 0.5\\,v^2 \\implies v = \\sqrt{8} = 2\\sqrt{2}\\text{ m/s}$."
+    }
+  },
+  {
+    "qid": "eng-s3",
+    "chapter": "energi",
+    "tier": "sedang",
+    "topic": "kekekalan-energi",
+    "answer": "A",
+    "id": {
+      "q": "Balok bermassa $2\\text{ kg}$ meluncur dari diam di puncak lintasan melengkung kasar setinggi $5\\text{ m}$. Saat tiba di dasar, kelajuannya terukur $8\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). Berapa energi mekanik yang berubah menjadi kalor akibat gesekan?",
+      "opts": {
+        "A": "$36\\text{ J}$",
+        "B": "$64\\text{ J}$",
+        "C": "$100\\text{ J}$",
+        "D": "$16\\text{ J}$"
+      },
+      "exp": "Energi awal $E_{m1} = mgh = 2(10)(5) = 100\\text{ J}$. Energi akhir di dasar $E_{m2} = \\tfrac12 m v^2 = \\tfrac12(2)(8^2) = 64\\text{ J}$. Selisihnya menjadi kalor: $E_{\\text{termal}} = 100 - 64 = 36\\text{ J}$."
+    },
+    "en": {
+      "q": "A $2\\text{ kg}$ block slides from rest down a rough curved ramp of height $5\\text{ m}$. At the bottom its speed is measured as $8\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). How much mechanical energy turned into thermal heat?",
+      "opts": {
+        "A": "$36\\text{ J}$",
+        "B": "$64\\text{ J}$",
+        "C": "$100\\text{ J}$",
+        "D": "$16\\text{ J}$"
+      },
+      "exp": "Initial energy $E_{m1} = mgh = 100\\text{ J}$; final energy $E_{m2} = \\tfrac12(2)(8^2) = 64\\text{ J}$. Thermal dissipation $= 100 - 64 = 36\\text{ J}$."
+    }
+  },
+  {
+    "qid": "eng-s4",
+    "chapter": "energi",
+    "tier": "sedang",
+    "topic": "usaha-daya",
+    "answer": "D",
+    "id": {
+      "q": "Sebuah mobil melaju pada kelajuan maksimum tetap $25\\text{ m/s}$ di jalan datar ketika mesinnya menyalurkan daya keluaran $50\\text{ kW}$. Besar gaya hambat total yang dialami mobil pada kelajuan tersebut adalah&hellip;",
+      "opts": {
+        "A": "$1.250\\text{ N}$",
+        "B": "$500\\text{ N}$",
+        "C": "$4.000\\text{ N}$",
+        "D": "$2.000\\text{ N}$"
+      },
+      "exp": "Pada kelajuan tetap, $F_{\\text{dorong}} = F_{\\text{hambat}}$. Pakai $P = Fv \\implies F_{\\text{hambat}} = \\dfrac{P}{v} = \\dfrac{50.000}{25} = 2.000\\text{ N}$."
+    },
+    "en": {
+      "q": "A car cruises at a constant top speed of $25\\text{ m/s}$ on a flat road while delivering $50\\text{ kW}$ of output power. The total resistive drag force at that speed is&hellip;",
+      "opts": {
+        "A": "$1.250\\text{ N}$",
+        "B": "$500\\text{ N}$",
+        "C": "$4.000\\text{ N}$",
+        "D": "$2.000\\text{ N}$"
+      },
+      "exp": "At constant speed $F_{\\text{drive}} = F_{\\text{drag}}$. Using $P = Fv \\implies F_{\\text{drag}} = 50{,}000 / 25 = 2{,}000\\text{ N}$."
+    }
+  },
+  {
+    "qid": "eng-x1",
+    "chapter": "energi",
+    "tier": "sulit",
+    "topic": "usaha-daya",
+    "answer": "C",
+    "id": {
+      "q": "Grafik gaya terhadap posisi ($F$&ndash;$x$) pada sebuah partikel $2\\text{ kg}$ (awalnya diam di $x=0$) naik lurus dari $F = 0$ ke $F = 12\\text{ N}$ pada $x = 0\\text{–}4\\text{ m}$, lalu konstan $12\\text{ N}$ pada $x = 4\\text{–}6\\text{ m}$. Kelajuan partikel di $x = 6\\text{ m}$ adalah&hellip;",
+      "opts": {
+        "A": "$6\\text{ m/s}$",
+        "B": "$4\\sqrt{6}\\text{ m/s}$",
+        "C": "$4\\sqrt{3}\\text{ m/s}$",
+        "D": "$8\\text{ m/s}$"
+      },
+      "exp": "Usaha total = luas trapesium di bawah grafik $F$&ndash;$x$: luas segitiga $\\tfrac12(4)(12) = 24\\text{ J}$ + luas persegi panjang $(2)(12) = 24\\text{ J} \\implies W = 48\\text{ J}$. Lalu $\\tfrac12(2)v^2 = 48 \\implies v = \\sqrt{48} = 4\\sqrt{3}\\text{ m/s}$."
+    },
+    "en": {
+      "q": "The force&ndash;position ($F$&ndash;$x$) graph on a $2\\text{ kg}$ particle (initially at rest at $x=0$) rises linearly from $0$ to $12\\text{ N}$ over $x = 0\\text{–}4\\text{ m}$, then stays constant at $12\\text{ N}$ over $x = 4\\text{–}6\\text{ m}$. Its speed at $x = 6\\text{ m}$ is&hellip;",
+      "opts": {
+        "A": "$6\\text{ m/s}$",
+        "B": "$4\\sqrt{6}\\text{ m/s}$",
+        "C": "$4\\sqrt{3}\\text{ m/s}$",
+        "D": "$8\\text{ m/s}$"
+      },
+      "exp": "Total work = area under $F$&ndash;$x$: triangle $\\tfrac12(4)(12) = 24\\text{ J}$ + rectangle $(2)(12) = 24\\text{ J} \\implies W = 48\\text{ J}$. Thus $\\tfrac12(2)v^2 = 48 \\implies v = \\sqrt{48} = 4\\sqrt{3}\\text{ m/s}$."
+    }
+  },
+  {
+    "qid": "eng-x2",
+    "chapter": "energi",
+    "tier": "sulit",
+    "topic": "kekekalan-energi",
+    "answer": "B",
+    "id": {
+      "q": "Balok bermassa $1\\text{ kg}$ meluncur dari diam menuruni bidang miring licin setinggi $h = 3{,}2\\text{ m}$, lalu memasuki lantai datar kasar ($\\mu_k = 0{,}4$, $g = 10\\text{ m/s}^2$) hingga berhenti. Jarak tempuh balok di lantai datar kasar tersebut adalah&hellip;",
+      "opts": {
+        "A": "$4\\text{ m}$",
+        "B": "$8\\text{ m}$",
+        "C": "$6{,}4\\text{ m}$",
+        "D": "$12{,}8\\text{ m}$"
+      },
+      "exp": "Seluruh energi potensial awal habis oleh kerja gesekan di lantai datar: $mgh = \\mu_k m g s \\implies s = \\dfrac{h}{\\mu_k} = \\dfrac{3{,}2}{0{,}4} = 8\\text{ m}$. Massa dan $g$ saling meniadakan!"
+    },
+    "en": {
+      "q": "A $1\\text{ kg}$ block slides from rest down a frictionless $3.2\\text{ m}$ ramp onto a rough flat floor ($\\mu_k = 0.4$, $g = 10\\text{ m/s}^2$) until it stops. How far does it travel on the rough floor?",
+      "opts": {
+        "A": "$4\\text{ m}$",
+        "B": "$8\\text{ m}$",
+        "C": "$6{,}4\\text{ m}$",
+        "D": "$12{,}8\\text{ m}$"
+      },
+      "exp": "All initial potential energy is dissipated by friction: $mgh = \\mu_k m g s \\implies s = h/\\mu_k = 3.2 / 0.4 = 8\\text{ m}$. Mass and $g$ cancel out!"
+    }
+  },
+  {
+    "qid": "eng-x3",
+    "chapter": "energi",
+    "tier": "sulit",
+    "topic": "kekekalan-energi",
+    "answer": "A",
+    "id": {
+      "q": "Bandul sederhana bertali panjang $L = 1{,}0\\text{ m}$ ditarik menyimpang $60^\\circ$ dari vertikal ($\\cos 60^\\circ = 0{,}5$) lalu dilepas dari diam ($g = 10\\text{ m/s}^2$). Kelajuan bandul saat melewati titik terendah adalah&hellip;",
+      "opts": {
+        "A": "$\\sqrt{10}\\text{ m/s}$",
+        "B": "$\\sqrt{20}\\text{ m/s}$",
+        "C": "$\\sqrt{5}\\text{ m/s}$",
+        "D": "$10\\text{ m/s}$"
+      },
+      "exp": "Tinggi awal terhadap titik terendah adalah $h = L(1 - \\cos 60^\\circ) = 1{,}0(1 - 0{,}5) = 0{,}5\\text{ m}$. Karena tegangan tali selalu tegak lurus lintasan ($W_T = 0$), energi mekanik kekal: $v = \\sqrt{2gh} = \\sqrt{2(10)(0{,}5)} = \\sqrt{10}\\text{ m/s}$."
+    },
+    "en": {
+      "q": "A simple pendulum of string length $L = 1.0\\text{ m}$ is released from rest at $60^\\circ$ from vertical ($\\cos 60^\\circ = 0.5$, $g = 10\\text{ m/s}^2$). Its speed at the lowest point is&hellip;",
+      "opts": {
+        "A": "$\\sqrt{10}\\text{ m/s}$",
+        "B": "$\\sqrt{20}\\text{ m/s}$",
+        "C": "$\\sqrt{5}\\text{ m/s}$",
+        "D": "$10\\text{ m/s}$"
+      },
+      "exp": "Vertical drop $h = L(1 - \\cos 60^\\circ) = 0.5\\text{ m}$. String tension does zero work, so $v = \\sqrt{2gh} = \\sqrt{2(10)(0.5)} = \\sqrt{10}\\text{ m/s}$."
+    }
+  },
+  {
+    "qid": "eng-x4",
+    "chapter": "energi",
+    "tier": "sulit",
+    "topic": "usaha-daya",
+    "answer": "D",
+    "id": {
+      "q": "Motor listrik dengan efisiensi $75\\%$ digunakan menarik lift bermassa total $800\\text{ kg}$ naik dengan kecepatan tetap $1{,}5\\text{ m/s}$ melawan gesekan rel $400\\text{ N}$ ($g = 10\\text{ m/s}^2$). Daya listrik masukan yang dibutuhkan motor adalah&hellip;",
+      "opts": {
+        "A": "$12{,}6\\text{ kW}$",
+        "B": "$9{,}45\\text{ kW}$",
+        "C": "$16{,}0\\text{ kW}$",
+        "D": "$16{,}8\\text{ kW}$"
+      },
+      "exp": "Gaya angkat total $F = mg + f = 8000 + 400 = 8.400\\text{ N}$. Daya keluaran $P_{\\text{out}} = Fv = 8400 \\times 1{,}5 = 12{,}6\\text{ kW}$. Daya masukan $P_{\\text{in}} = \\dfrac{12{,}6}{0{,}75} = 16{,}8\\text{ kW}$."
+    },
+    "en": {
+      "q": "An electric motor of $75\\%$ efficiency lifts an $800\\text{ kg}$ elevator upward at a steady $1.5\\text{ m/s}$ against $400\\text{ N}$ of rail friction ($g = 10\\text{ m/s}^2$). The electrical input power required is&hellip;",
+      "opts": {
+        "A": "$12{,}6\\text{ kW}$",
+        "B": "$9{,}45\\text{ kW}$",
+        "C": "$16{,}0\\text{ kW}$",
+        "D": "$16{,}8\\text{ kW}$"
+      },
+      "exp": "Total upward force $F = mg + f = 8400\\text{ N}$. Output power $P_{\\text{out}} = Fv = 12.6\\text{ kW}$. Input power $P_{\\text{in}} = 12.6 / 0.75 = 16.8\\text{ kW}$."
+    }
+  },
+  {
+    "qid": "eng-o1",
+    "chapter": "energi",
+    "tier": "olimpiade",
+    "topic": "kekekalan-energi",
+    "answer": "B",
+    "id": {
+      "q": "Kereta kecil meluncur tanpa gesekan dari diam di ketinggian $h$ menuju lintasan lingkaran vertikal (<em>loop-the-loop</em>) berjari-jari $R$. Ketinggian minimum $h_{\\min}$ agar kereta tetap menempel penuh di puncak lingkaran adalah&hellip;",
+      "opts": {
+        "A": "$2{,}0\\,R$",
+        "B": "$2{,}5\\,R$",
+        "C": "$3{,}0\\,R$",
+        "D": "$1{,}5\\,R$"
+      },
+      "exp": "Di puncak lingkaran ($y=2R$), syarat minimum menempel ($N=0$) memberi $mg = mv^2/R \\implies v^2 = gR$. Dari kekekalan energi: $mgh_{\\min} = mg(2R) + \\tfrac12 m(gR) = 2{,}5\\,mgR \\implies h_{\\min} = 2{,}5\\,R$."
+    },
+    "en": {
+      "q": "A frictionless cart starts from rest at height $h$ and enters a vertical circular <em>loop-the-loop</em> of radius $R$. The minimum release height $h_{\\min}$ so it stays in contact at the top is&hellip;",
+      "opts": {
+        "A": "$2{,}0\\,R$",
+        "B": "$2{,}5\\,R$",
+        "C": "$3{,}0\\,R$",
+        "D": "$1{,}5\\,R$"
+      },
+      "exp": "At the loop apex ($y=2R$), staying on track ($N=0$) needs $v^2 = gR$. Conservation of energy: $mgh_{\\min} = mg(2R) + \\tfrac12 m(gR) = 2.5\\,mgR \\implies h_{\\min} = 2.5\\,R$."
+    }
+  },
+  {
+    "qid": "eng-o2",
+    "chapter": "energi",
+    "tier": "olimpiade",
+    "topic": "kekekalan-energi",
+    "answer": "C",
+    "id": {
+      "q": "Sebuah bola kecil diletakkan di puncak kubah setengah bola licin berjari-jari $R$ lalu diberi dorongan sangat kecil sehingga mulai meluncur turun. Pada ketinggian berapa (diukur dari pusat kubah) bola tepat lepas meninggalkan permukaan kubah?",
+      "opts": {
+        "A": "$\\tfrac12 R$",
+        "B": "$\\tfrac34 R$",
+        "C": "$\\tfrac23 R$",
+        "D": "$\\tfrac13 R$"
+      },
+      "exp": "Soal OSN legendaris! Pada sudut $\\theta$ dari puncak, tinggi $y = R\\cos\\theta$, maka $\\tfrac12 mv^2 = mgR(1-\\cos\\theta) \\implies v^2 = 2gR(1-\\cos\\theta)$. Bola lepas saat $N=0$: $mg\\cos\\theta = mv^2/R = 2mg(1-\\cos\\theta) \\implies 3\\cos\\theta = 2 \\implies \\cos\\theta = \\tfrac23 \\implies y = \\tfrac23 R$!"
+    },
+    "en": {
+      "q": "A tiny marble rests atop a smooth hemispherical dome of radius $R$ and is nudged gently so it slides down. At what height (above the dome’s center) does it lose contact with the dome?",
+      "opts": {
+        "A": "$\\tfrac12 R$",
+        "B": "$\\tfrac34 R$",
+        "C": "$\\tfrac23 R$",
+        "D": "$\\tfrac13 R$"
+      },
+      "exp": "Classic Olympiad problem! At angle $\\theta$ from the top ($y = R\\cos\\theta$), $v^2 = 2gR(1-\\cos\\theta)$. Detachment ($N=0$) occurs when $mg\\cos\\theta = mv^2/R = 2mg(1-\\cos\\theta) \\implies 3\\cos\\theta = 2 \\implies y = \\tfrac23 R$!"
+    }
+  },
+  {
+    "qid": "eng-o3",
+    "chapter": "energi",
+    "tier": "olimpiade",
+    "topic": "kekekalan-energi",
+    "answer": "A",
+    "id": {
+      "q": "Energi potensial sebuah partikel 1D memenuhi $U(x) = x^3 - 3x$ (dalam Joule, $x$ dalam meter). Di posisi manakah partikel berada dalam <strong>kesetimbangan stabil</strong>?",
+      "opts": {
+        "A": "$x = +1\\text{ m}$",
+        "B": "$x = -1\\text{ m}$",
+        "C": "$x = 0\\text{ m}$",
+        "D": "$x = \\pm 1\\text{ m}$"
+      },
+      "exp": "Kesetimbangan terjadi saat $F = -dU/dx = -(3x^2 - 3) = 0 \\implies x = \\pm 1\\text{ m}$. Cek kelengkungan $U''(x) = 6x$: di $x = +1$, $U''(+1) = +6 &gt; 0$ (lembah = <strong>stabil</strong>); di $x = -1$, $U''(-1) = -6 &lt; 0$ (puncak = labil)."
+    },
+    "en": {
+      "q": "A 1D particle’s potential energy is $U(x) = x^3 - 3x$ (Joules, $x$ in meters). Where is the particle in <strong>stable equilibrium</strong>?",
+      "opts": {
+        "A": "$x = +1\\text{ m}$",
+        "B": "$x = -1\\text{ m}$",
+        "C": "$x = 0\\text{ m}$",
+        "D": "$x = \\pm 1\\text{ m}$"
+      },
+      "exp": "Equilibrium requires $F = -dU/dx = -(3x^2 - 3) = 0 \\implies x = \\pm 1\\text{ m}$. Check curvature $U''(x) = 6x$: at $x=+1$, $U''(+1) = +6 > 0$ (valley = <strong>stable</strong>); at $x=-1$, $U''(-1) = -6 < 0$ (peak = unstable)."
+    }
+  },
+  {
+    "qid": "eng-o4",
+    "chapter": "energi",
+    "tier": "olimpiade",
+    "topic": "kekekalan-energi",
+    "answer": "D",
+    "id": {
+      "q": "Balok bermassa $m$ dijatuhkan dari ketinggian $h$ tepat di atas pegas vertikal berkonstanta $k$ sehingga pegas tertekan maksimum sejauh $x$. Persamaan kekekalan energi yang tepat antara titik lepas dan titik terendah adalah&hellip;",
+      "opts": {
+        "A": "$mgh = \\tfrac12 kx^2$",
+        "B": "$mg(h - x) = \\tfrac12 kx^2$",
+        "C": "$mgh = \\tfrac12 kx^2 + mgx$",
+        "D": "$mg(h + x) = \\tfrac12 kx^2$"
+      },
+      "exp": "Jebakan paling sering di OSN-K &amp; UTBK! Saat pegas tertekan sejauh $x$, balok turun sejauh total <strong>$(h + x)$</strong> (bukan hanya $h$!). Di titik terendah $v = 0$, sehingga penurunan energi potensial gravitasi $mg(h+x)$ seluruhnya menjadi $\\tfrac12 k x^2$."
+    },
+    "en": {
+      "q": "A block of mass $m$ is dropped from height $h$ above a vertical spring ($k$), compressing the spring a maximum distance $x$. The correct energy conservation equation between release and lowest point is&hellip;",
+      "opts": {
+        "A": "$mgh = \\tfrac12 kx^2$",
+        "B": "$mg(h - x) = \\tfrac12 kx^2$",
+        "C": "$mgh = \\tfrac12 kx^2 + mgx$",
+        "D": "$mg(h + x) = \\tfrac12 kx^2$"
+      },
+      "exp": "Classic exam trap! As the spring compresses by $x$, the block drops a total distance of <strong>$(h + x)$</strong> (not just $h$!). At the bottom $v=0$, so $mg(h+x) = \\tfrac12 kx^2$."
+    }
+  },
+  {
+    "qid": "eng-tt1",
+    "chapter": "energi",
+    "tier": "teka-teki",
+    "topic": "kekekalan-energi",
+    "answer": "C",
+    "id": {
+      "q": "Dua perosotan es licin mulai dari ketinggian sama $h$: Perosotan A lurus miring, sedangkan Perosotan B melengkung curam di awal lalu mendatar di akhir. Jika dua anak dilepas bersamaan dari diam, bagaimana perbandingan <strong>kelajuan akhir</strong> dan <strong>waktu tiba</strong> di dasar?",
+      "opts": {
+        "A": "Kelajuan sama, waktu tiba juga sama",
+        "B": "Perosotan B lebih cepat tiba dan kelajuan akhirnya lebih besar",
+        "C": "Kelajuan akhir sama persis ($\\sqrt{2gh}$), tetapi Perosotan B tiba lebih dulu",
+        "D": "Perosotan A tiba lebih dulu karena lintasannya terpendek"
+      },
+      "exp": "Energi hanya melihat beda tinggi awal–akhir: keduanya berakhir pada kelajuan <strong>identik</strong> $v = \\sqrt{2gh}$. Namun Perosotan B mempercepat lebih cepat di awal sehingga memiliki kelajuan rata-rata lebih besar dan tiba lebih dulu (prinsip <em>Brachistochrone</em> Johann Bernoulli 1696!)."
+    },
+    "en": {
+      "q": "Two frictionless ice slides start from the same height $h$: Slide A is a straight ramp, while Slide B plunges steeply early then levels out. Released together from rest, how do their <strong>final speeds</strong> and <strong>arrival times</strong> compare?",
+      "opts": {
+        "A": "Same final speed and same arrival time",
+        "B": "Slide B arrives earlier and has a higher final speed",
+        "C": "Exact same final speed ($\\sqrt{2gh}$), but Slide B arrives earlier",
+        "D": "Slide A arrives earlier because it is the shortest path"
+      },
+      "exp": "Energy depends only on vertical drop: both reach the <strong>identical</strong> final speed $v = \\sqrt{2gh}$. Yet Slide B gains speed earlier, raising its average speed so it finishes first (Johann Bernoulli’s 1696 <em>Brachistochrone</em>!)."
+    }
+  },
+  {
+    "qid": "eng-tt2",
+    "chapter": "energi",
+    "tier": "teka-teki",
+    "topic": "usaha-daya",
+    "answer": "B",
+    "id": {
+      "q": "Mobil A melaju ke utara dan mengalami akselerasi dari $0$ ke $20\\text{ km/jam}$ menggunakan bahan bakar sebanyak $X$. Untuk melanjutkan akselerasi dari $20$ ke $40\\text{ km/jam}$ (kenaikan kelajuan sama $+20\\text{ km/jam}$, abaikan hambatan udara), berapa bahan bakar tambahan yang diperlukan?",
+      "opts": {
+        "A": "$1\\,X$",
+        "B": "$3\\,X$",
+        "C": "$2\\,X$",
+        "D": "$4\\,X$"
+      },
+      "exp": "Energi kinetik sebanding dengan $v^2$! Dari $0 \\to 20$, $\\Delta E_k \\propto 20^2 - 0^2 = 400$ (setara $1X$). Dari $20 \\to 40$, $\\Delta E_k \\propto 40^2 - 20^2 = 1600 - 400 = 1200 = \\mathbf{3X}$!"
+    },
+    "en": {
+      "q": "A car uses fuel amount $X$ to accelerate from $0$ to $20\\text{ km/h}$ (ignoring drag). To accelerate from $20$ to $40\\text{ km/h}$ (the same $+20\\text{ km/h}$ speed gain), how much extra fuel is needed?",
+      "opts": {
+        "A": "$1\\,X$",
+        "B": "$3\\,X$",
+        "C": "$2\\,X$",
+        "D": "$4\\,X$"
+      },
+      "exp": "Kinetic energy scales with $v^2$! From $0 \\to 20$, $\\Delta E_k \\propto 20^2 - 0^2 = 400$ ($1X$). From $20 \\to 40$, $\\Delta E_k \\propto 40^2 - 20^2 = 1200 = \\mathbf{3X}$!"
+    }
+  },
+  {
+    "qid": "eng-tt3",
+    "chapter": "energi",
+    "tier": "teka-teki",
+    "topic": "kekekalan-energi",
+    "answer": "A",
+    "id": {
+      "q": "Sebuah bandul ayunan bola boling dilepas tepat menyentuh hidungmu (dari diam, tanpa didorong!). Setelah mengayun ke depan dan kembali lagi ke wajahmu, apa yang terjadi jika kamu tetap berdiri diam tak bergerak?",
+      "opts": {
+        "A": "Bola berhenti tepat sebelum menyentuh hidungmu karena energi mekanik tak mungkin melebihi nilai awalnya",
+        "B": "Bola menghantam hidungmu karena momentumnya bertambah saat turun",
+        "C": "Bola berayun lebih tinggi bila massanya berat",
+        "D": "Bola berhenti di titik terendah"
+      },
+      "exp": "Demo legendaris Prof. Walter Lewin! Karena dilepas dari diam ($E_{k0} = 0$), energi mekanik totalnya hanya $mgh_0$. Dengan sedikit hambatan udara, tinggi baliknya pasti <em>sedikit lebih rendah</em> dari $h_0$ &mdash; asal kamu tidak mendorongnya sedikit pun di awal!"
+    },
+    "en": {
+      "q": "A heavy bowling-ball pendulum is released from rest right against your nose (zero push!). After swinging forward and back toward your face, what happens if you stay completely still?",
+      "opts": {
+        "A": "It stops just short of your nose because mechanical energy cannot exceed its initial value",
+        "B": "It hits your nose because it gained momentum swinging downward",
+        "C": "It swings higher if the ball is heavier",
+        "D": "It stops at the lowest point"
+      },
+      "exp": "Prof. Walter Lewin’s famous lecture demo! Released from rest ($E_{k0} = 0$), total energy is $mgh_0$. Tiny air drag ensures its return height is strictly <em>less</em> than $h_0$ &mdash; provided you never gave it an accidental push!"
+    }
+  },
+  {
+    "qid": "mom-m1",
+    "chapter": "momentum",
+    "tier": "mudah",
+    "topic": "impuls-p",
+    "answer": "B",
+    "id": {
+      "q": "Sebuah benda bermassa $3\\text{ kg}$ bergerak ke timur dengan kecepatan $8\\text{ m/s}$. Besar momentum linear benda tersebut adalah&hellip;",
+      "opts": {
+        "A": "$11\\text{ kg}\\cdot\\text{m/s}$",
+        "B": "$24\\text{ kg}\\cdot\\text{m/s}$",
+        "C": "$96\\text{ kg}\\cdot\\text{m/s}$",
+        "D": "$2{,}67\\text{ kg}\\cdot\\text{m/s}$"
+      },
+      "exp": "$p = m v = 3 \\times 8 = 24\\text{ kg}\\cdot\\text{m/s}$ ke timur (jangan tertukar dengan $E_k = \\tfrac12 mv^2 = 96\\text{ J}$!)."
+    },
+    "en": {
+      "q": "A $3\\text{ kg}$ object moves east at $8\\text{ m/s}$. The magnitude of its linear momentum is&hellip;",
+      "opts": {
+        "A": "$11\\text{ kg}\\cdot\\text{m/s}$",
+        "B": "$24\\text{ kg}\\cdot\\text{m/s}$",
+        "C": "$96\\text{ kg}\\cdot\\text{m/s}$",
+        "D": "$2{,}67\\text{ kg}\\cdot\\text{m/s}$"
+      },
+      "exp": "$p = mv = 3 \\times 8 = 24\\text{ kg}\\cdot\\text{m/s}$ east (do not confuse with $E_k = \\tfrac12 mv^2 = 96\\text{ J}$!)."
+    }
+  },
+  {
+    "qid": "mom-m2",
+    "chapter": "momentum",
+    "tier": "mudah",
+    "topic": "impuls-p",
+    "answer": "A",
+    "id": {
+      "q": "Mengapa <em>airbag</em> di dalam mobil secara drastis mengurangi risiko cedera saat tabrakan terjadi?",
+      "opts": {
+        "A": "Memperpanjang selang waktu kontak $\\Delta t$ sehingga gaya rata-rata $\\bar{F} = \\Delta p / \\Delta t$ mengecil",
+        "B": "Mengurangi perubahan momentum total pengemudi menjadi nol",
+        "C": "Menghilangkan impuls yang diterima pengemudi sepenuhnya",
+        "D": "Mempercepat waktu berhenti pengemudi"
+      },
+      "exp": "Perubahan momentum $\\Delta p$ (dan impuls $J$) pengemudi dari bergerak hingga diam adalah tetap! <em>Airbag</em> memperbesar $\\Delta t$ sehingga gaya benturan rata-rata $\\bar{F} = \\Delta p/\\Delta t$ turun tajam."
+    },
+    "en": {
+      "q": "Why does a car <em>airbag</em> drastically reduce injury during a crash?",
+      "opts": {
+        "A": "It increases impact duration $\\Delta t$, reducing average impact force $\\bar{F} = \\Delta p / \\Delta t$",
+        "B": "It reduces the driver’s total change in momentum to zero",
+        "C": "It eliminates impulse completely",
+        "D": "It stops the driver in a shorter time"
+      },
+      "exp": "The momentum change $\\Delta p$ (and impulse $J$) to bring the driver to rest is fixed; lengthening $\\Delta t$ dramatically lowers average force $\\bar{F} = \\Delta p/\\Delta t$."
+    }
+  },
+  {
+    "qid": "mom-m3",
+    "chapter": "momentum",
+    "tier": "mudah",
+    "topic": "tumbukan",
+    "answer": "D",
+    "id": {
+      "q": "Pada tumbukan <strong>tidak lenting sama sekali</strong> ($e = 0$) dalam sistem terisolasi, besaran manakah yang kekal dan manakah yang berkurang?",
+      "opts": {
+        "A": "Momentum dan energi kinetik keduanya kekal",
+        "B": "Energi kinetik kekal, tetapi momentum berkurang",
+        "C": "Baik momentum maupun energi kinetik berkurang",
+        "D": "Momentum total kekal, sedangkan energi kinetik berkurang (berubah jadi panas/deformasi)"
+      },
+      "exp": "Dalam sistem terisolasi ($\\sum F_{\\text{eks}} = 0$), momentum total <em>selalu kekal</em> pada semua jenis tumbukan. Pada $e=0$, kedua benda menyatu dan kehilangan energi kinetik maksimum menjadi kalor/bunyi."
+    },
+    "en": {
+      "q": "In a <strong>completely inelastic</strong> ($e=0$) isolated collision, which quantity is conserved and which decreases?",
+      "opts": {
+        "A": "Both momentum and kinetic energy are conserved",
+        "B": "Kinetic energy is conserved, but momentum decreases",
+        "C": "Both momentum and kinetic energy decrease",
+        "D": "Total momentum is conserved, while kinetic energy decreases (turning into heat/deformation)"
+      },
+      "exp": "In any isolated collision ($\\sum F_{\\text{ext}} = 0$), momentum is <em>always conserved</em>. At $e=0$, the bodies stick and lose maximum kinetic energy to heat and sound."
+    }
+  },
+  {
+    "qid": "mom-m4",
+    "chapter": "momentum",
+    "tier": "mudah",
+    "topic": "tumbukan",
+    "answer": "C",
+    "id": {
+      "q": "Seorang pemain sepatu roda bermassa $50\\text{ kg}$ berdiri diam di atas es licin lalu melempar bola $2\\text{ kg}$ mendatar ke depan dengan kelajuan $10\\text{ m/s}$. Kecepatan dorong balik (<em>recoil</em>) pemain tersebut adalah&hellip;",
+      "opts": {
+        "A": "$0{,}4\\text{ m/s}$ ke depan",
+        "B": "$2{,}5\\text{ m/s}$ ke belakang",
+        "C": "$0{,}4\\text{ m/s}$ ke belakang",
+        "D": "$0\\text{ m/s}$ (tetap diam)"
+      },
+      "exp": "Momentum awal $= 0 \\implies 0 = m_{\\text{bola}}v_{\\text{bola}} + M v_{\\text{recoil}} \\implies 0 = 2(10) + 50 v_{\\text{recoil}} \\implies v_{\\text{recoil}} = -0{,}4\\text{ m/s}$ (ke belakang)."
+    },
+    "en": {
+      "q": "A $50\\text{ kg}$ ice skater stands at rest on frictionless ice and throws a $2\\text{ kg}$ ball forward at $10\\text{ m/s}$. The skater’s recoil velocity is&hellip;",
+      "opts": {
+        "A": "$0.4\\text{ m/s}$ forward",
+        "B": "$2.5\\text{ m/s}$ backward",
+        "C": "$0.4\\text{ m/s}$ backward",
+        "D": "$0\\text{ m/s}$ (remains stationary)"
+      },
+      "exp": "Initial momentum $= 0 \\implies 2(10) + 50 v_{\\text{recoil}} = 0 \\implies v_{\\text{recoil}} = -0.4\\text{ m/s}$ (backward)."
+    }
+  },
+  {
+    "qid": "mom-s1",
+    "chapter": "momentum",
+    "tier": "sedang",
+    "topic": "impuls-p",
+    "answer": "C",
+    "id": {
+      "q": "Bola $0{,}5\\text{ kg}$ melaju $+12\\text{ m/s}$ menabrak tembok lalu memantul balik berlawanan arah dengan kelajuan $8\\text{ m/s}$. Besar impuls yang diterima bola dari tembok adalah&hellip;",
+      "opts": {
+        "A": "$2\\text{ N}\\cdot\\text{s}$",
+        "B": "$6\\text{ N}\\cdot\\text{s}$",
+        "C": "$10\\text{ N}\\cdot\\text{s}$",
+        "D": "$20\\text{ N}\\cdot\\text{s}$"
+      },
+      "exp": "Perhatikan arah balik ($v_2 = -8\\text{ m/s}$): $J = m(v_2 - v_1) = 0{,}5(-8 - 12) = 0{,}5(-20) = -10\\text{ N}\\cdot\\text{s}$, jadi besar impulsnya $10\\text{ N}\\cdot\\text{s}$."
+    },
+    "en": {
+      "q": "A $0.5\\text{ kg}$ ball traveling at $+12\\text{ m/s}$ hits a wall and rebounds straight back at $8\\text{ m/s}$. The magnitude of the impulse imparted by the wall is&hellip;",
+      "opts": {
+        "A": "$2\\text{ N}\\cdot\\text{s}$",
+        "B": "$6\\text{ N}\\cdot\\text{s}$",
+        "C": "$10\\text{ N}\\cdot\\text{s}$",
+        "D": "$20\\text{ N}\\cdot\\text{s}$"
+      },
+      "exp": "Watch the reversed direction ($v_2 = -8\\text{ m/s}$): $J = 0.5(-8 - 12) = -10\\text{ N}\\cdot\\text{s}$, magnitude $10\\text{ N}\\cdot\\text{s}$."
+    }
+  },
+  {
+    "qid": "mom-s2",
+    "chapter": "momentum",
+    "tier": "sedang",
+    "topic": "tumbukan",
+    "answer": "A",
+    "id": {
+      "q": "Gerbong A ($4\\text{ kg}$, $v_A = +6\\text{ m/s}$) menabrak gerbong B ($2\\text{ kg}$, $v_B = -3\\text{ m/s}$) yang bergerak berlawanan arah lalu keduanya saling mengait menyatu. Kecepatan bersama sesudah tumbukan adalah&hellip;",
+      "opts": {
+        "A": "$+3\\text{ m/s}$",
+        "B": "$+5\\text{ m/s}$",
+        "C": "$+1{,}5\\text{ m/s}$",
+        "D": "$0\\text{ m/s}$"
+      },
+      "exp": "$p_{\\text{awal}} = 4(6) + 2(-3) = 24 - 6 = +18\\text{ kg}\\cdot\\text{m/s}$. Massa gabungan $6\\text{ kg}$, sehingga $v' = \\dfrac{+18}{6} = +3\\text{ m/s}$."
+    },
+    "en": {
+      "q": "Cart A ($4\\text{ kg}$, $v_A = +6\\text{ m/s}$) collides head-on with Cart B ($2\\text{ kg}$, $v_B = -3\\text{ m/s}$) and they lock together. Their common velocity after collision is&hellip;",
+      "opts": {
+        "A": "$+3\\text{ m/s}$",
+        "B": "$+5\\text{ m/s}$",
+        "C": "$+1{,}5\\text{ m/s}$",
+        "D": "$0\\text{ m/s}$"
+      },
+      "exp": "$p_{\\text{initial}} = 4(6) + 2(-3) = +18\\text{ kg}\\cdot\\text{m/s}$. Total mass $6\\text{ kg} \\implies v' = +18 / 6 = +3\\text{ m/s}$."
+    }
+  },
+  {
+    "qid": "mom-s3",
+    "chapter": "momentum",
+    "tier": "sedang",
+    "topic": "impuls-p",
+    "answer": "B",
+    "id": {
+      "q": "Grafik gaya terhadap waktu ($F$&ndash;$t$) pada bola $0{,}4\\text{ kg}$ yang mula-mula diam berbentuk segitiga simetris beralas $0{,}05\\text{ s}$ dan tinggi gaya puncak $160\\text{ N}$. Kelajuan bola tepat setelah dorongan selesai adalah&hellip;",
+      "opts": {
+        "A": "$20\\text{ m/s}$",
+        "B": "$10\\text{ m/s}$",
+        "C": "$4\\text{ m/s}$",
+        "D": "$40\\text{ m/s}$"
+      },
+      "exp": "Impuls = luas segitiga $F$&ndash;$t$: $J = \\tfrac12(0{,}05)(160) = 4{,}0\\text{ N}\\cdot\\text{s}$. Karena diam di awal, $v = J/m = 4{,}0 / 0{,}4 = 10\\text{ m/s}$."
+    },
+    "en": {
+      "q": "The force&ndash;time ($F$&ndash;$t$) graph on a $0.4\\text{ kg}$ ball initially at rest is a symmetric triangle of base $0.05\\text{ s}$ and peak height $160\\text{ N}$. The ball’s speed just after the push ends is&hellip;",
+      "opts": {
+        "A": "$20\\text{ m/s}$",
+        "B": "$10\\text{ m/s}$",
+        "C": "$4\\text{ m/s}$",
+        "D": "$40\\text{ m/s}$"
+      },
+      "exp": "Impulse = triangle area $= \\tfrac12(0.05)(160) = 4.0\\text{ N}\\cdot\\text{s}$. Starting from rest, $v = J/m = 4.0/0.4 = 10\\text{ m/s}$."
+    }
+  },
+  {
+    "qid": "mom-s4",
+    "chapter": "momentum",
+    "tier": "sedang",
+    "topic": "tumbukan",
+    "answer": "D",
+    "id": {
+      "q": "Bola A bermassa $m$ melaju $+5\\text{ m/s}$ menumbuk sentral secara <strong>lenting sempurna</strong> ($e=1$) bola B bermassa sama $m$ yang sedang diam. Kecepatan bola A dan bola B tepat sesudah tumbukan adalah&hellip;",
+      "opts": {
+        "A": "Keduanya bergerak $+2{,}5\\text{ m/s}$",
+        "B": "$v_A' = -5\\text{ m/s}$, $v_B' = 0$",
+        "C": "$v_A' = +2\\text{ m/s}$, $v_B' = +3\\text{ m/s}$",
+        "D": "$v_A' = 0\\text{ m/s}$, $v_B' = +5\\text{ m/s}$ (bertukar kecepatan sempurna!)"
+      },
+      "exp": "Sifat ikonik tumbukan elastis 1D dua benda bermassa identik ($m_1 = m_2$): kedua benda selalu <strong>bertukar kecepatan secara persis</strong> ($v_A' = v_B = 0$, $v_B' = v_A = +5\\text{ m/s}$)!"
+    },
+    "en": {
+      "q": "Ball A of mass $m$ moving at $+5\\text{ m/s}$ hits stationary Ball B of equal mass $m$ in a head-on <strong>elastic</strong> ($e=1$) collision. Their speeds right after impact are&hellip;",
+      "opts": {
+        "A": "Both move at $+2.5\\text{ m/s}$",
+        "B": "$v_A' = -5\\text{ m/s}$, $v_B' = 0$",
+        "C": "$v_A' = +2\\text{ m/s}$, $v_B' = +3\\text{ m/s}$",
+        "D": "$v_A' = 0\\text{ m/s}$, $v_B' = +5\\text{ m/s}$ (exact velocity exchange!)"
+      },
+      "exp": "In any 1D elastic collision of equal masses ($m_1 = m_2$), the two objects <strong>swap velocities completely</strong> ($v_A' = 0, v_B' = +5\\text{ m/s}$)!"
+    }
+  },
+  {
+    "qid": "mom-x1",
+    "chapter": "momentum",
+    "tier": "sulit",
+    "topic": "tumbukan",
+    "answer": "B",
+    "id": {
+      "q": "Peluru bermassa $10\\text{ g}$ ditembakkan mendatar ke balok kayu gantung bermassa $0{,}99\\text{ kg}$ (bandul balistik) dan bersarang di dalamnya, membuat balok terayun naik setinggi $h = 0{,}20\\text{ m}$ ($g = 10\\text{ m/s}^2$). Kelajuan awal peluru $v_0$ adalah&hellip;",
+      "opts": {
+        "A": "$100\\text{ m/s}$",
+        "B": "$200\\text{ m/s}$",
+        "C": "$20\\text{ m/s}$",
+        "D": "$400\\text{ m/s}$"
+      },
+      "exp": "Babak 2 (energi): $V = \\sqrt{2gh} = \\sqrt{2(10)(0{,}20)} = 2\\text{ m/s}$. Babak 1 (momentum): $m + M = 0{,}01 + 0{,}99 = 1{,}00\\text{ kg}$, sehingga $v_0 = \\dfrac{m+M}{m}V = \\dfrac{1{,}00}{0{,}01}(2) = 200\\text{ m/s}$."
+    },
+    "en": {
+      "q": "A $10\\text{ g}$ bullet fires horizontally into a hanging $0.99\\text{ kg}$ wooden block (ballistic pendulum), lodging inside and swinging it up to $h = 0.20\\text{ m}$ ($g = 10\\text{ m/s}^2$). The bullet’s initial speed $v_0$ is&hellip;",
+      "opts": {
+        "A": "$100\\text{ m/s}$",
+        "B": "$200\\text{ m/s}$",
+        "C": "$20\\text{ m/s}$",
+        "D": "$400\\text{ m/s}$"
+      },
+      "exp": "Stage 2 (energy): $V = \\sqrt{2gh} = \\sqrt{4} = 2\\text{ m/s}$. Stage 1 (momentum): $m+M = 1.00\\text{ kg} \\implies v_0 = (1.00/0.01)(2) = 200\\text{ m/s}$."
+    }
+  },
+  {
+    "qid": "mom-x2",
+    "chapter": "momentum",
+    "tier": "sulit",
+    "topic": "tumbukan",
+    "answer": "C",
+    "id": {
+      "q": "Sebuah bola karet dijatuhkan bebas dari ketinggian $h_0 = 4{,}0\\text{ m}$ ke lantai datar dan memantul pertama kali hingga ketinggian $h_1 = 2{,}25\\text{ m}$. Koefisien restitusi $e$ antara bola dan lantai adalah&hellip;",
+      "opts": {
+        "A": "$0{,}56$",
+        "B": "$0{,}60$",
+        "C": "$0{,}75$",
+        "D": "$0{,}85$"
+      },
+      "exp": "Kelajuan jatuh $v_1 = \\sqrt{2gh_0}$ dan pantul $v_1' = \\sqrt{2gh_1}$, maka $e = \\dfrac{v_1'}{v_1} = \\sqrt{\\dfrac{h_1}{h_0}} = \\sqrt{\\dfrac{2{,}25}{4{,}0}} = \\dfrac{1{,}5}{2{,}0} = 0{,}75$."
+    },
+    "en": {
+      "q": "A rubber ball dropped from $h_0 = 4.0\\text{ m}$ onto a flat floor bounces back to $h_1 = 2.25\\text{ m}$. The coefficient of restitution $e$ between ball and floor is&hellip;",
+      "opts": {
+        "A": "$0{,}56$",
+        "B": "$0{,}60$",
+        "C": "$0{,}75$",
+        "D": "$0{,}85$"
+      },
+      "exp": "Impact speed $v_1 = \\sqrt{2gh_0}$, rebound $v_1' = \\sqrt{2gh_1} \\implies e = \\sqrt{h_1/h_0} = \\sqrt{2.25/4.0} = 1.5/2.0 = 0.75$."
+    }
+  },
+  {
+    "qid": "mom-x3",
+    "chapter": "momentum",
+    "tier": "sulit",
+    "topic": "tumbukan",
+    "answer": "A",
+    "id": {
+      "q": "Benda $m_1 = 1\\text{ kg}$ melaju $+6\\text{ m/s}$ menumbuk sentral secara <strong>lenting sempurna</strong> ($e = 1$) benda $m_2 = 2\\text{ kg}$ yang sedang diam. Kecepatan benda $m_1$ tepat sesudah tumbukan adalah&hellip;",
+      "opts": {
+        "A": "$-2\\text{ m/s}$",
+        "B": "$+2\\text{ m/s}$",
+        "C": "$-4\\text{ m/s}$",
+        "D": "$0\\text{ m/s}$"
+      },
+      "exp": "Trik kerangka pusat massa! $v_{\\text{cm}} = \\dfrac{1(6) + 2(0)}{1+2} = +2\\text{ m/s}$. Karena $e = 1$, $v_1' = 2v_{\\text{cm}} - v_1 = 2(2) - 6 = -2\\text{ m/s}$ (memantul balik!)."
+    },
+    "en": {
+      "q": "Mass $m_1 = 1\\text{ kg}$ moving at $+6\\text{ m/s}$ strikes stationary $m_2 = 2\\text{ kg}$ in a head-on <strong>elastic</strong> ($e=1$) collision. The velocity of $m_1$ just after collision is&hellip;",
+      "opts": {
+        "A": "$-2\\text{ m/s}$",
+        "B": "$+2\\text{ m/s}$",
+        "C": "$-4\\text{ m/s}$",
+        "D": "$0\\text{ m/s}$"
+      },
+      "exp": "Center-of-mass shortcut! $v_{\\text{cm}} = (1\\cdot 6 + 0)/3 = +2\\text{ m/s}$. For $e=1$, $v_1' = 2v_{\\text{cm}} - v_1 = 4 - 6 = -2\\text{ m/s}$ (rebounds backward!)."
+    }
+  },
+  {
+    "qid": "mom-x4",
+    "chapter": "momentum",
+    "tier": "sulit",
+    "topic": "tumbukan",
+    "answer": "D",
+    "id": {
+      "q": "Sebuah granat diam di udara meledak menjadi dua keping: keping ringan bermassa $m$ dan keping berat bermassa $3m$. Perbandingan energi kinetik keping ringan terhadap keping berat ($E_{k,\\text{ringan}} : E_{k,\\text{berat}}$) adalah&hellip;",
+      "opts": {
+        "A": "$1 : 3$",
+        "B": "$1 : 1$",
+        "C": "$9 : 1$",
+        "D": "$3 : 1$"
+      },
+      "exp": "Karena diam di awal, kedua keping terpental dengan besar momentum <strong>sama persis</strong> ($p_1 = p_2 = p$). Pakai $E_k = \\dfrac{p^2}{2m} \\propto \\dfrac{1}{m}$! Jadi keping yang $3\\times$ lebih ringan membawa energi kinetik $3\\times$ lebih besar ($3 : 1$)!"
+    },
+    "en": {
+      "q": "A stationary grenade explodes in midair into two pieces: a light piece of mass $m$ and a heavy piece of mass $3m$. The kinetic energy ratio $E_{k,\\text{light}} : E_{k,\\text{heavy}}$ is&hellip;",
+      "opts": {
+        "A": "$1 : 3$",
+        "B": "$1 : 1$",
+        "C": "$9 : 1$",
+        "D": "$3 : 1$"
+      },
+      "exp": "Starting from rest, both fragments fly off with equal momentum magnitude ($p_1 = p_2 = p$). Since $E_k = p^2 / (2m) \\propto 1/m$, the $3\\times$ lighter fragment takes $3\\times$ more kinetic energy ($3 : 1$)!"
+    }
+  },
+  {
+    "qid": "mom-o1",
+    "chapter": "momentum",
+    "tier": "olimpiade",
+    "topic": "tumbukan",
+    "answer": "B",
+    "id": {
+      "q": "Balok bermassa $m$ melaju dengan energi kinetik awal $K_0$ lalu menumbuk secara tak lenting sempurna ($e=0$) balok diam bermassa $M$. Fraksi energi kinetik awal yang <strong>hilang menjadi kalor</strong> adalah&hellip;",
+      "opts": {
+        "A": "$\\dfrac{m}{m + M}$",
+        "B": "$\\dfrac{M}{m + M}$",
+        "C": "$\\dfrac{mM}{(m + M)^2}$",
+        "D": "$\\dfrac{1}{2}$"
+      },
+      "exp": "$V = \\dfrac{m}{m+M}v_0 \\implies K_{\\text{akhir}} = \\tfrac12(m+M)V^2 = \\dfrac{m}{m+M}K_0$. Jadi fraksi yang <em>hilang</em> adalah $1 - \\dfrac{m}{m+M} = \\dfrac{M}{m+M}$! (Cek kasus batas: jika $M \\gg m$, hampir $100\\%$ hilang — cocok!)."
+    },
+    "en": {
+      "q": "A block of mass $m$ with initial kinetic energy $K_0$ undergoes a completely inelastic ($e=0$) collision with a stationary block of mass $M$. The fraction of initial kinetic energy <strong>lost to heat</strong> is&hellip;",
+      "opts": {
+        "A": "$\\dfrac{m}{m + M}$",
+        "B": "$\\dfrac{M}{m + M}$",
+        "C": "$\\dfrac{mM}{(m + M)^2}$",
+        "D": "$\\dfrac{1}{2}$"
+      },
+      "exp": "$V = \\dfrac{m}{m+M}v_0 \\implies K_{\\text{after}} = \\dfrac{m}{m+M}K_0$. Thus the lost fraction is $1 - \\dfrac{m}{m+M} = \\dfrac{M}{m+M}$! (Limiting check: if $M \\gg m$, nearly $100\\%$ is lost.)"
+    }
+  },
+  {
+    "qid": "mom-o2",
+    "chapter": "momentum",
+    "tier": "olimpiade",
+    "topic": "tumbukan",
+    "answer": "C",
+    "id": {
+      "q": "Sebuah keping biliar identik ($m$) menumbuk secara elastis ($e=1$) dan miring (<em>off-center</em>) keping identik kedua ($m$) yang diam di meja licin. Jika keping pertama menyimpang $35^\\circ$ ke kiri garis gerak awal, sudut simpangan keping kedua ke kanan adalah&hellip;",
+      "opts": {
+        "A": "$35^\\circ$",
+        "B": "$45^\\circ$",
+        "C": "$55^\\circ$",
+        "D": "$70^\\circ$"
+      },
+      "exp": "Pada tumbukan elastis 2D dua partikel bermassa sama (satu diam), sudut total antara kedua lintasan akhir <strong>selalu $90^\\circ$</strong>! Jadi $\\theta_2 = 90^\\circ - 35^\\circ = 55^\\circ$."
+    },
+    "en": {
+      "q": "An identical billiard puck ($m$) hits a stationary identical puck ($m$) elastically ($e=1$) off-center on a frictionless table. If the first deflects $35^\\circ$ left of its initial line, the second moves right at angle&hellip;",
+      "opts": {
+        "A": "$35^\\circ$",
+        "B": "$45^\\circ$",
+        "C": "$55^\\circ$",
+        "D": "$70^\\circ$"
+      },
+      "exp": "In any 2D off-center elastic collision of equal masses (one stationary), the outgoing paths are <strong>always $90^\\circ$ apart</strong>! Thus $\\theta_2 = 90^\\circ - 35^\\circ = 55^\\circ$."
+    }
+  },
+  {
+    "qid": "mom-o3",
+    "chapter": "momentum",
+    "tier": "olimpiade",
+    "topic": "impuls-p",
+    "answer": "A",
+    "id": {
+      "q": "Sebuah roket di ruang hampa menyemburkan gas pembakaran dengan laju massa tetap $50\\text{ kg/s}$ dan kelajuan relatif gas $v_e = 2.400\\text{ m/s}$ terhadap badan roket. Besar gaya dorong (<em>thrust</em>) mesin roket tersebut adalah&hellip;",
+      "opts": {
+        "A": "$120\\text{ kN}$",
+        "B": "$48\\text{ N}$",
+        "C": "$60\\text{ kN}$",
+        "D": "$240\\text{ kN}$"
+      },
+      "exp": "Dari bentuk asli Hukum II Newton ($F = dp/dt$), gaya dorong roket adalah $F_{\\text{thrust}} = v_e\\,\\left|\\dfrac{dm}{dt}\\right| = 2400 \\times 50 = 120.000\\text{ N} = 120\\text{ kN}$."
+    },
+    "en": {
+      "q": "A deep-space rocket ejects exhaust at $50\\text{ kg/s}$ with relative exhaust speed $v_e = 2{,}400\\text{ m/s}$. The rocket engine’s thrust force is&hellip;",
+      "opts": {
+        "A": "$120\\text{ kN}$",
+        "B": "$48\\text{ N}$",
+        "C": "$60\\text{ kN}$",
+        "D": "$240\\text{ kN}$"
+      },
+      "exp": "From Newton’s $F = dp/dt$, rocket thrust is $F_{\\text{thrust}} = v_e\\,|dm/dt| = 2400 \\times 50 = 120{,}000\\text{ N} = 120\\text{ kN}$."
+    }
+  },
+  {
+    "qid": "mom-o4",
+    "chapter": "momentum",
+    "tier": "olimpiade",
+    "topic": "tumbukan",
+    "answer": "D",
+    "id": {
+      "q": "Balok kecil $m$ meluncur dari puncak sebuah baji miring licin bermassa $M$ yang diletakkan bebas di atas lantai es licin (keduanya awalnya diam). Selama balok meluncur turun, besaran manakah yang kekal?",
+      "opts": {
+        "A": "Momentum total sistem di arah mendatar DAN vertikal",
+        "B": "Hanya energi mekanik (momentum mendatar tidak kekal)",
+        "C": "Hanya momentum mendatar (energi mekanik tidak kekal)",
+        "D": "Momentum total arah <strong>mendatar</strong> ($p_x = 0$) dan <strong>energi mekanik</strong> sistem"
+      },
+      "exp": "Klasik OSN-P! Tidak ada gaya luar mendatar ($\\sum F_x = 0 \\implies p_x = 0$, baji terdorong mundur!), dan karena semua permukaan licin, energi mekanik sistem kekal. Di arah vertikal, gravitasi &amp; gaya normal lantai memberi resultan gaya luar sehingga $p_y$ tidak kekal."
+    },
+    "en": {
+      "q": "A small block $m$ slides down a smooth movable wedge of mass $M$ resting freely on frictionless ice (both start at rest). While the block slides down, which quantities are conserved?",
+      "opts": {
+        "A": "Total momentum in BOTH horizontal and vertical directions",
+        "B": "Mechanical energy only (horizontal momentum is not conserved)",
+        "C": "Horizontal momentum only (mechanical energy is not conserved)",
+        "D": "Total <strong>horizontal</strong> momentum ($p_x = 0$) and total <strong>mechanical energy</strong>"
+      },
+      "exp": "Classic OSN-P system! No external horizontal force acts ($\\sum F_x = 0 \\implies p_x = 0$, the wedge recoils!), and frictionless contact conserves total mechanical energy. Vertically, gravity &amp; ice normal force do not cancel ($p_y$ changes)."
+    }
+  },
+  {
+    "qid": "mom-tt1",
+    "chapter": "momentum",
+    "tier": "teka-teki",
+    "topic": "impuls-p",
+    "answer": "B",
+    "id": {
+      "q": "Seorang pelaut terdampar di danau tenang tanpa angin. Ia menyalakan kipas angin raksasa di buritan perahu lalu mengarahkan tiupannya lurus ke layar perahunya sendiri (seluruh angin tertangkap layar dan terhenti). Ke manakah perahu bergerak?",
+      "opts": {
+        "A": "Maju kencang ke depan karena layar tertiup angin",
+        "B": "Tetap diam di tempat karena gaya dorong balik kipas dan dorongan angin pada layar adalah gaya internal yang saling meniadakan",
+        "C": "Mundur cepat ke belakang",
+        "D": "Berputar di tempat"
+      },
+      "exp": "Tinjau perahu + kipas + layar sebagai satu sistem: kipas mendorong udara ke depan (reaksi mendorong perahu ke belakang $-F$), lalu layar menghentikan udara tersebut (gaya $+F$ ke depan). Resultannya nol! (Bonus trivia: perahu baru bisa maju pelan jika layar <em>memantulkan</em> angin berbalik ke belakang!)."
+    },
+    "en": {
+      "q": "A stranded sailor on a calm lake mounts a giant fan at the stern and blows air straight into his own sail (all air is caught and stopped by the sail). Which way does the boat move?",
+      "opts": {
+        "A": "Fast forward because the sail catches the wind",
+        "B": "It stays stationary because the fan’s recoil and the wind’s push on the sail are canceling internal forces",
+        "C": "Fast backward",
+        "D": "Spins in place"
+      },
+      "exp": "Treat boat + fan + sail as one closed system: pushing air forward recoils the fan backward ($-F$), while stopping that air pushes the sail forward ($+F$). Net force is zero! (Bonus: if the sail <em>bounces</em> air backward, it can creep forward!)"
+    }
+  },
+  {
+    "qid": "mom-tt2",
+    "chapter": "momentum",
+    "tier": "teka-teki",
+    "topic": "impuls-p",
+    "answer": "A",
+    "id": {
+      "q": "Dua benda bermassa sama digantung: bola A dari tanah liat lunak (menempel saat membentur pintu) dan bola B dari karet super elastis (memantul balik dengan kelajuan hampir sama). Keduanya dilempar dengan kelajuan identik ke pintu yang setengah terbuka. Manakah yang <strong>lebih ampuh mendorong pintu menutup</strong>?",
+      "opts": {
+        "A": "Bola karet elastis, karena perubahan momentumnya hampir $2\\times$ lebih besar ($2mv$ vs $mv$)",
+        "B": "Bola tanah liat, karena seluruh energinya terserap pintu",
+        "C": "Sama kuat karena massa dan kelajuan awalnya identik",
+        "D": "Keduanya tak sanggup menggerakkan pintu"
+      },
+      "exp": "Tanah liat berhenti ($\\Delta p = 0 - mv = -mv$), sehingga memberi impuls $+mv$ pada pintu. Karet memantul balik ($\\Delta p = -mv - mv = -2mv$), sehingga memberi impuls hampir <strong>$+2mv$ (dua kali lipat!)</strong> pada pintu!"
+    },
+    "en": {
+      "q": "Two equal-mass balls are thrown at identical speed at a half-open door: clay Ball A sticks on impact, while super-bouncy rubber Ball B rebounds straight back at nearly the same speed. Which closes the door <strong>more effectively</strong>?",
+      "opts": {
+        "A": "The bouncy rubber ball, because its momentum change is nearly $2\\times$ greater ($2mv$ vs $mv$)",
+        "B": "The clay ball, because all its energy is absorbed by the door",
+        "C": "Equally effective since mass and initial speed match",
+        "D": "Neither can move the door"
+      },
+      "exp": "Clay stops ($\\Delta p = -mv$), delivering impulse $+mv$ to the door. Rubber bounces back ($\\Delta p = -2mv$), delivering nearly <strong>$+2mv$ (twice the impulse!)</strong> to the door!"
+    }
+  },
+  {
+    "qid": "mom-tt3",
+    "chapter": "momentum",
+    "tier": "teka-teki",
+    "topic": "tumbukan",
+    "answer": "C",
+    "id": {
+      "q": "Pada mainan <em>Newton’s Cradle</em> (5 bola baja identik berjajar rapat), kamu menarik <strong>dua bola</strong> sekaligus di sisi kiri lalu melepaskannya. Mengapa yang terpental di sisi kanan selalu <strong>dua bola</strong> dengan kelajuan $v$, dan bukan satu bola saja dengan kelajuan $2v$?",
+      "opts": {
+        "A": "Karena satu bola berkelajuan $2v$ melanggar Hukum Kekekalan Momentum",
+        "B": "Karena massa bola di kanan terlalu berat",
+        "C": "Momentumnya memang cocok ($2mv$), tetapi satu bola berkelajuan $2v$ memiliki energi kinetik $2\\times$ lipat sehingga melanggar Hukum Kekekalan Energi!",
+        "D": "Karena gaya magnet menahan bola tengah"
+      },
+      "exp": "Perpaduan brilian Bab 03 &amp; Bab 04! Cek angkanya: $2$ bola berkelajuan $v$ memiliki $p = 2mv$ dan $E_k = 2(\\tfrac12 mv^2) = mv^2$. Jika $1$ bola keluar berkelajuan $2v$, momentumnya sama ($m(2v)=2mv$), namun $E_k = \\tfrac12 m(2v)^2 = \\mathbf{2mv^2}$ &mdash; mencipta energi dari ketiadaan! Hanya $2$ bola berkelajuan $v$ yang memenuhi keduanya serempak."
+    },
+    "en": {
+      "q": "On a 5-ball <em>Newton’s Cradle</em>, you lift and release <strong>two balls</strong> from the left. Why do <strong>two balls</strong> always swing out at speed $v$ on the right, rather than a single ball flying out at speed $2v$?",
+      "opts": {
+        "A": "Because one ball at $2v$ violates Conservation of Momentum",
+        "B": "Because the right-hand ball is heavier",
+        "C": "Momentum matches ($2mv$), but one ball at $2v$ carries $2\\times$ the kinetic energy, violating Conservation of Energy!",
+        "D": "Magnetic forces hold the middle balls"
+      },
+      "exp": "Chapters 03 &amp; 04 united! Two balls at $v$ carry $p = 2mv$ and $E_k = mv^2$. One ball at $2v$ has the same momentum ($2mv$) but $E_k = \\tfrac12 m(2v)^2 = \\mathbf{2mv^2}$ &mdash; creating energy from nothing! Only two balls at $v$ conserve both simultaneously."
     }
   },
   {
