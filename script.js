@@ -57,6 +57,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initCountUp();
   initScrollSpy();
   initYouTubeLite();
+  initMicroChecks();
+  initPrintNotes();
   initChecklist();
   initGerakLurus();
   initGedanken();
@@ -67,6 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initBidangMiring();
   initEnergiLab();
   initTumbukanLab();
+  initRotasiLab();
   initOlimpiadePlanner();
   initKemajuanHub();
   initGradeFilter();
@@ -661,6 +664,13 @@ function elDiv(cls, html) {
   if (cls) d.className = cls;
   if (html !== undefined) d.innerHTML = html;
   return d;
+}
+
+function elSpan(cls, html) {
+  const s = document.createElement('span');
+  if (cls) s.className = cls;
+  if (html !== undefined) s.innerHTML = html;
+  return s;
 }
 
 const fmt3 = v => {
@@ -3703,14 +3713,270 @@ function initGradeFilter() {
   tabs.forEach(t => t.addEventListener('click', () => apply(t.dataset.gradeFilter)));
 }
 
-/* ---------- Video YouTube ringan (facade) ----------
-   Thumbnail statis dulu; iframe youtube-nocookie baru dibuat saat diklik,
-   jadi halaman tetap ringan walau berisi banyak video. Tanpa JS, tautan
-   tetap membuka video di YouTube. */
+/* ---------- Video Pembelajaran: Aurelia Screening Room (Theater + Playlist) ----------
+   Mengubah katalog kartu video semantik di #video-belajar menjadi teater
+   video 16:9 yang rapi dengan filter silabus (Semua / Cambridge / Pendukung)
+   serta daftar putar kompak 2 kolom. Iframe youtube-nocookie baru dimuat saat
+   tombol putar atau item daftar putar diklik. */
 function initYouTubeLite() {
+  const isEn = () => window.KA_getLang && window.KA_getLang() === 'en';
+  const sections = document.querySelectorAll('#video-belajar');
+
+  sections.forEach(sec => {
+    const cards = Array.from(sec.querySelectorAll('.vid-card'));
+    if (!cards.length) return;
+
+    // Ekstrak metadata dari kartu semantik (sumber tetap hidup tersembunyi agar data-i18n otomatis update)
+    const items = cards.map((card, idx) => {
+      const a = card.querySelector('.yt-lite[data-yt]');
+      const id = a ? a.dataset.yt : '';
+      const isCamb = !!card.querySelector('.vid-badge.cambridge');
+      return {
+        idx,
+        card,
+        id,
+        href: a ? a.getAttribute('href') : ('https://www.youtube.com/watch?v=' + id),
+        dur: card.querySelector('.yt-dur')?.textContent.trim() || '',
+        isFeatured: card.classList.contains('vid-feature'),
+        cat: isCamb ? 'cambridge' : 'general',
+        readLive() {
+          const badgeEl = card.querySelector('.vid-badge');
+          const titleEl = card.querySelector('.vid-title');
+          const chEl = card.querySelector('.vid-channel');
+          const descEl = card.querySelector('.vid-body p');
+          const relEl = card.querySelector('.vid-rel');
+          return {
+            badge: badgeEl ? badgeEl.textContent.trim() : '',
+            title: titleEl ? titleEl.textContent.trim() : '',
+            channel: chEl ? chEl.textContent.trim() : '',
+            descHTML: descEl ? descEl.innerHTML : '',
+            relHref: relEl ? relEl.getAttribute('href') : '',
+            relHTML: relEl ? relEl.innerHTML : ''
+          };
+        }
+      };
+    }).filter(it => /^[\w-]{11}$/.test(it.id));
+
+    if (!items.length) return;
+
+    // Sembunyikan markup sumber statis (tetap ada di DOM untuk i18n & fallback)
+    const legend = sec.querySelector('.vid-legend');
+    if (legend) legend.classList.add('vid-source-hidden');
+    sec.querySelectorAll(':scope > .vid-card, :scope > .vid-grid').forEach(el => {
+      el.classList.add('vid-source-hidden');
+    });
+
+    // Bangun Aurelia Screening Room
+    const theater = elDiv('vid-theater');
+    const toolbar = elDiv('vid-toolbar');
+    const countLbl = elSpan('vid-count-label');
+    const filters = elDiv('vid-filters');
+    filters.setAttribute('role', 'tablist');
+    toolbar.append(countLbl, filters);
+
+    const stage = elDiv('vid-stage');
+    const stageMedia = elDiv('vid-stage-media');
+    const stageMeta = elDiv('vid-stage-meta');
+    stage.append(stageMedia, stageMeta);
+
+    const plWrap = elDiv('vid-pl-wrap');
+    const plHead = elDiv('vid-pl-head');
+    const plGrid = elDiv('vid-playlist');
+    plWrap.append(plHead, plGrid);
+
+    theater.append(toolbar, stage, plWrap);
+
+    const noteEl = sec.querySelector('.vid-note');
+    if (noteEl) sec.insertBefore(theater, noteEl);
+    else sec.appendChild(theater);
+
+    let activeFilter = 'all';
+    let currentIdx = 0;
+    let isPlaying = false;
+
+    const cambCount = items.filter(x => x.cat === 'cambridge').length;
+    const genCount = items.filter(x => x.cat === 'general').length;
+
+    function buildIframe(item) {
+      const lang = (document.documentElement.lang || 'id').slice(0, 2);
+      const live = item.readLive();
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + item.id +
+        '?autoplay=1&rel=0&playsinline=1&hl=' + lang;
+      iframe.title = live.title + ' — ' + live.channel;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      stageMedia.innerHTML = '';
+      stageMedia.appendChild(iframe);
+      isPlaying = true;
+    }
+
+    function renderStage(autoPlay) {
+      const item = items[currentIdx] || items[0];
+      const live = item.readLive();
+      const en = isEn();
+
+      if (autoPlay) {
+        buildIframe(item);
+      } else {
+        isPlaying = false;
+        const chipTxt = item.isFeatured
+          ? (en ? 'Featured \u00b7 Full-Unit Lecture' : 'Video Utama \u00b7 Kuliah Satu Unit')
+          : live.badge;
+        stageMedia.innerHTML = '';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'vid-stage-poster';
+        btn.setAttribute('aria-label', (en ? 'Play video: ' : 'Putar video: ') + live.title);
+        btn.innerHTML =
+          '<img src="https://i.ytimg.com/vi/' + item.id + '/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">' +
+          '<span class="vid-stage-chip">' + chipTxt + '</span>' +
+          '<span class="yt-play" aria-hidden="true"></span>' +
+          (item.dur ? '<span class="yt-dur">' + item.dur + '</span>' : '');
+        btn.addEventListener('click', () => buildIframe(item));
+        stageMedia.appendChild(btn);
+      }
+
+      const badgeCls = item.cat === 'cambridge' ? 'cambridge' : 'general';
+      const ytLabel = en ? 'Open on YouTube \u2197' : 'Buka di YouTube \u2197';
+      stageMeta.innerHTML =
+        '<div class="vid-stage-top">' +
+          '<div class="vid-tags">' +
+            '<span class="vid-badge ' + badgeCls + '">' + live.badge + '</span>' +
+            '<span class="vid-lang">EN</span>' +
+          '</div>' +
+          (item.dur ? '<span class="vid-channel" style="margin:0">' + (en ? 'Duration: ' : 'Durasi: ') + item.dur + '</span>' : '') +
+        '</div>' +
+        '<h4 class="vid-stage-title">' + live.title + '</h4>' +
+        '<div class="vid-stage-sub"><span>' + live.channel + '</span></div>' +
+        '<p class="vid-stage-desc">' + live.descHTML + '</p>' +
+        '<div class="vid-stage-actions">' +
+          (live.relHref ? '<a class="vid-rel" href="' + live.relHref + '">' + live.relHTML + '</a>' : '<span></span>') +
+          '<a class="vid-yt-ext" href="' + item.href + '" target="_blank" rel="noopener noreferrer">' + ytLabel + '</a>' +
+        '</div>';
+
+      if (window.KA_renderMath) window.KA_renderMath(stageMeta);
+    }
+
+    function renderFilters() {
+      const en = isEn();
+      countLbl.textContent = en
+        ? items.length + ' Curated Videos \u00b7 Privacy Mode'
+        : items.length + ' Video Kurasi \u00b7 Mode Privasi';
+      const defs = [
+        { k: 'all', lbl: (en ? 'All' : 'Semua') + ' (' + items.length + ')' },
+        { k: 'cambridge', lbl: 'Cambridge (' + cambCount + ')' },
+        { k: 'general', lbl: (en ? 'Supplementary' : 'Pendukung') + ' (' + genCount + ')' }
+      ];
+      filters.innerHTML = '';
+      defs.forEach(d => {
+        if (d.k === 'cambridge' && !cambCount) return;
+        if (d.k === 'general' && !genCount) return;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'vid-filter-btn' + (activeFilter === d.k ? ' active' : '');
+        b.textContent = d.lbl;
+        b.addEventListener('click', () => {
+          activeFilter = d.k;
+          // Jika video aktif tidak termasuk filter baru, pindah ke video pertama yg cocok
+          const visible = items.filter(it => activeFilter === 'all' || it.cat === activeFilter);
+          if (visible.length && !visible.some(v => v.idx === currentIdx)) {
+            currentIdx = visible[0].idx;
+            renderStage(false);
+          }
+          renderFilters();
+          renderPlaylist();
+        });
+        filters.appendChild(b);
+      });
+    }
+
+    function renderPlaylist() {
+      const en = isEn();
+      const visible = items.filter(it => activeFilter === 'all' || it.cat === activeFilter);
+      plHead.innerHTML =
+        '<span>' + (en ? 'Chapter Playlist \u2014 click to play on stage' : 'Daftar Putar Bab Ini \u2014 klik untuk putar di layar utama') + '</span>' +
+        '<span>' + visible.length + ' / ' + items.length + '</span>';
+
+      plGrid.innerHTML = '';
+      items.forEach(item => {
+        const live = item.readLive();
+        const hidden = activeFilter !== 'all' && item.cat !== activeFilter;
+        const isActive = item.idx === currentIdx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'vid-pl-item' + (isActive ? ' active' : '');
+        btn.hidden = hidden;
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        const shortTag = item.cat === 'cambridge' ? 'Cambridge' : (en ? 'Supplementary' : 'Pendukung');
+        const activeTag = en ? 'Playing' : 'Dipilih';
+        btn.innerHTML =
+          '<span class="vid-pl-thumb">' +
+            '<img src="https://i.ytimg.com/vi/' + item.id + '/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="240" height="180">' +
+            '<span class="vid-pl-playing">' + activeTag + '</span>' +
+            (item.dur ? '<span class="yt-dur">' + item.dur + '</span>' : '') +
+          '</span>' +
+          '<span class="vid-pl-info">' +
+            '<span class="vid-pl-meta">' +
+              '<span class="vid-pl-tag ' + item.cat + '">' + shortTag + '</span>' +
+            '</span>' +
+            '<span class="vid-pl-title">' + live.title + '</span>' +
+            '<span class="vid-pl-ch">' + live.channel + '</span>' +
+          '</span>';
+        btn.addEventListener('click', () => {
+          currentIdx = item.idx;
+          renderStage(true);
+          renderPlaylist();
+          const rect = stage.getBoundingClientRect();
+          if (rect.top < 78) {
+            stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+        plGrid.appendChild(btn);
+      });
+    }
+
+    renderFilters();
+    renderStage(false);
+    renderPlaylist();
+
+    window.addEventListener('ka:langchange', () => {
+      renderFilters();
+      // Pertahankan iframe bila sedang diputar; hanya segarkan metadata & playlist
+      if (isPlaying) {
+        const item = items[currentIdx] || items[0];
+        const live = item.readLive();
+        const en = isEn();
+        const badgeCls = item.cat === 'cambridge' ? 'cambridge' : 'general';
+        const ytLabel = en ? 'Open on YouTube \u2197' : 'Buka di YouTube \u2197';
+        stageMeta.innerHTML =
+          '<div class="vid-stage-top">' +
+            '<div class="vid-tags">' +
+              '<span class="vid-badge ' + badgeCls + '">' + live.badge + '</span>' +
+              '<span class="vid-lang">EN</span>' +
+            '</div>' +
+            (item.dur ? '<span class="vid-channel" style="margin:0">' + (en ? 'Duration: ' : 'Durasi: ') + item.dur + '</span>' : '') +
+          '</div>' +
+          '<h4 class="vid-stage-title">' + live.title + '</h4>' +
+          '<div class="vid-stage-sub"><span>' + live.channel + '</span></div>' +
+          '<p class="vid-stage-desc">' + live.descHTML + '</p>' +
+          '<div class="vid-stage-actions">' +
+            (live.relHref ? '<a class="vid-rel" href="' + live.relHref + '">' + live.relHTML + '</a>' : '<span></span>') +
+            '<a class="vid-yt-ext" href="' + item.href + '" target="_blank" rel="noopener noreferrer">' + ytLabel + '</a>' +
+          '</div>';
+        if (window.KA_renderMath) window.KA_renderMath(stageMeta);
+      } else {
+        renderStage(false);
+      }
+      renderPlaylist();
+    });
+  });
+
+  // Fallback bagi .yt-lite di luar #video-belajar (bila ada)
   document.querySelectorAll('.yt-lite[data-yt]').forEach(el => {
+    if (el.closest('#video-belajar')) return;
     el.addEventListener('click', e => {
-      // Biarkan Ctrl/Cmd/Shift/klik tengah membuka tab baru seperti tautan biasa
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
       const id = el.dataset.yt;
       if (!/^[\w-]{11}$/.test(id)) return;
@@ -3730,6 +3996,77 @@ function initYouTubeLite() {
       iframe.focus();
     });
   });
+}
+
+/* ---------- Cek Pemahaman Mikro (Active Recall di Tengah Bab) ---------- */
+function initMicroChecks() {
+  const isEn = () => window.KA_getLang && window.KA_getLang() === 'en';
+  document.querySelectorAll('.micro-check').forEach(card => {
+    const ans = (card.dataset.answer || '').trim().toUpperCase();
+    const opts = Array.from(card.querySelectorAll('.mc-opt'));
+    const fb = card.querySelector('.mc-fb');
+    const st = card.querySelector('.mc-status');
+    let picked = null;
+
+    function updateStatus() {
+      if (!st) return;
+      if (!picked) {
+        st.textContent = isEn() ? '1-Question Pulse Check' : 'Uji Intuisi 1 Menit';
+        st.className = 'mc-status';
+      } else if (picked === ans) {
+        st.textContent = isEn() ? '\u2713 Spot on!' : '\u2713 Tepat sekali!';
+        st.className = 'mc-status is-right';
+      } else {
+        st.textContent = isEn() ? '\u2717 Check the intuition below' : '\u2717 Cek intuisinya di bawah';
+        st.className = 'mc-status is-wrong';
+      }
+    }
+
+    opts.forEach(btn => {
+      btn.addEventListener('click', () => {
+        picked = (btn.dataset.opt || '').trim().toUpperCase();
+        opts.forEach(o => {
+          const code = (o.dataset.opt || '').trim().toUpperCase();
+          o.classList.remove('is-right', 'is-wrong');
+          if (code === ans) o.classList.add('is-right');
+          else if (code === picked) o.classList.add('is-wrong');
+        });
+        if (fb) {
+          fb.hidden = false;
+          fb.classList.toggle('is-right', picked === ans);
+          fb.classList.toggle('is-wrong', picked !== ans);
+          if (window.KA_renderMath) window.KA_renderMath(fb);
+        }
+        updateStatus();
+      });
+    });
+
+    updateStatus();
+    window.addEventListener('ka:langchange', updateStatus);
+  });
+}
+
+/* ---------- Tombol Cetak Ringkasan Bab (Print Study Sheet) ---------- */
+function initPrintNotes() {
+  const currBar = document.querySelector('.page-hero .curr-bar');
+  if (!currBar) return;
+  const isEn = () => window.KA_getLang && window.KA_getLang() === 'en';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'print-notes-btn';
+  function sync() {
+    const en = isEn();
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>' +
+      '</svg>' +
+      '<span>' + (en ? 'Print Notes' : 'Cetak Ringkasan') + '</span>';
+    btn.setAttribute('aria-label', en ? 'Print clean study summary of this chapter' : 'Cetak lembar ringkasan bab ini');
+  }
+  btn.addEventListener('click', () => window.print());
+  sync();
+  currBar.appendChild(btn);
+  window.addEventListener('ka:langchange', sync);
 }
 
 
@@ -3861,6 +4198,7 @@ function initFormulaBooklet() {
       ['dinamika', u.dinamika],
       ['energi', u.energi],
       ['momentum', u.momentum],
+      ['rotasi', u.rotasi],
       ['math', u.math]
     ];
     catsWrap.innerHTML = cats.map(c =>
@@ -4111,7 +4449,8 @@ function initKemajuanHub() {
     { key: 'kinematika',  code: '01', href: 'kinematika.html',  id: 'Kinematika Gerak',     en: 'Kinematics' },
     { key: 'dinamika',    code: '02', href: 'dinamika.html',    id: 'Dinamika Newton',      en: 'Newtonian Dynamics' },
     { key: 'energi',      code: '03', href: 'energi.html',      id: 'Usaha & Energi',       en: 'Work & Energy' },
-    { key: 'momentum',    code: '04', href: 'momentum.html',    id: 'Momentum & Tumbukan',  en: 'Momentum & Collisions' }
+    { key: 'momentum',    code: '04', href: 'momentum.html',    id: 'Momentum & Tumbukan',  en: 'Momentum & Collisions' },
+    { key: 'rotasi',      code: '05', href: 'rotasi.html',      id: 'Rotasi & Gravitasi',   en: 'Rotation & Gravity' }
   ];
 
   const TIERS = [
@@ -4130,7 +4469,8 @@ function initKemajuanHub() {
     { key: 'parabola',      href: 'kinematika.html#lab-parabola',    ch: '01', id: 'Gerak Parabola & Planet',    en: 'Projectile & Planetary Gravity' },
     { key: 'bidang-miring', href: 'dinamika.html#lab-miring',        ch: '02', id: 'Bidang Miring & Gaya Gesek', en: 'Inclined Plane & Friction' },
     { key: 'energi',        href: 'energi.html#lab-energi',          ch: '03', id: 'Roller Coaster Energi',      en: 'Energy Roller Coaster' },
-    { key: 'tumbukan',      href: 'momentum.html#lab-tumbukan',      ch: '04', id: 'Meja Tumbukan 1D',           en: '1D Collision Bench' }
+    { key: 'tumbukan',      href: 'momentum.html#lab-tumbukan',      ch: '04', id: 'Meja Tumbukan 1D',           en: '1D Collision Bench' },
+    { key: 'rotasi',        href: 'rotasi.html#lab-rotasi',          ch: '05', id: 'Lomba Rotasi & Orbit Kepler', en: 'Rolling Race & Kepler Orbit' }
   ];
 
   const PRESETS = [
@@ -4138,25 +4478,25 @@ function initKemajuanHub() {
       id: 'sprint', count: 10, mins: 12,
       tagId: 'Pemanasan Cepat', tagEn: 'Quick Warmup',
       titleId: 'Kuis Kilat Lintas Bab', titleEn: 'Cross-Chapter Quick Sprint',
-      descId: '10 soal acak tingkat Mudah & Sedang dari Bab 00\u201304 untuk menjaga ketajaman konsep dasar Mekanika.',
-      descEn: '10 randomized Easy & Medium questions across Ch 00\u201304 to keep core Mechanics concepts sharp.',
+      descId: '10 soal acak tingkat Mudah & Sedang dari Bab 00\u201305 untuk menjaga ketajaman konsep dasar Mekanika.',
+      descEn: '10 randomized Easy & Medium questions across Ch 00\u201305 to keep core Mechanics concepts sharp.',
       filter: q => !q.tryoutOnly && (q.tier === 'mudah' || q.tier === 'sedang')
     },
     {
       id: 'pas', count: 15, mins: 20,
       tagId: 'PAS / UTBK-SNBT', tagEn: 'Term Exam / UTBK',
       titleId: 'Simulasi PAS & UTBK Fisika', titleEn: 'High-School Term & Entrance Mock',
-      descId: '15 soal campuran proporsional Bab 00\u201304 meliputi pengukuran, SUVAT, dinamika, energi, dan tumbukan.',
-      descEn: '15 balanced questions spanning Ch 00\u201304 covering measurement, SUVAT, dynamics, energy, and collisions.',
+      descId: '15 soal campuran proporsional Bab 00\u201305 meliputi pengukuran, SUVAT, dinamika, energi, tumbukan & rotasi.',
+      descEn: '15 balanced questions spanning Ch 00\u201305 covering measurement, SUVAT, dynamics, energy, collisions & rotation.',
       filter: () => true
     },
     {
       id: 'cambridge', count: 15, mins: 20,
-      tagId: 'Cambridge AS 9702', tagEn: 'Cambridge AS 9702',
+      tagId: 'Cambridge AS/A2 9702', tagEn: 'Cambridge AS/A2 9702',
       titleId: 'Simulasi Cambridge Paper 1', titleEn: 'Cambridge Paper 1 Style Mock',
-      descId: '15 soal bergaya Paper 1 (mengutamakan alat ukur presisi, rambat galat, grafik, daya, dan momentum).',
-      descEn: '15 Paper 1–style items prioritizing precision gauges, uncertainties, graphs, power, and momentum.',
-      prioritize: q => !!q.tryoutOnly || q.topic === 'ukur' || q.topic === 'gerak-grafik' || q.topic === 'newton-dbb' || q.topic === 'kekekalan-energi' || q.topic === 'tumbukan'
+      descId: '15 soal bergaya Paper 1 (mengutamakan alat ukur presisi, rambat galat, grafik, daya, momentum, & orbit).',
+      descEn: '15 Paper 1–style items prioritizing precision gauges, uncertainties, graphs, power, momentum & orbits.',
+      prioritize: q => !!q.tryoutOnly || q.topic === 'ukur' || q.topic === 'gerak-grafik' || q.topic === 'newton-dbb' || q.topic === 'kekekalan-energi' || q.topic === 'tumbukan' || q.topic === 'melingkar' || q.topic === 'gravitasi'
     },
     {
       id: 'osnk', count: 12, mins: 25,
@@ -4351,7 +4691,7 @@ function initKemajuanHub() {
         '<span class="kmj-kpi-lbl">' + (en ? 'Lab Inquiry Missions' : 'Misi Laboratorium') + '</span>' +
         '<strong class="kmj-kpi-val">' + st.labsDone + '<em>/' + st.labsTotal + '</em></strong>' +
         '<div class="kmj-bar"><i style="width:' + labPct + '%"></i></div>' +
-        '<span class="kmj-kpi-sub">' + (en ? 'Across 8 interactive labs' : 'Dari 8 laboratorium fisika interaktif') + '</span>' +
+        '<span class="kmj-kpi-sub">' + (en ? 'Across ' + LABS.length + ' interactive labs' : 'Dari ' + LABS.length + ' laboratorium fisika interaktif') + '</span>' +
       '</div>' +
       '<div class="kmj-kpi">' +
         '<span class="kmj-kpi-lbl">' + (en ? 'Best Mock Exam Score' : 'Skor Terbaik Tryout') + '</span>' +
@@ -4668,7 +5008,8 @@ function initKemajuanHub() {
       ['kinematika',  (en ? 'Ch 01' : 'Bab 01') + ' (' + st.wrongList.filter(x => x.q.chapter === 'kinematika').length + ')'],
       ['dinamika',    (en ? 'Ch 02' : 'Bab 02') + ' (' + st.wrongList.filter(x => x.q.chapter === 'dinamika').length + ')'],
       ['energi',      (en ? 'Ch 03' : 'Bab 03') + ' (' + st.wrongList.filter(x => x.q.chapter === 'energi').length + ')'],
-      ['momentum',    (en ? 'Ch 04' : 'Bab 04') + ' (' + st.wrongList.filter(x => x.q.chapter === 'momentum').length + ')']
+      ['momentum',    (en ? 'Ch 04' : 'Bab 04') + ' (' + st.wrongList.filter(x => x.q.chapter === 'momentum').length + ')'],
+      ['rotasi',      (en ? 'Ch 05' : 'Bab 05') + ' (' + st.wrongList.filter(x => x.q.chapter === 'rotasi').length + ')']
     ];
 
     mistakesHost.innerHTML =
@@ -6609,4 +6950,444 @@ function initPWA() {
   window.addEventListener('offline', syncOnline);
   window.addEventListener('ka:langchange', syncOnline);
   syncOnline();
+}
+
+/* ==========================================================================
+   LAB INTERAKTIF 09: LOMBA MENGGELINDING BENDA TEGAR & ORBIT KEPLER (Bab 05)
+   ========================================================================== */
+function initRotasiLab() {
+  const host = document.getElementById('widget-rotasi');
+  if (!host) return;
+  const body = host.querySelector('.widget-body');
+  if (!body) return;
+  body.innerHTML = '';
+
+  const isEn = () => window.KA_getLang && window.KA_getLang() === 'en';
+  const fmt = (n, d = 2) => {
+    const s = Number(n).toFixed(d);
+    return isEn() ? s : s.replace('.', ',');
+  };
+
+  let mode = 'race'; // 'race' | 'orbit'
+  let theta = 25;    // deg
+  let mass = 3;      // kg
+  let radius = 0.4;  // m
+  let raceRunning = false;
+  let raceDone = false;
+  let raceT = 0;
+  let raceRaf = null;
+
+  let orbR = 2.4;    // in R_earth (R_E = 6.371e6 m)
+  let orbM = 1.0;    // in M_earth (M_E = 5.972e24 kg)
+  let orbPaused = false;
+  let orbAngle = -Math.PI / 4;
+  let orbRaf = null;
+  let lastOrbTs = null;
+
+  const G_CONST = 6.674e-11;
+  const M_EARTH = 5.972e24;
+  const R_EARTH = 6.371e6;
+  const L_RAMP = 6.0; // m
+  const G_ACC = 9.81;
+
+  const RACERS = [
+    { key: 'block', k: 0,    color: '#74532d', id: 'Balok Licin (k = 0)',      en: 'Frictionless Block (k = 0)' },
+    { key: 'sphere', k: 0.4, color: '#2f6c42', id: 'Bola Pejal (k = 2/5)',     en: 'Solid Sphere (k = 2/5)' },
+    { key: 'cyl',   k: 0.5,  color: '#8f6428', id: 'Silinder Pejal (k = 1/2)', en: 'Solid Cylinder (k = 1/2)' },
+    { key: 'hoop',  k: 1.0,  color: '#9c3428', id: 'Cincin Tipis (k = 1)',     en: 'Hollow Hoop (k = 1)' }
+  ];
+
+  // Mode tabs
+  const tabs = elDiv('rot-tabs');
+  const tabRace = document.createElement('button');
+  tabRace.type = 'button';
+  tabRace.className = 'rot-tab active';
+  const tabOrbit = document.createElement('button');
+  tabOrbit.type = 'button';
+  tabOrbit.className = 'rot-tab';
+  tabs.append(tabRace, tabOrbit);
+
+  const svgWrap = elDiv('w-svg-wrap');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 640 300');
+  svg.setAttribute('role', 'img');
+  svg.style.width = '100%';
+  svg.style.height = 'auto';
+  svg.style.display = 'block';
+  svgWrap.appendChild(svg);
+
+  // Controls containers
+  const raceCtrl = elDiv('w-controls');
+  const orbCtrl = elDiv('w-controls');
+  orbCtrl.hidden = true;
+
+  function makeRange(parent, min, max, step, val, unit, onInput) {
+    const g = elDiv('w-field');
+    const lbl = document.createElement('label');
+    const nameEl = elSpan('');
+    const valEl = document.createElement('strong');
+    lbl.append(nameEl, valEl);
+    const inp = document.createElement('input');
+    inp.type = 'range';
+    inp.min = String(min);
+    inp.max = String(max);
+    inp.step = String(step);
+    inp.value = String(val);
+    inp.addEventListener('input', () => onInput(parseFloat(inp.value)));
+    g.append(lbl, inp);
+    parent.appendChild(g);
+    return { g, nameEl, valEl, inp, unit };
+  }
+
+  const fTheta = makeRange(raceCtrl, 10, 45, 1, theta, '\u00b0', v => {
+    theta = v; resetRace(); render();
+  });
+  const fMass = makeRange(raceCtrl, 1, 10, 1, mass, ' kg', v => {
+    mass = v; resetRace(); render();
+  });
+  const fRad = makeRange(raceCtrl, 0.2, 1.0, 0.1, radius, ' m', v => {
+    radius = v; resetRace(); render();
+  });
+
+  const raceBtns = elDiv('w-actions');
+  const btnGo = document.createElement('button');
+  btnGo.type = 'button';
+  btnGo.className = 'btn btn-primary';
+  const btnReset = document.createElement('button');
+  btnReset.type = 'button';
+  btnReset.className = 'btn btn-ghost';
+  raceBtns.append(btnGo, btnReset);
+
+  const fOrbR = makeRange(orbCtrl, 1.2, 7.2, 0.02, orbR, ' R\u2295', v => {
+    orbR = v; render();
+  });
+  const fOrbM = makeRange(orbCtrl, 0.5, 3.0, 0.1, orbM, ' M\u2295', v => {
+    orbM = v; render();
+  });
+
+  const orbBtns = elDiv('w-actions');
+  orbBtns.hidden = true;
+  const btnGeo = document.createElement('button');
+  btnGeo.type = 'button';
+  btnGeo.className = 'btn btn-primary';
+  const btnOrbPause = document.createElement('button');
+  btnOrbPause.type = 'button';
+  btnOrbPause.className = 'btn btn-ghost';
+  orbBtns.append(btnGeo, btnOrbPause);
+
+  const stats = elDiv('w-stats');
+  const splitBars = elDiv('rot-race-bars');
+  const note = elDiv('w-note');
+
+  body.append(tabs, svgWrap, raceCtrl, raceBtns, orbCtrl, orbBtns, stats, splitBars, note);
+
+  function calcRaceMetrics(racer) {
+    const rad = theta * Math.PI / 180;
+    const a = (G_ACC * Math.sin(rad)) / (1 + racer.k);
+    const tFin = Math.sqrt((2 * L_RAMP) / a);
+    const vFin = Math.sqrt(2 * a * L_RAMP);
+    const s = Math.min(L_RAMP, 0.5 * a * raceT * raceT);
+    const done = s >= L_RAMP - 1e-4;
+    const transPct = 100 / (1 + racer.k);
+    const rotPct = 100 - transPct;
+    return { a, tFin, vFin, s, done, transPct, rotPct };
+  }
+
+  function calcOrbitMetrics() {
+    const rMeters = orbR * R_EARTH;
+    const mKg = orbM * M_EARTH;
+    const vOrb = Math.sqrt((G_CONST * mKg) / rMeters); // m/s
+    const vEsc = Math.sqrt(2) * vOrb;
+    const periodSec = (2 * Math.PI * rMeters) / vOrb;
+    const periodHrs = periodSec / 3600;
+    const gField = (G_CONST * mKg) / (rMeters * rMeters);
+    const keplerRatio = (periodHrs * periodHrs) / (orbR * orbR * orbR);
+    return { vOrb, vEsc, periodHrs, gField, keplerRatio };
+  }
+
+  function resetRace() {
+    if (raceRaf) { cancelAnimationFrame(raceRaf); raceRaf = null; }
+    raceRunning = false;
+    raceDone = false;
+    raceT = 0;
+  }
+
+  function stepRace(prevTs) {
+    const startWall = performance.now();
+    const maxT = calcRaceMetrics(RACERS[3]).tFin;
+    function frame(now) {
+      if (!raceRunning) return;
+      raceT = Math.min(maxT, (now - startWall) / 1000);
+      if (raceT >= maxT - 1e-3) {
+        raceT = maxT;
+        raceRunning = false;
+        raceDone = true;
+      }
+      render();
+      if (raceRunning) raceRaf = requestAnimationFrame(frame);
+    }
+    raceRaf = requestAnimationFrame(frame);
+  }
+
+  function startOrbitLoop() {
+    if (orbRaf) return;
+    lastOrbTs = performance.now();
+    function tick(now) {
+      if (mode !== 'orbit') { orbRaf = null; return; }
+      const dt = Math.min(0.05, (now - lastOrbTs) / 1000);
+      lastOrbTs = now;
+      if (!orbPaused) {
+        const m = calcOrbitMetrics();
+        const angularVis = (2 * Math.PI) / Math.max(2.2, Math.min(18, m.periodHrs * 0.65));
+        orbAngle += angularVis * dt;
+        drawOrbitSVG();
+      }
+      orbRaf = requestAnimationFrame(tick);
+    }
+    orbRaf = requestAnimationFrame(tick);
+  }
+
+  function drawRaceSVG() {
+    const en = isEn();
+    const x0 = 136, x1 = 586;
+    const rad = theta * Math.PI / 180;
+    const drop = Math.min(105, Math.max(46, Math.sin(rad) * 165));
+    const yBase = 248;
+    const laneStep = 44;
+
+    let out =
+      '<defs><linearGradient id="kaRampG" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="var(--ink-parchment)"/><stop offset="100%" stop-color="var(--ink-line-soft)"/>' +
+      '</linearGradient></defs>' +
+      '<rect x="0" y="0" width="640" height="300" fill="var(--ink-raised)"/>' +
+      '<text x="20" y="24" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--chalk-mute)">' +
+        (en ? 'INCLINE L = 6.0 m \u00b7 \u03b8 = ' : 'BIDANG MIRING L = 6,0 m \u00b7 \u03b8 = ') + theta + '\u00b0 \u00b7 m = ' + mass + ' kg \u00b7 R = ' + fmt(radius, 1) + ' m' +
+      '</text>' +
+      '<text x="620" y="24" text-anchor="end" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--signal)">' +
+        't = ' + fmt(raceT, 2) + ' s' +
+      '</text>' +
+      '<line x1="' + x1 + '" y1="40" x2="' + x1 + '" y2="278" stroke="var(--signal)" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.65"/>' +
+      '<text x="' + (x1 - 4) + '" y="46" text-anchor="end" font-family="var(--font-mono)" font-size="9.5" fill="var(--signal)">FINISH</text>';
+
+    RACERS.forEach((rc, i) => {
+      const m = calcRaceMetrics(rc);
+      const yTop = 58 + i * laneStep;
+      const yBot = yTop + drop * 0.42;
+      const frac = m.s / L_RAMP;
+      const cx = x0 + frac * (x1 - x0);
+      const cy = yTop + frac * (yBot - yTop);
+      const slopeDeg = Math.atan2(yBot - yTop, x1 - x0) * 180 / Math.PI;
+      const rPx = 11 + radius * 4;
+      const spinDeg = (m.s / Math.max(0.15, radius)) * (180 / Math.PI);
+
+      out +=
+        '<line x1="' + x0 + '" y1="' + (yTop + rPx + 2) + '" x2="' + x1 + '" y2="' + (yBot + rPx + 2) + '" stroke="var(--ink-line)" stroke-width="2"/>' +
+        '<text x="14" y="' + (yTop + 6) + '" font-family="var(--font-mono)" font-size="9.5" font-weight="600" fill="' + rc.color + '">' +
+          (i + 1) + '. ' + (en ? rc.en.split(' (')[0] : rc.id.split(' (')[0]) +
+        '</text>';
+
+      if (rc.key === 'block') {
+        out +=
+          '<g transform="translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ') rotate(' + slopeDeg.toFixed(1) + ')">' +
+            '<rect x="-13" y="-10" width="26" height="20" rx="2" fill="' + rc.color + '" opacity="0.9"/>' +
+            '<line x1="-8" y1="0" x2="8" y2="0" stroke="#fff" stroke-width="1.5" opacity="0.7"/>' +
+          '</g>';
+      } else {
+        const fillOp = rc.key === 'hoop' ? '0.12' : rc.key === 'cyl' ? '0.68' : '0.92';
+        const sw = rc.key === 'hoop' ? '4.5' : '2.2';
+        out +=
+          '<g transform="translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ') rotate(' + spinDeg.toFixed(1) + ')">' +
+            '<circle cx="0" cy="0" r="' + rPx.toFixed(1) + '" fill="' + rc.color + '" fill-opacity="' + fillOp + '" stroke="' + rc.color + '" stroke-width="' + sw + '"/>' +
+            '<line x1="0" y1="' + (-rPx + 2).toFixed(1) + '" x2="0" y2="' + (rPx - 2).toFixed(1) + '" stroke="' + (rc.key === 'hoop' ? rc.color : '#fff') + '" stroke-width="1.6"/>' +
+            '<circle cx="0" cy="' + (-rPx * 0.55).toFixed(1) + '" r="2.2" fill="' + (rc.key === 'hoop' ? rc.color : '#fff') + '"/>' +
+          '</g>';
+      }
+
+      if (m.done) {
+        out += '<text x="' + (x1 + 6) + '" y="' + (yBot + 4) + '" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="' + rc.color + '">' + fmt(m.tFin, 2) + 's</text>';
+      }
+    });
+
+    svg.innerHTML = out;
+  }
+
+  function drawOrbitSVG() {
+    const en = isEn();
+    const cx = 320, cy = 152;
+    const scale = 17.5; // px per R_earth
+    const planetR = Math.max(15, Math.min(26, 17 * Math.pow(orbM, 0.33)));
+    const orbPx = Math.min(130, orbR * scale);
+    const geoPx = 6.62 * scale;
+    const sx = cx + orbPx * Math.cos(orbAngle);
+    const sy = cy + orbPx * Math.sin(orbAngle);
+
+    // Tangent velocity vector & inward gravity vector
+    const vx = -Math.sin(orbAngle) * 34;
+    const vy = Math.cos(orbAngle) * 34;
+    const fx = -Math.cos(orbAngle) * 28;
+    const fy = -Math.sin(orbAngle) * 28;
+
+    const m = calcOrbitMetrics();
+    const isGeo = Math.abs(orbM - 1.0) < 0.06 && m.periodHrs >= 23.0 && m.periodHrs <= 25.0;
+
+    svg.innerHTML =
+      '<rect x="0" y="0" width="640" height="300" fill="#17120c"/>' +
+      // Subtle starfield dots
+      '<circle cx="54" cy="48" r="1.2" fill="#f3eadb" opacity="0.55"/><circle cx="132" cy="82" r="1" fill="#f3eadb" opacity="0.4"/>' +
+      '<circle cx="520" cy="54" r="1.3" fill="#f3eadb" opacity="0.55"/><circle cx="585" cy="196" r="1.1" fill="#f3eadb" opacity="0.45"/>' +
+      '<circle cx="92" cy="242" r="1.2" fill="#f3eadb" opacity="0.45"/><circle cx="486" cy="258" r="1" fill="#f3eadb" opacity="0.5"/>' +
+      // Geostationary reference ring
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + geoPx.toFixed(1) + '" fill="none" stroke="#c89a54" stroke-width="1" stroke-dasharray="4 4" opacity="0.55"/>' +
+      '<text x="' + (cx + geoPx + 6).toFixed(1) + '" y="' + (cy - 6) + '" font-family="var(--font-mono)" font-size="9.5" fill="#c89a54" opacity="0.9">GEO (6.62 R\u2295)</text>' +
+      // Active orbit ring
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + orbPx.toFixed(1) + '" fill="none" stroke="' + (isGeo ? '#58b375' : '#e6d6bc') + '" stroke-width="1.8" opacity="0.88"/>' +
+      // Central Planet
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + (planetR + 5).toFixed(1) + '" fill="#5a88b5" opacity="0.18"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + planetR.toFixed(1) + '" fill="#3f6e99" stroke="#9ec5e6" stroke-width="1.4"/>' +
+      '<text x="' + cx + '" y="' + (cy + 3.5) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="#fff">' + fmt(orbM, 1) + 'M\u2295</text>' +
+      // Gravity arrow (inward)
+      '<line x1="' + sx.toFixed(1) + '" y1="' + sy.toFixed(1) + '" x2="' + (sx + fx).toFixed(1) + '" y2="' + (sy + fy).toFixed(1) + '" stroke="#e06b5c" stroke-width="2.2"/>' +
+      // Tangent velocity arrow
+      '<line x1="' + sx.toFixed(1) + '" y1="' + sy.toFixed(1) + '" x2="' + (sx + vx).toFixed(1) + '" y2="' + (sy + vy).toFixed(1) + '" stroke="#58b375" stroke-width="2.2"/>' +
+      // Satellite body
+      '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="6" fill="#f3eadb" stroke="#74532d" stroke-width="1.8"/>' +
+      // HUD Labels
+      '<text x="18" y="24" font-family="var(--font-mono)" font-size="10.5" fill="#f3eadb">' +
+        (en ? 'ORBIT r = ' : 'ORBIT r = ') + fmt(orbR, 2) + ' R\u2295 \u00b7 T = ' + fmt(m.periodHrs, 2) + (en ? ' h' : ' jam') +
+      '</text>' +
+      '<text x="18" y="284" font-family="var(--font-mono)" font-size="9.5" fill="#58b375">\u25ac v (tangent)</text>' +
+      '<text x="122" y="284" font-family="var(--font-mono)" font-size="9.5" fill="#e06b5c">\u25ac F_g (centripetal)</text>' +
+      (isGeo ? '<text x="622" y="24" text-anchor="end" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="#58b375">\u2713 GEOSTATIONARY (T \u2248 24 h)</text>' : '');
+  }
+
+  function render() {
+    const en = isEn();
+    tabRace.textContent = en ? '1. Rolling Race (Moment of Inertia)' : '1. Lomba Menggelinding (Momen Inersia)';
+    tabOrbit.textContent = en ? '2. Satellite Orbit & Kepler’s Law' : '2. Orbit Satelit & Hukum Kepler';
+    tabRace.classList.toggle('active', mode === 'race');
+    tabOrbit.classList.toggle('active', mode === 'orbit');
+
+    raceCtrl.hidden = mode !== 'race';
+    raceBtns.hidden = mode !== 'race';
+    orbCtrl.hidden = mode !== 'orbit';
+    orbBtns.hidden = mode !== 'orbit';
+    splitBars.hidden = mode !== 'race';
+
+    fTheta.nameEl.textContent = en ? 'Incline Angle \u03b8' : 'Sudut Bidang \u03b8';
+    fTheta.valEl.textContent = theta + '\u00b0';
+    fMass.nameEl.textContent = en ? 'Mass m (All Racers)' : 'Massa m (Semua Benda)';
+    fMass.valEl.textContent = mass + ' kg';
+    fRad.nameEl.textContent = en ? 'Radius R' : 'Jari-jari R';
+    fRad.valEl.textContent = fmt(radius, 1) + ' m';
+
+    btnGo.textContent = raceRunning
+      ? (en ? 'Racing...' : 'Meluncur...')
+      : (en ? '\u25b6 Start Rolling Race' : '\u25b6 Mulai Lomba Menggelinding');
+    btnReset.textContent = en ? '\u21bb Reset' : '\u21bb Ulangi';
+
+    fOrbR.nameEl.textContent = en ? 'Orbital Radius r' : 'Jari-jari Orbit r';
+    fOrbR.valEl.textContent = fmt(orbR, 2) + ' R\u2295';
+    fOrbM.nameEl.textContent = en ? 'Planet Mass M' : 'Massa Planet M';
+    fOrbM.valEl.textContent = fmt(orbM, 1) + ' M\u2295';
+
+    btnGeo.textContent = en ? 'Preset: Geostationary (24 h)' : 'Preset: Geostasioner (24 jam)';
+    btnOrbPause.textContent = orbPaused
+      ? (en ? '\u25b6 Resume Orbit' : '\u25b6 Lanjutkan Orbit')
+      : (en ? '\u23f8 Pause Orbit' : '\u23f8 Jeda Orbit');
+
+    if (mode === 'race') {
+      drawRaceSVG();
+      const sphereM = calcRaceMetrics(RACERS[1]);
+      const hoopM = calcRaceMetrics(RACERS[3]);
+      stats.innerHTML =
+        '<div class="w-stat"><span>' + (en ? 'Solid Sphere a' : 'Percepatan Bola Pejal') + '</span><strong>' + fmt(sphereM.a, 2) + ' m/s&sup2;</strong></div>' +
+        '<div class="w-stat"><span>' + (en ? 'Solid Sphere v_fin' : 'Kelajuan Akhir Bola') + '</span><strong>' + fmt(sphereM.vFin, 2) + ' m/s</strong></div>' +
+        '<div class="w-stat"><span>' + (en ? 'Hollow Hoop a' : 'Percepatan Cincin Tipis') + '</span><strong>' + fmt(hoopM.a, 2) + ' m/s&sup2;</strong></div>' +
+        '<div class="w-stat"><span>' + (en ? 'Hollow Hoop v_fin' : 'Kelajuan Akhir Cincin') + '</span><strong>' + fmt(hoopM.vFin, 2) + ' m/s</strong></div>';
+
+      splitBars.innerHTML = RACERS.map(rc => {
+        const m = calcRaceMetrics(rc);
+        return '<div class="rot-bar-card">' +
+          '<strong style="color:' + rc.color + '">' + (en ? rc.en : rc.id) + '</strong>' +
+          '<div class="rot-split-bar"><span class="rot-split-trans" style="width:' + m.transPct.toFixed(1) + '%"></span><span class="rot-split-rot" style="width:' + m.rotPct.toFixed(1) + '%"></span></div>' +
+          '<small>' + (en ? 'Trans ' : 'Translasi ') + fmt(m.transPct, 1) + '% &middot; ' + (en ? 'Rot ' : 'Rotasi ') + fmt(m.rotPct, 1) + '% &middot; t = ' + fmt(m.tFin, 2) + ' s</small>' +
+        '</div>';
+      }).join('');
+
+      note.innerHTML = en
+        ? '<strong>Key Insight:</strong> Try changing mass <code>m</code> or radius <code>R</code> &mdash; every finish time stays <strong>100% identical</strong>! Because <code>a = g sin(\u03b8) / (1 + k)</code>, only the shape factor <code>k = I/(mR&sup2;)</code> decides who wins!'
+        : '<strong>Intuisi Kunci:</strong> Coba ubah massa <code>m</code> atau jari-jari <code>R</code> &mdash; seluruh waktu finis tetap <strong>100% identik</strong>! Karena <code>a = g sin(\u03b8) / (1 + k)</code>, hanya faktor bentuk <code>k = I/(mR&sup2;)</code> yang menentukan pemenang!';
+    } else {
+      drawOrbitSVG();
+      startOrbitLoop();
+      const om = calcOrbitMetrics();
+      stats.innerHTML =
+        '<div class="w-stat"><span>' + (en ? 'Orbital Speed v' : 'Kelajuan Orbit v') + '</span><strong>' + fmt(om.vOrb / 1000, 2) + ' km/s</strong></div>' +
+        '<div class="w-stat"><span>' + (en ? 'Escape Speed v_esc' : 'Kelajuan Lepas') + '</span><strong>' + fmt(om.vEsc / 1000, 2) + ' km/s</strong></div>' +
+        '<div class="w-stat"><span>' + (en ? 'Orbital Period T' : 'Periode Orbit T') + '</span><strong>' + fmt(om.periodHrs, 2) + (en ? ' h' : ' jam') + '</strong></div>' +
+        '<div class="w-stat"><span>' + (en ? 'Kepler Ratio T&sup2;/r&sup3;' : 'Rasio Kepler T&sup2;/r&sup3;') + '</span><strong>' + fmt(om.keplerRatio, 3) + '</strong></div>';
+
+      note.innerHTML = en
+        ? '<strong>Kepler’s 3rd Law in Action:</strong> Keep planet mass <code>M</code> fixed and slide orbital radius <code>r</code> &mdash; notice <code>T&sup2;/r&sup3;</code> stays rock-steady while outer orbits move slower (<code>v \u221d 1/\u221ar</code>). At <code>r = 6.62 R\u2295</code> around Earth (<code>1.0 M\u2295</code>), <code>T = 24.0 h</code> (Geostationary Orbit)!'
+        : '<strong>Hukum III Kepler Langsung Terlihat:</strong> Tahan massa planet <code>M</code> dan geser jari-jari <code>r</code> &mdash; amati rasio <code>T&sup2;/r&sup3;</code> selalu konstan, sedangkan orbit luar melaju lebih pelan (<code>v \u221d 1/\u221ar</code>). Pada <code>r = 6,62 R\u2295</code> di sekitar Bumi (<code>1,0 M\u2295</code>), periode tepat <code>24,0 jam</code> (Orbit Geostasioner)!';
+    }
+
+    const omCheck = calcOrbitMetrics();
+    missions.check({
+      mode, raceDone, mass, theta, orbM, periodHrs: omCheck.periodHrs
+    });
+  }
+
+  tabRace.addEventListener('click', () => { mode = 'race'; render(); });
+  tabOrbit.addEventListener('click', () => { mode = 'orbit'; render(); });
+  btnGo.addEventListener('click', () => {
+    if (raceRunning) return;
+    raceDone = false;
+    raceT = 0;
+    raceRunning = true;
+    render();
+    stepRace();
+  });
+  btnReset.addEventListener('click', () => { resetRace(); render(); });
+  btnGeo.addEventListener('click', () => {
+    orbR = 6.62;
+    orbM = 1.0;
+    fOrbR.inp.value = '6.62';
+    fOrbM.inp.value = '1.0';
+    render();
+  });
+  btnOrbPause.addEventListener('click', () => {
+    orbPaused = !orbPaused;
+    render();
+  });
+
+  const missions = createLabMissions(host, 'rotasi', [
+    {
+      id: 'm1',
+      idTxt: 'Misi 1 (Invariansi Massa): Di mode Lomba Menggelinding, atur massa berat (m \u2265 6 kg) lalu jalankan lomba sampai selesai \u2014 buktikan Bola Pejal tetap juara di antara benda menggelinding!',
+      en: 'Mission 1 (Mass Invariance): In Rolling Race mode, set heavy mass (m \u2265 6 kg) and run the race to finish \u2014 verify the Solid Sphere still wins among rollers!',
+      hintId: 'Pastikan di tab "1. Lomba Menggelinding", geser Massa m ke 6\u201310 kg, lalu klik "Mulai Lomba Menggelinding" hingga semua mencapai garis FINISH.',
+      hintEn: 'Stay on "1. Rolling Race", slide Mass m to 6\u201310 kg, and click "Start Rolling Race" until all bodies cross FINISH.',
+      test: s => s.mode === 'race' && s.raceDone && s.mass >= 6
+    },
+    {
+      id: 'm2',
+      idTxt: 'Misi 2 (Pembagian Energi 50/50): Di mode Lomba Menggelinding, atur sudut curam (\u03b8 \u2265 35\u00b0) dan jalankan lomba sampai finis untuk mengamati Cincin Tipis membagi energi tepat 50% translasi & 50% rotasi.',
+      en: 'Mission 2 (50/50 Energy Split): In Rolling Race mode, set a steep ramp (\u03b8 \u2265 35\u00b0) and run to finish to observe the Hollow Hoop splitting energy 50% translational & 50% rotational.',
+      hintId: 'Geser Sudut Bidang \u03b8 ke 35\u00b0\u201345\u00b0 lalu klik "Mulai Lomba Menggelinding" hingga selesai.',
+      hintEn: 'Slide Incline Angle \u03b8 to 35\u00b0\u201345\u00b0 and click "Start Rolling Race" to completion.',
+      test: s => s.mode === 'race' && s.raceDone && s.theta >= 35
+    },
+    {
+      id: 'm3',
+      idTxt: 'Misi 3 (Satelit Geostasioner): Pindah ke mode Orbit Satelit (M = 1,0 M\u2295) lalu atur jari-jari orbit r hingga periode T berada di 23,0\u201325,0 jam!',
+      en: 'Mission 3 (Geostationary Orbit): Switch to Satellite Orbit mode (M = 1.0 M\u2295) and tune orbital radius r until period T lies in 23.0\u201325.0 hours!',
+      hintId: 'Klik tab "2. Orbit Satelit & Hukum Kepler", pastikan M = 1,0 M\u2295, lalu geser r mendekati 6,62 R\u2295 (atau klik tombol Preset: Geostasioner).',
+      hintEn: 'Open "2. Satellite Orbit & Kepler’s Law", keep M = 1.0 M\u2295, and tune r near 6.62 R\u2295 (or click Preset: Geostationary).',
+      test: s => s.mode === 'orbit' && Math.abs(s.orbM - 1.0) < 0.06 && s.periodHrs >= 23.0 && s.periodHrs <= 25.0
+    }
+  ]);
+
+  render();
+  window.addEventListener('ka:langchange', render);
 }

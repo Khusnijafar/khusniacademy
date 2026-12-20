@@ -929,6 +929,86 @@
     'mom-tt3': {
       id: ['Hitung momentum DAN energi kinetik untuk (2 bola berkelajuan $v$) lalu bandingkan dengan (1 bola berkelajuan $2v$)!', 'Keduanya punya momentum sama ($2mv$), tetapi cek $E_k = \\tfrac12 m(2v)^2 = 2mv^2$ vs $2(\\tfrac12 mv^2) = mv^2$!'],
       en: ['Compute BOTH momentum and kinetic energy for (2 balls at $v$) vs (1 ball at $2v$)!', 'Both have momentum $2mv$, yet compare $E_k = \\tfrac12 m(2v)^2 = 2mv^2$ vs $2(\\tfrac12 mv^2) = mv^2$!']
+    },
+
+    // =========================================================================
+    // BAB 05: ROTASI BENDA TEGAR & GRAVITASI (rotasi.html)
+    // =========================================================================
+    'rot-m1': {
+      id: ['Gaya sentripetal berbanding lurus dengan kuadrat kelajuan dan berbanding terbalik dengan jari-jari tikungan.', 'Substitusikan $m = 1000$, $v = 10$, dan $r = 25$ ke $F_c = mv^2/r$.'],
+      en: ['Centripetal force scales with speed squared divided by curve radius.', 'Substitute $m = 1000$, $v = 10$, and $r = 25$ into $F_c = mv^2/r$.']
+    },
+    'rot-m2': {
+      id: ['Karena gaya ditarik tegak lurus ujung kunci inggris, sudut $\\theta = 90^\\circ$ ($\\sin 90^\\circ = 1$).', 'Kalikan langsung lengan momen dengan gaya: $\\tau = rF = 0{,}25 \\times 40$.'],
+      en: ['The pull is perpendicular to the wrench handle, so $\\theta = 90^\\circ$ ($\\sin 90^\\circ = 1$).', 'Multiply lever arm by force directly: $\\tau = rF = 0.25 \\times 40$.']
+    },
+    'rot-m3': {
+      id: ['Satu putaran penuh sama dengan $2\\pi$ radian dalam selang waktu satu periode $T$.', 'Gunakan $\\omega = 2\\pi / T$ dengan $T = 0{,}5\\text{ s}$.'],
+      en: ['One full revolution spans $2\\pi$ radians in one period $T$.', 'Evaluate $\\omega = 2\\pi / T$ for $T = 0.5\\text{ s}$.']
+    },
+    'rot-m4': {
+      id: ['Ingat Hukum Gravitasi Newton berbanding terbalik terhadap KUADRAT jarak ($F \\propto 1/r^2$).', 'Jika jarak dijadikan $2\\times$, pembaginya menjadi $2^2 = 4$.'],
+      en: ['Newton’s Law of Gravitation follows an inverse-SQUARE law ($F \\propto 1/r^2$).', 'Doubling distance multiplies the denominator by $2^2 = 4$.']
+    },
+    'rot-s1': {
+      id: ['Tidak ada torsi eksternal pada penari es di atas es licin — artinya momentum sudut $L = I\\omega$ kekal!', 'Samakan $I_1\\omega_1 = I_2\\omega_2$: $3{,}0(4) = 1{,}5\\,\\omega_2$.'],
+      en: ['No external torque acts on the skater on frictionless ice — so angular momentum $L = I\\omega$ is conserved!', 'Solve $I_1\\omega_1 = I_2\\omega_2$: $3.0(4) = 1.5\\,\\omega_2$.']
+    },
+    'rot-s2': {
+      id: ['Syarat kesetimbangan rotasi (prinsip momen): total torsi searah jarum jam sama dengan total torsi berlawanan jarum jam.', 'Samakan $30 \\times 0{,}4 = 20 \\times d$, lalu cari $d$.'],
+      en: ['Principle of moments for equilibrium: clockwise moment equals anticlockwise moment.', 'Equate $30 \\times 0.4 = 20 \\times d$ and solve for $d$.']
+    },
+    'rot-s3': {
+      id: ['Hitung dulu momen inersia silinder pejal $I = \\tfrac12 mR^2$ sebelum mencari percepatan sudut.', 'Dengan $I = \\tfrac12(4)(0{,}5)^2 = 0{,}5\\text{ kg}\\cdot\\text{m}^2$, gunakan $\\alpha = \\tau / I$.'],
+      en: ['First compute the solid cylinder’s moment of inertia $I = \\tfrac12 mR^2$.', 'With $I = \\tfrac12(4)(0.5)^2 = 0.5\\text{ kg}\\cdot\\text{m}^2$, apply $\\alpha = \\tau / I$.']
+    },
+    'rot-s4': {
+      id: ['Pakai Hukum III Kepler untuk dua planet yang mengorbit bintang yang sama: $T^2 \\propto r^3$.', 'Rasio $(T_B/T_A)^2 = (4/1)^3 = 64$, lalu ambil akar kuadratnya!'],
+      en: ['Apply Kepler’s Third Law for two planets orbiting the same star: $T^2 \\propto r^3$.', 'Ratio $(T_B/T_A)^2 = 4^3 = 64$, then take the square root!']
+    },
+    'rot-u1': {
+      id: ['Energi potensial $mgh$ terbagi dua menjadi $E_k$ translasi ($\\tfrac12 mv^2$) DAN $E_k$ rotasi ($\\tfrac12 I\\omega^2$) dengan $\\omega = v/R$.', 'Untuk silinder pejal ($I = \\tfrac12 mR^2$), $mgh = \\tfrac12 mv^2 + \\tfrac14 mv^2 = \\tfrac34 mv^2 \\Rightarrow v = \\sqrt{\\tfrac43 gh}$.'],
+      en: ['Potential energy $mgh$ splits into translational KE ($\\tfrac12 mv^2$) PLUS rotational KE ($\\tfrac12 I\\omega^2$) with $\\omega = v/R$.', 'For a solid cylinder ($I = \\tfrac12 mR^2$), $mgh = \\tfrac34 mv^2 \\Rightarrow v = \\sqrt{\\tfrac43 gh}$.']
+    },
+    'rot-u2': {
+      id: ['Di puncak lingkaran vertikal, baik berat $mg$ maupun tegangan tali $T$ sama-sama menarik ke bawah menuju pusat.', 'Syarat batas kelajuan minimum adalah saat tali hampir kendur ($T = 0$), sehingga $mg = mv^2/r \\Rightarrow v = \\sqrt{gr}$.'],
+      en: ['At the top of a vertical circle, both weight $mg$ and tension $T$ pull downward toward the center.', 'Minimum speed occurs just before slack ($T = 0$), giving $mg = mv^2/r \\Rightarrow v = \\sqrt{gr}$.']
+    },
+    'rot-u3': {
+      id: ['Awas! Jarak $r$ dalam $g = GM/r^2$ selalu diukur dari PUSAT Bumi, bukan dari permukaan tanah!', 'Pada ketinggian $h = 2R$, jarak dari pusat adalah $r = R + 2R = 3R$, sehingga $g\' = g / 3^2$.'],
+      en: ['Careful! Distance $r$ in $g = GM/r^2$ is measured from Earth’s CENTER, not its surface!', 'At altitude $h = 2R$, center distance is $r = R + 2R = 3R$, so $g\' = g / 3^2$.']
+    },
+    'rot-u4': {
+      id: ['Kopel terdiri atas dua gaya sama besar dan berlawanan arah — berapa jumlah vektornya?', 'Resultan gaya $\\sum F = 15 - 15 = 0\\text{ N}$, sementara torsi kopel adalah salah satu gaya dikali jarak pisah penuh (diameter): $\\tau = F \\cdot d$.'],
+      en: ['A couple consists of two equal and opposite forces — what is their vector sum?', 'Net force $\\sum F = 0\\text{ N}$, while couple torque equals one force times full separation (diameter): $\\tau = F \\cdot d$.']
+    },
+    'rot-o1': {
+      id: ['Bandingkan yo-yo jatuh vertikal dengan silinder pejal ($k = \\tfrac12$) yang menggelinding tanpa selip pada bidang tegak ($\\theta = 90^\\circ$)!', 'Substitusikan $k = \\tfrac12$ dan $\\sin 90^\\circ = 1$ ke $a = g\\sin\\theta / (1 + k)$.'],
+      en: ['Compare a falling yo-yo to a solid cylinder ($k = \\tfrac12$) rolling without slipping down a vertical wall ($\\theta = 90^\\circ$)!', 'Plug $k = \\tfrac12$ and $\\sin 90^\\circ = 1$ into $a = g\\sin\\theta / (1 + k)$.']
+    },
+    'rot-o2': {
+      id: ['Tulis rumus kelajuan orbit melingkar $v_{\\text{orbit}} = \\sqrt{GM/r}$ dan kelajuan lepas $v_{\\text{lepas}} = \\sqrt{2GM/r}$.', 'Bagilah $v_{\\text{lepas}} / v_{\\text{orbit}}$ — semua faktor $G, M, r$ saling mencoret!'],
+      en: ['Write circular orbital speed $v_{\\text{orbit}} = \\sqrt{GM/r}$ alongside escape speed $v_{\\text{escape}} = \\sqrt{2GM/r}$.', 'Divide $v_{\\text{escape}} / v_{\\text{orbit}}$ — all $G, M, r$ cancel cleanly!']
+    },
+    'rot-o3': {
+      id: ['Gunakan Hukum II Rotasi $\\tau = I\\alpha$ terhadap engsel di ujung batang ($I_{\\text{ujung}} = \\tfrac13 mL^2$, lengan berat $= L/2$).', 'Cari $\\alpha = (mgL/2) / (\\tfrac13 mL^2) = \\frac{3g}{2L}$, lalu kalikan $a_{\\text{ujung}} = \\alpha L$!'],
+      en: ['Apply $\\tau = I\\alpha$ about the end hinge ($I_{\\text{end}} = \\tfrac13 mL^2$, weight lever arm $= L/2$).', 'Find $\\alpha = (mgL/2)/(\\tfrac13 mL^2) = \\frac{3g}{2L}$, then multiply $a_{\\text{tip}} = \\alpha L$!']
+    },
+    'rot-o4': {
+      id: ['Energi mekanik total orbit melingkar bernilai NEGATIF: $E = -GMm/(2r)$. Jika gesekan menyedot energi, $E$ menjadi makin negatif!', 'Agar $-GMm/(2r)$ makin negatif, $r$ harus mengecil. Lalu lihat apa akibat $r$ mengecil pada $v = \\sqrt{GM/r}$!'],
+      en: ['Total mechanical energy of a circular orbit is NEGATIVE: $E = -GMm/(2r)$. Drag makes $E$ more negative!', 'Making $-GMm/(2r)$ more negative shrinks $r$. Now check what smaller $r$ does to $v = \\sqrt{GM/r}$!']
+    },
+    'rot-tt1': {
+      id: ['Bandingkan isi padat (ikut berhenti serempak bersama cangkang) vs isi cair (bebas terus mengalir di dalam cangkang).', 'Pada telur mentah, cairan kuning & putih telur masih menyimpan momentum sudut $L$ saat cangkangnya disentuh sebentar!'],
+      en: ['Compare a solid interior (stops rigidly with the shell) vs a liquid interior (keeps swirling freely inside).', 'Inside the raw egg, swirling liquid keeps its angular momentum $L$ during your brief tap!']
+    },
+    'rot-tt2': {
+      id: ['Hitung rasio $g_{\\text{ISS}}/g_0 = (6370 / 6770)^2 \\approx 0{,}89$ — gravitasi di ISS masih amat kuat!', 'Mengapa orang dalam lift yang talinya putus juga melayang bebas? Keduanya jatuh bebas dengan percepatan sama ($N = 0$)!'],
+      en: ['Compute $g_{\\text{ISS}}/g_0 = (6370/6770)^2 \\approx 0.89$ — gravity at ISS is still ~89%!', 'Why does a passenger in a snapped elevator float? Both fall together at the exact same acceleration ($N = 0$)!']
+    },
+    'rot-tt3': {
+      id: ['Perhatikan apa yang terjadi pada jarak $r$ massa penduduk terhadap sumbu putar kutub utara&ndash;selatan saat semua menuju kutub!', 'Momen inersia $I = \\sum m r^2$ mengecil; karena $L = I\\omega$ kekal, apa yang terjadi pada $\\omega$ dan periode rotasi $T$?'],
+      en: ['Think about each person’s distance $r$ from Earth’s spin axis as everyone walks to the poles!', 'Moment of inertia $I = \\sum m r^2$ shrinks; since $L = I\\omega$ stays constant, what happens to $\\omega$ and day length $T$?']
     }
   };
 
@@ -982,6 +1062,16 @@
       en: [
         '<strong>Step 1 (Condition & Momentum):</strong> For (a), explicitly include <em>zero resultant external force</em> ($\\sum F_{\\text{ext}} = 0$). For (b), solve $m_A v_A = (m_A + m_B)V$.',
         '<strong>Step 2 (Quantitative Elasticity Check):</strong> For <em>Show</em> (c), calculate $E_{k,\\text{before}}$ and $E_{k,\\text{after}}$ explicitly and conclude inelastic since $E_k$ decreases!'
+      ]
+    },
+    rotasi: {
+      id: [
+        '<strong>Langkah 1 (Syarat Geostasioner & Orbit):</strong> Untuk (a), ingat dua syarat arah/bidang: tepat di atas <em>bidang ekuator</em> dan mengorbit <em>dari barat ke timur</em>. Untuk (b), samakan $\\frac{GMm}{r^2} = m\\omega^2 r$ dengan $\\omega = 2\\pi / T$.',
+        '<strong>Langkah 2 (Substitusi & Ketinggian):</strong> Ubah $T = 24\\text{ jam} = 86\\,400\\text{ s}$ untuk memperoleh $r$ dari pusat Bumi, lalu jangan lupa mengurangkan $R_{\\text{Bumi}}$ untuk ketinggian $h = r - R_{\\text{Bumi}}$ dan hitung $v = 2\\pi r / T$!'
+      ],
+      en: [
+        '<strong>Step 1 (Geostationary Criteria & Orbit):</strong> For (a), state both plane & direction: above the <em>equatorial plane</em>, orbiting <em>west to east</em>. For (b), equate $\\frac{GMm}{r^2} = m\\omega^2 r$ with $\\omega = 2\\pi/T$.',
+        '<strong>Step 2 (Substitution & Altitude):</strong> Convert $T = 24\\text{ h} = 86\\,400\\text{ s}$ to compute $r$ from Earth’s center, then subtract $R_{\\text{Earth}}$ for altitude $h = r - R_{\\text{Earth}}$ and evaluate $v = 2\\pi r / T$!'
       ]
     }
   };

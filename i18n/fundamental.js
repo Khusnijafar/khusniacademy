@@ -320,6 +320,13 @@
     'fnd.vid.v_0CwLeg_C3kQ': 'Checking the homogeneity of physical equations using SI base units &mdash; a core 9702 skill and the foundation of this chapter&rsquo;s dimensional-analysis toolkit.',
     'fnd.vid.v_0YzvupOX8Is': 'A short animation on how Enrico Fermi estimated enormous numbers by breaking them into small, sensible guesses.',
     'fnd.vid.v__K2UlYfG9pc': 'Distinguishing scalars from vectors, adding coplanar vectors, and resolving a vector into two perpendicular components.',
-    'fnd.vid.v_2kHCvtTjOJs': 'A quick method for resolving an angled vector into cos&nbsp;&theta; and sin&nbsp;&theta; components &mdash; the perfect warm-up before the Vector Addition Table.'
+    'fnd.vid.v_2kHCvtTjOJs': 'A quick method for resolving an angled vector into cos&nbsp;&theta; and sin&nbsp;&theta; components &mdash; the perfect warm-up before the Vector Addition Table.',
+
+    'fnd.mc1.k': 'Quick Pulse Check &middot; Accuracy vs Precision',
+    'fnd.mc1.q': 'A student measures a coin whose true diameter is $2.50\\text{ cm}$ four times with an unzeroed caliper (zero error $+0.20\\text{ cm}$), recording $2.70,\\; 2.71,\\; 2.70,\\; 2.69\\text{ cm}$. These readings are:',
+    'fnd.mc1.a': 'Both highly accurate and highly precise',
+    'fnd.mc1.b': 'Accurate but not precise',
+    'fnd.mc1.c': 'Highly precise but inaccurate (systematic error)',
+    'fnd.mc1.fb': '<strong>Spot on!</strong> The values cluster tightly ($\\pm 0.01\\text{ cm}$ = <em>high precision</em>), yet every reading is shifted $+0.20\\text{ cm}$ off the true value by zero error (= <em>systematic error</em>, hurting accuracy). Averaging cannot fix a systematic error!'
   });
 })();

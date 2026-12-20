@@ -23,6 +23,7 @@
     'eng.nav7': 'Olympiad Bridge',
     'eng.nav8': 'Tiered Practice',
     'eng.nav9': 'Energy Riddles',
+    'eng.navVid': 'Video Lessons (EN)',
     'eng.nav10': 'Further Reading',
 
     'eng.epi.q': '&ldquo;There is a certain quantity, which we call energy, that does not change in the manifold changes which nature undergoes. No matter what happens, if we compute this number again, it is always the same.&rdquo;',
@@ -156,6 +157,15 @@
     'eng.tt3.fb': '<strong></strong>Prof. Walter Lewin’s famous lecture demo! Released from rest ($E_{k0} = 0$), total energy is $mgh_0$. Tiny air drag ensures its return height is strictly <em>less</em> than $h_0$ &mdash; provided you never gave it an accidental push!',
     'eng.tt.done': '<strong>All energy riddles complete!</strong> You got <span data-final>0 of 3</span> correct.',
 
+    'eng.vid.h': 'Video Lessons (English)',
+    'eng.vid.p': 'Reinforce work, kinetic energy, elastic strain energy, conservation of energy, power &amp; efficiency through curated English-language YouTube lessons aligned with <strong>Cambridge IGCSE 0625</strong> &amp; <strong>AS Level 9702</strong>. Pick any video from the playlist to load it on the main stage.',
+    'eng.vid.v_eRCthC7X5yk': 'A complete unit walkthrough of 9702 Topic 5: mechanical work $W = Fs\\cos\\theta$, kinetic &amp; gravitational potential energy, conservation of energy, power $P = Fv$, efficiency, and worked exam questions.',
+    'eng.vid.v_QgdGLWoNtiY': 'Deriving $E_k = \\tfrac12 mv^2$ directly from equations of motion and work done, then testing it on Cambridge 9702 calculation questions.',
+    'eng.vid.v_CzOdh7KBR8U': 'Why elastic potential energy equals the triangular area under an $F$&ndash;$x$ graph, $\\tfrac12 Fx = \\tfrac12 kx^2$, explained to 9702 mark-scheme standards.',
+    'eng.vid.v_OTK9JrKC6EY': 'A concise visual guide to gravitational, spring, and kinetic energy conversions in free fall, springs, and pendulums &mdash; matching this chapter’s Roller Coaster Lab.',
+    'eng.vid.v_XcG3s5UOiUM': 'Two crisp minutes separating average power $P = W/t$ from instantaneous mechanical power $P = Fv$ for vehicles climbing hills or cruising at top speed.',
+    'eng.vid.v_huP1xQiLIWo': 'How to calculate energy and power efficiency ($\\eta = P_{\\text{out}}/P_{\\text{in}} \\times 100\\%$) cleanly without confusing useful output and wasted heat.',
+
     'eng.ref.h': 'Explore Further',
     'eng.ref.c1h': 'Feynman Lectures Vol. I Ch. 4: Conservation of Energy',
     'eng.ref.c1p': 'The most famous analogy in physics (&ldquo;Dennis the Menace’s toy blocks&rdquo;) explaining what conservation of energy truly means.',
@@ -167,6 +177,13 @@
     'eng.pg1s': '&larr; Previous Chapter',
     'eng.pg1b': 'Ch 02 &middot; Newtonian Dynamics',
     'eng.pg2s': 'Next Chapter &rarr;',
-    'eng.pg2b': 'Ch 04 &middot; Momentum &amp; Collisions'
+    'eng.pg2b': 'Ch 04 &middot; Momentum &amp; Collisions',
+
+    'eng.mc1.k': 'Quick Pulse Check &middot; Work &amp; Force Angle',
+    'eng.mc1.q': 'A waiter carries a $3\\text{ kg}$ tray horizontally for $10\\text{ m}$ at steady speed and constant height. How much <strong>mechanical work</strong> does his hand do on the tray?',
+    'eng.mc1.a': '$300\\text{ J}$ because the tray is heavy and carried far',
+    'eng.mc1.b': '$30\\text{ J}$ matching the upward lifting force',
+    'eng.mc1.c': '$0\\text{ J}$ because the upward force is perpendicular to horizontal displacement ($\\cos 90^\\circ = 0$)',
+    'eng.mc1.fb': '<strong>Separate muscle fatigue from mechanical work!</strong> The hand pushes upward while displacement is horizontal ($\\theta = 90^\\circ$), so $W = Fs\\cos 90^\\circ = 0\\text{ J}$ (neither $E_k$ nor $E_p$ of the tray changes!).'
   });
 })();

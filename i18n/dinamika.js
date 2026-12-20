@@ -270,6 +270,13 @@
     'din.vid.v_IBDk8Opqn8E': 'Step-by-step free-body diagrams, then resolving weight into components parallel and perpendicular to an inclined plane.',
     'din.vid.v_2k_2IlJcaHg': 'A TED-Ed animation on why the scale reading changes when a lift accelerates &mdash; exactly the mystery we solve in the lift section.',
     'din.vid.v_3EbUa5ZDybg': 'How self-adjusting static friction differs from constant kinetic friction, and what the coefficients &mu;<sub>s</sub> and &mu;<sub>k</sub> really mean.',
-    'din.vid.v_a0KVxh8iPP4': 'Analysing an Atwood machine with a free-body diagram for each mass to find the acceleration and string tension &mdash; a companion to this chapter&rsquo;s worked problem.'
+    'din.vid.v_a0KVxh8iPP4': 'Analysing an Atwood machine with a free-body diagram for each mass to find the acceleration and string tension &mdash; a companion to this chapter&rsquo;s worked problem.',
+
+    'din.mc1.k': 'Quick Pulse Check &middot; Newton’s Third Law',
+    'din.mc1.q': 'A massive $20,000\\text{ kg}$ truck collides head-on with a tiny $0.002\\text{ g}$ mosquito on its windshield. During impact, which force is larger?',
+    'din.mc1.a': 'Exactly equal in magnitude — only the mosquito’s acceleration is vastly greater',
+    'din.mc1.b': 'The truck’s force on the mosquito is vastly larger because the truck is millions of times heavier',
+    'din.mc1.c': 'The mosquito exerts zero force on the truck',
+    'din.mc1.fb': '<strong>Newton’s Third Law has zero exceptions!</strong> $|F_{\\text{truck}\\to\\text{bug}}| = |F_{\\text{bug}\\to\\text{truck}}|$ identically. What differs is the outcome ($a = F/m$): the mosquito’s tiny mass produces a fatal deceleration, while the truck barely notices!'
   });
 })();

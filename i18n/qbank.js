@@ -1,6 +1,6 @@
 // ==========================================================================
 // KHUSNI ACADEMY — i18n/qbank.js
-// Bank soal Fisika SMA bilingual (ID <-> EN): 105 soal latihan Bab 00–04
+// Bank soal Fisika SMA bilingual (ID <-> EN): 124 soal latihan Bab 00–05
 // tersinkronisasi dengan ka:quiz:<qid> + 8 soal eksklusif Tryout Paper 1.
 // Dipakai oleh Dashboard Kemajuan, Bank Soal Salah, dan Mode Tryout Berwaktu.
 // ==========================================================================
@@ -99,6 +99,27 @@
     "href": "momentum.html#kekekalan-p",
     "id": "Tumbukan Elastis/Tak Elastis & CM",
     "en": "Elastic/Inelastic Collisions & CM"
+  },
+  {
+    "key": "melingkar",
+    "chapter": "rotasi",
+    "href": "rotasi.html#melingkar",
+    "id": "Gerak Melingkar & Sentripetal",
+    "en": "Circular Motion & Centripetal Force"
+  },
+  {
+    "key": "torsi-inersia",
+    "chapter": "rotasi",
+    "href": "rotasi.html#torsi",
+    "id": "Torsi, Kopel & Momen Inersia",
+    "en": "Torque, Couples & Moment of Inertia"
+  },
+  {
+    "key": "gravitasi",
+    "chapter": "rotasi",
+    "href": "rotasi.html#gravitasi",
+    "id": "Momentum Sudut & Gravitasi Kepler",
+    "en": "Angular Momentum & Kepler Gravity"
   }
 ];
 
@@ -2936,6 +2957,633 @@
         "D": "Magnetic forces hold the middle balls"
       },
       "exp": "Chapters 03 &amp; 04 united! Two balls at $v$ carry $p = 2mv$ and $E_k = mv^2$. One ball at $2v$ has the same momentum ($2mv$) but $E_k = \\tfrac12 m(2v)^2 = \\mathbf{2mv^2}$ &mdash; creating energy from nothing! Only two balls at $v$ conserve both simultaneously."
+    }
+  },
+  {
+    "qid": "rot-m1",
+    "chapter": "rotasi",
+    "tier": "mudah",
+    "topic": "melingkar",
+    "answer": "B",
+    "q": {
+      "id": "Sebuah mobil $1000\\text{ kg}$ melaju menikung mendatar dengan kelajuan tetap $10\\text{ m/s}$ pada lintasan berjari-jari $25\\text{ m}$. Berapakah gaya sentripetal minimum yang harus disediakan oleh gesekan ban?",
+      "en": "A $1000\\text{ kg}$ car rounds a flat curve of radius $25\\text{ m}$ at a steady speed of $10\\text{ m/s}$. What minimum centripetal friction force must the tires provide?"
+    },
+    "opts": {
+      "A": {
+        "id": "$400\\text{ N}$",
+        "en": "$400\\text{ N}$"
+      },
+      "B": {
+        "id": "$4000\\text{ N}$",
+        "en": "$4000\\text{ N}$"
+      },
+      "C": {
+        "id": "$2500\\text{ N}$",
+        "en": "$2500\\text{ N}$"
+      },
+      "D": {
+        "id": "$10\\,000\\text{ N}$",
+        "en": "$10\\,000\\text{ N}$"
+      }
+    },
+    "fb": {
+      "id": "$F_c = \\frac{mv^2}{r} = \\frac{1000 \\times 10^2}{25} = \\frac{100\\,000}{25} = 4000\\text{ N}$ menuju pusat tikungan.",
+      "en": "$F_c = \\frac{mv^2}{r} = \\frac{1000 \\times 10^2}{25} = 4000\\text{ N}$ directed toward the center of the curve."
+    }
+  },
+  {
+    "qid": "rot-m2",
+    "chapter": "rotasi",
+    "tier": "mudah",
+    "topic": "torsi-inersia",
+    "answer": "C",
+    "q": {
+      "id": "Sebuah kunci inggris sepanjang $0{,}25\\text{ m}$ ditarik tegak lurus di ujungnya dengan gaya $40\\text{ N}$. Berapakah besar torsi (momen gaya) terhadap baut?",
+      "en": "A $0.25\\text{ m}$ wrench is pulled perpendicularly at its end with a $40\\text{ N}$ force. What torque is applied to the bolt?"
+    },
+    "opts": {
+      "A": {
+        "id": "$4\\text{ N}\\cdot\\text{m}$",
+        "en": "$4\\text{ N}\\cdot\\text{m}$"
+      },
+      "B": {
+        "id": "$160\\text{ N}\\cdot\\text{m}$",
+        "en": "$160\\text{ N}\\cdot\\text{m}$"
+      },
+      "C": {
+        "id": "$10\\text{ N}\\cdot\\text{m}$",
+        "en": "$10\\text{ N}\\cdot\\text{m}$"
+      },
+      "D": {
+        "id": "$20\\text{ N}\\cdot\\text{m}$",
+        "en": "$20\\text{ N}\\cdot\\text{m}$"
+      }
+    },
+    "fb": {
+      "id": "Karena gaya tegak lurus lengan ($\\sin 90^\\circ = 1$), $\\tau = rF = 0{,}25 \\times 40 = 10\\text{ N}\\cdot\\text{m}$.",
+      "en": "Since the force is perpendicular ($\\sin 90^\\circ = 1$), $\\tau = rF = 0.25 \\times 40 = 10\\text{ N}\\cdot\\text{m}$."
+    }
+  },
+  {
+    "qid": "rot-m3",
+    "chapter": "rotasi",
+    "tier": "mudah",
+    "topic": "melingkar",
+    "answer": "A",
+    "q": {
+      "id": "Sebuah piringan berputar dengan periode $T = 0{,}5\\text{ s}$. Berapakah kecepatan sudutnya $\\omega$?",
+      "en": "A turntable completes one revolution in period $T = 0.5\\text{ s}$. What is its angular speed $\\omega$?"
+    },
+    "opts": {
+      "A": {
+        "id": "$4\\pi\\text{ rad/s}$",
+        "en": "$4\\pi\\text{ rad/s}$"
+      },
+      "B": {
+        "id": "$\\pi\\text{ rad/s}$",
+        "en": "$\\pi\\text{ rad/s}$"
+      },
+      "C": {
+        "id": "$2\\pi\\text{ rad/s}$",
+        "en": "$2\\pi\\text{ rad/s}$"
+      },
+      "D": {
+        "id": "$0{,}5\\pi\\text{ rad/s}$",
+        "en": "$0{,}5\\pi\\text{ rad/s}$"
+      }
+    },
+    "fb": {
+      "id": "$\\omega = \\frac{2\\pi}{T} = \\frac{2\\pi}{0{,}5} = 4\\pi\\text{ rad/s}$ (2 putaran penuh setiap detik).",
+      "en": "$\\omega = \\frac{2\\pi}{T} = \\frac{2\\pi}{0.5} = 4\\pi\\text{ rad/s}$ (2 full revolutions per second)."
+    }
+  },
+  {
+    "qid": "rot-m4",
+    "chapter": "rotasi",
+    "tier": "mudah",
+    "topic": "gravitasi",
+    "answer": "D",
+    "q": {
+      "id": "Dua benda bermassa $m_1$ dan $m_2$ berjarak $r$ tarik-menarik dengan gaya gravitasi $F$. Jika jaraknya dijadikan $2r$, gaya gravitasinya menjadi:",
+      "en": "Two masses $m_1$ and $m_2$ separated by $r$ attract with gravitational force $F$. If their separation is doubled to $2r$, the force becomes:"
+    },
+    "opts": {
+      "A": {
+        "id": "$2F$",
+        "en": "$2F$"
+      },
+      "B": {
+        "id": "$\\tfrac12 F$",
+        "en": "$\\tfrac12 F$"
+      },
+      "C": {
+        "id": "$4F$",
+        "en": "$4F$"
+      },
+      "D": {
+        "id": "$\\tfrac14 F$",
+        "en": "$\\tfrac14 F$"
+      }
+    },
+    "fb": {
+      "id": "Hukum kuadrat terbalik ($F \\propto 1/r^2$): menggandakan jarak menurunkan gaya menjadi $1/2^2 = \\tfrac14 F$.",
+      "en": "Inverse-square law ($F \\propto 1/r^2$): doubling distance drops the force to $1/2^2 = \\tfrac14 F$."
+    }
+  },
+  {
+    "qid": "rot-s1",
+    "chapter": "rotasi",
+    "tier": "sedang",
+    "topic": "gravitasi",
+    "answer": "B",
+    "q": {
+      "id": "Seorang penari es berputar dengan momen inersia $I_1 = 3{,}0\\text{ kg}\\cdot\\text{m}^2$ dan $\\omega_1 = 4\\text{ rad/s}$. Saat ia melipat kedua tangannya, momen inersianya mengecil menjadi $I_2 = 1{,}5\\text{ kg}\\cdot\\text{m}^2$. Berapakah $\\omega_2$ barunya?",
+      "en": "An ice skater spins with $I_1 = 3.0\\text{ kg}\\cdot\\text{m}^2$ and $\\omega_1 = 4\\text{ rad/s}$. Pulling her arms in reduces her moment of inertia to $I_2 = 1.5\\text{ kg}\\cdot\\text{m}^2$. What is her new angular speed $\\omega_2$?"
+    },
+    "opts": {
+      "A": {
+        "id": "$2\\text{ rad/s}$",
+        "en": "$2\\text{ rad/s}$"
+      },
+      "B": {
+        "id": "$8\\text{ rad/s}$",
+        "en": "$8\\text{ rad/s}$"
+      },
+      "C": {
+        "id": "$6\\text{ rad/s}$",
+        "en": "$6\\text{ rad/s}$"
+      },
+      "D": {
+        "id": "$16\\text{ rad/s}$",
+        "en": "$16\\text{ rad/s}$"
+      }
+    },
+    "fb": {
+      "id": "Tanpa torsi luar, $L$ kekal: $I_1\\omega_1 = I_2\\omega_2 \\Rightarrow 3{,}0(4) = 1{,}5\\,\\omega_2 \\Rightarrow \\omega_2 = 8\\text{ rad/s}$. (Energi kinetik rotasinya justru naik $2\\times$ berkat usaha otot tangannya menarik ke dalam!)",
+      "en": "With no external torque, $L$ is conserved: $I_1\\omega_1 = I_2\\omega_2 \\Rightarrow 3.0(4) = 1.5\\,\\omega_2 \\Rightarrow \\omega_2 = 8\\text{ rad/s}$."
+    }
+  },
+  {
+    "qid": "rot-s2",
+    "chapter": "rotasi",
+    "tier": "sedang",
+    "topic": "torsi-inersia",
+    "answer": "C",
+    "q": {
+      "id": "Batang homogen ringan (massa diabaikan) bertumpu di titik $O$. Di kiri berjarak $0{,}4\\text{ m}$ digantung beban $30\\text{ N}$. Agar setimbang horizontal, beban $20\\text{ N}$ di sebelah kanan harus diletakkan pada jarak berapa dari $O$?",
+      "en": "A light uniform beam pivots at $O$. A $30\\text{ N}$ weight hangs $0.4\\text{ m}$ left of $O$. To balance horizontally, how far right of $O$ must a $20\\text{ N}$ weight hang?"
+    },
+    "opts": {
+      "A": {
+        "id": "$0{,}27\\text{ m}$",
+        "en": "$0{,}27\\text{ m}$"
+      },
+      "B": {
+        "id": "$0{,}50\\text{ m}$",
+        "en": "$0{,}50\\text{ m}$"
+      },
+      "C": {
+        "id": "$0{,}60\\text{ m}$",
+        "en": "$0{,}60\\text{ m}$"
+      },
+      "D": {
+        "id": "$0{,}80\\text{ m}$",
+        "en": "$0{,}80\\text{ m}$"
+      }
+    },
+    "fb": {
+      "id": "Prinsip momen ($\\sum\\tau = 0$): $30 \\times 0{,}4 = 20 \\times d \\Rightarrow 12 = 20d \\Rightarrow d = 0{,}60\\text{ m}$.",
+      "en": "Principle of moments ($\\sum\\tau = 0$): $30 \\times 0.4 = 20 \\times d \\Rightarrow d = 0.60\\text{ m}$."
+    }
+  },
+  {
+    "qid": "rot-s3",
+    "chapter": "rotasi",
+    "tier": "sedang",
+    "topic": "torsi-inersia",
+    "answer": "A",
+    "q": {
+      "id": "Silinder pejal ($I = \\tfrac12 mR^2$) bermassa $4\\text{ kg}$ dan jari-jari $0{,}5\\text{ m}$ diberi torsi konstan $6\\text{ N}\\cdot\\text{m}$. Berapakah percepatan sudutnya $\\alpha$?",
+      "en": "A solid cylinder ($I = \\tfrac12 mR^2$) of mass $4\\text{ kg}$ and radius $0.5\\text{ m}$ experiences a constant torque of $6\\text{ N}\\cdot\\text{m}$. What is its angular acceleration $\\alpha$?"
+    },
+    "opts": {
+      "A": {
+        "id": "$12\\text{ rad/s}^2$",
+        "en": "$12\\text{ rad/s}^2$"
+      },
+      "B": {
+        "id": "$6\\text{ rad/s}^2$",
+        "en": "$6\\text{ rad/s}^2$"
+      },
+      "C": {
+        "id": "$3\\text{ rad/s}^2$",
+        "en": "$3\\text{ rad/s}^2$"
+      },
+      "D": {
+        "id": "$24\\text{ rad/s}^2$",
+        "en": "$24\\text{ rad/s}^2$"
+      }
+    },
+    "fb": {
+      "id": "$I = \\tfrac12(4)(0{,}5)^2 = 0{,}5\\text{ kg}\\cdot\\text{m}^2$. Maka $\\alpha = \\frac{\\tau}{I} = \\frac{6}{0{,}5} = 12\\text{ rad/s}^2$.",
+      "en": "$I = \\tfrac12(4)(0.5)^2 = 0.5\\text{ kg}\\cdot\\text{m}^2$, so $\\alpha = \\tau/I = 6/0.5 = 12\\text{ rad/s}^2$."
+    }
+  },
+  {
+    "qid": "rot-s4",
+    "chapter": "rotasi",
+    "tier": "sedang",
+    "topic": "gravitasi",
+    "answer": "D",
+    "q": {
+      "id": "Planet A mengorbit bintang pada jari-jari $r$ dengan periode $T = 1\\text{ tahun}$. Planet B mengorbit bintang yang sama pada jari-jari $4r$. Berapakah periode orbit Planet B?",
+      "en": "Planet A orbits a star at radius $r$ with period $T = 1\\text{ year}$. Planet B orbits the same star at radius $4r$. What is Planet B’s orbital period?"
+    },
+    "opts": {
+      "A": {
+        "id": "$2\\text{ tahun}$",
+        "en": "$2\\text{ years}$"
+      },
+      "B": {
+        "id": "$4\\text{ tahun}$",
+        "en": "$4\\text{ years}$"
+      },
+      "C": {
+        "id": "$16\\text{ tahun}$",
+        "en": "$16\\text{ years}$"
+      },
+      "D": {
+        "id": "$8\\text{ tahun}$",
+        "en": "$8\\text{ years}$"
+      }
+    },
+    "fb": {
+      "id": "Hukum III Kepler ($T^2 \\propto r^3$): $\\left(\\frac{T_B}{T_A}\\right)^2 = \\left(\\frac{4r}{r}\\right)^3 = 64 \\Rightarrow T_B = \\sqrt{64} = 8\\text{ tahun}$.",
+      "en": "Kepler’s Third Law ($T^2 \\propto r^3$): $(T_B/T_A)^2 = 4^3 = 64 \\Rightarrow T_B = 8\\text{ years}$."
+    }
+  },
+  {
+    "qid": "rot-u1",
+    "chapter": "rotasi",
+    "tier": "sulit",
+    "topic": "torsi-inersia",
+    "answer": "B",
+    "q": {
+      "id": "Sebuah silinder pejal ($I = \\tfrac12 mR^2$) dilepas dari diam dan menggelinding tanpa selip menuruni bidang miring setinggi $h = 3{,}0\\text{ m}$ ($g = 10\\text{ m/s}^2$). Berapakah kelajuan pusat massanya di dasar?",
+      "en": "A solid cylinder ($I = \\tfrac12 mR^2$) starts from rest and rolls without slipping down a ramp of height $h = 3.0\\text{ m}$ ($g = 10\\text{ m/s}^2$). What is its center-of-mass speed at the bottom?"
+    },
+    "opts": {
+      "A": {
+        "id": "$\\sqrt{60}\\text{ m/s}$",
+        "en": "$\\sqrt{60}\\text{ m/s}$"
+      },
+      "B": {
+        "id": "$\\sqrt{40}\\text{ m/s}$",
+        "en": "$\\sqrt{40}\\text{ m/s}$"
+      },
+      "C": {
+        "id": "$\\sqrt{30}\\text{ m/s}$",
+        "en": "$\\sqrt{30}\\text{ m/s}$"
+      },
+      "D": {
+        "id": "$\\sqrt{20}\\text{ m/s}$",
+        "en": "$\\sqrt{20}\\text{ m/s}$"
+      }
+    },
+    "fb": {
+      "id": "$mgh = \\tfrac12 mv^2 + \\tfrac12(\\tfrac12 mR^2)(v/R)^2 = \\tfrac34 mv^2 \\Rightarrow v = \\sqrt{\\tfrac43 gh} = \\sqrt{\\tfrac43(10)(3)} = \\sqrt{40}\\text{ m/s}$ ($\\approx 6{,}32\\text{ m/s}$).",
+      "en": "$mgh = \\tfrac12 mv^2 + \\tfrac12(\\tfrac12 mR^2)(v/R)^2 = \\tfrac34 mv^2 \\Rightarrow v = \\sqrt{\\tfrac43 gh} = \\sqrt{40}\\text{ m/s}$."
+    }
+  },
+  {
+    "qid": "rot-u2",
+    "chapter": "rotasi",
+    "tier": "sulit",
+    "topic": "melingkar",
+    "answer": "C",
+    "q": {
+      "id": "Sebuah batu diputar dalam lingkaran vertikal berjari-jari $r = 1{,}6\\text{ m}$ ($g = 10\\text{ m/s}^2$). Berapakah kelajuan minimum di puncak lingkaran agar tali tidak mengendur?",
+      "en": "A stone whirls in a vertical circle of radius $r = 1.6\\text{ m}$ ($g = 10\\text{ m/s}^2$). What is the minimum speed at the very top so the string stays taut?"
+    },
+    "opts": {
+      "A": {
+        "id": "$2{,}0\\text{ m/s}$",
+        "en": "$2{,}0\\text{ m/s}$"
+      },
+      "B": {
+        "id": "$3{,}2\\text{ m/s}$",
+        "en": "$3{,}2\\text{ m/s}$"
+      },
+      "C": {
+        "id": "$4{,}0\\text{ m/s}$",
+        "en": "$4{,}0\\text{ m/s}$"
+      },
+      "D": {
+        "id": "$8{,}0\\text{ m/s}$",
+        "en": "$8{,}0\\text{ m/s}$"
+      }
+    },
+    "fb": {
+      "id": "Di puncak lingkaran, $T + mg = mv^2/r$. Batas tali tidak kendur adalah $T = 0 \\Rightarrow v_{\\min} = \\sqrt{gr} = \\sqrt{10 \\times 1{,}6} = 4{,}0\\text{ m/s}$.",
+      "en": "At the top, $T + mg = mv^2/r$. The slack threshold is $T = 0 \\Rightarrow v_{\\min} = \\sqrt{gr} = \\sqrt{16} = 4.0\\text{ m/s}$."
+    }
+  },
+  {
+    "qid": "rot-u3",
+    "chapter": "rotasi",
+    "tier": "sulit",
+    "topic": "gravitasi",
+    "answer": "A",
+    "q": {
+      "id": "Kuat medan gravitasi di permukaan Bumi (jari-jari $R$) adalah $g$. Berapakah kuat medan gravitasi pada ketinggian $h = 2R$ di atas permukaan Bumi?",
+      "en": "Gravitational field strength at Earth’s surface (radius $R$) is $g$. What is the gravitational field strength at altitude $h = 2R$ above Earth’s surface?"
+    },
+    "opts": {
+      "A": {
+        "id": "$\\tfrac19 g$",
+        "en": "$\\tfrac19 g$"
+      },
+      "B": {
+        "id": "$\\tfrac14 g$",
+        "en": "$\\tfrac14 g$"
+      },
+      "C": {
+        "id": "$\\tfrac13 g$",
+        "en": "$\\tfrac13 g$"
+      },
+      "D": {
+        "id": "$\\tfrac12 g$",
+        "en": "$\\tfrac12 g$"
+      }
+    },
+    "fb": {
+      "id": "Hati-hati jebakan klasik! Jarak dari <em>pusat</em> Bumi adalah $r = R + h = R + 2R = 3R$, bukan $2R$! Jadi $g' = g\\left(\\frac{R}{3R}\\right)^2 = \\tfrac19 g$.",
+      "en": "Watch the classic trap! Distance from Earth’s <em>center</em> is $r = R + h = 3R$, not $2R$! Thus $g' = g(R/3R)^2 = \\tfrac19 g$."
+    }
+  },
+  {
+    "qid": "rot-u4",
+    "chapter": "rotasi",
+    "tier": "sulit",
+    "topic": "torsi-inersia",
+    "answer": "D",
+    "q": {
+      "id": "Sebuah kopel terdiri atas dua gaya berlawanan masing-masing $15\\text{ N}$ pada roda setir berdiameter $0{,}40\\text{ m}$. Berapakah resultan gaya dan torsi kopel tersebut?",
+      "en": "A couple consists of two opposite $15\\text{ N}$ forces acting on a steering wheel of diameter $0.40\\text{ m}$. What are the net force and torque of the couple?"
+    },
+    "opts": {
+      "A": {
+        "id": "$30\\text{ N}$ dan $6{,}0\\text{ N}\\cdot\\text{m}$",
+        "en": "$30\\text{ N}$ and $6.0\\text{ N}\\cdot\\text{m}$"
+      },
+      "B": {
+        "id": "$0\\text{ N}$ dan $3{,}0\\text{ N}\\cdot\\text{m}$",
+        "en": "$0\\text{ N}$ and $3.0\\text{ N}\\cdot\\text{m}$"
+      },
+      "C": {
+        "id": "$15\\text{ N}$ dan $6{,}0\\text{ N}\\cdot\\text{m}$",
+        "en": "$15\\text{ N}$ and $6.0\\text{ N}\\cdot\\text{m}$"
+      },
+      "D": {
+        "id": "$0\\text{ N}$ dan $6{,}0\\text{ N}\\cdot\\text{m}$",
+        "en": "$0\\text{ N}$ and $6.0\\text{ N}\\cdot\\text{m}$"
+      }
+    },
+    "fb": {
+      "id": "Definisi kopel (9702 §4): dua gaya sama besar berlawanan arah menghasilkan resultan gaya $\\sum F = 0\\text{ N}$, sedangkan torsi kopel $\\tau = F \\cdot d_{\\text{pisah}} = 15 \\times 0{,}40 = 6{,}0\\text{ N}\\cdot\\text{m}$.",
+      "en": "Definition of a couple (9702 §4): equal opposite forces give zero net force ($0\\text{ N}$), while torque $\\tau = F \\cdot d = 15 \\times 0.40 = 6.0\\text{ N}\\cdot\\text{m}$."
+    }
+  },
+  {
+    "qid": "rot-o1",
+    "chapter": "rotasi",
+    "tier": "olimpiade",
+    "topic": "torsi-inersia",
+    "answer": "C",
+    "q": {
+      "id": "Sebuah yo-yo berbentuk cakram pejal ($I = \\tfrac12 mR^2$) dililitkan tali di tepi luarnya ($R$), ujung tali dipegang diam, lalu yo-yo dilepas jatuh vertikal. Berapakah percepatan turunnya pusat massa yo-yo?",
+      "en": "A yo-yo modeled as a solid disk ($I = \\tfrac12 mR^2$) has string wound around its outer rim ($R$). With the top end held fixed, it falls vertically unwinding without slip. What is its downward acceleration?"
+    },
+    "opts": {
+      "A": {
+        "id": "$\\tfrac12 g$",
+        "en": "$\\tfrac12 g$"
+      },
+      "B": {
+        "id": "$\\tfrac13 g$",
+        "en": "$\\tfrac13 g$"
+      },
+      "C": {
+        "id": "$\\tfrac23 g$",
+        "en": "$\\tfrac23 g$"
+      },
+      "D": {
+        "id": "$\\tfrac57 g$",
+        "en": "$\\tfrac57 g$"
+      }
+    },
+    "fb": {
+      "id": "Yo-yo persis seperti silinder menggelinding pada sudut $\\theta = 90^\\circ$! $a = \\frac{g\\sin 90^\\circ}{1 + k} = \\frac{g}{1 + 1/2} = \\tfrac23 g$ (dan tegangan talinya $T = \\tfrac13 mg$).",
+      "en": "A yo-yo is identical to a solid cylinder rolling down a $\\theta = 90^\\circ$ incline! $a = \\frac{g}{1 + k} = \\frac{g}{1 + 1/2} = \\tfrac23 g$."
+    }
+  },
+  {
+    "qid": "rot-o2",
+    "chapter": "rotasi",
+    "tier": "olimpiade",
+    "topic": "gravitasi",
+    "answer": "A",
+    "q": {
+      "id": "Sebuah satelit mengorbit melingkar dekat planet dengan kelajuan $v_0$. Agar lepas total dari gravitasi planet ke tak hingga ($E = 0$), kelajuannya harus dilipatgandakan oleh faktor berapa?",
+      "en": "A satellite moves in a circular orbit at speed $v_0$. By what factor must its speed be multiplied to escape the planet’s gravity completely ($E = 0$)?"
+    },
+    "opts": {
+      "A": {
+        "id": "$\\sqrt{2}$",
+        "en": "$\\sqrt{2}$"
+      },
+      "B": {
+        "id": "$2$",
+        "en": "$2$"
+      },
+      "C": {
+        "id": "$\\sqrt{3}$",
+        "en": "$\\sqrt{3}$"
+      },
+      "D": {
+        "id": "$1{,}5$",
+        "en": "$1{,}5$"
+      }
+    },
+    "fb": {
+      "id": "$v_{\\text{orbit}} = \\sqrt{GM/r}$ dan $v_{\\text{lepas}} = \\sqrt{2GM/r} = \\sqrt{2}\\,v_0$ ($\\approx 41{,}4\\%$ lebih cepat dari kelajuan orbit melingkarnya!).",
+      "en": "$v_{\\text{orbit}} = \\sqrt{GM/r}$ and $v_{\\text{escape}} = \\sqrt{2GM/r} = \\sqrt{2}\\,v_0$ ($\\approx 41.4\\%$ faster!)."
+    }
+  },
+  {
+    "qid": "rot-o3",
+    "chapter": "rotasi",
+    "tier": "olimpiade",
+    "topic": "torsi-inersia",
+    "answer": "B",
+    "q": {
+      "id": "Batang homogen bermassa $m$ dan panjang $L$ ($I_{\\text{cm}} = \\tfrac{1}{12}mL^2$) berengsel licin di salah satu ujungnya, dilepas dari posisi horizontal. Berapakah percepatan linier ujung bebasnya tepat saat dilepas?",
+      "en": "A uniform rod of mass $m$ and length $L$ ($I_{\\text{cm}} = \\tfrac{1}{12}mL^2$) is hinged smoothly at one end and released from horizontal. What is the initial linear acceleration of its free tip?"
+    },
+    "opts": {
+      "A": {
+        "id": "$g$",
+        "en": "$g$"
+      },
+      "B": {
+        "id": "$\\tfrac32 g$",
+        "en": "$\\tfrac32 g$"
+      },
+      "C": {
+        "id": "$\\tfrac34 g$",
+        "en": "$\\tfrac34 g$"
+      },
+      "D": {
+        "id": "$2g$",
+        "en": "$2g$"
+      }
+    },
+    "fb": {
+      "id": "Paradoks klasik OSN! Momen inersia terhadap ujung $I = \\tfrac13 mL^2$ dan torsi berat $\\tau = mg(L/2) \\Rightarrow \\alpha = \\frac{mgL/2}{mL^2/3} = \\frac{3g}{2L}$. Maka ujung bebasnya jatuh dengan $a_{\\text{ujung}} = \\alpha L = \\mathbf{\\tfrac32 g} &gt; g$ &mdash; lebih cepat dari benda jatuh bebas!",
+      "en": "Classic OSN paradox! About the hinge, $I = \\tfrac13 mL^2$ and $\\tau = mg(L/2) \\Rightarrow \\alpha = \\frac{3g}{2L}$, so $a_{\\text{tip}} = \\alpha L = \\mathbf{\\tfrac32 g} > g$ &mdash; faster than free fall!"
+    }
+  },
+  {
+    "qid": "rot-o4",
+    "chapter": "rotasi",
+    "tier": "olimpiade",
+    "topic": "gravitasi",
+    "answer": "D",
+    "q": {
+      "id": "Sebuah satelit dalam orbit melingkar terkena sedikit gesekan atmosfer sangat tipis di ketinggian rendah. Apa yang terjadi pada jari-jari orbit $r$ dan kelajuan orbit $v$-nya?",
+      "en": "A satellite in circular orbit encounters slight drag from Earth’s thin upper atmosphere. What happens to its orbital radius $r$ and orbital speed $v$?"
+    },
+    "opts": {
+      "A": {
+        "id": "$r$ mengecil dan $v$ melambat",
+        "en": "$r$ shrinks and $v$ slows down"
+      },
+      "B": {
+        "id": "$r$ membesar dan $v$ melambat",
+        "en": "$r$ grows and $v$ slows down"
+      },
+      "C": {
+        "id": "$r$ tetap dan $v$ melambat",
+        "en": "$r$ stays fixed and $v$ slows down"
+      },
+      "D": {
+        "id": "$r$ mengecil, tetapi $v$ justru bertambah cepat!",
+        "en": "$r$ shrinks, yet $v$ actually speeds up!"
+      }
+    },
+    "fb": {
+      "id": "<strong>Paradoks Satelit!</strong> Gesekan mengurangi energi total $E = -\\frac{GMm}{2r}$ (makin negatif), memaksa $r$ turun ke orbit lebih rendah. Karena $v = \\sqrt{GM/r}$, turunnya $r$ membuat gravitasi mempercepat satelit lebih kuat daripada perlambatan gesekan &mdash; sehingga satelit jatuh makin rendah sekaligus <em>makin ngebut</em>!",
+      "en": "<strong>The Satellite Paradox!</strong> Drag makes total energy $E = -GMm/(2r)$ more negative, shrinking $r$. Because $v = \\sqrt{GM/r}$, dropping to a lower orbit speeds the satellite <em>up</em>!"
+    }
+  },
+  {
+    "qid": "rot-tt1",
+    "chapter": "rotasi",
+    "tier": "teka-teki",
+    "topic": "gravitasi",
+    "answer": "B",
+    "q": {
+      "id": "Kamu punya dua telur identik di dapur: satu <strong>rebus matang (padat)</strong> dan satu <strong>mentah (cair)</strong>. Tanpa memecahkannya, keduanya diputar di atas meja lalu disentuh pelan sebentar hingga berhenti, lalu dilepas. Telur mana yang tiba-tiba mulai berputar lagi sendiri?",
+      "en": "Two identical eggs sit on the kitchen counter: one <strong>hard-boiled (solid)</strong> and one <strong>raw (liquid)</strong>. You spin both, tap each briefly to stop it, then release. Which egg mysteriously starts spinning again?"
+    },
+    "opts": {
+      "A": {
+        "id": "Telur rebus karena lebih padat",
+        "en": "The hard-boiled egg because it is denser"
+      },
+      "B": {
+        "id": "Telur mentah karena cairan di dalamnya masih berputar membawa momentum sudut",
+        "en": "The raw egg because its swirling liquid interior still carries angular momentum"
+      },
+      "C": {
+        "id": "Keduanya diam total",
+        "en": "Both stay completely still"
+      },
+      "D": {
+        "id": "Tergantung arah putaran awal",
+        "en": "Depends on the spin direction"
+      }
+    },
+    "fb": {
+      "id": "Sentuhan singkat hanya menghentikan cangkang luar telur mentah. Kuning dan putih telur cair di dalam masih berputar mempertahankan momentum sudutnya, lalu menyeret cangkang berputar lagi begitu jarimu diangkat!",
+      "en": "Your brief tap stops only the raw egg’s outer shell. Inside, the liquid yolk and white keep swirling with angular momentum, dragging the shell back into rotation once you let go!"
+    }
+  },
+  {
+    "qid": "rot-tt2",
+    "chapter": "rotasi",
+    "tier": "teka-teki",
+    "topic": "gravitasi",
+    "answer": "A",
+    "q": {
+      "id": "Astronot di Stasiun Luar Angkasa Internasional (ISS, ketinggian $400\\text{ km}$) tampak melayang bebas. Mengapa mereka melayang?",
+      "en": "Astronauts aboard the International Space Station (altitude $400\\text{ km}$) float weightlessly. Why do they float?"
+    },
+    "opts": {
+      "A": {
+        "id": "Gravitasi Bumi di ISS masih ~89% dari di darat; mereka dan ISS terus jatuh bebas bersamaan mengelilingi Bumi",
+        "en": "Earth’s gravity there is still ~89% of surface strength; they and the ISS are perpetually free-falling around Earth together"
+      },
+      "B": {
+        "id": "Di ketinggian 400 km gravitasi Bumi sudah nol total",
+        "en": "Earth’s gravity drops to zero at 400 km altitude"
+      },
+      "C": {
+        "id": "Karena ruang angkasa hampa udara sehingga tidak ada berat",
+        "en": "There is no air in space so weight disappears"
+      },
+      "D": {
+        "id": "Karena tarikan Bulan meniadakan gravitasi Bumi persis di sana",
+        "en": "The Moon’s gravity exactly cancels Earth’s pull there"
+      }
+    },
+    "fb": {
+      "id": "Miskonsepsi #1 tentang luar angkasa! Pada $r = 6370 + 400 = 6770\\text{ km}$, $g_{\\text{ISS}} \\approx 8{,}7\\text{ m/s}^2$ (masih $89\\%$!). Mereka melayang karena <strong>jatuh bebas terus-menerus</strong> ($N = 0$) persis seperti orang di lift yang kabelnya putus &mdash; namun kelajuan menyamping $7{,}7\\text{ km/s}$ membuat lintasannya selalu melengkung mengikuti kelengkungan Bumi!",
+      "en": "Space’s #1 misconception! At $r = 6770\\text{ km}$, $g_{\\text{ISS}} \\approx 8.7\\text{ m/s}^2$ (89%!). They float in continuous <strong>free fall</strong> ($N = 0$) while moving sideways at $7.7\\text{ km/s}$ so their fall curves neatly around Earth!"
+    }
+  },
+  {
+    "qid": "rot-tt3",
+    "chapter": "rotasi",
+    "tier": "teka-teki",
+    "topic": "gravitasi",
+    "answer": "C",
+    "q": {
+      "id": "Bayangkan seluruh penduduk Bumi serentak berjalan menuju kutub utara dan kutub selatan. Apa yang terjadi pada panjang satu hari di Bumi (lama satu rotasi Bumi)?",
+      "en": "Suppose everyone on Earth simultaneously walked to the North and South Poles. What would happen to the length of an Earth day?"
+    },
+    "opts": {
+      "A": {
+        "id": "Hari menjadi sedikit lebih panjang (Bumi melambat)",
+        "en": "Days would get slightly longer (Earth slows down)"
+      },
+      "B": {
+        "id": "Tidak berubah sama sekali karena massa Bumi tetap",
+        "en": "No change at all since Earth’s mass is unchanged"
+      },
+      "C": {
+        "id": "Hari menjadi sangat sedikit lebih pendek (Bumi berputar lebih cepat)",
+        "en": "Days would get minutely shorter (Earth spins slightly faster)"
+      },
+      "D": {
+        "id": "Bumi berhenti berputar",
+        "en": "Earth would stop spinning"
+      }
+    },
+    "fb": {
+      "id": "Efek penari es skala planet! Mendekati kutub berarti memperkecil jarak $r$ massa terhadap sumbu rotasi Bumi, sehingga $I_{\\text{Bumi}}$ mengecil. Karena $L = I\\omega$ kekal, $\\omega$ naik sangat sedikit dan panjang hari memendek (efek serupa bahkan terukur nyata saat gempa raksasa atau pencairan es kutub!).",
+      "en": "Planetary ice-skater effect! Moving closer to the spin axis shrinks Earth’s moment of inertia $I$. Because $L = I\\omega$ is conserved, $\\omega$ rises slightly and the day gets infinitesimally shorter!"
     }
   },
   {

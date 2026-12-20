@@ -5,7 +5,7 @@
 // koneksi internet terputus.
 // ==========================================================================
 
-const CACHE_NAME = 'khusni-academy-v20261217b';
+const CACHE_NAME = 'khusni-academy-v20261220a';
 
 const CORE_ASSETS = [
   './',
@@ -15,24 +15,26 @@ const CORE_ASSETS = [
   './dinamika.html',
   './energi.html',
   './momentum.html',
+  './rotasi.html',
   './olimpiade.html',
   './tokoh.html',
   './kemajuan.html',
-  './style.css?v=20261217b',
-  './script.js?v=20261217b',
+  './style.css?v=20261220a',
+  './script.js?v=20261220a',
   './site.webmanifest',
-  './i18n/common.js?v=20261217b',
-  './i18n/index.js?v=20261217b',
-  './i18n/fundamental.js?v=20261217b',
-  './i18n/kinematika.js?v=20261217b',
-  './i18n/dinamika.js?v=20261217b',
-  './i18n/energi.js?v=20261217b',
-  './i18n/momentum.js?v=20261217b',
-  './i18n/olimpiade.js?v=20261217b',
-  './i18n/tokoh.js?v=20261217b',
-  './i18n/kemajuan.js?v=20261217b',
-  './i18n/qbank.js?v=20261217b',
-  './i18n/hints.js?v=20261217b'
+  './i18n/common.js?v=20261220a',
+  './i18n/index.js?v=20261220a',
+  './i18n/fundamental.js?v=20261220a',
+  './i18n/kinematika.js?v=20261220a',
+  './i18n/dinamika.js?v=20261220a',
+  './i18n/energi.js?v=20261220a',
+  './i18n/momentum.js?v=20261220a',
+  './i18n/rotasi.js?v=20261220a',
+  './i18n/olimpiade.js?v=20261220a',
+  './i18n/tokoh.js?v=20261220a',
+  './i18n/kemajuan.js?v=20261220a',
+  './i18n/qbank.js?v=20261220a',
+  './i18n/hints.js?v=20261220a'
 ];
 
 self.addEventListener('install', event => {

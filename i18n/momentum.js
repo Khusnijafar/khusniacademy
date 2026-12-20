@@ -23,6 +23,7 @@
     'mom.nav6': 'Olympiad Bridge',
     'mom.nav7': 'Tiered Practice',
     'mom.nav8': 'Momentum Riddles',
+    'mom.navVid': 'Video Lessons (EN)',
     'mom.nav9': 'Further Reading',
 
     'mom.epi.q': '&ldquo;The quantity of motion is the measure of the same, arising from the velocity and quantity of matter conjointly; the alteration of motion is ever proportional to the motive force impressed.&rdquo;',
@@ -182,6 +183,15 @@
     'mom.tt3.fb': '<strong></strong>Chapters 03 &amp; 04 united! Two balls at $v$ carry $p = 2mv$ and $E_k = mv^2$. One ball at $2v$ has the same momentum ($2mv$) but $E_k = \\tfrac12 m(2v)^2 = \\mathbf{2mv^2}$ &mdash; creating energy from nothing! Only two balls at $v$ conserve both simultaneously.',
     'mom.tt.done': '<strong>All momentum riddles complete!</strong> You got <span data-final>0 of 3</span> correct.',
 
+    'mom.vid.h': 'Video Lessons (English)',
+    'mom.vid.p': 'Deepen your command of linear momentum, impulse, elastic vs inelastic collisions, ballistic pendulums, and 2D collisions with curated English-language YouTube lessons aligned with <strong>Cambridge IGCSE 0625</strong> &amp; <strong>AS Level 9702</strong>. Click any playlist item to play it on the main stage.',
+    'mom.vid.v_bPwWTv69voA': 'A comprehensive Cambridge 9702 lesson on linear momentum: $p = mv$, Newton’s Second Law as rate of change of momentum, impulse, conservation of momentum, and past-paper practice.',
+    'mom.vid.v_cdJ0LWqujl4': 'Detailed walkthrough of 1D conservation of momentum, testing elastic collisions via relative speed of approach = separation, and avoiding sign mistakes.',
+    'mom.vid.v_d_pHDLXQgWw': 'Resolving 2D momentum conservation along $x$ and $y$ axes using vector triangles in Cambridge Paper 1 &amp; Paper 2 exam style.',
+    'mom.vid.v_E13h1E_Pc00': 'Visualizing the impulse&ndash;momentum theorem ($\\vec{J} = \\bar{F}\\Delta t = \\Delta\\vec{p}$) and why extending contact time lowers peak impact force in airbags and trampolines.',
+    'mom.vid.v_qOCxkFckm8E': 'A three-minute refresher separating elastic, partially inelastic, and perfectly inelastic collisions &mdash; the ideal companion to our 1D Collision Bench Lab.',
+    'mom.vid.v_eWNtSG04L4M': 'Step-by-step separation of Stage 1 (momentum conservation as the bullet embeds) and Stage 2 (energy conservation as the pendulum swings upward).',
+
     'mom.ref.h': 'Explore Further',
     'mom.ref.c1h': 'Feynman Lectures Vol. I Ch. 10: Conservation of Momentum',
     'mom.ref.c1p': 'Feynman’s crystal-clear account of why momentum conservation holds all the way into relativity and quantum mechanics.',
@@ -192,7 +202,14 @@
 
     'mom.pg1s': '&larr; Previous Chapter',
     'mom.pg1b': 'Ch 03 &middot; Work, Energy &amp; Conservation',
-    'mom.pg2s': 'Test All Mechanics &rarr;',
-    'mom.pg2b': 'Timed Mock Exam (Chapters 00–04)'
+    'mom.pg2s': 'Next Chapter &rarr;',
+    'mom.pg2b': 'Ch 05 &middot; Rigid Body Rotation &amp; Gravity',
+
+    'mom.mc1.k': 'Quick Pulse Check &middot; Bouncing vs Sticking',
+    'mom.mc1.q': 'Two identical-mass balls are thrown at the same speed against a slightly open wooden door: a <strong>Rubber Ball</strong> bounces back, while a <strong>Clay Ball</strong> sticks flat. Which shuts the door more forcefully?',
+    'mom.mc1.a': 'The Clay Ball because it transfers all its energy on sticking',
+    'mom.mc1.b': 'The Rubber Ball because reversing direction doubles the momentum change ($\\Delta p \\approx 2mv$)',
+    'mom.mc1.c': 'Exactly the same since both start with equal mass and speed',
+    'mom.mc1.fb': '<strong>The Pelton water-wheel principle!</strong> Clay changes momentum by $mv$ ($mv \\to 0$). Rubber reverses ($+mv \\to -mv$), giving $\\Delta p = 2mv$ &mdash; delivering up to <strong>twice the impulse</strong> to slam the door!'
   });
 })();

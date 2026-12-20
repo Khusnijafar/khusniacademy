@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <script>try{if(localStorage.getItem("ka-tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap");var _p=new URLSearchParams(location.search).get("lang"),_b=_p==="en"||_p==="id"?_p:localStorage.getItem("ka-bahasa");if(_b==="en"){document.documentElement.lang="en";document.documentElement.setAttribute("data-bahasa","en");document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending");},450);}}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=20261217b">
+<link rel="stylesheet" href="style.css?v=20261220a">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script type="application/ld+json">
 {
@@ -77,10 +77,10 @@
             <a href="dinamika.html" data-i18n="nav.ch02"><strong>02 &middot; Dinamika Newton</strong><em>Hukum Newton, hambatan udara, DBB &amp; gesekan (Fase F &middot; 9702 §3)</em></a>
             <a href="energi.html" data-i18n="nav.ch03"><strong>03 &middot; Usaha, Energi &amp; Kekekalan</strong><em>Teorema usaha-energi, pegas, daya &amp; efisiensi (Fase F &middot; 9702 §5)</em></a>
             <a href="momentum.html" class="active" data-i18n="nav.ch04"><strong>04 &middot; Momentum &amp; Tumbukan</strong><em>Impuls, kekekalan momentum, elastis vs tak elastis (Fase F &middot; 9702 §3.3)</em></a>
+            <a href="rotasi.html" data-i18n="nav.ch05"><strong>05 &middot; Rotasi Benda Tegar &amp; Gravitasi</strong><em>Gerak melingkar, torsi, momen inersia &amp; orbit Kepler (Fase F &middot; 9702 §4, §12–13)</em></a>
           </div>
           <div class="nav-drop-sep"></div>
           <span class="nav-drop-label" data-i18n="nav.soonLabel">Segera Menyusul</span>
-          <span class="nav-drop-soon" data-i18n="nav.ch05Soon">05 &middot; Rotasi Benda Tegar &amp; Gravitasi <i>Segera</i></span>
           <span class="nav-drop-soon" data-i18n="nav.ch06Soon">06 &middot; Gelombang, Termodinamika &amp; Listrik <i>Segera</i></span>
         </div>
       </div>
@@ -141,6 +141,7 @@
       <a href="#pusat-massa" data-i18n="mom.nav6">Jembatan Olimpiade</a>
       <a href="#latihan" data-i18n="mom.nav7">Latihan Bertingkat</a>
       <a href="#teka-teki" data-i18n="mom.nav8">Teka-Teki Momentum</a>
+      <a href="#video-belajar" data-i18n="mom.navVid">Video Pembelajaran (EN)</a>
       <a href="#rujukan-bab" data-i18n="mom.nav9">Rujukan Lanjut</a>
     </aside>
 
@@ -188,6 +189,20 @@
           <span class="box-label" data-i18n="mom.s2.exL">Hati-Hati Tanda Vektor! &middot; Bola Memantul dari Dinding</span>
           <p data-i18n="mom.s2.ex1">Bola tenis bermassa $0{,}2\text{ kg}$ menumbuk dinding tegak lurus dengan kecepatan $+15\text{ m/s}$ (ke kanan) lalu memantul balik dengan kelajuan $10\text{ m/s}$ ke kiri dalam waktu kontak $0{,}02\text{ s}$. Berapa impuls dan gaya rata-rata dinding?</p>
           <p style="margin-bottom:0;" data-i18n="mom.s2.ex2"><strong>Awas jebakan tanda!</strong> Karena berbalik arah, $v_2 = \mathbf{-10\text{ m/s}}$! Maka $J = m(v_2 - v_1) = 0{,}2(-10 - 15) = 0{,}2(-25) = \mathbf{-5{,}0\text{ N}\cdot\text{s}}$ (tanda minus = arah ke kiri). Gaya rata-rata: $|\bar{F}| = \dfrac{5{,}0}{0{,}02} = \mathbf{250\text{ N}}$! Pantulan memberi impuls jauh lebih besar daripada menempel diam.</p>
+        </div>
+
+        <div class="micro-check" data-answer="B" data-mcid="mom-mc1">
+          <div class="mc-head">
+            <span class="mc-kicker" data-i18n="mom.mc1.k">Cek Pemahaman Cepat &middot; Memantul vs Menempel</span>
+            <span class="mc-status"></span>
+          </div>
+          <p class="mc-q" data-i18n="mom.mc1.q">Dua bola bermassa dan berkelajuan sama dilemparkan ke pintu kayu yang sedikit terbuka: <strong>Bola Karet</strong> memantul balik, sedangkan <strong>Bola Tanah Liat</strong> menempel diam di pintu. Mana yang lebih efektif membanting pintu tertutup?</p>
+          <div class="mc-opts">
+            <button type="button" class="mc-opt" data-opt="A" data-i18n="mom.mc1.a">Bola Tanah Liat karena menyalurkan seluruh energinya saat menempel</button>
+            <button type="button" class="mc-opt" data-opt="B" data-i18n="mom.mc1.b">Bola Karet karena membalikkan momentum ($\Delta p \approx 2mv$, hampir $2\times$ impuls!)</button>
+            <button type="button" class="mc-opt" data-opt="C" data-i18n="mom.mc1.c">Sama persis karena massa dan kelajuan awalnya sama</button>
+          </div>
+          <div class="mc-fb" hidden data-i18n="mom.mc1.fb"><strong>Prinsip kincir air Pelton!</strong> Bola tanah liat mengubah momentum sebesar $mv$ ($mv \to 0$). Bola karet membalikkan arahnya ($+mv \to -mv$), sehingga $\Delta p = 2mv$ &mdash; memberi dorongan impuls hingga <strong>dua kali lipat</strong> pada pintu!</div>
         </div>
       </div>
 
@@ -538,6 +553,104 @@
         </div>
       </div>
 
+      <div class="lesson-section" id="video-belajar">
+        <span class="vid-kicker-top" data-i18n="vid.kicker">Video Pembelajaran Berbahasa Inggris &middot; Selaras Cambridge</span>
+        <h2 data-i18n="mom.vid.h">Video Pembelajaran (English)</h2>
+        <p data-i18n="mom.vid.p">Dalami momentum linear, impuls, tumbukan elastis vs tak elastis, bandul balistik hingga tumbukan 2D lewat kurasi video berbahasa Inggris yang selaras silabus <strong>Cambridge IGCSE 0625</strong> &amp; <strong>AS Level 9702</strong>. Klik judul mana pun di daftar putar untuk menontonnya di layar utama.</p>
+        <div class="vid-legend">
+          <span><span class="vid-badge cambridge">Cambridge</span> <span data-i18n="vid.legendC">Mengikuti silabus Cambridge (IGCSE 0625 / AS &amp; A Level 9702)</span></span>
+          <span><span class="vid-badge general" data-i18n="vid.support">Pendukung</span> <span data-i18n="vid.legendG">Rujukan pendukung dari kanal tepercaya (umum / A Level board lain)</span></span>
+        </div>
+        <article class="vid-card vid-feature">
+          <a class="yt-lite" href="https://www.youtube.com/watch?v=bPwWTv69voA" data-yt="bPwWTv69voA" target="_blank" rel="noopener noreferrer" aria-label="&#9654; Momentum — AS Level Physics (9702) &mdash; Alpha Learning (YouTube)">
+            <img src="https://i.ytimg.com/vi/bPwWTv69voA/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+            <span class="yt-play" aria-hidden="true"></span>
+            <span class="yt-dur">38:08</span>
+          </a>
+          <div class="vid-body">
+            <span class="vid-kicker" data-i18n="vid.featured">Video Utama &middot; Kuliah Satu Unit Penuh</span>
+            <div class="vid-tags"><span class="vid-badge cambridge">Cambridge AS Level 9702</span><span class="vid-lang">EN</span></div>
+            <h4 class="vid-title">Momentum &amp; Linear Collisions (9702 §3.3)</h4>
+            <span class="vid-channel">Alpha Learning</span>
+            <p data-i18n="mom.vid.v_bPwWTv69voA">Pembahasan utuh momentum linear sesuai silabus Cambridge 9702: definisi $p = mv$, Hukum II Newton sebagai laju perubahan momentum, impuls, kekekalan momentum, serta contoh soal ujian.</p>
+            <a class="vid-rel" href="#pengantar"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="mom.nav1">Kuantitas Gerak Newton</span></a>
+          </div>
+        </article>
+        <div class="vid-grid">
+          <article class="vid-card">
+            <a class="yt-lite" href="https://www.youtube.com/watch?v=cdJ0LWqujl4" data-yt="cdJ0LWqujl4" target="_blank" rel="noopener noreferrer" aria-label="&#9654; AS &amp; A Level Physics (9702) — Momentum &amp; Collision &mdash; James Gan (YouTube)">
+              <img src="https://i.ytimg.com/vi/cdJ0LWqujl4/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+              <span class="yt-play" aria-hidden="true"></span>
+              <span class="yt-dur">16:53</span>
+            </a>
+            <div class="vid-body">
+              <div class="vid-tags"><span class="vid-badge cambridge">Cambridge AS Level 9702</span><span class="vid-lang">EN</span></div>
+              <h4 class="vid-title">Momentum &amp; 1D Collisions Walkthrough</h4>
+              <span class="vid-channel">James Gan</span>
+              <p data-i18n="mom.vid.v_cdJ0LWqujl4">Bedah rinci kekekalan momentum 1D, uji tumbukan elastis lewat kelajuan relatif pendekatan = kelajuan perpisahan, dan jebakan tanda arah.</p>
+              <a class="vid-rel" href="#kekekalan-p"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="mom.nav3">Kekekalan &amp; Tumbukan</span></a>
+            </div>
+          </article>
+          <article class="vid-card">
+            <a class="yt-lite" href="https://www.youtube.com/watch?v=d-pHDLXQgWw" data-yt="d-pHDLXQgWw" target="_blank" rel="noopener noreferrer" aria-label="&#9654; 3.5a Collisions in 2D &mdash; ETphysics (YouTube)">
+              <img src="https://i.ytimg.com/vi/d-pHDLXQgWw/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+              <span class="yt-play" aria-hidden="true"></span>
+              <span class="yt-dur">18:17</span>
+            </a>
+            <div class="vid-body">
+              <div class="vid-tags"><span class="vid-badge cambridge">Cambridge AS Level 9702</span><span class="vid-lang">EN</span></div>
+              <h4 class="vid-title">3.5a Collisions in 2D (Vector Components)</h4>
+              <span class="vid-channel">ETphysics</span>
+              <p data-i18n="mom.vid.v_d_pHDLXQgWw">Menguraikan kekekalan momentum dua dimensi pada sumbu $x$ dan $y$ lengkap dengan diagram segitiga vektor ala soal Cambridge Paper 1 &amp; Paper 2.</p>
+              <a class="vid-rel" href="#pusat-massa"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="mom.nav6">Jembatan Olimpiade</span></a>
+            </div>
+          </article>
+          <article class="vid-card">
+            <a class="yt-lite" href="https://www.youtube.com/watch?v=E13h1E_Pc00" data-yt="E13h1E_Pc00" target="_blank" rel="noopener noreferrer" aria-label="&#9654; Impulse and Momentum &mdash; Professor Dave Explains (YouTube)">
+              <img src="https://i.ytimg.com/vi/E13h1E_Pc00/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+              <span class="yt-play" aria-hidden="true"></span>
+              <span class="yt-dur">5:14</span>
+            </a>
+            <div class="vid-body">
+              <div class="vid-tags"><span class="vid-badge general" data-i18n="vid.support">Pendukung</span><span class="vid-lang">EN</span></div>
+              <h4 class="vid-title">Impulse and Momentum</h4>
+              <span class="vid-channel">Professor Dave Explains</span>
+              <p data-i18n="mom.vid.v_E13h1E_Pc00">Visualisasi teorema impuls&ndash;momentum ($\vec{J} = \bar{F}\Delta t = \Delta\vec{p}$) dan mengapa memperlama waktu kontak mengecilkan gaya benturan pada <em>airbag</em> dan trampolin.</p>
+              <a class="vid-rel" href="#impuls"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="mom.nav2">Impuls &amp; Airbag</span></a>
+            </div>
+          </article>
+          <article class="vid-card">
+            <a class="yt-lite" href="https://www.youtube.com/watch?v=qOCxkFckm8E" data-yt="qOCxkFckm8E" target="_blank" rel="noopener noreferrer" aria-label="&#9654; Elastic, Inelastic and Perfectly Inelastic Collisions &mdash; Physics Online (YouTube)">
+              <img src="https://i.ytimg.com/vi/qOCxkFckm8E/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+              <span class="yt-play" aria-hidden="true"></span>
+              <span class="yt-dur">3:05</span>
+            </a>
+            <div class="vid-body">
+              <div class="vid-tags"><span class="vid-badge general" data-i18n="vid.support">Pendukung</span><span class="vid-lang">EN</span></div>
+              <h4 class="vid-title">Elastic, Inelastic &amp; Perfectly Inelastic Collisions</h4>
+              <span class="vid-channel">Physics Online</span>
+              <p data-i18n="mom.vid.v_qOCxkFckm8E">Ringkasan tiga menit membedakan tumbukan lenting sempurna, lenting sebagian, dan tidak lenting sama sekali &mdash; pendamping pas untuk Lab Meja Tumbukan 1D.</p>
+              <a class="vid-rel" href="#lab-tumbukan"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="mom.nav4">Lab Tumbukan 1D</span></a>
+            </div>
+          </article>
+          <article class="vid-card">
+            <a class="yt-lite" href="https://www.youtube.com/watch?v=eWNtSG04L4M" data-yt="eWNtSG04L4M" target="_blank" rel="noopener noreferrer" aria-label="&#9654; Ballistic Pendulum, An Explanation &mdash; Step by Step Science (YouTube)">
+              <img src="https://i.ytimg.com/vi/eWNtSG04L4M/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+              <span class="yt-play" aria-hidden="true"></span>
+              <span class="yt-dur">10:42</span>
+            </a>
+            <div class="vid-body">
+              <div class="vid-tags"><span class="vid-badge general" data-i18n="vid.support">Pendukung</span><span class="vid-lang">EN</span></div>
+              <h4 class="vid-title">Ballistic Pendulum &mdash; Step-by-Step Derivation</h4>
+              <span class="vid-channel">Step by Step Science</span>
+              <p data-i18n="mom.vid.v_eWNtSG04L4M">Langkah demi langkah memisahkan tahap 1 (kekekalan momentum saat peluru bersarang) dan tahap 2 (kekekalan energi saat balok berayun naik).</p>
+              <a class="vid-rel" href="#balistik"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="mom.nav5">Bandul Balistik &amp; Paper 2</span></a>
+            </div>
+          </article>
+        </div>
+        <p class="vid-note" data-i18n="vid.note"><strong>Tips:</strong> aktifkan subtitle bahasa Inggris (CC) dan perlambat ke 0,75&times; bila perlu. Video diputar langsung dari YouTube dalam mode privasi (youtube-nocookie.com) dan baru dimuat saat tombol putar ditekan. Hak cipta sepenuhnya milik kanal masing-masing; Khusni Academy hanya menyematkannya sebagai rujukan belajar.</p>
+      </div>
+
       <div class="lesson-section" id="rujukan-bab">
         <h2 data-i18n="mom.ref.h">Jelajahi Lebih Jauh</h2>
         <div class="ext-grid">
@@ -561,9 +674,9 @@
           <span data-i18n="mom.pg1s">&larr; Bab Sebelumnya</span>
           <strong data-i18n="mom.pg1b">Bab 03 &middot; Usaha, Energi &amp; Kekekalan</strong>
         </a>
-        <a href="kemajuan.html#tryout" class="pager-card next">
-          <span data-i18n="mom.pg2s">Uji Seluruh Mekanika &rarr;</span>
-          <strong data-i18n="mom.pg2b">Mode Tryout Berwaktu (Bab 00–04)</strong>
+        <a href="rotasi.html" class="pager-card next">
+          <span data-i18n="mom.pg2s">Bab Berikutnya &rarr;</span>
+          <strong data-i18n="mom.pg2b">Bab 05 &middot; Rotasi Benda Tegar &amp; Gravitasi</strong>
         </a>
       </nav>
 
@@ -586,6 +699,7 @@
           <a href="dinamika.html" data-i18n="foot.ch02">02 &middot; Dinamika Newton</a>
           <a href="energi.html" data-i18n="foot.ch03">03 &middot; Usaha &amp; Energi</a>
           <a href="momentum.html" data-i18n="foot.ch04">04 &middot; Momentum &amp; Tumbukan</a>
+          <a href="rotasi.html" data-i18n="foot.ch05">05 &middot; Rotasi &amp; Gravitasi</a>
         </div>
         <div class="footer-col">
           <h4 data-i18n="foot.col2">Pengayaan &amp; Olimpiade</h4>
@@ -612,9 +726,9 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-<script src="i18n/common.js?v=20261217b"></script>
-<script src="i18n/momentum.js?v=20261217b"></script>
-<script src="i18n/hints.js?v=20261217b"></script>
-<script src="script.js?v=20261217b"></script>
+<script src="i18n/common.js?v=20261220a"></script>
+<script src="i18n/momentum.js?v=20261220a"></script>
+<script src="i18n/hints.js?v=20261220a"></script>
+<script src="script.js?v=20261220a"></script>
 </body>
 </html>

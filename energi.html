@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <script>try{if(localStorage.getItem("ka-tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap");var _p=new URLSearchParams(location.search).get("lang"),_b=_p==="en"||_p==="id"?_p:localStorage.getItem("ka-bahasa");if(_b==="en"){document.documentElement.lang="en";document.documentElement.setAttribute("data-bahasa","en");document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending");},450);}}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=20261217b">
+<link rel="stylesheet" href="style.css?v=20261220a">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script type="application/ld+json">
 {
@@ -77,10 +77,10 @@
             <a href="dinamika.html" data-i18n="nav.ch02"><strong>02 &middot; Dinamika Newton</strong><em>Hukum Newton, hambatan udara, DBB &amp; gesekan (Fase F &middot; 9702 §3)</em></a>
             <a href="energi.html" class="active" data-i18n="nav.ch03"><strong>03 &middot; Usaha, Energi &amp; Kekekalan</strong><em>Teorema usaha-energi, pegas, daya &amp; efisiensi (Fase F &middot; 9702 §5)</em></a>
             <a href="momentum.html" data-i18n="nav.ch04"><strong>04 &middot; Momentum &amp; Tumbukan</strong><em>Impuls, kekekalan momentum, elastis vs tak elastis (Fase F &middot; 9702 §3.3)</em></a>
+            <a href="rotasi.html" data-i18n="nav.ch05"><strong>05 &middot; Rotasi Benda Tegar &amp; Gravitasi</strong><em>Gerak melingkar, torsi, momen inersia &amp; orbit Kepler (Fase F &middot; 9702 §4, §12–13)</em></a>
           </div>
           <div class="nav-drop-sep"></div>
           <span class="nav-drop-label" data-i18n="nav.soonLabel">Segera Menyusul</span>
-          <span class="nav-drop-soon" data-i18n="nav.ch05Soon">05 &middot; Rotasi Benda Tegar &amp; Gravitasi <i>Segera</i></span>
           <span class="nav-drop-soon" data-i18n="nav.ch06Soon">06 &middot; Gelombang, Termodinamika &amp; Listrik <i>Segera</i></span>
         </div>
       </div>
@@ -142,6 +142,7 @@
       <a href="#jembatan" data-i18n="eng.nav7">Jembatan Olimpiade</a>
       <a href="#latihan" data-i18n="eng.nav8">Latihan Bertingkat</a>
       <a href="#teka-teki" data-i18n="eng.nav9">Teka-Teki Energi</a>
+      <a href="#video-belajar" data-i18n="eng.navVid">Video Pembelajaran (EN)</a>
       <a href="#rujukan-bab" data-i18n="eng.nav10">Rujukan Lanjut</a>
     </aside>
 
@@ -207,6 +208,20 @@
           <span class="box-label" data-i18n="eng.s3.exL">Contoh Terpandu &middot; Rem Mobil &amp; Jarak Henti</span>
           <p data-i18n="eng.s3.ex1">Mobil bermassa $1.000\text{ kg}$ melaju $20\text{ m/s}$ lalu direm hingga berhenti dengan gaya pengereman rata-rata $5.000\text{ N}$. Berapa jarak pengeremannya?</p>
           <p style="margin-bottom:0;" data-i18n="eng.s3.ex2"><strong>Solusi Teorema Usaha&ndash;Energi:</strong> $W_{\text{net}} = \Delta E_k \implies -F_{\text{rem}}\,s = 0 - \tfrac12 m v_0^2 \implies -5000\,s = -\tfrac12(1000)(20^2) = -200.000\text{ J} \implies s = \mathbf{40\text{ m}}$. Tanpa perlu mencari percepatan atau waktu terlebih dahulu!</p>
+        </div>
+
+        <div class="micro-check" data-answer="C" data-mcid="eng-mc1">
+          <div class="mc-head">
+            <span class="mc-kicker" data-i18n="eng.mc1.k">Cek Pemahaman Cepat &middot; Usaha &amp; Sudut Gaya</span>
+            <span class="mc-status"></span>
+          </div>
+          <p class="mc-q" data-i18n="eng.mc1.q">Seorang pelayan membawa nampan bermassa $3\text{ kg}$ berjalan lurus mendatar sejauh $10\text{ m}$ dengan kelajuan konstan pada ketinggian tetap. Berapakah <strong>usaha fisika</strong> yang dilakukan tangan pelayan pada nampan?</p>
+          <div class="mc-opts">
+            <button type="button" class="mc-opt" data-opt="A" data-i18n="eng.mc1.a">$300\text{ J}$ karena nampan berat dan dibawa jauh</button>
+            <button type="button" class="mc-opt" data-opt="B" data-i18n="eng.mc1.b">$30\text{ J}$ sesuai gaya angkatnya</button>
+            <button type="button" class="mc-opt" data-opt="C" data-i18n="eng.mc1.c">$0\text{ J}$ karena gaya angkat tegak lurus perpindahan ($\cos 90^\circ = 0$)</button>
+          </div>
+          <div class="mc-fb" hidden data-i18n="eng.mc1.fb"><strong>Bedakan lelah otot vs usaha mekanik!</strong> Gaya tangan mengarah ke atas, sementara perpindahan mendatar ($\theta = 90^\circ$), sehingga $W = Fs\cos 90^\circ = 0\text{ J}$ (baik $E_k$ maupun $E_p$ nampan tidak bertambah sedikit pun!).</div>
         </div>
       </div>
 
@@ -547,6 +562,104 @@
         </div>
       </div>
 
+      <div class="lesson-section" id="video-belajar">
+        <span class="vid-kicker-top" data-i18n="vid.kicker">Video Pembelajaran Berbahasa Inggris &middot; Selaras Cambridge</span>
+        <h2 data-i18n="eng.vid.h">Video Pembelajaran (English)</h2>
+        <p data-i18n="eng.vid.p">Perkuat pemahaman usaha, energi kinetik, potensial pegas, hukum kekekalan energi, daya &amp; efisiensi lewat kurasi video berbahasa Inggris yang selaras silabus <strong>Cambridge IGCSE 0625</strong> &amp; <strong>AS Level 9702</strong>. Pilih video mana saja dari daftar putar untuk memuatnya di layar utama.</p>
+        <div class="vid-legend">
+          <span><span class="vid-badge cambridge">Cambridge</span> <span data-i18n="vid.legendC">Mengikuti silabus Cambridge (IGCSE 0625 / AS &amp; A Level 9702)</span></span>
+          <span><span class="vid-badge general" data-i18n="vid.support">Pendukung</span> <span data-i18n="vid.legendG">Rujukan pendukung dari kanal tepercaya (umum / A Level board lain)</span></span>
+        </div>
+        <article class="vid-card vid-feature">
+          <a class="yt-lite" href="https://www.youtube.com/watch?v=eRCthC7X5yk" data-yt="eRCthC7X5yk" target="_blank" rel="noopener noreferrer" aria-label="&#9654; Unit 5 · Work, Energy and Power &mdash; Pla Academy (YouTube)">
+            <img src="https://i.ytimg.com/vi/eRCthC7X5yk/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+            <span class="yt-play" aria-hidden="true"></span>
+            <span class="yt-dur">29:01</span>
+          </a>
+          <div class="vid-body">
+            <span class="vid-kicker" data-i18n="vid.featured">Video Utama &middot; Kuliah Satu Unit Penuh</span>
+            <div class="vid-tags"><span class="vid-badge cambridge">Cambridge AS &amp; A Level 9702</span><span class="vid-lang">EN</span></div>
+            <h4 class="vid-title">Unit 5 &middot; Work, Energy and Power</h4>
+            <span class="vid-channel">Pla Academy</span>
+            <p data-i18n="eng.vid.v_eRCthC7X5yk">Kuliah satu unit penuh Topik 5 silabus 9702: definisi usaha $W = Fs\cos\theta$, energi kinetik &amp; potensial gravitasi, kekekalan energi mekanik, daya $P = Fv$, hingga efisiensi beserta soal ujian.</p>
+            <a class="vid-rel" href="#usaha"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="eng.nav2">Usaha &amp; Grafik F–x</span></a>
+          </div>
+        </article>
+        <div class="vid-grid">
+          <article class="vid-card">
+            <a class="yt-lite" href="https://www.youtube.com/watch?v=QgdGLWoNtiY" data-yt="QgdGLWoNtiY" target="_blank" rel="noopener noreferrer" aria-label="&#9654; 5.1e Kinetic Energy &mdash; ETphysics (YouTube)">
+              <img src="https://i.ytimg.com/vi/QgdGLWoNtiY/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+              <span class="yt-play" aria-hidden="true"></span>
+              <span class="yt-dur">12:45</span>
+            </a>
+            <div class="vid-body">
+              <div class="vid-tags"><span class="vid-badge cambridge">Cambridge AS Level 9702</span><span class="vid-lang">EN</span></div>
+              <h4 class="vid-title">5.1e Kinetic Energy &amp; Work&ndash;Energy</h4>
+              <span class="vid-channel">ETphysics</span>
+              <p data-i18n="eng.vid.v_QgdGLWoNtiY">Menurunkan $E_k = \tfrac12 mv^2$ langsung dari persamaan gerak dan usaha, lalu mengujinya pada soal perhitungan Cambridge 9702.</p>
+              <a class="vid-rel" href="#energi"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="eng.nav3">Teorema Usaha–Energi</span></a>
+            </div>
+          </article>
+          <article class="vid-card">
+            <a class="yt-lite" href="https://www.youtube.com/watch?v=CzOdh7KBR8U" data-yt="CzOdh7KBR8U" target="_blank" rel="noopener noreferrer" aria-label="&#9654; 5.1b Elastic Potential (Strain) Energy &mdash; ETphysics (YouTube)">
+              <img src="https://i.ytimg.com/vi/CzOdh7KBR8U/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+              <span class="yt-play" aria-hidden="true"></span>
+              <span class="yt-dur">8:10</span>
+            </a>
+            <div class="vid-body">
+              <div class="vid-tags"><span class="vid-badge cambridge">Cambridge AS Level 9702</span><span class="vid-lang">EN</span></div>
+              <h4 class="vid-title">5.1b Elastic Potential (Strain) Energy</h4>
+              <span class="vid-channel">ETphysics</span>
+              <p data-i18n="eng.vid.v_CzOdh7KBR8U">Mengapa energi potensial pegas bernilai luas segitiga di bawah grafik $F$&ndash;$x$, yaitu $\tfrac12 Fx = \tfrac12 kx^2$, sesuai standar skema nilai 9702.</p>
+              <a class="vid-rel" href="#usaha"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="eng.nav2">Usaha &amp; Grafik F–x</span></a>
+            </div>
+          </article>
+          <article class="vid-card">
+            <a class="yt-lite" href="https://www.youtube.com/watch?v=OTK9JrKC6EY" data-yt="OTK9JrKC6EY" target="_blank" rel="noopener noreferrer" aria-label="&#9654; Conservation of Energy: Free Fall, Springs, and Pendulums &mdash; Professor Dave Explains (YouTube)">
+              <img src="https://i.ytimg.com/vi/OTK9JrKC6EY/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+              <span class="yt-play" aria-hidden="true"></span>
+              <span class="yt-dur">5:19</span>
+            </a>
+            <div class="vid-body">
+              <div class="vid-tags"><span class="vid-badge general" data-i18n="vid.support">Pendukung</span><span class="vid-lang">EN</span></div>
+              <h4 class="vid-title">Conservation of Energy: Free Fall, Springs &amp; Pendulums</h4>
+              <span class="vid-channel">Professor Dave Explains</span>
+              <p data-i18n="eng.vid.v_OTK9JrKC6EY">Visualisasi ringkas pertukaran energi potensial dan kinetik pada gerak jatuh bebas, pegas, dan ayunan bandul &mdash; selaras dengan Lab Roller Coaster bab ini.</p>
+              <a class="vid-rel" href="#kekekalan"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="eng.nav4">Kekekalan &amp; Gesekan</span></a>
+            </div>
+          </article>
+          <article class="vid-card">
+            <a class="yt-lite" href="https://www.youtube.com/watch?v=XcG3s5UOiUM" data-yt="XcG3s5UOiUM" target="_blank" rel="noopener noreferrer" aria-label="&#9654; Mechanical Power — A Level Physics &mdash; Physics Online (YouTube)">
+              <img src="https://i.ytimg.com/vi/XcG3s5UOiUM/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+              <span class="yt-play" aria-hidden="true"></span>
+              <span class="yt-dur">2:18</span>
+            </a>
+            <div class="vid-body">
+              <div class="vid-tags"><span class="vid-badge general" data-i18n="vid.support">Pendukung</span><span class="vid-lang">EN</span></div>
+              <h4 class="vid-title">Mechanical Power &mdash; P = Fv Explained</h4>
+              <span class="vid-channel">Physics Online</span>
+              <p data-i18n="eng.vid.v_XcG3s5UOiUM">Dua menit tajam membedakan $P = W/t$ dan daya sesaat $P = Fv$ saat kendaraan menanjak atau melaju pada kelajuan puncak konstan.</p>
+              <a class="vid-rel" href="#daya"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="eng.nav6">Daya, Efisiensi &amp; Paper 2</span></a>
+            </div>
+          </article>
+          <article class="vid-card">
+            <a class="yt-lite" href="https://www.youtube.com/watch?v=huP1xQiLIWo" data-yt="huP1xQiLIWo" target="_blank" rel="noopener noreferrer" aria-label="&#9654; Efficiency — A Level Physics &mdash; Physics Online (YouTube)">
+              <img src="https://i.ytimg.com/vi/huP1xQiLIWo/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+              <span class="yt-play" aria-hidden="true"></span>
+              <span class="yt-dur">2:19</span>
+            </a>
+            <div class="vid-body">
+              <div class="vid-tags"><span class="vid-badge general" data-i18n="vid.support">Pendukung</span><span class="vid-lang">EN</span></div>
+              <h4 class="vid-title">Efficiency &mdash; Useful Output vs Total Input</h4>
+              <span class="vid-channel">Physics Online</span>
+              <p data-i18n="eng.vid.v_huP1xQiLIWo">Cara tepat menghitung efisiensi energi dan daya ($\eta = P_{\text{keluar}}/P_{\text{masuk}} \times 100\%$) tanpa tertukar energi terbuang menjadi kalor.</p>
+              <a class="vid-rel" href="#daya"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="eng.nav6">Daya, Efisiensi &amp; Paper 2</span></a>
+            </div>
+          </article>
+        </div>
+        <p class="vid-note" data-i18n="vid.note"><strong>Tips:</strong> aktifkan subtitle bahasa Inggris (CC) dan perlambat ke 0,75&times; bila perlu. Video diputar langsung dari YouTube dalam mode privasi (youtube-nocookie.com) dan baru dimuat saat tombol putar ditekan. Hak cipta sepenuhnya milik kanal masing-masing; Khusni Academy hanya menyematkannya sebagai rujukan belajar.</p>
+      </div>
+
       <div class="lesson-section" id="rujukan-bab">
         <h2 data-i18n="eng.ref.h">Jelajahi Lebih Jauh</h2>
         <div class="ext-grid">
@@ -595,6 +708,7 @@
           <a href="dinamika.html" data-i18n="foot.ch02">02 &middot; Dinamika Newton</a>
           <a href="energi.html" data-i18n="foot.ch03">03 &middot; Usaha &amp; Energi</a>
           <a href="momentum.html" data-i18n="foot.ch04">04 &middot; Momentum &amp; Tumbukan</a>
+          <a href="rotasi.html" data-i18n="foot.ch05">05 &middot; Rotasi &amp; Gravitasi</a>
         </div>
         <div class="footer-col">
           <h4 data-i18n="foot.col2">Pengayaan &amp; Olimpiade</h4>
@@ -621,9 +735,9 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-<script src="i18n/common.js?v=20261217b"></script>
-<script src="i18n/energi.js?v=20261217b"></script>
-<script src="i18n/hints.js?v=20261217b"></script>
-<script src="script.js?v=20261217b"></script>
+<script src="i18n/common.js?v=20261220a"></script>
+<script src="i18n/energi.js?v=20261220a"></script>
+<script src="i18n/hints.js?v=20261220a"></script>
+<script src="script.js?v=20261220a"></script>
 </body>
 </html>

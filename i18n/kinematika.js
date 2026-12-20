@@ -375,6 +375,13 @@
     'kin.vid.v_rCi3exlvdo0': 'Deriving the SUVAT equations straight from a velocity&ndash;time graph &mdash; an English companion to the &ldquo;From First Principles&rdquo; section.',
     'kin.vid.v_esfy8_u01KA': 'A practical for finding the acceleration of free fall g with a free-fall method and graph analysis &mdash; matching this chapter&rsquo;s learning objective on determining g.',
     'kin.vid.v_MNfANj2vkUU': 'How ever-growing air resistance eventually brings a falling object to terminal velocity, together with the shape of its v&ndash;t graph.',
-    'kin.vid.v_eXYYG8pds50': 'Splitting projectile motion into a horizontal component (constant velocity) and a vertical one (accelerating at g), worked through in Cambridge 9702 exam style.'
+    'kin.vid.v_eXYYG8pds50': 'Splitting projectile motion into a horizontal component (constant velocity) and a vertical one (accelerating at g), worked through in Cambridge 9702 exam style.',
+
+    'kin.mc1.k': 'Quick Pulse Check &middot; Velocity vs Acceleration',
+    'kin.mc1.q': 'A ball is thrown straight vertically upward (ignoring air resistance). At its <strong>very highest point</strong>, what are its velocity $v$ and acceleration $a$?',
+    'kin.mc1.a': '$v = 0$ and $a = 0$',
+    'kin.mc1.b': '$v = 0$, yet $a = 9.8\\text{ m/s}^2$ downward',
+    'kin.mc1.c': 'Maximum $v$ and $a = 0$',
+    'kin.mc1.fb': '<strong>Kinematics Trap #1!</strong> At the apex the ball pauses momentarily ($v = 0$), yet Earth’s gravity never switches off! If $a = 0$ when $v = 0$, the ball would hover motionless in mid-air forever!'
   });
 })();

@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <script>try{if(localStorage.getItem("ka-tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap");var _p=new URLSearchParams(location.search).get("lang"),_b=_p==="en"||_p==="id"?_p:localStorage.getItem("ka-bahasa");if(_b==="en"){document.documentElement.lang="en";document.documentElement.setAttribute("data-bahasa","en");document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending");},450);}}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=20261217b">
+<link rel="stylesheet" href="style.css?v=20261220a">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script type="application/ld+json">
 {
@@ -80,10 +80,10 @@
             <a href="dinamika.html" data-i18n="nav.ch02"><strong>02 &middot; Dinamika Newton</strong><em>Hukum Newton, hambatan udara, DBB &amp; gesekan (Fase F &middot; 9702 §3)</em></a>
             <a href="energi.html" data-i18n="nav.ch03"><strong>03 &middot; Usaha, Energi &amp; Kekekalan</strong><em>Teorema usaha-energi, pegas, daya &amp; efisiensi (Fase F &middot; 9702 §5)</em></a>
             <a href="momentum.html" data-i18n="nav.ch04"><strong>04 &middot; Momentum &amp; Tumbukan</strong><em>Impuls, kekekalan momentum, elastis vs tak elastis (Fase F &middot; 9702 §3.3)</em></a>
+            <a href="rotasi.html" data-i18n="nav.ch05"><strong>05 &middot; Rotasi Benda Tegar &amp; Gravitasi</strong><em>Gerak melingkar, torsi, momen inersia &amp; orbit Kepler (Fase F &middot; 9702 §4, §12–13)</em></a>
           </div>
           <div class="nav-drop-sep"></div>
           <span class="nav-drop-label" data-i18n="nav.soonLabel">Segera Menyusul</span>
-          <span class="nav-drop-soon" data-i18n="nav.ch05Soon">05 &middot; Rotasi Benda Tegar &amp; Gravitasi <i>Segera</i></span>
           <span class="nav-drop-soon" data-i18n="nav.ch06Soon">06 &middot; Gelombang, Termodinamika &amp; Listrik <i>Segera</i></span>
         </div>
       </div>
@@ -280,6 +280,20 @@
           <h4 data-i18n="kin.s4.sh">Pola $1 : 3 : 5 : 7$ di Papan Miring Padua</h4>
           <p data-i18n="kin.s4.sp1">Ketika Galileo menggelindingkan bola perunggu dari keadaan diam menuruni papan miring dan menandai posisinya setiap ketukan waktu yang sama ($t = 1, 2, 3, 4\dots$), ia menemukan simetri alam yang memukau: jarak yang ditempuh pada <em>tiap selang waktu berurutan</em> berbanding persis seperti bilangan ganjil murni <strong>$1 : 3 : 5 : 7$</strong>!</p>
           <p data-i18n="kin.s4.sp2">Mengapa demikian? Karena total jarak sejak awal adalah $x \propto t^2$ ($1, 4, 9, 16\dots$), sehingga selisih antardetik berurutan adalah $1-0=1$, $\;4-1=3$, $\;9-4=5$, dan $16-9=7$. Pola rasio ganjil ini sering sekali menjadi jalan pintas satu detik untuk menyelesaikan soal GLBB di seleksi olimpiade tanpa menghitung percepatan $a$!</p>
+        </div>
+
+        <div class="micro-check" data-answer="B" data-mcid="kin-mc1">
+          <div class="mc-head">
+            <span class="mc-kicker" data-i18n="kin.mc1.k">Cek Pemahaman Cepat &middot; Kecepatan vs Percepatan</span>
+            <span class="mc-status"></span>
+          </div>
+          <p class="mc-q" data-i18n="kin.mc1.q">Sebuah bola dilempar lurus vertikal ke atas (abaikan udara). Persis di <strong>titik tertingginya</strong>, bagaimana nilai kecepatan $v$ dan percepatan $a$ bola?</p>
+          <div class="mc-opts">
+            <button type="button" class="mc-opt" data-opt="A" data-i18n="kin.mc1.a">$v = 0$ dan $a = 0$</button>
+            <button type="button" class="mc-opt" data-opt="B" data-i18n="kin.mc1.b">$v = 0$, tetapi $a = 9{,}8\text{ m/s}^2$ tetap ke bawah</button>
+            <button type="button" class="mc-opt" data-opt="C" data-i18n="kin.mc1.c">$v$ maksimum dan $a = 0$</button>
+          </div>
+          <div class="mc-fb" hidden data-i18n="kin.mc1.fb"><strong>Jebakan #1 Kinematika!</strong> Di puncak, bola berhenti sesaat ($v = 0$), tetapi gravitasi Bumi tak pernah mati sekejap pun! Jika $a = 0$ saat $v = 0$, bola akan melayang diam selamanya di udara!</div>
         </div>
       </div>
 
@@ -1005,6 +1019,7 @@
           <a href="dinamika.html" data-i18n="foot.ch02">02 &middot; Dinamika Newton</a>
           <a href="energi.html" data-i18n="foot.ch03">03 &middot; Usaha &amp; Energi</a>
           <a href="momentum.html" data-i18n="foot.ch04">04 &middot; Momentum &amp; Tumbukan</a>
+          <a href="rotasi.html" data-i18n="foot.ch05">05 &middot; Rotasi &amp; Gravitasi</a>
         </div>
         <div class="footer-col">
           <h4 data-i18n="foot.col2">Pengayaan &amp; Olimpiade</h4>
@@ -1031,9 +1046,9 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-<script src="i18n/common.js?v=20261217b"></script>
-<script src="i18n/kinematika.js?v=20261217b"></script>
-<script src="i18n/hints.js?v=20261217b"></script>
-<script src="script.js?v=20261217b"></script>
+<script src="i18n/common.js?v=20261220a"></script>
+<script src="i18n/kinematika.js?v=20261220a"></script>
+<script src="i18n/hints.js?v=20261220a"></script>
+<script src="script.js?v=20261220a"></script>
 </body>
 </html>

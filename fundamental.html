@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <script>try{if(localStorage.getItem("ka-tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap");var _p=new URLSearchParams(location.search).get("lang"),_b=_p==="en"||_p==="id"?_p:localStorage.getItem("ka-bahasa");if(_b==="en"){document.documentElement.lang="en";document.documentElement.setAttribute("data-bahasa","en");document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending");},450);}}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=20261217b">
+<link rel="stylesheet" href="style.css?v=20261220a">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script type="application/ld+json">
 {
@@ -81,10 +81,10 @@
             <a href="dinamika.html" data-i18n="nav.ch02"><strong>02 &middot; Dinamika Newton</strong><em>Hukum Newton, hambatan udara, DBB &amp; gesekan (Fase F &middot; 9702 §3)</em></a>
             <a href="energi.html" data-i18n="nav.ch03"><strong>03 &middot; Usaha, Energi &amp; Kekekalan</strong><em>Teorema usaha-energi, pegas, daya &amp; efisiensi (Fase F &middot; 9702 §5)</em></a>
             <a href="momentum.html" data-i18n="nav.ch04"><strong>04 &middot; Momentum &amp; Tumbukan</strong><em>Impuls, kekekalan momentum, elastis vs tak elastis (Fase F &middot; 9702 §3.3)</em></a>
+            <a href="rotasi.html" data-i18n="nav.ch05"><strong>05 &middot; Rotasi Benda Tegar &amp; Gravitasi</strong><em>Gerak melingkar, torsi, momen inersia &amp; orbit Kepler (Fase F &middot; 9702 §4, §12–13)</em></a>
           </div>
           <div class="nav-drop-sep"></div>
           <span class="nav-drop-label" data-i18n="nav.soonLabel">Segera Menyusul</span>
-          <span class="nav-drop-soon" data-i18n="nav.ch05Soon">05 &middot; Rotasi Benda Tegar &amp; Gravitasi <i>Segera</i></span>
           <span class="nav-drop-soon" data-i18n="nav.ch06Soon">06 &middot; Gelombang, Termodinamika &amp; Listrik <i>Segera</i></span>
         </div>
       </div>
@@ -281,6 +281,20 @@
               <p data-i18n="fnd.cm.ms3"><strong>(c)</strong> Nilai pusat: $A = \dfrac{\pi (2{,}40)^2}{4} = 4{,}524\text{ mm}^2$ <span class="ms-pts">[1]</span>. Karena $A \propto d^2$, maka $\dfrac{\Delta A}{A} = 2\,\dfrac{\Delta d}{d} = 2 \times 0{,}417\% = 0{,}833\%$, sehingga $\Delta A = 0{,}00833 \times 4{,}524 = 0{,}0377 \approx 0{,}04\text{ mm}^2$ <span class="ms-pts">[1]</span>. Ditulis dengan 1 angka penting pada $\Delta A$ dan presisi desimal seragam: <strong>$A = (4{,}52 \pm 0{,}04)\text{ mm}^2$</strong> <span class="ms-pts">[1]</span>.</p>
             </div>
           </details>
+        </div>
+
+        <div class="micro-check" data-answer="C" data-mcid="fnd-mc1">
+          <div class="mc-head">
+            <span class="mc-kicker" data-i18n="fnd.mc1.k">Cek Pemahaman Cepat &middot; Akurasi vs Presisi</span>
+            <span class="mc-status"></span>
+          </div>
+          <p class="mc-q" data-i18n="fnd.mc1.q">Seorang siswa mengukur diameter koin yang aslinya $2{,}50\text{ cm}$ sebanyak $4\times$ memakai jangka sorong yang lupa di-nolkan (zero error $+0{,}20\text{ cm}$), menghasilkan: $2{,}70;\; 2{,}71;\; 2{,}70;\; 2{,}69\text{ cm}$. Hasil ini tergolong:</p>
+          <div class="mc-opts">
+            <button type="button" class="mc-opt" data-opt="A" data-i18n="fnd.mc1.a">Akurat dan presisi tinggi</button>
+            <button type="button" class="mc-opt" data-opt="B" data-i18n="fnd.mc1.b">Akurat tetapi tidak presisi</button>
+            <button type="button" class="mc-opt" data-opt="C" data-i18n="fnd.mc1.c">Presisi tinggi tetapi tidak akurat (galat sistematis)</button>
+          </div>
+          <div class="mc-fb" hidden data-i18n="fnd.mc1.fb"><strong>Tepat!</strong> Sebaran datanya super rapat ($\pm 0{,}01\text{ cm}$ = <em>presisi tinggi</em>), tetapi seluruhnya bergeser $+0{,}20\text{ cm}$ dari nilai asli akibat <em>zero error</em> (= <em>galat sistematis</em>, merusak akurasi). Merata-rata data tak bisa memperbaiki galat sistematis!</div>
         </div>
       </div>
 
@@ -891,6 +905,7 @@
           <a href="dinamika.html" data-i18n="foot.ch02">02 &middot; Dinamika Newton</a>
           <a href="energi.html" data-i18n="foot.ch03">03 &middot; Usaha &amp; Energi</a>
           <a href="momentum.html" data-i18n="foot.ch04">04 &middot; Momentum &amp; Tumbukan</a>
+          <a href="rotasi.html" data-i18n="foot.ch05">05 &middot; Rotasi &amp; Gravitasi</a>
         </div>
         <div class="footer-col">
           <h4 data-i18n="foot.col2">Pengayaan &amp; Olimpiade</h4>
@@ -918,9 +933,9 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-<script src="i18n/common.js?v=20261217b"></script>
-<script src="i18n/fundamental.js?v=20261217b"></script>
-<script src="i18n/hints.js?v=20261217b"></script>
-<script src="script.js?v=20261217b"></script>
+<script src="i18n/common.js?v=20261220a"></script>
+<script src="i18n/fundamental.js?v=20261220a"></script>
+<script src="i18n/hints.js?v=20261220a"></script>
+<script src="script.js?v=20261220a"></script>
 </body>
 </html>

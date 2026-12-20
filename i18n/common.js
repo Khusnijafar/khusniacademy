@@ -30,6 +30,7 @@
     'nav.ch02': '<strong>02 &middot; Newtonian Dynamics</strong><em>Newton’s laws, drag, FBD &amp; friction (Phase F &middot; 9702 §3)</em>',
     'nav.ch03': '<strong>03 &middot; Work, Energy &amp; Conservation</strong><em>Work–energy theorem, springs, power &amp; efficiency (Phase F &middot; 9702 §5)</em>',
     'nav.ch04': '<strong>04 &middot; Momentum &amp; Collisions</strong><em>Impulse, conservation of momentum, elastic vs inelastic (Phase F &middot; 9702 §3.3)</em>',
+    'nav.ch05': '<strong>05 &middot; Rigid Body Rotation &amp; Gravity</strong><em>Circular motion, torque, moment of inertia &amp; Kepler orbits (Phase F &middot; 9702 §4, §12–13)</em>',
     'nav.soonLabel': 'Coming Soon',
     'nav.ch03Soon': '03 &middot; Work, Energy &amp; Conservation <i>Soon</i>',
     'nav.ch04Soon': '04 &middot; Momentum &amp; Collisions <i>Soon</i>',
@@ -74,6 +75,7 @@
     'foot.ch02': '02 &middot; Newtonian Dynamics',
     'foot.ch03': '03 &middot; Work &amp; Energy',
     'foot.ch04': '04 &middot; Momentum &amp; Collisions',
+    'foot.ch05': '05 &middot; Rotation &amp; Gravity',
     'foot.ch03Soon': '03 &middot; Work &amp; Energy (Soon)',
     'foot.col2': 'Enrichment &amp; Olympiad',
     'foot.kemajuan': 'Progress Dashboard &amp; Tryout',
@@ -91,14 +93,15 @@
     'href.phet.proj': 'https://phet.colorado.edu/en/simulations/projectile-motion',
     'href.phet.force': 'https://phet.colorado.edu/en/simulations/forces-and-motion-basics',
     'href.phet.energy': 'https://phet.colorado.edu/en/simulations/energy-skate-park',
-    'href.phet.coll': 'https://phet.colorado.edu/en/simulations/collision-lab'
+    'href.phet.coll': 'https://phet.colorado.edu/en/simulations/collision-lab',
+    'href.phet.grav': 'https://phet.colorado.edu/en/simulations/gravity-and-orbits'
   });
 
   // Page titles & meta descriptions in English
   window.KA_PAGE_META_EN = {
     index: {
       title: 'Khusni Academy — Indonesian National Curriculum Physics with the Cambridge Approach (ID & EN)',
-      desc: 'Free bilingual high-school physics platform pairing Indonesia’s Kurikulum Merdeka (Phase E–F) with the Cambridge Approach (IGCSE 0625 & AS/A Level 9702): 5 full mechanics chapters, 8 interactive labs, timed mock exams, offline PWA, and Olympiad prep.'
+      desc: 'Free bilingual high-school physics platform pairing Indonesia’s Kurikulum Merdeka (Phase E–F) with the Cambridge Approach (IGCSE 0625 & AS/A Level 9702): 6 full mechanics chapters, 9 interactive labs, timed mock exams, offline PWA, and Olympiad prep.'
     },
     fundamental: {
       title: 'Measurement, Uncertainties, Dimensions & Vectors (Phase E/F · Cambridge 9702 §1) | Khusni Academy',
@@ -119,6 +122,10 @@
     momentum: {
       title: 'Linear Momentum, Impulse & Collisions — Elastic, Inelastic & Rockets (Phase F · Cambridge 9702 §3.3) | Khusni Academy',
       desc: 'Kurikulum Merdeka Phase F Momentum & Collisions with Cambridge 0625/9702 Approach: impulse & airbags, conservation of momentum, elastic vs inelastic collisions, 1D collision bench lab, ballistic pendulum, center-of-mass frame & Tsiolkovsky rocket equation.'
+    },
+    rotasi: {
+      title: 'Circular Motion, Rigid Body Rotation & Gravity — Torque, Inertia & Kepler (Phase F · Cambridge 9702 §4, §12–13) | Khusni Academy',
+      desc: 'Kurikulum Merdeka Phase F Rotation & Gravitation with Cambridge 9702 Approach: centripetal force, torque & equilibrium, moment of inertia, rolling race & Kepler orbit lab, angular momentum, Newton’s gravity & geostationary satellites.'
     },
     olimpiade: {
       title: 'Physics Olympiad Preparation (OSN to IPhO) — Bridging Merdeka, Cambridge & Competition | Khusni Academy',
@@ -434,6 +441,7 @@
       dinamika: 'Bab 02 \u00b7 Dinamika',
       energi: 'Bab 03 \u00b7 Usaha & Energi',
       momentum: 'Bab 04 \u00b7 Momentum',
+      rotasi: 'Bab 05 \u00b7 Rotasi & Gravitasi',
       math: 'Alat Matematika',
       constTitle: 'Konstanta Fisika Standar (Cambridge 9702 & SI)',
       prefTitle: 'Awalan Satuan SI',
@@ -456,6 +464,7 @@
       dinamika: 'Ch 02 \u00b7 Dynamics',
       energi: 'Ch 03 \u00b7 Work & Energy',
       momentum: 'Ch 04 \u00b7 Momentum',
+      rotasi: 'Ch 05 \u00b7 Rotation & Gravity',
       math: 'Math Toolkit',
       constTitle: 'Standard Physical Constants (Cambridge 9702 & SI)',
       prefTitle: 'SI Unit Prefixes',
@@ -624,6 +633,36 @@
       trapId: 'Jangan pakai kekekalan energi kinetik pada tumbukan menyatu (e = 0) atau bandul balistik \u2014 E_k hilang jadi panas saat tumbukan!',
       trapEn: 'Never apply kinetic energy conservation across a sticking collision (e = 0) or ballistic impact \u2014 E_k turns into heat!' },
 
+    // --- BAB 05: ROTASI BENDA TEGAR & GRAVITASI ---
+    { cat: 'rotasi', href: 'rotasi.html#melingkar',
+      id: 'Gerak Melingkar & Percepatan Sentripetal', en: 'Uniform Circular Motion & Centripetal Force',
+      tex: '$$\\omega = \\frac{2\\pi}{T} = 2\\pi f, \\quad v = \\omega r$$$$a_c = \\frac{v^2}{r} = \\omega^2 r, \\qquad F_c = \\frac{mv^2}{r} = m\\omega^2 r$$',
+      validId: 'Lintasan melingkar berjari-jari r; F_c adalah resultan gaya nyata menuju pusat (tegangan, gesek statis, atau gravitasi).',
+      validEn: 'Circular path of radius r; F_c is the resultant of real inward forces (tension, static friction, or gravity).',
+      trapId: 'Jangan pernah menggambar panah tambahan bernama "F_c" di DBB! Sentripetal adalah PERAN resultan gaya menuju pusat.',
+      trapEn: 'Never draw an extra "F_c" arrow on an FBD! Centripetal is the ROLE played by the net inward force.' },
+    { cat: 'rotasi', href: 'rotasi.html#torsi',
+      id: 'Torsi, Kopel & Kesetimbangan Benda Tegar', en: 'Torque, Couples & Static Equilibrium',
+      tex: '$$\\tau = rF\\sin\\theta = F\\,d_{\\perp}, \\qquad \\tau_{\\text{kopel}} = F\\,d$$$$\\sum\\vec{F} = 0 \\;\\;\\land\\;\\; \\sum\\tau = 0$$',
+      validId: 'd_\u22a5 adalah jarak tegak lurus garis kerja gaya terhadap poros; kopel menghasilkan \u03a3F = 0 dan torsi murni Fd.',
+      validEn: 'd_\u22a5 is the perpendicular lever arm from the pivot; a couple yields \u03a3F = 0 and pure torque Fd.',
+      trapId: 'Memilih poros tepat di titik gaya tak dikenal langsung membuat lengan momennya nol sehingga persamaan super ringkas!',
+      trapEn: 'Placing the pivot directly on an unknown force makes its lever arm zero, instantly simplifying the algebra!' },
+    { cat: 'rotasi', href: 'rotasi.html#inersia',
+      id: 'Momen Inersia, Dinamika Rotasi & Momentum Sudut', en: 'Moment of Inertia, Rolling & Angular Momentum',
+      tex: '$$\\sum\\tau = I\\alpha, \\quad E_{k,\\text{rot}} = \\tfrac12 I\\omega^2, \\quad L = I\\omega$$$$a_{\\text{gelinding}} = \\frac{g\\sin\\theta}{1 + I/(mR^2)}$$',
+      validId: 'Benda tegar menggelinding tanpa selip (v = \u03c9R); L kekal jika \u03a3\u03c4_eks = 0.',
+      validEn: 'Rigid body rolling without slipping (v = \u03c9R); L is conserved when \u03a3\u03c4_ext = 0.',
+      trapId: 'Percepatan benda menggelinding TIDAK bergantung pada massa m atau jari-jari R \u2014 hanya pada faktor bentuk k = I/(mR\u00b2)!',
+      trapEn: 'Rolling acceleration is independent of mass m and radius R \u2014 only shape factor k = I/(mR\u00b2) decides the winner!' },
+    { cat: 'rotasi', href: 'rotasi.html#gravitasi',
+      id: 'Gravitasi Newton, Kelajuan Orbit & Hukum III Kepler', en: 'Newton\u2019s Gravity, Orbital Speed & Kepler\u2019s 3rd Law',
+      tex: '$$F = G\\frac{Mm}{r^2}, \\quad v_{\\text{orbit}} = \\sqrt{\\frac{GM}{r}}, \\quad v_{\\text{lepas}} = \\sqrt{\\frac{2GM}{r}}$$$$T^2 = \\frac{4\\pi^2}{GM}\\,r^3$$',
+      validId: 'Orbit melingkar di sekitar massa pusat M (dengan r diukur dari PUSAT planet, bukan permukaan!).',
+      validEn: 'Circular orbit around central mass M (with r measured from the planet’s CENTER, not surface!).',
+      trapId: 'Jebakan klasik: pada ketinggian h di atas permukaan Bumi berjari-jari R, jarak dari pusat adalah r = R + h!',
+      trapEn: 'Classic trap: at altitude h above a planet of radius R, center-to-center distance is r = R + h!' },
+
     // --- ALAT MATEMATIKA FISIKA ---
     { cat: 'math', href: 'fundamental.html#vektor',
       id: 'Segitiga Istimewa Fisika (37\u00b0 / 53\u00b0 & 30\u00b0 / 45\u00b0 / 60\u00b0)', en: 'Physics Special Angles (37\u00b0/53\u00b0 & 30\u00b0/45\u00b0/60\u00b0)',
@@ -654,10 +693,11 @@
     { type: 'lab', href: 'dinamika.html#lab-miring', id: 'Lab Bidang Miring & Gaya Gesek', en: 'Inclined Plane & Friction Lab', subId: 'Bab 02 \u00b7 Sudut kritis tan \u03b8 = \u03bcs, DBB & invariansi massa', subEn: 'Ch 02 \u00b7 Critical angle tan \u03b8 = \u03bcs, FBD & mass invariance', kw: 'bidang miring gesek statis kinetis normal dbb fbd newton' },
     { type: 'lab', href: 'energi.html#lab-energi', id: 'Lab Roller Coaster Konservasi Energi', en: 'Energy Conservation Roller Coaster Lab', subId: 'Bab 03 \u00b7 Diagram batang live Ek, Ep, E_termal & gesekan', subEn: 'Ch 03 \u00b7 Live Ek, Ep, E_thermal bars & track friction', kw: 'roller coaster energi kinetik potensial termal kekekalan usaha' },
     { type: 'lab', href: 'momentum.html#lab-tumbukan', id: 'Lab Meja Tumbukan 1D (Elastis vs Tak Elastis)', en: '1D Collision Bench Lab (Elastic vs Inelastic)', subId: 'Bab 04 \u00b7 Rel udara, restitusi e, pusat massa & neraca Ek', subEn: 'Ch 04 \u00b7 Air track, restitution e, center of mass & Ek', kw: 'tumbukan collision elastis lenting menyatu momentum impuls restitusi' },
+    { type: 'lab', href: 'rotasi.html#lab-rotasi', id: 'Lab Lomba Menggelinding & Orbit Kepler', en: 'Rolling Race & Kepler Orbit Lab', subId: 'Bab 05 \u00b7 Bola/silinder/cincin menggelinding, energi rotasi & satelit geostasioner', subEn: 'Ch 05 \u00b7 Rolling race, rotational KE split & geostationary satellite orbit', kw: 'rotasi menggelinding momen inersia bola silinder cincin kepler orbit geostasioner gravitasi' },
 
     // --- Halaman Evaluasi & Hub ---
-    { type: 'page', href: 'kemajuan.html#tryout', id: 'Mode Tryout Berwaktu (Paper 1 / PAS / OSN-K)', en: 'Timed Mock Exam Mode (Paper 1 / Term / OSN-K)', subId: 'Simulasi ujian berwaktu lintas Bab 00\u201304 dengan diagnostik topik', subEn: 'Timed cross-chapter exam (Ch 00\u201304) with topic diagnostics', kw: 'tryout ujian mock exam paper 1 pas utbk osn timer' },
-    { type: 'page', href: 'kemajuan.html', id: 'Dashboard Kemajuan & Bank Soal Salah', en: 'Learning Progress Dashboard & Mistake Bank', subId: 'Pantau 105 soal bab, 24 misi lab & ulangi soal yang salah saja', subEn: 'Track 105 quizzes, 24 lab missions & redo missed questions', kw: 'dashboard kemajuan progres bank soal salah backup json' },
+    { type: 'page', href: 'kemajuan.html#tryout', id: 'Mode Tryout Berwaktu (Paper 1 / PAS / OSN-K)', en: 'Timed Mock Exam Mode (Paper 1 / Term / OSN-K)', subId: 'Simulasi ujian berwaktu lintas Bab 00\u201305 dengan diagnostik topik', subEn: 'Timed cross-chapter exam (Ch 00\u201305) with topic diagnostics', kw: 'tryout ujian mock exam paper 1 pas utbk osn timer' },
+    { type: 'page', href: 'kemajuan.html', id: 'Dashboard Kemajuan & Bank Soal Salah', en: 'Learning Progress Dashboard & Mistake Bank', subId: 'Pantau 124 soal bab, 27 misi lab & ulangi soal yang salah saja', subEn: 'Track 124 quizzes, 27 lab missions & redo missed questions', kw: 'dashboard kemajuan progres bank soal salah backup json' },
     { type: 'page', href: 'olimpiade.html', id: 'Jalur Ambis Olimpiade Fisika (OSN \u2013 IPhO)', en: 'Physics Olympiad Roadmap (OSN \u2013 IPhO)', subId: 'Perencana jadwal belajar, rak buku Morin/Irodov & checklist', subEn: 'Study planner, Morin/Irodov booklist & readiness checklist', kw: 'olimpiade osn osnk osnp apho ipho morin irodov kalda halliday' },
     { type: 'page', href: 'tokoh.html', id: 'Kisah 8 Fisikawan & Eksperimen Agung', en: '8 Great Physicists & Landmark Experiments', subId: 'Archimedes, Ibn al-Haytham, Galileo, Newton, Faraday, Einstein, Noether, Feynman', subEn: 'Archimedes, Ibn al-Haytham, Galileo, Newton, Faraday, Einstein, Noether, Feynman', kw: 'tokoh sejarah fisikawan galileo newton einstein feynman noether faraday archimedes' },
 
@@ -677,6 +717,9 @@
     { type: 'materi', href: 'energi.html#daya', id: 'Bab 03 \u00b7 Daya (P = Fv), Efisiensi & Loop-the-Loop \u221a5gR', en: 'Ch 03 \u00b7 Power (P = Fv), Efficiency & \u221a5gR Loop-the-Loop', subId: 'Cambridge Paper 2 mobil listrik, kurva U(x) & kesetimbangan stabil', subEn: 'Cambridge Paper 2 EV climb, U(x) curves & stable equilibrium', kw: 'daya power watt efisiensi loop lingkaran kurva potensial stabil' },
     { type: 'materi', href: 'momentum.html#impuls', id: 'Bab 04 \u00b7 Momentum Linear, Impuls & Fisika Airbag', en: 'Ch 04 \u00b7 Linear Momentum, Impulse & Airbag Physics', subId: 'p = mv, luas grafik F\u2013t, tanda vektor pantulan & keselamatan', subEn: 'p = mv, F\u2013t area, rebound sign trap & crash safety', kw: 'momentum impuls airbag grafik ft pantulan vektor' },
     { type: 'materi', href: 'momentum.html#kekekalan-p', id: 'Bab 04 \u00b7 Kekekalan Momentum, Restitusi & Bandul Balistik', en: 'Ch 04 \u00b7 Conservation of Momentum, Restitution & Ballistic Pendulum', subId: 'Elastis (e=1), tak elastis (e=0), rekoil & soal Cambridge Paper 2', subEn: 'Elastic (e=1), inelastic (e=0), recoil & Paper 2 practice', kw: 'kekekalan momentum restitusi tumbukan elastis lenting bandul balistik rekoil' },
-    { type: 'materi', href: 'momentum.html#pusat-massa', id: 'Bab 04 \u00b7 Kerangka Pusat Massa, Biliar 90\u00b0 & Roket Tsiolkovsky', en: 'Ch 04 \u00b7 Center-of-Mass Frame, 90\u00b0 Billiards & Tsiolkovsky Rocket', subId: 'Trik v_cm Olimpiade, tumbukan 2D & gaya dorong roket', subEn: 'Olympiad CM shortcut, 2D elastic billiards & rocket thrust', kw: 'pusat massa cm biliar 90 derajat roket tsiolkovsky thrust' }
+    { type: 'materi', href: 'momentum.html#pusat-massa', id: 'Bab 04 \u00b7 Kerangka Pusat Massa, Biliar 90\u00b0 & Roket Tsiolkovsky', en: 'Ch 04 \u00b7 Center-of-Mass Frame, 90\u00b0 Billiards & Tsiolkovsky Rocket', subId: 'Trik v_cm Olimpiade, tumbukan 2D & gaya dorong roket', subEn: 'Olympiad CM shortcut, 2D elastic billiards & rocket thrust', kw: 'pusat massa cm biliar 90 derajat roket tsiolkovsky thrust' },
+    { type: 'materi', href: 'rotasi.html#melingkar', id: 'Bab 05 \u00b7 Gerak Melingkar Beraturan & Gaya Sentripetal', en: 'Ch 05 \u00b7 Uniform Circular Motion & Centripetal Force', subId: 'Radian, \u03c9 = 2\u03c0/T, a_c = v\u00b2/r, tikungan & lingkaran vertikal', subEn: 'Radians, \u03c9 = 2\u03c0/T, a_c = v\u00b2/r, banked curves & vertical loops', kw: 'melingkar circular sentripetal radian omega periode frekuensi' },
+    { type: 'materi', href: 'rotasi.html#torsi', id: 'Bab 05 \u00b7 Torsi, Kopel, Momen Inersia & Menggelinding', en: 'Ch 05 \u00b7 Torque, Couples, Moment of Inertia & Rolling', subId: '\u03c4 = rF sin \u03b8, kesetimbangan statis, I = kmR\u00b2 & lomba menggelinding', subEn: '\u03c4 = rF sin \u03b8, static equilibrium, I = kmR\u00b2 & rolling race', kw: 'torsi kopel momen gaya kesetimbangan inersia menggelinding yo-yo' },
+    { type: 'materi', href: 'rotasi.html#gravitasi', id: 'Bab 05 \u00b7 Momentum Sudut, Gravitasi Newton & Orbit Kepler', en: 'Ch 05 \u00b7 Angular Momentum, Newton\u2019s Gravity & Kepler Orbits', subId: 'Penari es L = I\u03c9, F = GMm/r\u00b2, satelit geostasioner & Paper 2', subEn: 'Ice skater L = I\u03c9, F = GMm/r\u00b2, geostationary orbit & Paper 2', kw: 'momentum sudut gravitasi newton kepler satelit geostasioner orbit lepas' }
   ];
 })();
