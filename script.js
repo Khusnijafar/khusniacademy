@@ -992,6 +992,7 @@ function initGlosarium() {
     const cats = [
       ['all', u.all],
       ['fundamental', u.fundamental],
+      ['vektor', u.vektor],
       ['kinematika', u.kinematika],
       ['dinamika', u.dinamika],
       ['olimpiade', u.olimpiade]
@@ -4194,6 +4195,7 @@ function initFormulaBooklet() {
       ['all', u.all],
       ['constants', u.constants],
       ['fundamental', u.fundamental],
+      ['vektor', u.vektor],
       ['kinematika', u.kinematika],
       ['dinamika', u.dinamika],
       ['energi', u.energi],
@@ -4445,12 +4447,13 @@ function initKemajuanHub() {
   qbank.forEach(q => { qById[q.qid] = q; });
 
   const CHAPTERS = [
-    { key: 'fundamental', code: '00', href: 'fundamental.html', id: 'Cara Berpikir Fisika', en: 'Thinking Like a Physicist' },
-    { key: 'kinematika',  code: '01', href: 'kinematika.html',  id: 'Kinematika Gerak',     en: 'Kinematics' },
-    { key: 'dinamika',    code: '02', href: 'dinamika.html',    id: 'Dinamika Newton',      en: 'Newtonian Dynamics' },
-    { key: 'energi',      code: '03', href: 'energi.html',      id: 'Usaha & Energi',       en: 'Work & Energy' },
-    { key: 'momentum',    code: '04', href: 'momentum.html',    id: 'Momentum & Tumbukan',  en: 'Momentum & Collisions' },
-    { key: 'rotasi',      code: '05', href: 'rotasi.html',      id: 'Rotasi & Gravitasi',   en: 'Rotation & Gravity' }
+    { key: 'fundamental', code: '00',  href: 'fundamental.html', id: 'Pengukuran & Dimensi',  en: 'Measurement & Dimensions' },
+    { key: 'vektor',      code: '00B', href: 'vektor.html',      id: 'Vektor & Aljabar Arah', en: 'Vectors & Direction' },
+    { key: 'kinematika',  code: '01',  href: 'kinematika.html',  id: 'Kinematika Gerak',      en: 'Kinematics' },
+    { key: 'dinamika',    code: '02',  href: 'dinamika.html',    id: 'Dinamika Newton',       en: 'Newtonian Dynamics' },
+    { key: 'energi',      code: '03',  href: 'energi.html',      id: 'Usaha & Energi',        en: 'Work & Energy' },
+    { key: 'momentum',    code: '04',  href: 'momentum.html',    id: 'Momentum & Tumbukan',   en: 'Momentum & Collisions' },
+    { key: 'rotasi',      code: '05',  href: 'rotasi.html',      id: 'Rotasi & Gravitasi',    en: 'Rotation & Gravity' }
   ];
 
   const TIERS = [
@@ -4464,7 +4467,7 @@ function initKemajuanHub() {
   const LABS = [
     { key: 'alat-ukur',     href: 'fundamental.html#lab-alat-ukur',  ch: '00', id: 'Jangka Sorong & Mikrometer', en: 'Caliper & Micrometer Gauge' },
     { key: 'dimensi',       href: 'fundamental.html#lab-dimensi',    ch: '00', id: 'Mesin Penebak Rumus',        en: 'Dimensional Formula-Finder' },
-    { key: 'vektor',        href: 'fundamental.html#lab-vektor',     ch: '00', id: 'Meja Vektor 2D',             en: '2D Vector Addition Table' },
+    { key: 'vektor',        href: 'vektor.html#lab-vektor',          ch: '00B', id: 'Meja Vektor 2D',             en: '2D Vector Addition Table' },
     { key: 'gerak-lurus',   href: 'kinematika.html#lab-gerak',       ch: '01', id: 'Grafik x\u2013t & v\u2013t Gerak Lurus', en: 'Linear Motion x\u2013t & v\u2013t Graphs' },
     { key: 'parabola',      href: 'kinematika.html#lab-parabola',    ch: '01', id: 'Gerak Parabola & Planet',    en: 'Projectile & Planetary Gravity' },
     { key: 'bidang-miring', href: 'dinamika.html#lab-miring',        ch: '02', id: 'Bidang Miring & Gaya Gesek', en: 'Inclined Plane & Friction' },
@@ -4496,7 +4499,7 @@ function initKemajuanHub() {
       titleId: 'Simulasi Cambridge Paper 1', titleEn: 'Cambridge Paper 1 Style Mock',
       descId: '15 soal bergaya Paper 1 (mengutamakan alat ukur presisi, rambat galat, grafik, daya, momentum, & orbit).',
       descEn: '15 Paper 1–style items prioritizing precision gauges, uncertainties, graphs, power, momentum & orbits.',
-      prioritize: q => !!q.tryoutOnly || q.topic === 'ukur' || q.topic === 'gerak-grafik' || q.topic === 'newton-dbb' || q.topic === 'kekekalan-energi' || q.topic === 'tumbukan' || q.topic === 'melingkar' || q.topic === 'gravitasi'
+      prioritize: q => !!q.tryoutOnly || q.topic === 'ukur' || q.topic === 'vektor-komponen' || q.topic === 'gerak-grafik' || q.topic === 'newton-dbb' || q.topic === 'kekekalan-energi' || q.topic === 'tumbukan' || q.topic === 'melingkar' || q.topic === 'gravitasi'
     },
     {
       id: 'osnk', count: 12, mins: 25,
@@ -5005,6 +5008,7 @@ function initKemajuanHub() {
     const filterBtns = [
       ['all', (en ? 'All' : 'Semua') + ' (' + st.wrongList.length + ')'],
       ['fundamental', (en ? 'Ch 00' : 'Bab 00') + ' (' + st.wrongList.filter(x => x.q.chapter === 'fundamental').length + ')'],
+      ['vektor',      (en ? 'Ch 00B' : 'Bab 00B') + ' (' + st.wrongList.filter(x => x.q.chapter === 'vektor').length + ')'],
       ['kinematika',  (en ? 'Ch 01' : 'Bab 01') + ' (' + st.wrongList.filter(x => x.q.chapter === 'kinematika').length + ')'],
       ['dinamika',    (en ? 'Ch 02' : 'Bab 02') + ' (' + st.wrongList.filter(x => x.q.chapter === 'dinamika').length + ')'],
       ['energi',      (en ? 'Ch 03' : 'Bab 03') + ' (' + st.wrongList.filter(x => x.q.chapter === 'energi').length + ')'],
@@ -5329,12 +5333,14 @@ function initKemajuanHub() {
       '<div class="tr-custom-grid">' +
         '<label><span>' + (en ? 'Chapter scope' : 'Cakupan Bab') + '</span>' +
           '<select id="tr-c-ch">' +
-            '<option value="all">' + (en ? 'All Chapters (00\u201304)' : 'Semua Bab (00\u201304)') + '</option>' +
-            '<option value="fundamental">' + (en ? 'Ch 00 \u00b7 Thinking Like a Physicist' : 'Bab 00 \u00b7 Cara Berpikir Fisika') + '</option>' +
+            '<option value="all">' + (en ? 'All 7 Chapters (00\u201305)' : 'Semua 7 Bab (00\u201305)') + '</option>' +
+            '<option value="fundamental">' + (en ? 'Ch 00 \u00b7 Measurement &amp; Dimensions' : 'Bab 00 \u00b7 Pengukuran &amp; Dimensi') + '</option>' +
+            '<option value="vektor">' + (en ? 'Ch 00B \u00b7 Vectors &amp; Directional Algebra' : 'Bab 00B \u00b7 Vektor &amp; Aljabar Arah') + '</option>' +
             '<option value="kinematika">' + (en ? 'Ch 01 \u00b7 Kinematics' : 'Bab 01 \u00b7 Kinematika') + '</option>' +
             '<option value="dinamika">' + (en ? 'Ch 02 \u00b7 Newtonian Dynamics' : 'Bab 02 \u00b7 Dinamika Newton') + '</option>' +
             '<option value="energi">' + (en ? 'Ch 03 \u00b7 Work &amp; Energy' : 'Bab 03 \u00b7 Usaha &amp; Energi') + '</option>' +
             '<option value="momentum">' + (en ? 'Ch 04 \u00b7 Momentum &amp; Collisions' : 'Bab 04 \u00b7 Momentum &amp; Tumbukan') + '</option>' +
+            '<option value="rotasi">' + (en ? 'Ch 05 \u00b7 Rotation &amp; Gravity' : 'Bab 05 \u00b7 Rotasi &amp; Gravitasi') + '</option>' +
           '</select>' +
         '</label>' +
         '<label><span>' + (en ? 'Difficulty focus' : 'Fokus Tingkat') + '</span>' +

@@ -362,7 +362,7 @@
     'kin.ref.c2m': 'Classic Caltech Lectures',
 
     'kin.pg1s': '&larr; Previous Chapter',
-    'kin.pg1b': 'Ch 00 &middot; Thinking Like a Physicist',
+    'kin.pg1b': 'Ch 00B &middot; Vectors &amp; Algebra of Direction',
     'kin.pg2s': 'Next Chapter &rarr;',
     'kin.pg2b': 'Ch 02 &middot; Dynamics &amp; Newton’s Laws',
     // Video Pembelajaran (English) - kurasi YouTube selaras Cambridge

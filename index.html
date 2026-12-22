@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Khusni Academy — Fisika SMA Kurikulum Nasional dengan Pendekatan Cambridge (ID &amp; EN)</title>
-<meta name="description" content="Sumber belajar Fisika SMA bilingual gratis memadukan Kurikulum Nasional (Kurikulum Merdeka Fase E–F) dengan Pendekatan Cambridge (IGCSE 0625 &amp; AS/A Level 9702): Tujuan Pembelajaran, praktikum &amp; ketidakpastian, 8 simulasi interaktif, soal terstruktur, dan jembatan OSN/IPhO.">
+<meta name="description" content="Sumber belajar Fisika SMA bilingual gratis memadukan Kurikulum Nasional (Kurikulum Merdeka Fase E–F) dengan Pendekatan Cambridge (IGCSE 0625 &amp; AS/A Level 9702): 7 bab lengkap termasuk Bab Vektor mandiri, praktikum &amp; ketidakpastian, 9 simulasi interaktif, soal terstruktur, dan jembatan OSN/IPhO.">
 <meta name="keywords" content="fisika SMA kurikulum merdeka, fisika pendekatan cambridge, IGCSE physics 0625, AS A Level physics 9702, belajar fisika bilingual, olimpiade fisika OSN, simulasi fisika interaktif, Khusni Academy">
 <meta name="author" content="Khusni Academy">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <script>try{if(localStorage.getItem("ka-tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap");var _p=new URLSearchParams(location.search).get("lang"),_b=_p==="en"||_p==="id"?_p:localStorage.getItem("ka-bahasa");if(_b==="en"){document.documentElement.lang="en";document.documentElement.setAttribute("data-bahasa","en");document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending");},450);}}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=20261220a">
+<link rel="stylesheet" href="style.css?v=20261222a">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script type="application/ld+json">
 {
@@ -67,9 +67,13 @@
       "isAccessibleForFree": true,
       "educationalLevel": "SMA / MA & Persiapan Olimpiade Sains",
       "hasPart": [
-        { "@type": "LearningResource", "name": "Bab 00: Cara Berpikir Fisika (Besaran, Analisis Dimensi & Vektor)", "url": "https://khusniacademy.netlify.app/fundamental.html" },
+        { "@type": "LearningResource", "name": "Bab 00: Pengukuran, Ketidakpastian & Analisis Dimensi", "url": "https://khusniacademy.netlify.app/fundamental.html" },
+        { "@type": "LearningResource", "name": "Bab 00B: Vektor & Aljabar Arah (Merdeka Fase F × Cambridge 9702 §1.4)", "url": "https://khusniacademy.netlify.app/vektor.html" },
         { "@type": "LearningResource", "name": "Bab 01: Kinematika Gerak Lurus & Parabola", "url": "https://khusniacademy.netlify.app/kinematika.html" },
         { "@type": "LearningResource", "name": "Bab 02: Dinamika & Hukum Newton", "url": "https://khusniacademy.netlify.app/dinamika.html" },
+        { "@type": "LearningResource", "name": "Bab 03: Usaha, Energi & Kekekalan", "url": "https://khusniacademy.netlify.app/energi.html" },
+        { "@type": "LearningResource", "name": "Bab 04: Momentum & Tumbukan", "url": "https://khusniacademy.netlify.app/momentum.html" },
+        { "@type": "LearningResource", "name": "Bab 05: Rotasi Benda Tegar & Gravitasi", "url": "https://khusniacademy.netlify.app/rotasi.html" },
         { "@type": "LearningResource", "name": "Jalur Ambis Persiapan Olimpiade Fisika (OSN hingga IPhO)", "url": "https://khusniacademy.netlify.app/olimpiade.html" }
       ]
     },
@@ -129,7 +133,8 @@
         <div class="nav-drop-menu">
           <span class="nav-drop-label" data-i18n="nav.avail">Tersedia &mdash; Fase E–F Merdeka &times; Cambridge</span>
           <div class="nav-drop-group">
-            <a href="fundamental.html" data-i18n="nav.ch00"><strong>00 &middot; Cara Berpikir Fisika</strong><em>Pengukuran, ketidakpastian, dimensi &amp; vektor (Fase E/F &middot; 9702 §1)</em></a>
+            <a href="fundamental.html" data-i18n="nav.ch00"><strong>00 &middot; Pengukuran &amp; Dimensi</strong><em>Satuan SI, jangka sorong, ketidakpastian &amp; dimensi (Fase E &middot; 9702 §1.1–1.3)</em></a>
+            <a href="vektor.html" data-i18n="nav.ch00b"><strong>00B &middot; Vektor &amp; Aljabar Arah</strong><em>Skalar vs vektor, penguraian, vektor satuan, dot &amp; cross (Fase F &middot; 9702 §1.4)</em></a>
             <a href="kinematika.html" data-i18n="nav.ch01"><strong>01 &middot; Kinematika</strong><em>Gerak lurus, SUVAT, grafik &amp; parabola (Fase F &middot; 9702 §2)</em></a>
             <a href="dinamika.html" data-i18n="nav.ch02"><strong>02 &middot; Dinamika Newton</strong><em>Hukum Newton, hambatan udara, DBB &amp; gesekan (Fase F &middot; 9702 §3)</em></a>
             <a href="energi.html" data-i18n="nav.ch03"><strong>03 &middot; Usaha, Energi &amp; Kekekalan</strong><em>Teorema usaha-energi, pegas, daya &amp; efisiensi (Fase F &middot; 9702 §5)</em></a>
@@ -216,7 +221,7 @@
         </div>
         <div class="ren-card-placard">
           <h3 data-i18n="idx.gal.c1h">Cara Berpikir Fisika</h3>
-          <span class="ren-card-cat" data-i18n="idx.gal.c1cat">Bab 00 &middot; Pengukuran &amp; Vektor</span>
+          <span class="ren-card-cat" data-i18n="idx.gal.c1cat">Bab 00 &middot; Pengukuran &amp; Dimensi</span>
         </div>
       </a>
 
@@ -276,9 +281,9 @@
 
 <section class="stats-strip">
   <div class="container">
-    <div class="stat-item"><span class="stat-num" data-count="6">6</span><span class="stat-label" data-i18n="idx.stat1">Bab Mendalam Siap Dipelajari</span></div>
+    <div class="stat-item"><span class="stat-num" data-count="7">7</span><span class="stat-label" data-i18n="idx.stat1">Bab Mendalam Siap Dipelajari</span></div>
     <div class="stat-item"><span class="stat-num" data-count="9">9</span><span class="stat-label" data-i18n="idx.stat2">Laboratorium Interaktif</span></div>
-    <div class="stat-item"><span class="stat-num" data-count="132" data-suffix="+">132+</span><span class="stat-label" data-i18n="idx.stat3">Soal Bertingkat &amp; Teka-Teki</span></div>
+    <div class="stat-item"><span class="stat-num" data-count="151" data-suffix="+">151+</span><span class="stat-label" data-i18n="idx.stat3">Soal Bertingkat &amp; Teka-Teki</span></div>
     <div class="stat-item"><span class="stat-num" data-count="15" data-suffix="+">15+</span><span class="stat-label" data-i18n="idx.stat4">Buku &amp; Rujukan Kelas Dunia</span></div>
   </div>
 </section>
@@ -305,7 +310,7 @@
       <div class="card feature-card reveal">
         <div class="icon-box"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M3 17l5-5 4 4 7-8"/><path d="M3 21h18"/></svg></div>
         <h4 data-i18n="idx.phil.c3h">Lab Visual &amp; Soal Paper 2</h4>
-        <p data-i18n="idx.phil.c3p">8 simulasi interaktif dipasangkan dengan latihan uraian terstruktur ala <em>Cambridge Paper 2</em> lengkap dengan rubrik poin <em>Mark Scheme</em>.</p>
+        <p data-i18n="idx.phil.c3p">9 simulasi interaktif dipasangkan dengan latihan uraian terstruktur ala <em>Cambridge Paper 2</em> lengkap dengan rubrik poin <em>Mark Scheme</em>.</p>
       </div>
       <div class="card feature-card reveal">
         <div class="icon-box gold"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4Z"/></svg></div>
@@ -558,13 +563,13 @@
 
         <div class="card subject-card gold-accent">
           <div class="subject-top">
-            <span class="subject-num" data-i18n="idx.m0b.num">BAB 00B &middot; JEMBATAN X&rarr;XI</span>
-            <span class="badge live" data-i18n="idx.m0b.badge">Tersedia + Lab Vektor</span>
+            <span class="subject-num" data-i18n="idx.m0b.num">BAB 00B &middot; BAB MANDIRI (X&rarr;XI)</span>
+            <span class="badge live" data-i18n="idx.m0b.badge">Bab Penuh + Lab &amp; 8 Video</span>
           </div>
-          <h3 data-i18n="idx.m0b.h">Skalar, Vektor 2D &amp; Penguraian</h3>
-          <span class="subject-curr" data-i18n="idx.m0b.curr">Merdeka Fase E&rarr;F &middot; Cambridge 9702 §1.4</span>
-          <p data-i18n="idx.m0b.p">Membedakan besaran skalar &amp; vektor, penguraian komponen $F_x, F_y$, aturan jajaran genjang, <strong>Lab Vektor 2D</strong>, serta pengantar perkalian titik &amp; silang untuk Mekanika.</p>
-          <a href="fundamental.html#vektor" class="subject-link" data-i18n="idx.m0b.link">Pelajari Vektor 2D &rarr;</a>
+          <h3 data-i18n="idx.m0b.h">Vektor &amp; Aljabar Arah</h3>
+          <span class="subject-curr" data-i18n="idx.m0b.curr">Merdeka Fase F (Bab 1) &middot; Cambridge 0625 §1.1 &amp; 9702 §1.4</span>
+          <p data-i18n="idx.m0b.p">Skalar vs vektor, metode segitiga &amp; jajaran genjang, penguraian komponen, vektor satuan 3D ($\hat{i},\hat{j},\hat{k}$), <strong>Lab Vektor 2D</strong>, <em>dot &amp; cross product</em>, Paper 2, 19 soal &amp; 8 video kurasi.</p>
+          <a href="vektor.html" class="subject-link" data-i18n="idx.m0b.link">Pelajari Bab 00B &rarr;</a>
         </div>
 
         <div class="card subject-card disabled">
@@ -790,7 +795,7 @@
     </div>
     <div class="faq-list reveal">
       <details><summary><span data-i18n="idx.faq.q0">Apa maksud Kurikulum Nasional dengan Pendekatan Cambridge di sini?</span><span class="faq-icon">+</span></summary><div class="faq-body"><p data-i18n="idx.faq.a0">Cakupan dan urutan materi mengikuti <strong>Kurikulum Merdeka (Fase E Kelas X &amp; Fase F Kelas XI&ndash;XII)</strong> sehingga selaras dengan pelajaran sekolah di Indonesia. Cara penyampaiannya memakai <strong>pedagogi Cambridge (IGCSE 0625 &amp; AS/A Level 9702)</strong>: tiap bab dilengkapi <em>Learning Objectives</em> berbasis <em>Command Words</em>, penguatan eksperimen &amp; ketidakpastian pengukuran, jembatan notasi nasional&ndash;internasional (GLBB &harr; SUVAT), serta soal uraian terstruktur lengkap dengan <em>Mark Scheme</em>.</p></div></details>
-      <details><summary><span data-i18n="idx.faq.q1">Urutan terbaik untuk mulai belajar dari nol itu bagaimana?</span><span class="faq-icon">+</span></summary><div class="faq-body"><p data-i18n="idx.faq.a1">Mulailah dari <a href="fundamental.html">Bab 00: Cara Berpikir Fisika</a> (Fase E Pengukuran, ketidakpastian, dimensi &amp; vektor), lalu lanjutkan ke <a href="kinematika.html">Bab 01: Kinematika</a> dan <a href="dinamika.html">Bab 02: Dinamika Newton</a> (Fase F). Ketiga bab ini adalah fondasi untuk 80% fisika SMA, Cambridge, maupun Olimpiade.</p></div></details>
+      <details><summary><span data-i18n="idx.faq.q1">Urutan terbaik untuk mulai belajar dari nol itu bagaimana?</span><span class="faq-icon">+</span></summary><div class="faq-body"><p data-i18n="idx.faq.a1">Mulailah dari <a href="fundamental.html">Bab 00: Pengukuran &amp; Dimensi</a> (Fase E), lanjutkan ke bab mandiri <a href="vektor.html">Bab 00B: Vektor &amp; Aljabar Arah</a> (Fase F Bab 1), baru masuk ke <a href="kinematika.html">Bab 01: Kinematika</a> dan <a href="dinamika.html">Bab 02: Dinamika Newton</a>. Fondasi ini menopang seluruh Fisika SMA, Cambridge, maupun Olimpiade.</p></div></details>
       <details><summary><span data-i18n="idx.faq.q2">Saya kelas 10 dan ingin ikut OSN Fisika, apakah belum terlambat?</span><span class="faq-icon">+</span></summary><div class="faq-body"><p data-i18n="idx.faq.a2">Sama sekali belum terlambat &mdash; justru kelas 10 awal adalah waktu paling ideal! Buka halaman <a href="olimpiade.html">Jalur Olimpiade</a> untuk menggunakan perencana jadwal harian, melihat urutan buku dari Halliday-Krane ke David Morin, serta mencentang checklist kesiapan awalmu.</p></div></details>
       <details><summary><span data-i18n="idx.faq.q3">Apakah semua materi, simulasi, dan fitur penyimpanan progres gratis?</span><span class="faq-icon">+</span></summary><div class="faq-body"><p data-i18n="idx.faq.a3">Ya, 100% gratis dan tanpa perlu mendaftar akun. Jawaban latihan soal serta checklist kesiapanmu disimpan otomatis di peramban perangkat ini.</p></div></details>
       <details><summary><span data-i18n="idx.faq.q4">Haruskah saya menguasai Kalkulus dulu sebelum belajar Fisika di sini?</span><span class="faq-icon">+</span></summary><div class="faq-body"><p data-i18n="idx.faq.a4">Tidak harus! Seluruh materi utama dijelaskan dengan geometri, grafik, dan aljabar SMA yang jernih. Namun di tiap bab kami juga menyertakan kotak <em>Jembatan Olimpiade</em> yang memperkenalkan sudut pandang kalkulus secara perlahan agar siswa ambis tidak kaget saat naik level.</p></div></details>
@@ -830,7 +835,8 @@
       <div class="footer-cols">
         <div class="footer-col">
           <h4 data-i18n="foot.col1">Materi Tersedia</h4>
-          <a href="fundamental.html" data-i18n="foot.ch00">00 &middot; Cara Berpikir Fisika</a>
+          <a href="fundamental.html" data-i18n="foot.ch00">00 &middot; Pengukuran &amp; Dimensi</a>
+          <a href="vektor.html" data-i18n="foot.ch00b">00B &middot; Vektor &amp; Aljabar Arah</a>
           <a href="kinematika.html" data-i18n="foot.ch01">01 &middot; Kinematika</a>
           <a href="dinamika.html" data-i18n="foot.ch02">02 &middot; Dinamika Newton</a>
           <a href="energi.html" data-i18n="foot.ch03">03 &middot; Usaha &amp; Energi</a>
@@ -863,9 +869,9 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-<script src="i18n/common.js?v=20261220a"></script>
-<script src="i18n/index.js?v=20261220a"></script>
-<script src="i18n/hints.js?v=20261220a"></script>
-<script src="script.js?v=20261220a"></script>
+<script src="i18n/common.js?v=20261222a"></script>
+<script src="i18n/index.js?v=20261222a"></script>
+<script src="i18n/hints.js?v=20261222a"></script>
+<script src="script.js?v=20261222a"></script>
 </body>
 </html>

@@ -1,7 +1,8 @@
 // ==========================================================================
 // KHUSNI ACADEMY — i18n/qbank.js
-// Bank soal Fisika SMA bilingual (ID <-> EN): 124 soal latihan Bab 00–05
-// tersinkronisasi dengan ka:quiz:<qid> + 8 soal eksklusif Tryout Paper 1.
+// Bank soal Fisika SMA bilingual (ID <-> EN): 143 soal latihan lintas 7 bab
+// (Bab 00, Bab 00B Vektor, & Bab 01–05) tersinkronisasi dengan ka:quiz:<qid>
+// + 8 soal eksklusif Tryout Paper 1.
 // Dipakai oleh Dashboard Kemajuan, Bank Soal Salah, dan Mode Tryout Berwaktu.
 // ==========================================================================
 
@@ -24,11 +25,25 @@
     "en": "Dimensional Analysis & Scaling"
   },
   {
-    "key": "vektor",
-    "chapter": "fundamental",
-    "href": "fundamental.html#vektor",
-    "id": "Skalar & Vektor 2D",
-    "en": "Scalars & 2D Vectors"
+    "key": "vektor-grafis",
+    "chapter": "vektor",
+    "href": "vektor.html#grafis",
+    "id": "Skalar vs Vektor & Metode Grafis",
+    "en": "Scalars vs Vectors & Graphical Methods"
+  },
+  {
+    "key": "vektor-komponen",
+    "chapter": "vektor",
+    "href": "vektor.html#komponen",
+    "id": "Penguraian Komponen, Vektor Satuan & 3 Gaya",
+    "en": "Components, Unit Vectors & 3-Force Equilibrium"
+  },
+  {
+    "key": "vektor-perkalian",
+    "chapter": "vektor",
+    "href": "vektor.html#perkalian",
+    "id": "Perkalian Titik (Dot) & Silang (Cross)",
+    "en": "Dot & Cross Vector Products"
   },
   {
     "key": "gerak-grafik",
@@ -128,27 +143,27 @@
     "qid": "fnd-m1",
     "chapter": "fundamental",
     "tier": "mudah",
-    "topic": "vektor",
+    "topic": "ukur",
     "answer": "C",
     "id": {
-      "q": "Manakah di bawah ini yang merupakan kelompok <strong>besaran vektor</strong> seluruhnya?",
+      "q": "Manakah di bawah ini yang merupakan kelompok <strong>besaran pokok SI</strong> seluruhnya?",
       "opts": {
-        "A": "Jarak, kelajuan, dan massa",
-        "B": "Energi kinetik, gaya, dan waktu",
-        "C": "Perpindahan, kecepatan, dan gaya",
-        "D": "Percepatan, usaha, dan suhu"
+        "A": "Panjang, kecepatan, dan waktu",
+        "B": "Massa, gaya, dan suhu",
+        "C": "Massa, waktu, suhu, dan kuat arus listrik",
+        "D": "Energi, panjang, dan jumlah zat"
       },
-      "exp": "Perpindahan, kecepatan, dan gaya semuanya memiliki besar sekaligus arah. Jarak, kelajuan, massa, waktu, suhu, usaha, dan energi adalah besaran skalar."
+      "exp": "Tujuh besaran pokok SI adalah panjang, massa, waktu, suhu, kuat arus listrik, intensitas cahaya, dan jumlah zat. Kecepatan, gaya, dan energi merupakan besaran turunan."
     },
     "en": {
-      "q": "Which of the following consists <strong>entirely of vector quantities</strong>?",
+      "q": "Which of the following consists <strong>entirely of SI base quantities</strong>?",
       "opts": {
-        "A": "Distance, speed, and mass",
-        "B": "Kinetic energy, force, and time",
-        "C": "Displacement, velocity, and force",
-        "D": "Acceleration, work, and temperature"
+        "A": "Length, velocity, and time",
+        "B": "Mass, force, and temperature",
+        "C": "Mass, time, temperature, and electric current",
+        "D": "Energy, length, and amount of substance"
       },
-      "exp": "Displacement, velocity, and force all have both magnitude and direction. Distance, speed, mass, time, temperature, work, and energy are scalar quantities."
+      "exp": "The seven SI base quantities are length, mass, time, temperature, electric current, luminous intensity, and amount of substance. Velocity, force, and energy are derived quantities."
     }
   },
   {
@@ -182,54 +197,54 @@
     "qid": "fnd-m3",
     "chapter": "fundamental",
     "tier": "mudah",
-    "topic": "vektor",
+    "topic": "ukur",
     "answer": "D",
     "id": {
-      "q": "Sebuah gaya $F = 10\\text{ N}$ membentuk sudut $60^\\circ$ terhadap sumbu-$x$ positif ($\\cos 60^\\circ = \\tfrac12$, $\\sin 60^\\circ = \\tfrac12\\sqrt{3}$). Besar komponen $F_x$ adalah&hellip;",
+      "q": "Hasil pengukuran tebal pelat logam tercatat sebagai $0{,}04050\\text{ m}$. Berapakah jumlah <strong>angka penting</strong> (<em>significant figures</em>) pada bacaan tersebut?",
       "opts": {
-        "A": "$10\\text{ N}$",
-        "B": "$5\\sqrt{3}\\text{ N}$",
-        "C": "$5\\sqrt{2}\\text{ N}$",
-        "D": "$5\\text{ N}$"
+        "A": "$6$",
+        "B": "$2$",
+        "C": "$3$",
+        "D": "$4$"
       },
-      "exp": "Sumbu-$x$ mengapit langsung sudut $60^\\circ$, sehingga $F_x = F\\cos 60^\\circ = 10 \\times \\tfrac12 = 5\\text{ N}$ (sedangkan $F_y = 5\\sqrt{3}\\text{ N}$)."
+      "exp": "Nol di depan ($0{,}0$) bukan angka penting, sedangkan nol apit ($4\\mathbf{0}5$) dan nol di ujung desimal ($5\\mathbf{0}$) adalah angka penting. Dalam notasi ilmiah: $4{,}050 \\times 10^{-2}\\text{ m}$ &rarr; tepat <strong>$4$ angka penting</strong>!"
     },
     "en": {
-      "q": "A force $F = 10\\text{ N}$ makes a $60^\\circ$ angle with the positive $x$-axis ($\\cos 60^\\circ = \\tfrac12$, $\\sin 60^\\circ = \\tfrac12\\sqrt{3}$). The magnitude of its $F_x$ component is&hellip;",
+      "q": "A metal sheet’s thickness is recorded as $0.04050\\text{ m}$. How many <strong>significant figures</strong> does this reading have?",
       "opts": {
-        "A": "$10\\text{ N}$",
-        "B": "$5\\sqrt{3}\\text{ N}$",
-        "C": "$5\\sqrt{2}\\text{ N}$",
-        "D": "$5\\text{ N}$"
+        "A": "$6$",
+        "B": "$2$",
+        "C": "$3$",
+        "D": "$4$"
       },
-      "exp": "The $x$-axis is adjacent to the $60^\\circ$ angle, so $F_x = F\\cos 60^\\circ = 10 \\times \\tfrac12 = 5\\text{ N}$ (while $F_y = 5\\sqrt{3}\\text{ N}$)."
+      "exp": "Leading zeros ($0.0$) are not significant, while trapped zeros ($4\\mathbf{0}5$) and trailing decimal zeros ($5\\mathbf{0}$) are significant. In scientific notation: $4.050 \\times 10^{-2}\\text{ m}$ &rarr; exactly <strong>$4$ significant figures</strong>!"
     }
   },
   {
     "qid": "fnd-m4",
     "chapter": "fundamental",
     "tier": "mudah",
-    "topic": "vektor",
+    "topic": "ukur",
     "answer": "A",
     "id": {
-      "q": "Dua gaya saling tegak lurus bekerja pada satu titik: $6\\text{ N}$ ke timur dan $8\\text{ N}$ ke utara. Besar resultan keduanya adalah&hellip;",
+      "q": "Sebuah mikrometer sekrup memiliki Nilai Skala Terkecil ($\\text{NST}$) sebesar $0{,}01\\text{ mm}$. Berapakah ketidakpastian pengukuran tunggal ($\\Delta x = \\tfrac12\\text{ NST}$)-nya?",
       "opts": {
-        "A": "$10\\text{ N}$",
-        "B": "$14\\text{ N}$",
-        "C": "$2\\text{ N}$",
-        "D": "$7\\text{ N}$"
+        "A": "$0{,}005\\text{ mm}$",
+        "B": "$0{,}01\\text{ mm}$",
+        "C": "$0{,}05\\text{ mm}$",
+        "D": "$0{,}5\\text{ mm}$"
       },
-      "exp": "Karena tegak lurus ($\\alpha = 90^\\circ$), pakai Pythagoras: $R = \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10\\text{ N}$."
+      "exp": "Untuk alat ukur analog tunggal, ketidakpastian baku $\\Delta x = \\tfrac12 \\times \\text{NST} = \\tfrac12 \\times 0{,}01\\text{ mm} = 0{,}005\\text{ mm}$."
     },
     "en": {
-      "q": "Two perpendicular forces act at the same point: $6\\text{ N}$ east and $8\\text{ N}$ north. The magnitude of their resultant is&hellip;",
+      "q": "A micrometer screw gauge has a smallest scale division (resolution) of $0.01\\text{ mm}$. What is its standard single-reading uncertainty ($\\Delta x = \\tfrac12\\text{ resolution}$)?",
       "opts": {
-        "A": "$10\\text{ N}$",
-        "B": "$14\\text{ N}$",
-        "C": "$2\\text{ N}$",
-        "D": "$7\\text{ N}$"
+        "A": "$0.005\\text{ mm}$",
+        "B": "$0.01\\text{ mm}$",
+        "C": "$0.05\\text{ mm}$",
+        "D": "$0.5\\text{ mm}$"
       },
-      "exp": "Since they are perpendicular ($\\alpha = 90^\\circ$), apply Pythagoras: $R = \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10\\text{ N}$."
+      "exp": "For a single analog scale reading, standard uncertainty is $\\Delta x = \\tfrac12 \\times 0.01\\text{ mm} = 0.005\\text{ mm}$."
     }
   },
   {
@@ -263,27 +278,27 @@
     "qid": "fnd-s2",
     "chapter": "fundamental",
     "tier": "sedang",
-    "topic": "vektor",
+    "topic": "ukur",
     "answer": "C",
     "id": {
-      "q": "Dua vektor gaya masing-masing besarnya $10\\text{ N}$ mengapit sudut $120^\\circ$ ($\\cos 120^\\circ = -\\tfrac12$). Besar resultan kedua gaya tersebut adalah&hellip;",
+      "q": "Dua batang diukur panjangnya: $L_1 = (20{,}0 \\pm 0{,}2)\\text{ cm}$ dan $L_2 = (12{,}0 \\pm 0{,}1)\\text{ cm}$. Berapakah selisih panjang $L_1 - L_2$ beserta ketidakpastiannya?",
       "opts": {
-        "A": "$20\\text{ N}$",
-        "B": "$10\\sqrt{3}\\text{ N}$",
-        "C": "$10\\text{ N}$",
-        "D": "$5\\text{ N}$"
+        "A": "$(8{,}0 \\pm 0{,}1)\\text{ cm}$",
+        "B": "$(8{,}0 \\pm 0{,}2)\\text{ cm}$",
+        "C": "$(8{,}0 \\pm 0{,}3)\\text{ cm}$",
+        "D": "$(32{,}0 \\pm 0{,}3)\\text{ cm}$"
       },
-      "exp": "$R = \\sqrt{10^2 + 10^2 + 2(10)(10)(-\\tfrac12)} = \\sqrt{100 + 100 - 100} = 10\\text{ N}$. Ingat sifat cantik ini: dua vektor sama besar yang mengapit $120^\\circ$ selalu menghasilkan resultan yang besarnya persis sama!"
+      "exp": "Jebakan paling terkenal di Cambridge 9702! Meski besaran utamanya dikurangkan ($20{,}0 - 12{,}0 = 8{,}0\\text{ cm}$), <strong>ketidakpastian mutlak selalu DIJUMLAHKAN</strong>: $\\Delta(L_1 - L_2) = 0{,}2 + 0{,}1 = 0{,}3\\text{ cm}$!"
     },
     "en": {
-      "q": "Two force vectors of magnitude $10\\text{ N}$ each make a $120^\\circ$ angle between them ($\\cos 120^\\circ = -\\tfrac12$). The magnitude of their resultant is&hellip;",
+      "q": "Two rods are measured as $L_1 = (20.0 \\pm 0.2)\\text{ cm}$ and $L_2 = (12.0 \\pm 0.1)\\text{ cm}$. What is the difference $L_1 - L_2$ with its uncertainty?",
       "opts": {
-        "A": "$20\\text{ N}$",
-        "B": "$10\\sqrt{3}\\text{ N}$",
-        "C": "$10\\text{ N}$",
-        "D": "$5\\text{ N}$"
+        "A": "$(8.0 \\pm 0.1)\\text{ cm}$",
+        "B": "$(8.0 \\pm 0.2)\\text{ cm}$",
+        "C": "$(8.0 \\pm 0.3)\\text{ cm}$",
+        "D": "$(32.0 \\pm 0.3)\\text{ cm}$"
       },
-      "exp": "$R = \\sqrt{10^2 + 10^2 + 2(10)(10)(-\\tfrac12)} = \\sqrt{100 + 100 - 100} = 10\\text{ N}$. Remember this elegant property: two equal vectors separated by $120^\\circ$ always yield a resultant of the exact same magnitude!"
+      "exp": "Cambridge 9702’s favorite trap! Even when subtracting the central values ($20.0 - 12.0 = 8.0\\text{ cm}$), <strong>absolute uncertainties ALWAYS ADD</strong>: $\\Delta(L_1 - L_2) = 0.2 + 0.1 = 0.3\\text{ cm}$!"
     }
   },
   {
@@ -344,27 +359,27 @@
     "qid": "fnd-x1",
     "chapter": "fundamental",
     "tier": "sulit",
-    "topic": "vektor",
+    "topic": "ukur",
     "answer": "C",
     "id": {
-      "q": "Dua vektor $\\vec{A}$ dan $\\vec{B}$ memenuhi $|\\vec{A} + \\vec{B}| = |\\vec{A} - \\vec{B}|$ dengan keduanya tak nol. Sudut apit antara $\\vec{A}$ dan $\\vec{B}$ pasti sebesar&hellip;",
+      "q": "Sisi sebuah kubus logam diukur dengan ketidakpastian persentase $2\\%$. Berapakah ketidakpastian persentase dari <strong>volume kubus</strong> $V = s^3$?",
       "opts": {
-        "A": "$0^\\circ$",
-        "B": "$60^\\circ$",
-        "C": "$90^\\circ$",
-        "D": "$120^\\circ$"
+        "A": "$2\\%$",
+        "B": "$8\\%$",
+        "C": "$6\\%$",
+        "D": "$4\\%$"
       },
-      "exp": "Kuadratkan kedua ruas: $A^2 + B^2 + 2AB\\cos\\alpha = A^2 + B^2 - 2AB\\cos\\alpha \\implies 4AB\\cos\\alpha = 0 \\implies \\cos\\alpha = 0 \\implies \\alpha = 90^\\circ$. Secara geometri: sebuah jajaran genjang yang kedua diagonalnya sama panjang pastilah persegi panjang!"
+      "exp": "Aturan rambat pangkat: untuk $V = s^3$, berlaku $\\frac{\\Delta V}{V} = 3\\,\\frac{\\Delta s}{s} = 3 \\times 2\\% = \\mathbf{6\\%}$ (bukan $2^3 = 8\\%$!)."
     },
     "en": {
-      "q": "Two non-zero vectors $\\vec{A}$ and $\\vec{B}$ satisfy $|\\vec{A} + \\vec{B}| = |\\vec{A} - \\vec{B}|$. The angle between $\\vec{A}$ and $\\vec{B}$ must be&hellip;",
+      "q": "The edge length of a metal cube is measured with a $2\\%$ percentage uncertainty. What is the percentage uncertainty in its <strong>volume</strong> $V = s^3$?",
       "opts": {
-        "A": "$0^\\circ$",
-        "B": "$60^\\circ$",
-        "C": "$90^\\circ$",
-        "D": "$120^\\circ$"
+        "A": "$2\\%$",
+        "B": "$8\\%$",
+        "C": "$6\\%$",
+        "D": "$4\\%$"
       },
-      "exp": "Square both sides: $A^2 + B^2 + 2AB\\cos\\alpha = A^2 + B^2 - 2AB\\cos\\alpha \\implies 4AB\\cos\\alpha = 0 \\implies \\cos\\alpha = 0 \\implies \\alpha = 90^\\circ$. Geometrically: a parallelogram whose diagonals have equal length must be a rectangle!"
+      "exp": "Power-propagation rule: for $V = s^3$, $\\frac{\\Delta V}{V} = 3\\,\\frac{\\Delta s}{s} = 3 \\times 2\\% = \\mathbf{6\\%}$ (not $2^3 = 8\\%$!)."
     }
   },
   {
@@ -398,54 +413,54 @@
     "qid": "fnd-x3",
     "chapter": "fundamental",
     "tier": "sulit",
-    "topic": "vektor",
+    "topic": "ukur",
     "answer": "A",
     "id": {
-      "q": "Tiga gaya bekerja sebidang: $F_1 = 10\\text{ N}$ ke sumbu-$x$ positif, $F_2 = 10\\text{ N}$ membentuk $120^\\circ$ dari sumbu-$x$ positif, dan $F_3 = 10\\text{ N}$ membentuk $240^\\circ$ dari sumbu-$x$ positif. Besar resultan ketiganya adalah&hellip;",
+      "q": "Jangka sorong ($\\text{NST} = 0{,}01\\text{ cm}$) memiliki <em>zero error</em> sebesar $+0{,}03\\text{ cm}$ saat rahang rapat. Saat mengukur kelereng, skala utama terbaca $2{,}3\\text{ cm}$ dan garis nonius ke-$6$ berimpit lurus. Diameter sejati kelereng adalah&hellip;",
       "opts": {
-        "A": "$0\\text{ N}$",
-        "B": "$10\\text{ N}$",
-        "C": "$15\\text{ N}$",
-        "D": "$30\\text{ N}$"
+        "A": "$2{,}33\\text{ cm}$",
+        "B": "$2{,}39\\text{ cm}$",
+        "C": "$2{,}36\\text{ cm}$",
+        "D": "$2{,}27\\text{ cm}$"
       },
-      "exp": "Gunakan argumen <strong>simetri</strong> ala Olimpiade tanpa perlu menghitung komponen! Ketiga vektor sama besar dan terpisah sudut $120^\\circ$ yang simetris sempurna ke segala arah. Jika ada resultan ke satu arah tertentu, simetri putar $120^\\circ$ akan dilanggar &mdash; maka resultannya wajib $\\vec{0}$!"
+      "exp": "Bacaan mentah $= 2{,}3 + 6(0{,}01) = 2{,}36\\text{ cm}$. Karena <em>zero error</em> positif ($+0{,}03\\text{ cm}$), kurangkan galat sistematisnya: $d = 2{,}36 - 0{,}03 = \\mathbf{2{,}33\\text{ cm}}$!"
     },
     "en": {
-      "q": "Three coplanar forces act at a point: $F_1 = 10\\text{ N}$ along $+x$, $F_2 = 10\\text{ N}$ at $120^\\circ$ from $+x$, and $F_3 = 10\\text{ N}$ at $240^\\circ$ from $+x$. The magnitude of their resultant is&hellip;",
+      "q": "A Vernier caliper (resolution $0.01\\text{ cm}$) has a zero error of $+0.03\\text{ cm}$ when closed. Measuring a marble gives main scale $2.3\\text{ cm}$ and the $6\\text{th}$ Vernier mark aligned. What is the marble’s true diameter?",
       "opts": {
-        "A": "$0\\text{ N}$",
-        "B": "$10\\text{ N}$",
-        "C": "$15\\text{ N}$",
-        "D": "$30\\text{ N}$"
+        "A": "$2.33\\text{ cm}$",
+        "B": "$2.39\\text{ cm}$",
+        "C": "$2.36\\text{ cm}$",
+        "D": "$2.27\\text{ cm}$"
       },
-      "exp": "Use an Olympiad <strong>symmetry argument</strong> with zero component calculations! All three equal vectors sit $120^\\circ$ apart in perfect rotational symmetry. If any non-zero resultant pointed in one direction, rotating the system by $120^\\circ$ would break symmetry &mdash; so the resultant must be $\\vec{0}$!"
+      "exp": "Raw reading $= 2.3 + 6(0.01) = 2.36\\text{ cm}$. Subtracting the $+0.03\\text{ cm}$ systematic zero error gives $d = 2.36 - 0.03 = \\mathbf{2.33\\text{ cm}}$!"
     }
   },
   {
     "qid": "fnd-x4",
     "chapter": "fundamental",
     "tier": "sulit",
-    "topic": "vektor",
+    "topic": "ukur",
     "answer": "D",
     "id": {
-      "q": "Diketahui vektor $\\vec{A} = 3\\hat{i} + 4\\hat{j}$ dan $\\vec{B} = 2\\hat{i} - c\\hat{j}$ saling <strong>tegak lurus</strong>. Nilai $c$ adalah&hellip;",
+      "q": "Hasil eksperimen percepatan gravitasi menghasilkan nilai pusat $g = 9{,}836\\text{ m/s}^2$ dengan ketidakpastian mutlak $\\Delta g = 0{,}241\\text{ m/s}^2$. Cara penulisan baku sesuai standar Cambridge 9702 adalah&hellip;",
       "opts": {
-        "A": "$-1{,}5$",
-        "B": "$2$",
-        "C": "$8/3$",
-        "D": "$1{,}5$"
+        "A": "$(9{,}836 \\pm 0{,}241)\\text{ m/s}^2$",
+        "B": "$(9{,}84 \\pm 0{,}2)\\text{ m/s}^2$",
+        "C": "$(10 \\pm 0{,}2)\\text{ m/s}^2$",
+        "D": "$(9{,}8 \\pm 0{,}2)\\text{ m/s}^2$"
       },
-      "exp": "Dua vektor tegak lurus bila perkalian titiknya nol: $\\vec{A}\\cdot\\vec{B} = 0 \\implies (3)(2) + (4)(-c) = 0 \\implies 6 - 4c = 0 \\implies c = 1{,}5$."
+      "exp": "Aturan emas pelaporan data: bulatkan $\\Delta g$ ke $1$ angka penting dahulu ($0{,}241 \\to 0{,}2$, satu desimal), lalu samakan presisi desimal nilai pusatnya ($9{,}836 \\to 9{,}8$): <strong>$(9{,}8 \\pm 0{,}2)\\text{ m/s}^2$</strong>!"
     },
     "en": {
-      "q": "Vectors $\\vec{A} = 3\\hat{i} + 4\\hat{j}$ and $\\vec{B} = 2\\hat{i} - c\\hat{j}$ are <strong>perpendicular</strong>. The value of $c$ is&hellip;",
+      "q": "A free-fall experiment yields central value $g = 9.836\\text{ m/s}^2$ and absolute uncertainty $\\Delta g = 0.241\\text{ m/s}^2$. How should it be reported to Cambridge 9702 standards?",
       "opts": {
-        "A": "$-1.5$",
-        "B": "$2$",
-        "C": "$8/3$",
-        "D": "$1.5$"
+        "A": "$(9.836 \\pm 0.241)\\text{ m/s}^2$",
+        "B": "$(9.84 \\pm 0.2)\\text{ m/s}^2$",
+        "C": "$(10 \\pm 0.2)\\text{ m/s}^2$",
+        "D": "$(9.8 \\pm 0.2)\\text{ m/s}^2$"
       },
-      "exp": "Two vectors are perpendicular when their dot product is zero: $\\vec{A}\\cdot\\vec{B} = 0 \\implies (3)(2) + (4)(-c) = 0 \\implies 6 - 4c = 0 \\implies c = 1.5$."
+      "exp": "Golden reporting rule: round $\\Delta g$ to $1$ s.f. first ($0.241 \\to 0.2$, one decimal place), then match the central value to the same decimal place ($9.836 \\to 9.8$): <strong>$(9.8 \\pm 0.2)\\text{ m/s}^2$</strong>!"
     }
   },
   {
@@ -506,7 +521,7 @@
     "qid": "fnd-o3",
     "chapter": "fundamental",
     "tier": "olimpiade",
-    "topic": "ukur",
+    "topic": "dimensi",
     "answer": "A",
     "id": {
       "q": "Dengan menggunakan aproksimasi deret binomial $(1+x)^n \\approx 1 + nx$ untuk $|x| \\ll 1$, nilai pendekatan terbaik dari $\\dfrac{1}{\\sqrt{1 - 0{,}02}}$ tanpa kalkulator adalah&hellip;",
@@ -587,27 +602,27 @@
     "qid": "fnd-tt2",
     "chapter": "fundamental",
     "tier": "teka-teki",
-    "topic": "vektor",
+    "topic": "ukur",
     "answer": "B",
     "id": {
-      "q": "Sebanyak $2026$ vektor dengan besar sama diletakkan berurutan dari pusat sebuah segi-$2026$ beraturan menuju tiap titik sudutnya. Jika satu saja vektor dihapus, lalu ke-$2025$ vektor sisanya dijumlahkan, ke mana arah resultannya?",
+      "q": "<strong>Eksperimen Benjamin Franklin:</strong> Setetes minyak zaitun bervolume $1\\text{ cm}^3$ ($10^{-6}\\text{ m}^3$) dituang ke permukaan danau tenang hingga menyebar menjadi lapisan tipis setebal satu molekul ($\\approx 1\\text{ nm} = 10^{-9}\\text{ m}$). Kira-kira seluas apakah lapisan minyak tersebut?",
       "opts": {
-        "A": "Searah vektor yang dihapus",
-        "B": "Berlawanan arah tepat dengan vektor yang dihapus, dan besarnya sama",
-        "C": "Tetap nol",
-        "D": "Tegak lurus vektor yang dihapus"
+        "A": "$\\sim 1\\text{ m}^2$ (seukuran meja makan)",
+        "B": "$\\sim 1000\\text{ m}^2$ (sekitar seperempat lapangan sepak bola!)",
+        "C": "$\\sim 10\\text{ m}^2$ (seukuran kamar tidur)",
+        "D": "$\\sim 10^6\\text{ m}^2$ (seukuran satu kota kecil)"
       },
-      "exp": "Karena simetri segi-$2026$ beraturan, jumlah seluruh $2026$ vektor adalah $\\vec{0}$: $\\;\\vec{v}_1 + \\vec{v}_2 + \\dots + \\vec{v}_{2026} = \\vec{0}$. Pindahkan vektor yang dihapus ($\\vec{v}_k$) ke ruas kanan: jumlah $2025$ vektor sisanya $= -\\vec{v}_k$! Tak peduli ada dua ribu vektor, jawabannya selesai dalam satu baris."
+      "exp": "Volume tetap: $V = A \\cdot d \\implies A = \\dfrac{V}{d} = \\dfrac{10^{-6}\\text{ m}^3}{10^{-9}\\text{ m}} = \\mathbf{1000\\text{ m}^2}$! Lewat eksperimen sederhana di kolam London tahun 1774, Franklin dan Lord Rayleigh berhasil menaksir ukuran molekul nanometer seabad sebelum mikroskop elektron ada!"
     },
     "en": {
-      "q": "A total of $2026$ equal-magnitude vectors point from the center of a regular $2026$-gon to each of its vertices. If just one vector is removed and the remaining $2025$ vectors are added together, what is their resultant?",
+      "q": "<strong>Benjamin Franklin’s Experiment:</strong> A $1\\text{ cm}^3$ ($10^{-6}\\text{ m}^3$) drop of olive oil spreads on a calm pond into a layer just one molecule thick ($\\approx 1\\text{ nm} = 10^{-9}\\text{ m}$). Roughly how large is the slick’s surface area?",
       "opts": {
-        "A": "In the same direction as the removed vector",
-        "B": "Exactly opposite to the removed vector, with the same magnitude",
-        "C": "Still zero",
-        "D": "Perpendicular to the removed vector"
+        "A": "$\\sim 1\\text{ m}^2$ (a dining table)",
+        "B": "$\\sim 1000\\text{ m}^2$ (about a quarter of a football pitch!)",
+        "C": "$\\sim 10\\text{ m}^2$ (a small bedroom)",
+        "D": "$\\sim 10^6\\text{ m}^2$ (a small town)"
       },
-      "exp": "By symmetry of a regular $2026$-gon, all $2026$ vectors sum to zero: $\\vec{v}_1 + \\vec{v}_2 + \\dots + \\vec{v}_{2026} = \\vec{0}$. Move the removed vector ($\\vec{v}_k$) to the right side: the sum of the remaining $2025$ vectors $= -\\vec{v}_k$! Two thousand vectors, solved in a single line."
+      "exp": "Conserving volume: $V = A \\cdot d \\implies A = \\dfrac{10^{-6}\\text{ m}^3}{10^{-9}\\text{ m}} = \\mathbf{1000\\text{ m}^2}$! From this simple pond demo in 1774, Franklin and Lord Rayleigh estimated molecular sizes a century before electron microscopes!"
     }
   },
   {
@@ -635,6 +650,519 @@
         "D": "$\\sim 10^7$ sheets"
       },
       "exp": "One ream ($500$ sheets) is about $5\\text{ cm}$ thick, so $1$ sheet is $\\approx 0.1\\text{ mm} = 10^{-4}\\text{ m}$. Earth–Moon distance $\\approx 3.84 \\times 10^8\\text{ m}$. Divide: $\\dfrac{3.84 \\times 10^8}{10^{-4}} \\approx 3.84 \\times 10^{12}$ sheets (equivalent to folding a giant sheet just $42$ times since $2^{42} \\approx 4.4 \\times 10^{12}$!)."
+    }
+  },
+  {
+    "qid": "vek-m1",
+    "chapter": "vektor",
+    "tier": "mudah",
+    "topic": "vektor-grafis",
+    "answer": "C",
+    "id": {
+      "q": "Manakah di bawah ini yang merupakan kelompok <strong>besaran vektor</strong> seluruhnya?",
+      "opts": {
+        "A": "Jarak, kelajuan, dan massa",
+        "B": "Energi kinetik, gaya, dan waktu",
+        "C": "Perpindahan, kecepatan, dan gaya",
+        "D": "Percepatan, usaha, dan suhu"
+      },
+      "exp": "Perpindahan, kecepatan, dan gaya seluruhnya memiliki besar sekaligus arah. Jarak, kelajuan, massa, waktu, suhu, usaha, dan energi adalah skalar."
+    },
+    "en": {
+      "q": "Which of the following consists <strong>entirely of vector quantities</strong>?",
+      "opts": {
+        "A": "Distance, speed, and mass",
+        "B": "Kinetic energy, force, and time",
+        "C": "Displacement, velocity, and force",
+        "D": "Acceleration, work, and temperature"
+      },
+      "exp": "Displacement, velocity, and force all have both magnitude and direction. Distance, speed, mass, time, temperature, work, and energy are scalars."
+    }
+  },
+  {
+    "qid": "vek-m2",
+    "chapter": "vektor",
+    "tier": "mudah",
+    "topic": "vektor-komponen",
+    "answer": "D",
+    "id": {
+      "q": "Sebuah gaya $F = 10\\text{ N}$ membentuk sudut $60^\\circ$ terhadap sumbu-$x$ positif ($\\cos 60^\\circ = \\tfrac12$, $\\sin 60^\\circ = \\tfrac12\\sqrt{3}$). Besar komponen $F_x$ adalah&hellip;",
+      "opts": {
+        "A": "$10\\text{ N}$",
+        "B": "$5\\sqrt{3}\\text{ N}$",
+        "C": "$5\\sqrt{2}\\text{ N}$",
+        "D": "$5\\text{ N}$"
+      },
+      "exp": "Sumbu-$x$ mengapit langsung sudut $60^\\circ$, sehingga $F_x = F\\cos 60^\\circ = 10 \\times \\tfrac12 = 5\\text{ N}$ (sedangkan $F_y = 5\\sqrt{3}\\text{ N}$)."
+    },
+    "en": {
+      "q": "A force $F = 10\\text{ N}$ acts at $60^\\circ$ above the positive $x$-axis ($\\cos 60^\\circ = \\tfrac12$, $\\sin 60^\\circ = \\tfrac12\\sqrt{3}$). What is its horizontal component $F_x$?",
+      "opts": {
+        "A": "$10\\text{ N}$",
+        "B": "$5\\sqrt{3}\\text{ N}$",
+        "C": "$5\\sqrt{2}\\text{ N}$",
+        "D": "$5\\text{ N}$"
+      },
+      "exp": "The $x$-axis is adjacent to $60^\\circ$, so $F_x = F\\cos 60^\\circ = 10 \\times \\tfrac12 = 5\\text{ N}$ (while $F_y = 5\\sqrt{3}\\text{ N}$)."
+    }
+  },
+  {
+    "qid": "vek-m3",
+    "chapter": "vektor",
+    "tier": "mudah",
+    "topic": "vektor-grafis",
+    "answer": "A",
+    "id": {
+      "q": "Dua gaya saling tegak lurus bekerja pada satu titik: $6\\text{ N}$ ke timur dan $8\\text{ N}$ ke utara. Besar resultan keduanya adalah&hellip;",
+      "opts": {
+        "A": "$10\\text{ N}$",
+        "B": "$14\\text{ N}$",
+        "C": "$2\\text{ N}$",
+        "D": "$7\\text{ N}$"
+      },
+      "exp": "Karena saling tegak lurus ($\\alpha = 90^\\circ$), pakai Pythagoras: $R = \\sqrt{6^2 + 8^2} = \\sqrt{100} = 10\\text{ N}$."
+    },
+    "en": {
+      "q": "Two perpendicular forces act at a point: $6\\text{ N}$ east and $8\\text{ N}$ north. What is the magnitude of their resultant?",
+      "opts": {
+        "A": "$10\\text{ N}$",
+        "B": "$14\\text{ N}$",
+        "C": "$2\\text{ N}$",
+        "D": "$7\\text{ N}$"
+      },
+      "exp": "Since they are perpendicular ($\\alpha = 90^\\circ$), Pythagoras gives $R = \\sqrt{6^2 + 8^2} = 10\\text{ N}$."
+    }
+  },
+  {
+    "qid": "vek-m4",
+    "chapter": "vektor",
+    "tier": "mudah",
+    "topic": "vektor-grafis",
+    "answer": "B",
+    "id": {
+      "q": "Seorang pelari berlari $300\\text{ m}$ ke timur, lalu berbalik arah berlari $100\\text{ m}$ ke barat. Berapakah jarak tempuh dan besar perpindahannya?",
+      "opts": {
+        "A": "Jarak $200\\text{ m}$, perpindahan $400\\text{ m}$",
+        "B": "Jarak $400\\text{ m}$, perpindahan $200\\text{ m}$ ke timur",
+        "C": "Jarak $400\\text{ m}$, perpindahan $400\\text{ m}$ ke timur",
+        "D": "Jarak $200\\text{ m}$, perpindahan $200\\text{ m}$ ke barat"
+      },
+      "exp": "Jarak (skalar) menjumlahkan seluruh lintasan: $300 + 100 = 400\\text{ m}$. Perpindahan (vektor) menjumlahkan berarah: $+300 - 100 = +200\\text{ m}$ (ke timur)."
+    },
+    "en": {
+      "q": "A runner runs $300\\text{ m}$ east, then turns around and runs $100\\text{ m}$ west. What are the total distance and displacement?",
+      "opts": {
+        "A": "Distance $200\\text{ m}$, displacement $400\\text{ m}$",
+        "B": "Distance $400\\text{ m}$, displacement $200\\text{ m}$ east",
+        "C": "Distance $400\\text{ m}$, displacement $400\\text{ m}$ east",
+        "D": "Distance $200\\text{ m}$, displacement $200\\text{ m}$ west"
+      },
+      "exp": "Distance (scalar) sums all path lengths: $300 + 100 = 400\\text{ m}$. Displacement (vector) accounts for direction: $+300 - 100 = +200\\text{ m}$ east."
+    }
+  },
+  {
+    "qid": "vek-s1",
+    "chapter": "vektor",
+    "tier": "sedang",
+    "topic": "vektor-grafis",
+    "answer": "C",
+    "id": {
+      "q": "Dua vektor gaya masing-masing besarnya $10\\text{ N}$ mengapit sudut $120^\\circ$ ($\\cos 120^\\circ = -\\tfrac12$). Besar resultan kedua gaya tersebut adalah&hellip;",
+      "opts": {
+        "A": "$20\\text{ N}$",
+        "B": "$10\\sqrt{3}\\text{ N}$",
+        "C": "$10\\text{ N}$",
+        "D": "$5\\text{ N}$"
+      },
+      "exp": "$R = \\sqrt{10^2 + 10^2 + 2(10)(10)(-\\tfrac12)} = \\sqrt{100} = 10\\text{ N}$. Sifat istimewa: dua vektor sama besar dengan sudut apit $120^\\circ$ selalu menghasilkan resultan yang besarnya persis sama!"
+    },
+    "en": {
+      "q": "Two force vectors of $10\\text{ N}$ each have an angle of $120^\\circ$ between their tails ($\\cos 120^\\circ = -\\tfrac12$). What is the magnitude of their resultant?",
+      "opts": {
+        "A": "$20\\text{ N}$",
+        "B": "$10\\sqrt{3}\\text{ N}$",
+        "C": "$10\\text{ N}$",
+        "D": "$5\\text{ N}$"
+      },
+      "exp": "$R = \\sqrt{10^2 + 10^2 + 2(10)(10)(-\\tfrac12)} = 10\\text{ N}$. Two equal vectors at $120^\\circ$ always yield a resultant of the exact same magnitude!"
+    }
+  },
+  {
+    "qid": "vek-s2",
+    "chapter": "vektor",
+    "tier": "sedang",
+    "topic": "vektor-komponen",
+    "answer": "A",
+    "id": {
+      "q": "Diketahui vektor posisi tiga dimensi $\\vec{r} = 2\\hat{i} - 3\\hat{j} + 6\\hat{k}\\text{ m}$. Berapakah panjang (magnitudo) vektor $|\\vec{r}|$ tersebut?",
+      "opts": {
+        "A": "$7\\text{ m}$",
+        "B": "$11\\text{ m}$",
+        "C": "$5\\text{ m}$",
+        "D": "$\\sqrt{35}\\text{ m}$"
+      },
+      "exp": "Pythagoras 3D: $|\\vec{r}| = \\sqrt{2^2 + (-3)^2 + 6^2} = \\sqrt{4 + 9 + 36} = \\sqrt{49} = 7\\text{ m}$."
+    },
+    "en": {
+      "q": "Given the 3D position vector $\\vec{r} = 2\\hat{i} - 3\\hat{j} + 6\\hat{k}\\text{ m}$, what is its magnitude $|\\vec{r}|$?",
+      "opts": {
+        "A": "$7\\text{ m}$",
+        "B": "$11\\text{ m}$",
+        "C": "$5\\text{ m}$",
+        "D": "$\\sqrt{35}\\text{ m}$"
+      },
+      "exp": "3D Pythagoras: $|\\vec{r}| = \\sqrt{2^2 + (-3)^2 + 6^2} = \\sqrt{49} = 7\\text{ m}$."
+    }
+  },
+  {
+    "qid": "vek-s3",
+    "chapter": "vektor",
+    "tier": "sedang",
+    "topic": "vektor-grafis",
+    "answer": "D",
+    "id": {
+      "q": "Sebuah mobil melaju $10\\text{ m/s}$ ke timur, lalu berbelok mulus hingga melaju $10\\text{ m/s}$ ke utara. Berapakah besar <strong>perubahan kecepatan</strong> $|\\Delta\\vec{v}| = |\\vec{v}_2 - \\vec{v}_1|$?",
+      "opts": {
+        "A": "$0\\text{ m/s}$",
+        "B": "$10\\text{ m/s}$",
+        "C": "$20\\text{ m/s}$",
+        "D": "$10\\sqrt{2}\\text{ m/s}$"
+      },
+      "exp": "Kelajuannya tetap $10\\text{ m/s}$, namun vektornya berubah arah $90^\\circ$! $\\Delta\\vec{v} = 10\\hat{j} - 10\\hat{i} \\Rightarrow |\\Delta\\vec{v}| = \\sqrt{(-10)^2 + 10^2} = 10\\sqrt{2}\\text{ m/s}$ (mengarah ke barat laut!)."
+    },
+    "en": {
+      "q": "A car travels $10\\text{ m/s}$ due east, then rounds a turn to travel $10\\text{ m/s}$ due north. What is the magnitude of its <strong>change in velocity</strong> $|\\Delta\\vec{v}| = |\\vec{v}_2 - \\vec{v}_1|$?",
+      "opts": {
+        "A": "$0\\text{ m/s}$",
+        "B": "$10\\text{ m/s}$",
+        "C": "$20\\text{ m/s}$",
+        "D": "$10\\sqrt{2}\\text{ m/s}$"
+      },
+      "exp": "Speed stayed $10\\text{ m/s}$, yet velocity turned $90^\\circ$! $\\Delta\\vec{v} = 10\\hat{j} - 10\\hat{i} \\Rightarrow |\\Delta\\vec{v}| = 10\\sqrt{2}\\text{ m/s}$ (northwest!)."
+    }
+  },
+  {
+    "qid": "vek-s4",
+    "chapter": "vektor",
+    "tier": "sedang",
+    "topic": "vektor-komponen",
+    "answer": "B",
+    "id": {
+      "q": "Tiga gaya bekerja pada suatu benda: $\\vec{F}_1 = 5\\hat{i} + 2\\hat{j}\\text{ N}$, $\\vec{F}_2 = -2\\hat{i} + 7\\hat{j}\\text{ N}$, dan $\\vec{F}_3 = \\hat{i} - 6\\hat{j}\\text{ N}$. Besar gaya resultan totalnya adalah&hellip;",
+      "opts": {
+        "A": "$7\\text{ N}$",
+        "B": "$5\\text{ N}$",
+        "C": "$4\\text{ N}$",
+        "D": "$\\sqrt{13}\\text{ N}$"
+      },
+      "exp": "Jumlahkan per komponen: $R_x = 5 - 2 + 1 = 4\\text{ N}$ dan $R_y = 2 + 7 - 6 = 3\\text{ N}$. Jadi $|\\vec{R}| = \\sqrt{4^2 + 3^2} = 5\\text{ N}$."
+    },
+    "en": {
+      "q": "Three forces act on an object: $\\vec{F}_1 = 5\\hat{i} + 2\\hat{j}\\text{ N}$, $\\vec{F}_2 = -2\\hat{i} + 7\\hat{j}\\text{ N}$, and $\\vec{F}_3 = \\hat{i} - 6\\hat{j}\\text{ N}$. What is the magnitude of the resultant force?",
+      "opts": {
+        "A": "$7\\text{ N}$",
+        "B": "$5\\text{ N}$",
+        "C": "$4\\text{ N}$",
+        "D": "$\\sqrt{13}\\text{ N}$"
+      },
+      "exp": "Sum components: $R_x = 5 - 2 + 1 = 4\\text{ N}$ and $R_y = 2 + 7 - 6 = 3\\text{ N}$, giving $|\\vec{R}| = \\sqrt{4^2 + 3^2} = 5\\text{ N}$."
+    }
+  },
+  {
+    "qid": "vek-x1",
+    "chapter": "vektor",
+    "tier": "sulit",
+    "topic": "vektor-grafis",
+    "answer": "C",
+    "id": {
+      "q": "Dua vektor tak nol $\\vec{A}$ dan $\\vec{B}$ memenuhi $|\\vec{A} + \\vec{B}| = |\\vec{A} - \\vec{B}|$. Sudut apit antara $\\vec{A}$ dan $\\vec{B}$ pasti sebesar&hellip;",
+      "opts": {
+        "A": "$0^\\circ$",
+        "B": "$60^\\circ$",
+        "C": "$90^\\circ$",
+        "D": "$120^\\circ$"
+      },
+      "exp": "Kuadratkan kedua ruas: $A^2 + B^2 + 2AB\\cos\\alpha = A^2 + B^2 - 2AB\\cos\\alpha \\Rightarrow 4AB\\cos\\alpha = 0 \\Rightarrow \\alpha = 90^\\circ$. Jajaran genjang yang kedua diagonalnya sama panjang pastilah persegi panjang!"
+    },
+    "en": {
+      "q": "Two non-zero vectors $\\vec{A}$ and $\\vec{B}$ satisfy $|\\vec{A} + \\vec{B}| = |\\vec{A} - \\vec{B}|$. The angle between $\\vec{A}$ and $\\vec{B}$ must be:",
+      "opts": {
+        "A": "$0^\\circ$",
+        "B": "$60^\\circ$",
+        "C": "$90^\\circ$",
+        "D": "$120^\\circ$"
+      },
+      "exp": "Square both sides: $A^2+B^2+2AB\\cos\\alpha = A^2+B^2-2AB\\cos\\alpha \\Rightarrow 4AB\\cos\\alpha = 0 \\Rightarrow \\alpha = 90^\\circ$. A parallelogram with equal diagonals is a rectangle!"
+    }
+  },
+  {
+    "qid": "vek-x2",
+    "chapter": "vektor",
+    "tier": "sulit",
+    "topic": "vektor-grafis",
+    "answer": "A",
+    "id": {
+      "q": "Tiga gaya sebidang sama besar $10\\text{ N}$ bekerja di sudut $0^\\circ$, $120^\\circ$, dan $240^\\circ$ terhadap sumbu-$x$ positif. Besar resultan ketiganya adalah&hellip;",
+      "opts": {
+        "A": "$0\\text{ N}$",
+        "B": "$10\\text{ N}$",
+        "C": "$15\\text{ N}$",
+        "D": "$30\\text{ N}$"
+      },
+      "exp": "Argumen simetri segitiga sama sisi! Ketiga gaya membentuk segitiga tertutup dengan sudut $120^\\circ$ seragam ke segala arah sehingga resultannya persis $\\vec{0}$."
+    },
+    "en": {
+      "q": "Three equal coplanar $10\\text{ N}$ forces act at $0^\\circ$, $120^\\circ$, and $240^\\circ$ from the $+x$-axis. What is their resultant magnitude?",
+      "opts": {
+        "A": "$0\\text{ N}$",
+        "B": "$10\\text{ N}$",
+        "C": "$15\\text{ N}$",
+        "D": "$30\\text{ N}$"
+      },
+      "exp": "Equilateral-triangle symmetry! Three equal forces spaced $120^\\circ$ apart form a closed triangle with exact resultant $\\vec{0}$."
+    }
+  },
+  {
+    "qid": "vek-x3",
+    "chapter": "vektor",
+    "tier": "sulit",
+    "topic": "vektor-perkalian",
+    "answer": "D",
+    "id": {
+      "q": "Diketahui $\\vec{A} = 3\\hat{i} + 4\\hat{j}$ dan $\\vec{B} = 2\\hat{i} - c\\hat{j}$ saling <strong>tegak lurus</strong>. Nilai $c$ adalah&hellip;",
+      "opts": {
+        "A": "$-1{,}5$",
+        "B": "$2$",
+        "C": "$8/3$",
+        "D": "$1{,}5$"
+      },
+      "exp": "Syarat tegak lurus adalah $\\vec{A}\\cdot\\vec{B} = 0 \\Rightarrow (3)(2) + (4)(-c) = 0 \\Rightarrow 6 = 4c \\Rightarrow c = 1{,}5$."
+    },
+    "en": {
+      "q": "Vectors $\\vec{A} = 3\\hat{i} + 4\\hat{j}$ and $\\vec{B} = 2\\hat{i} - c\\hat{j}$ are <strong>perpendicular</strong>. What is $c$?",
+      "opts": {
+        "A": "$-1.5$",
+        "B": "$2$",
+        "C": "$8/3$",
+        "D": "$1.5$"
+      },
+      "exp": "Perpendicular means $\\vec{A}\\cdot\\vec{B} = 0 \\Rightarrow (3)(2) + (4)(-c) = 0 \\Rightarrow c = 1.5$."
+    }
+  },
+  {
+    "qid": "vek-x4",
+    "chapter": "vektor",
+    "tier": "sulit",
+    "topic": "vektor-komponen",
+    "answer": "B",
+    "id": {
+      "q": "Perahu berkelajuan $10\\text{ m/s}$ di air tenang ingin menyeberang <strong>tepat tegak lurus</strong> sungai selebar $80\\text{ m}$ yang berarus $6\\text{ m/s}$. Berapa waktu yang dibutuhkan perahu?",
+      "opts": {
+        "A": "$8\\text{ s}$",
+        "B": "$10\\text{ s}$",
+        "C": "$13{,}3\\text{ s}$",
+        "D": "$5\\text{ s}$"
+      },
+      "exp": "Sebagian laju perahu ($6\\text{ m/s}$) dipakai melawan arus, sehingga komponen yang benar-benar menyeberang adalah $v_{\\perp} = \\sqrt{10^2 - 6^2} = 8\\text{ m/s}$. Maka $t = \\frac{80}{8} = 10\\text{ s}$!"
+    },
+    "en": {
+      "q": "A boat capable of $10\\text{ m/s}$ in still water crosses <strong>straight across</strong> an $80\\text{ m}$-wide river flowing at $6\\text{ m/s}$. How long does the crossing take?",
+      "opts": {
+        "A": "$8\\text{ s}$",
+        "B": "$10\\text{ s}$",
+        "C": "$13{,}3\\text{ s}$",
+        "D": "$5\\text{ s}$"
+      },
+      "exp": "Part of its speed ($6\\text{ m/s}$) cancels the current, leaving $v_{\\perp} = \\sqrt{10^2 - 6^2} = 8\\text{ m/s}$ across the river, so $t = 80/8 = 10\\text{ s}$!"
+    }
+  },
+  {
+    "qid": "vek-o1",
+    "chapter": "vektor",
+    "tier": "olimpiade",
+    "topic": "vektor-perkalian",
+    "answer": "A",
+    "id": {
+      "q": "Gaya $\\vec{F} = (2\\hat{i} + 3\\hat{j})\\text{ N}$ bekerja pada titik dengan vektor posisi $\\vec{r} = (4\\hat{i} - \\hat{j})\\text{ m}$ terhadap poros $O$. Berapakah vektor torsi $\\vec{\\tau} = \\vec{r} \\times \\vec{F}$?",
+      "opts": {
+        "A": "$14\\hat{k}\\text{ N}\\cdot\\text{m}$",
+        "B": "$-14\\hat{k}\\text{ N}\\cdot\\text{m}$",
+        "C": "$10\\hat{k}\\text{ N}\\cdot\\text{m}$",
+        "D": "$5\\hat{k}\\text{ N}\\cdot\\text{m}$"
+      },
+      "exp": "Gunakan determinan 2D ($\\hat{i}\\times\\hat{j} = +\\hat{k}$, $\\hat{j}\\times\\hat{i} = -\\hat{k}$): $\\tau_z = r_x F_y - r_y F_x = (4)(3) - (-1)(2) = 12 + 2 = +14\\hat{k}\\text{ N}\\cdot\\text{m}$."
+    },
+    "en": {
+      "q": "Force $\\vec{F} = (2\\hat{i} + 3\\hat{j})\\text{ N}$ acts at position $\\vec{r} = (4\\hat{i} - \\hat{j})\\text{ m}$ relative to pivot $O$. What is the torque vector $\\vec{\\tau} = \\vec{r} \\times \\vec{F}$?",
+      "opts": {
+        "A": "$14\\hat{k}\\text{ N}\\cdot\\text{m}$",
+        "B": "$-14\\hat{k}\\text{ N}\\cdot\\text{m}$",
+        "C": "$10\\hat{k}\\text{ N}\\cdot\\text{m}$",
+        "D": "$5\\hat{k}\\text{ N}\\cdot\\text{m}$"
+      },
+      "exp": "Using 2D cross product ($\\hat{i}\\times\\hat{j} = +\\hat{k}$): $\\tau_z = r_x F_y - r_y F_x = (4)(3) - (-1)(2) = +14\\hat{k}\\text{ N}\\cdot\\text{m}$."
+    }
+  },
+  {
+    "qid": "vek-o2",
+    "chapter": "vektor",
+    "tier": "olimpiade",
+    "topic": "vektor-perkalian",
+    "answer": "C",
+    "id": {
+      "q": "Dua gaya $F_1 = 6\\text{ N}$ dan $F_2 = 12\\text{ N}$ memiliki resultan $\\vec{R}$ yang ternyata <strong>tegak lurus</strong> terhadap $\\vec{F}_1$. Berapakah sudut apit $\\alpha$ antara $\\vec{F}_1$ dan $\\vec{F}_2$?",
+      "opts": {
+        "A": "$90^\\circ$",
+        "B": "$150^\\circ$",
+        "C": "$120^\\circ$",
+        "D": "$135^\\circ$"
+      },
+      "exp": "Trik <em>dot product</em> satu baris! Karena $\\vec{R} \\perp \\vec{F}_1$, maka $(\\vec{F}_1 + \\vec{F}_2)\\cdot\\vec{F}_1 = 0 \\Rightarrow F_1^2 + F_1 F_2 \\cos\\alpha = 0 \\Rightarrow \\cos\\alpha = -\\frac{F_1}{F_2} = -\\frac{6}{12} = -\\tfrac12 \\Rightarrow \\alpha = 120^\\circ$!"
+    },
+    "en": {
+      "q": "Two forces $F_1 = 6\\text{ N}$ and $F_2 = 12\\text{ N}$ have a resultant $\\vec{R}$ that is <strong>perpendicular</strong> to $\\vec{F}_1$. What is the angle $\\alpha$ between $\\vec{F}_1$ and $\\vec{F}_2$?",
+      "opts": {
+        "A": "$90^\\circ$",
+        "B": "$150^\\circ$",
+        "C": "$120^\\circ$",
+        "D": "$135^\\circ$"
+      },
+      "exp": "One-line dot-product trick! $\\vec{R} \\perp \\vec{F}_1 \\Rightarrow (\\vec{F}_1 + \\vec{F}_2)\\cdot\\vec{F}_1 = 0 \\Rightarrow \\cos\\alpha = -F_1/F_2 = -6/12 = -\\tfrac12 \\Rightarrow \\alpha = 120^\\circ$!"
+    }
+  },
+  {
+    "qid": "vek-o3",
+    "chapter": "vektor",
+    "tier": "olimpiade",
+    "topic": "vektor-perkalian",
+    "answer": "B",
+    "id": {
+      "q": "Berapakah besar <strong>proyeksi skalar</strong> vektor $\\vec{A} = 6\\hat{i} + 2\\hat{j}$ pada arah vektor $\\vec{B} = 3\\hat{i} + 4\\hat{j}$?",
+      "opts": {
+        "A": "$4{,}0$",
+        "B": "$5{,}2$",
+        "C": "$26$",
+        "D": "$3{,}6$"
+      },
+      "exp": "Proyeksi $\\vec{A}$ sepanjang arah $\\hat{u}_B$: $A_{\\parallel} = \\vec{A}\\cdot\\hat{u}_B = \\dfrac{\\vec{A}\\cdot\\vec{B}}{|\\vec{B}|} = \\dfrac{6(3) + 2(4)}{\\sqrt{3^2+4^2}} = \\dfrac{26}{5} = 5{,}2$."
+    },
+    "en": {
+      "q": "What is the <strong>scalar projection</strong> of $\\vec{A} = 6\\hat{i} + 2\\hat{j}$ along the direction of $\\vec{B} = 3\\hat{i} + 4\\hat{j}$?",
+      "opts": {
+        "A": "$4.0$",
+        "B": "$5.2$",
+        "C": "$26$",
+        "D": "$3.6$"
+      },
+      "exp": "Scalar projection along $\\hat{u}_B$: $A_{\\parallel} = \\dfrac{\\vec{A}\\cdot\\vec{B}}{|\\vec{B}|} = \\dfrac{6(3)+2(4)}{\\sqrt{3^2+4^2}} = \\dfrac{26}{5} = 5.2$."
+    }
+  },
+  {
+    "qid": "vek-o4",
+    "chapter": "vektor",
+    "tier": "olimpiade",
+    "topic": "vektor-komponen",
+    "answer": "D",
+    "id": {
+      "q": "Sebuah lampu bermassa $m$ ($W = 100\\text{ N}$) digantung diam oleh dua tali: tali kiri mendatar ($T_1$) dan tali kanan membentuk sudut $30^\\circ$ terhadap plafon mendatar ($T_2$). Dengan segitiga vektor tertutup / Teorema Lami, berapakah $T_2$?",
+      "opts": {
+        "A": "$50\\text{ N}$",
+        "B": "$100\\text{ N}$",
+        "C": "$100\\sqrt{3}\\text{ N}$",
+        "D": "$200\\text{ N}$"
+      },
+      "exp": "Hanya komponen vertikal $T_2$ yang menopang berat $W$: $T_2 \\sin 30^\\circ = W \\Rightarrow T_2(\\tfrac12) = 100 \\Rightarrow T_2 = 200\\text{ N}$ (dan $T_1 = T_2\\cos 30^\\circ = 100\\sqrt{3}\\text{ N}$)."
+    },
+    "en": {
+      "q": "A lamp of weight $W = 100\\text{ N}$ hangs in equilibrium from two cords: a horizontal left cord ($T_1$) and a right cord at $30^\\circ$ below the horizontal ceiling ($T_2$). Using a closed force triangle / Lami’s Theorem, find $T_2$.",
+      "opts": {
+        "A": "$50\\text{ N}$",
+        "B": "$100\\text{ N}$",
+        "C": "$100\\sqrt{3}\\text{ N}$",
+        "D": "$200\\text{ N}$"
+      },
+      "exp": "Only $T_2$’s vertical component supports $W$: $T_2\\sin 30^\\circ = 100 \\Rightarrow T_2 = 200\\text{ N}$ (and $T_1 = 100\\sqrt{3}\\text{ N}$)."
+    }
+  },
+  {
+    "qid": "vek-tt1",
+    "chapter": "vektor",
+    "tier": "teka-teki",
+    "topic": "vektor-grafis",
+    "answer": "B",
+    "id": {
+      "q": "Sebanyak $2026$ vektor dengan besar sama diletakkan berurutan dari pusat sebuah segi-$2026$ beraturan menuju tiap titik sudutnya. Jika satu saja vektor dihapus, lalu ke-$2025$ vektor sisanya dijumlahkan, ke mana arah resultannya?",
+      "opts": {
+        "A": "Searah vektor yang dihapus",
+        "B": "Berlawanan arah tepat dengan vektor yang dihapus, dan besarnya sama",
+        "C": "Tetap nol",
+        "D": "Tegak lurus vektor yang dihapus"
+      },
+      "exp": "Karena simetri segi-$2026$ beraturan, $\\vec{v}_1 + \\dots + \\vec{v}_{2026} = \\vec{0}$. Pindahkan vektor yang dihapus ($\\vec{v}_k$) ke ruas kanan: jumlah $2025$ vektor sisanya $= -\\vec{v}_k$!"
+    },
+    "en": {
+      "q": "Exactly $2026$ equal-magnitude vectors point from the center of a regular $2026$-gon to each of its vertices. If one vector is removed and the remaining $2025$ are summed, what is their resultant?",
+      "opts": {
+        "A": "In the same direction as the removed vector",
+        "B": "Exactly opposite to the removed vector, with the same magnitude",
+        "C": "Still zero",
+        "D": "Perpendicular to the removed vector"
+      },
+      "exp": "By symmetry, all $2026$ vectors sum to $\\vec{0}$. Moving the removed vector $\\vec{v}_k$ to the right-hand side leaves the sum of the remaining $2025$ vectors equal to $-\\vec{v}_k$!"
+    }
+  },
+  {
+    "qid": "vek-tt2",
+    "chapter": "vektor",
+    "tier": "teka-teki",
+    "topic": "vektor-grafis",
+    "answer": "C",
+    "id": {
+      "q": "Mungkinkah tiga buah gaya dengan besar $3\\text{ N}$, $4\\text{ N}$, dan $8\\text{ N}$ membuat sebuah benda diam dalam kesetimbangan ($\\sum\\vec{F} = \\vec{0}$)?",
+      "opts": {
+        "A": "Bisa, asalkan sudutnya tepat",
+        "B": "Bisa jika gaya $3\\text{ N}$ dan $4\\text{ N}$ saling tegak lurus",
+        "C": "Mustahil! Jumlah maksimum $3 + 4 = 7\\text{ N} &lt; 8\\text{ N}$ sehingga tidak bisa membentuk segitiga tertutup",
+        "D": "Tergantung massa bendanya"
+      },
+      "exp": "Agar $\\sum\\vec{F} = 0$, ketiga panah harus sanggup membentuk segitiga tertutup (ketidaksamaan segitiga)! Karena $3 + 4 = 7 &lt; 8$, dua gaya kecil bahkan bila bersatu searah tetap kalah oleh gaya $8\\text{ N}$!"
+    },
+    "en": {
+      "q": "Can three forces of magnitudes $3\\text{ N}$, $4\\text{ N}$, and $8\\text{ N}$ hold an object in static equilibrium ($\\sum\\vec{F} = \\vec{0}$)?",
+      "opts": {
+        "A": "Yes, if the angles are tuned carefully",
+        "B": "Yes, if the $3\\text{ N}$ and $4\\text{ N}$ forces are perpendicular",
+        "C": "Impossible! Even combined, $3 + 4 = 7\\text{ N} < 8\\text{ N}$ cannot close a force triangle",
+        "D": "Depends on the mass of the object"
+      },
+      "exp": "For $\\sum\\vec{F} = 0$, the three vectors must form a closed triangle (triangle inequality)! Since $3 + 4 = 7 < 8$, the two smaller forces can never balance $8\\text{ N}$!"
+    }
+  },
+  {
+    "qid": "vek-tt3",
+    "chapter": "vektor",
+    "tier": "teka-teki",
+    "topic": "vektor-grafis",
+    "answer": "A",
+    "id": {
+      "q": "Di permukaan Bumi yang bulat (bukan bidang datar!), seorang penjelajah berjalan $10\\text{ km}$ ke selatan, $10\\text{ km}$ ke timur, lalu $10\\text{ km}$ ke utara &mdash; dan ternyata kembali persis ke tenda awalnya! Di mana saja tendanya bisa berada?",
+      "opts": {
+        "A": "Di Kutub Utara &mdash; DAN juga di tak hingga banyak titik dekat Kutub Selatan!",
+        "B": "Hanya di Kutub Utara saja",
+        "C": "Di garis Khatulistiwa",
+        "D": "Mustahil di mana pun karena perpindahannya $10\\text{ km}$ ke timur"
+      },
+      "exp": "Geometri bola melengkung! Selain <strong>Kutub Utara</strong>, jika tenda berada $10\\text{ km}$ di utara lingkaran lintang dekat Kutub Selatan yang kelilingnya $10\\text{ km}$ (atau $10/n\\text{ km}$), berjalan ke timur $10\\text{ km}$ akan memutari kutub tepat $n$ kali penuh lalu balik lurus $10\\text{ km}$ ke utara tepat ke tenda semula!"
+    },
+    "en": {
+      "q": "On our spherical Earth (not a flat plane!), an explorer walks $10\\text{ km}$ south, $10\\text{ km}$ east, then $10\\text{ km}$ north &mdash; returning directly to her tent! Where can her tent be?",
+      "opts": {
+        "A": "At the North Pole &mdash; AND at infinitely many points near the South Pole!",
+        "B": "Only at the North Pole",
+        "C": "Along the Equator",
+        "D": "Impossible anywhere since net displacement is $10\\text{ km}$ east"
+      },
+      "exp": "Curved spherical geometry! Beyond the <strong>North Pole</strong>, starting $10\\text{ km}$ north of a southern latitude circle whose circumference is $10\\text{ km}$ (or $10/n\\text{ km}$) loops you fully around the South Pole when walking east, then straight back north to your tent!"
     }
   },
   {
@@ -2965,31 +3493,25 @@
     "tier": "mudah",
     "topic": "melingkar",
     "answer": "B",
-    "q": {
-      "id": "Sebuah mobil $1000\\text{ kg}$ melaju menikung mendatar dengan kelajuan tetap $10\\text{ m/s}$ pada lintasan berjari-jari $25\\text{ m}$. Berapakah gaya sentripetal minimum yang harus disediakan oleh gesekan ban?",
-      "en": "A $1000\\text{ kg}$ car rounds a flat curve of radius $25\\text{ m}$ at a steady speed of $10\\text{ m/s}$. What minimum centripetal friction force must the tires provide?"
+    "id": {
+      "q": "Sebuah mobil $1000\\text{ kg}$ melaju menikung mendatar dengan kelajuan tetap $10\\text{ m/s}$ pada lintasan berjari-jari $25\\text{ m}$. Berapakah gaya sentripetal minimum yang harus disediakan oleh gesekan ban?",
+      "opts": {
+        "A": "$400\\text{ N}$",
+        "B": "$4000\\text{ N}$",
+        "C": "$2500\\text{ N}$",
+        "D": "$10\\,000\\text{ N}$"
+      },
+      "exp": "$F_c = \\frac{mv^2}{r} = \\frac{1000 \\times 10^2}{25} = \\frac{100\\,000}{25} = 4000\\text{ N}$ menuju pusat tikungan."
     },
-    "opts": {
-      "A": {
-        "id": "$400\\text{ N}$",
-        "en": "$400\\text{ N}$"
+    "en": {
+      "q": "A $1000\\text{ kg}$ car rounds a flat curve of radius $25\\text{ m}$ at a steady speed of $10\\text{ m/s}$. What minimum centripetal friction force must the tires provide?",
+      "opts": {
+        "A": "$400\\text{ N}$",
+        "B": "$4000\\text{ N}$",
+        "C": "$2500\\text{ N}$",
+        "D": "$10\\,000\\text{ N}$"
       },
-      "B": {
-        "id": "$4000\\text{ N}$",
-        "en": "$4000\\text{ N}$"
-      },
-      "C": {
-        "id": "$2500\\text{ N}$",
-        "en": "$2500\\text{ N}$"
-      },
-      "D": {
-        "id": "$10\\,000\\text{ N}$",
-        "en": "$10\\,000\\text{ N}$"
-      }
-    },
-    "fb": {
-      "id": "$F_c = \\frac{mv^2}{r} = \\frac{1000 \\times 10^2}{25} = \\frac{100\\,000}{25} = 4000\\text{ N}$ menuju pusat tikungan.",
-      "en": "$F_c = \\frac{mv^2}{r} = \\frac{1000 \\times 10^2}{25} = 4000\\text{ N}$ directed toward the center of the curve."
+      "exp": "$F_c = \\frac{mv^2}{r} = \\frac{1000 \\times 10^2}{25} = 4000\\text{ N}$ directed toward the center of the curve."
     }
   },
   {
@@ -2998,31 +3520,25 @@
     "tier": "mudah",
     "topic": "torsi-inersia",
     "answer": "C",
-    "q": {
-      "id": "Sebuah kunci inggris sepanjang $0{,}25\\text{ m}$ ditarik tegak lurus di ujungnya dengan gaya $40\\text{ N}$. Berapakah besar torsi (momen gaya) terhadap baut?",
-      "en": "A $0.25\\text{ m}$ wrench is pulled perpendicularly at its end with a $40\\text{ N}$ force. What torque is applied to the bolt?"
+    "id": {
+      "q": "Sebuah kunci inggris sepanjang $0{,}25\\text{ m}$ ditarik tegak lurus di ujungnya dengan gaya $40\\text{ N}$. Berapakah besar torsi (momen gaya) terhadap baut?",
+      "opts": {
+        "A": "$4\\text{ N}\\cdot\\text{m}$",
+        "B": "$160\\text{ N}\\cdot\\text{m}$",
+        "C": "$10\\text{ N}\\cdot\\text{m}$",
+        "D": "$20\\text{ N}\\cdot\\text{m}$"
+      },
+      "exp": "Karena gaya tegak lurus lengan ($\\sin 90^\\circ = 1$), $\\tau = rF = 0{,}25 \\times 40 = 10\\text{ N}\\cdot\\text{m}$."
     },
-    "opts": {
-      "A": {
-        "id": "$4\\text{ N}\\cdot\\text{m}$",
-        "en": "$4\\text{ N}\\cdot\\text{m}$"
+    "en": {
+      "q": "A $0.25\\text{ m}$ wrench is pulled perpendicularly at its end with a $40\\text{ N}$ force. What torque is applied to the bolt?",
+      "opts": {
+        "A": "$4\\text{ N}\\cdot\\text{m}$",
+        "B": "$160\\text{ N}\\cdot\\text{m}$",
+        "C": "$10\\text{ N}\\cdot\\text{m}$",
+        "D": "$20\\text{ N}\\cdot\\text{m}$"
       },
-      "B": {
-        "id": "$160\\text{ N}\\cdot\\text{m}$",
-        "en": "$160\\text{ N}\\cdot\\text{m}$"
-      },
-      "C": {
-        "id": "$10\\text{ N}\\cdot\\text{m}$",
-        "en": "$10\\text{ N}\\cdot\\text{m}$"
-      },
-      "D": {
-        "id": "$20\\text{ N}\\cdot\\text{m}$",
-        "en": "$20\\text{ N}\\cdot\\text{m}$"
-      }
-    },
-    "fb": {
-      "id": "Karena gaya tegak lurus lengan ($\\sin 90^\\circ = 1$), $\\tau = rF = 0{,}25 \\times 40 = 10\\text{ N}\\cdot\\text{m}$.",
-      "en": "Since the force is perpendicular ($\\sin 90^\\circ = 1$), $\\tau = rF = 0.25 \\times 40 = 10\\text{ N}\\cdot\\text{m}$."
+      "exp": "Since the force is perpendicular ($\\sin 90^\\circ = 1$), $\\tau = rF = 0.25 \\times 40 = 10\\text{ N}\\cdot\\text{m}$."
     }
   },
   {
@@ -3031,31 +3547,25 @@
     "tier": "mudah",
     "topic": "melingkar",
     "answer": "A",
-    "q": {
-      "id": "Sebuah piringan berputar dengan periode $T = 0{,}5\\text{ s}$. Berapakah kecepatan sudutnya $\\omega$?",
-      "en": "A turntable completes one revolution in period $T = 0.5\\text{ s}$. What is its angular speed $\\omega$?"
+    "id": {
+      "q": "Sebuah piringan berputar dengan periode $T = 0{,}5\\text{ s}$. Berapakah kecepatan sudutnya $\\omega$?",
+      "opts": {
+        "A": "$4\\pi\\text{ rad/s}$",
+        "B": "$\\pi\\text{ rad/s}$",
+        "C": "$2\\pi\\text{ rad/s}$",
+        "D": "$0{,}5\\pi\\text{ rad/s}$"
+      },
+      "exp": "$\\omega = \\frac{2\\pi}{T} = \\frac{2\\pi}{0{,}5} = 4\\pi\\text{ rad/s}$ (2 putaran penuh setiap detik)."
     },
-    "opts": {
-      "A": {
-        "id": "$4\\pi\\text{ rad/s}$",
-        "en": "$4\\pi\\text{ rad/s}$"
+    "en": {
+      "q": "A turntable completes one revolution in period $T = 0.5\\text{ s}$. What is its angular speed $\\omega$?",
+      "opts": {
+        "A": "$4\\pi\\text{ rad/s}$",
+        "B": "$\\pi\\text{ rad/s}$",
+        "C": "$2\\pi\\text{ rad/s}$",
+        "D": "$0{,}5\\pi\\text{ rad/s}$"
       },
-      "B": {
-        "id": "$\\pi\\text{ rad/s}$",
-        "en": "$\\pi\\text{ rad/s}$"
-      },
-      "C": {
-        "id": "$2\\pi\\text{ rad/s}$",
-        "en": "$2\\pi\\text{ rad/s}$"
-      },
-      "D": {
-        "id": "$0{,}5\\pi\\text{ rad/s}$",
-        "en": "$0{,}5\\pi\\text{ rad/s}$"
-      }
-    },
-    "fb": {
-      "id": "$\\omega = \\frac{2\\pi}{T} = \\frac{2\\pi}{0{,}5} = 4\\pi\\text{ rad/s}$ (2 putaran penuh setiap detik).",
-      "en": "$\\omega = \\frac{2\\pi}{T} = \\frac{2\\pi}{0.5} = 4\\pi\\text{ rad/s}$ (2 full revolutions per second)."
+      "exp": "$\\omega = \\frac{2\\pi}{T} = \\frac{2\\pi}{0.5} = 4\\pi\\text{ rad/s}$ (2 full revolutions per second)."
     }
   },
   {
@@ -3064,31 +3574,25 @@
     "tier": "mudah",
     "topic": "gravitasi",
     "answer": "D",
-    "q": {
-      "id": "Dua benda bermassa $m_1$ dan $m_2$ berjarak $r$ tarik-menarik dengan gaya gravitasi $F$. Jika jaraknya dijadikan $2r$, gaya gravitasinya menjadi:",
-      "en": "Two masses $m_1$ and $m_2$ separated by $r$ attract with gravitational force $F$. If their separation is doubled to $2r$, the force becomes:"
+    "id": {
+      "q": "Dua benda bermassa $m_1$ dan $m_2$ berjarak $r$ tarik-menarik dengan gaya gravitasi $F$. Jika jaraknya dijadikan $2r$, gaya gravitasinya menjadi:",
+      "opts": {
+        "A": "$2F$",
+        "B": "$\\tfrac12 F$",
+        "C": "$4F$",
+        "D": "$\\tfrac14 F$"
+      },
+      "exp": "Hukum kuadrat terbalik ($F \\propto 1/r^2$): menggandakan jarak menurunkan gaya menjadi $1/2^2 = \\tfrac14 F$."
     },
-    "opts": {
-      "A": {
-        "id": "$2F$",
-        "en": "$2F$"
+    "en": {
+      "q": "Two masses $m_1$ and $m_2$ separated by $r$ attract with gravitational force $F$. If their separation is doubled to $2r$, the force becomes:",
+      "opts": {
+        "A": "$2F$",
+        "B": "$\\tfrac12 F$",
+        "C": "$4F$",
+        "D": "$\\tfrac14 F$"
       },
-      "B": {
-        "id": "$\\tfrac12 F$",
-        "en": "$\\tfrac12 F$"
-      },
-      "C": {
-        "id": "$4F$",
-        "en": "$4F$"
-      },
-      "D": {
-        "id": "$\\tfrac14 F$",
-        "en": "$\\tfrac14 F$"
-      }
-    },
-    "fb": {
-      "id": "Hukum kuadrat terbalik ($F \\propto 1/r^2$): menggandakan jarak menurunkan gaya menjadi $1/2^2 = \\tfrac14 F$.",
-      "en": "Inverse-square law ($F \\propto 1/r^2$): doubling distance drops the force to $1/2^2 = \\tfrac14 F$."
+      "exp": "Inverse-square law ($F \\propto 1/r^2$): doubling distance drops the force to $1/2^2 = \\tfrac14 F$."
     }
   },
   {
@@ -3097,31 +3601,25 @@
     "tier": "sedang",
     "topic": "gravitasi",
     "answer": "B",
-    "q": {
-      "id": "Seorang penari es berputar dengan momen inersia $I_1 = 3{,}0\\text{ kg}\\cdot\\text{m}^2$ dan $\\omega_1 = 4\\text{ rad/s}$. Saat ia melipat kedua tangannya, momen inersianya mengecil menjadi $I_2 = 1{,}5\\text{ kg}\\cdot\\text{m}^2$. Berapakah $\\omega_2$ barunya?",
-      "en": "An ice skater spins with $I_1 = 3.0\\text{ kg}\\cdot\\text{m}^2$ and $\\omega_1 = 4\\text{ rad/s}$. Pulling her arms in reduces her moment of inertia to $I_2 = 1.5\\text{ kg}\\cdot\\text{m}^2$. What is her new angular speed $\\omega_2$?"
+    "id": {
+      "q": "Seorang penari es berputar dengan momen inersia $I_1 = 3{,}0\\text{ kg}\\cdot\\text{m}^2$ dan $\\omega_1 = 4\\text{ rad/s}$. Saat ia melipat kedua tangannya, momen inersianya mengecil menjadi $I_2 = 1{,}5\\text{ kg}\\cdot\\text{m}^2$. Berapakah $\\omega_2$ barunya?",
+      "opts": {
+        "A": "$2\\text{ rad/s}$",
+        "B": "$8\\text{ rad/s}$",
+        "C": "$6\\text{ rad/s}$",
+        "D": "$16\\text{ rad/s}$"
+      },
+      "exp": "Tanpa torsi luar, $L$ kekal: $I_1\\omega_1 = I_2\\omega_2 \\Rightarrow 3{,}0(4) = 1{,}5\\,\\omega_2 \\Rightarrow \\omega_2 = 8\\text{ rad/s}$. (Energi kinetik rotasinya justru naik $2\\times$ berkat usaha otot tangannya menarik ke dalam!)"
     },
-    "opts": {
-      "A": {
-        "id": "$2\\text{ rad/s}$",
-        "en": "$2\\text{ rad/s}$"
+    "en": {
+      "q": "An ice skater spins with $I_1 = 3.0\\text{ kg}\\cdot\\text{m}^2$ and $\\omega_1 = 4\\text{ rad/s}$. Pulling her arms in reduces her moment of inertia to $I_2 = 1.5\\text{ kg}\\cdot\\text{m}^2$. What is her new angular speed $\\omega_2$?",
+      "opts": {
+        "A": "$2\\text{ rad/s}$",
+        "B": "$8\\text{ rad/s}$",
+        "C": "$6\\text{ rad/s}$",
+        "D": "$16\\text{ rad/s}$"
       },
-      "B": {
-        "id": "$8\\text{ rad/s}$",
-        "en": "$8\\text{ rad/s}$"
-      },
-      "C": {
-        "id": "$6\\text{ rad/s}$",
-        "en": "$6\\text{ rad/s}$"
-      },
-      "D": {
-        "id": "$16\\text{ rad/s}$",
-        "en": "$16\\text{ rad/s}$"
-      }
-    },
-    "fb": {
-      "id": "Tanpa torsi luar, $L$ kekal: $I_1\\omega_1 = I_2\\omega_2 \\Rightarrow 3{,}0(4) = 1{,}5\\,\\omega_2 \\Rightarrow \\omega_2 = 8\\text{ rad/s}$. (Energi kinetik rotasinya justru naik $2\\times$ berkat usaha otot tangannya menarik ke dalam!)",
-      "en": "With no external torque, $L$ is conserved: $I_1\\omega_1 = I_2\\omega_2 \\Rightarrow 3.0(4) = 1.5\\,\\omega_2 \\Rightarrow \\omega_2 = 8\\text{ rad/s}$."
+      "exp": "With no external torque, $L$ is conserved: $I_1\\omega_1 = I_2\\omega_2 \\Rightarrow 3.0(4) = 1.5\\,\\omega_2 \\Rightarrow \\omega_2 = 8\\text{ rad/s}$."
     }
   },
   {
@@ -3130,31 +3628,25 @@
     "tier": "sedang",
     "topic": "torsi-inersia",
     "answer": "C",
-    "q": {
-      "id": "Batang homogen ringan (massa diabaikan) bertumpu di titik $O$. Di kiri berjarak $0{,}4\\text{ m}$ digantung beban $30\\text{ N}$. Agar setimbang horizontal, beban $20\\text{ N}$ di sebelah kanan harus diletakkan pada jarak berapa dari $O$?",
-      "en": "A light uniform beam pivots at $O$. A $30\\text{ N}$ weight hangs $0.4\\text{ m}$ left of $O$. To balance horizontally, how far right of $O$ must a $20\\text{ N}$ weight hang?"
+    "id": {
+      "q": "Batang homogen ringan (massa diabaikan) bertumpu di titik $O$. Di kiri berjarak $0{,}4\\text{ m}$ digantung beban $30\\text{ N}$. Agar setimbang horizontal, beban $20\\text{ N}$ di sebelah kanan harus diletakkan pada jarak berapa dari $O$?",
+      "opts": {
+        "A": "$0{,}27\\text{ m}$",
+        "B": "$0{,}50\\text{ m}$",
+        "C": "$0{,}60\\text{ m}$",
+        "D": "$0{,}80\\text{ m}$"
+      },
+      "exp": "Prinsip momen ($\\sum\\tau = 0$): $30 \\times 0{,}4 = 20 \\times d \\Rightarrow 12 = 20d \\Rightarrow d = 0{,}60\\text{ m}$."
     },
-    "opts": {
-      "A": {
-        "id": "$0{,}27\\text{ m}$",
-        "en": "$0{,}27\\text{ m}$"
+    "en": {
+      "q": "A light uniform beam pivots at $O$. A $30\\text{ N}$ weight hangs $0.4\\text{ m}$ left of $O$. To balance horizontally, how far right of $O$ must a $20\\text{ N}$ weight hang?",
+      "opts": {
+        "A": "$0{,}27\\text{ m}$",
+        "B": "$0{,}50\\text{ m}$",
+        "C": "$0{,}60\\text{ m}$",
+        "D": "$0{,}80\\text{ m}$"
       },
-      "B": {
-        "id": "$0{,}50\\text{ m}$",
-        "en": "$0{,}50\\text{ m}$"
-      },
-      "C": {
-        "id": "$0{,}60\\text{ m}$",
-        "en": "$0{,}60\\text{ m}$"
-      },
-      "D": {
-        "id": "$0{,}80\\text{ m}$",
-        "en": "$0{,}80\\text{ m}$"
-      }
-    },
-    "fb": {
-      "id": "Prinsip momen ($\\sum\\tau = 0$): $30 \\times 0{,}4 = 20 \\times d \\Rightarrow 12 = 20d \\Rightarrow d = 0{,}60\\text{ m}$.",
-      "en": "Principle of moments ($\\sum\\tau = 0$): $30 \\times 0.4 = 20 \\times d \\Rightarrow d = 0.60\\text{ m}$."
+      "exp": "Principle of moments ($\\sum\\tau = 0$): $30 \\times 0.4 = 20 \\times d \\Rightarrow d = 0.60\\text{ m}$."
     }
   },
   {
@@ -3163,31 +3655,25 @@
     "tier": "sedang",
     "topic": "torsi-inersia",
     "answer": "A",
-    "q": {
-      "id": "Silinder pejal ($I = \\tfrac12 mR^2$) bermassa $4\\text{ kg}$ dan jari-jari $0{,}5\\text{ m}$ diberi torsi konstan $6\\text{ N}\\cdot\\text{m}$. Berapakah percepatan sudutnya $\\alpha$?",
-      "en": "A solid cylinder ($I = \\tfrac12 mR^2$) of mass $4\\text{ kg}$ and radius $0.5\\text{ m}$ experiences a constant torque of $6\\text{ N}\\cdot\\text{m}$. What is its angular acceleration $\\alpha$?"
+    "id": {
+      "q": "Silinder pejal ($I = \\tfrac12 mR^2$) bermassa $4\\text{ kg}$ dan jari-jari $0{,}5\\text{ m}$ diberi torsi konstan $6\\text{ N}\\cdot\\text{m}$. Berapakah percepatan sudutnya $\\alpha$?",
+      "opts": {
+        "A": "$12\\text{ rad/s}^2$",
+        "B": "$6\\text{ rad/s}^2$",
+        "C": "$3\\text{ rad/s}^2$",
+        "D": "$24\\text{ rad/s}^2$"
+      },
+      "exp": "$I = \\tfrac12(4)(0{,}5)^2 = 0{,}5\\text{ kg}\\cdot\\text{m}^2$. Maka $\\alpha = \\frac{\\tau}{I} = \\frac{6}{0{,}5} = 12\\text{ rad/s}^2$."
     },
-    "opts": {
-      "A": {
-        "id": "$12\\text{ rad/s}^2$",
-        "en": "$12\\text{ rad/s}^2$"
+    "en": {
+      "q": "A solid cylinder ($I = \\tfrac12 mR^2$) of mass $4\\text{ kg}$ and radius $0.5\\text{ m}$ experiences a constant torque of $6\\text{ N}\\cdot\\text{m}$. What is its angular acceleration $\\alpha$?",
+      "opts": {
+        "A": "$12\\text{ rad/s}^2$",
+        "B": "$6\\text{ rad/s}^2$",
+        "C": "$3\\text{ rad/s}^2$",
+        "D": "$24\\text{ rad/s}^2$"
       },
-      "B": {
-        "id": "$6\\text{ rad/s}^2$",
-        "en": "$6\\text{ rad/s}^2$"
-      },
-      "C": {
-        "id": "$3\\text{ rad/s}^2$",
-        "en": "$3\\text{ rad/s}^2$"
-      },
-      "D": {
-        "id": "$24\\text{ rad/s}^2$",
-        "en": "$24\\text{ rad/s}^2$"
-      }
-    },
-    "fb": {
-      "id": "$I = \\tfrac12(4)(0{,}5)^2 = 0{,}5\\text{ kg}\\cdot\\text{m}^2$. Maka $\\alpha = \\frac{\\tau}{I} = \\frac{6}{0{,}5} = 12\\text{ rad/s}^2$.",
-      "en": "$I = \\tfrac12(4)(0.5)^2 = 0.5\\text{ kg}\\cdot\\text{m}^2$, so $\\alpha = \\tau/I = 6/0.5 = 12\\text{ rad/s}^2$."
+      "exp": "$I = \\tfrac12(4)(0.5)^2 = 0.5\\text{ kg}\\cdot\\text{m}^2$, so $\\alpha = \\tau/I = 6/0.5 = 12\\text{ rad/s}^2$."
     }
   },
   {
@@ -3196,31 +3682,25 @@
     "tier": "sedang",
     "topic": "gravitasi",
     "answer": "D",
-    "q": {
-      "id": "Planet A mengorbit bintang pada jari-jari $r$ dengan periode $T = 1\\text{ tahun}$. Planet B mengorbit bintang yang sama pada jari-jari $4r$. Berapakah periode orbit Planet B?",
-      "en": "Planet A orbits a star at radius $r$ with period $T = 1\\text{ year}$. Planet B orbits the same star at radius $4r$. What is Planet B’s orbital period?"
+    "id": {
+      "q": "Planet A mengorbit bintang pada jari-jari $r$ dengan periode $T = 1\\text{ tahun}$. Planet B mengorbit bintang yang sama pada jari-jari $4r$. Berapakah periode orbit Planet B?",
+      "opts": {
+        "A": "$2\\text{ tahun}$",
+        "B": "$4\\text{ tahun}$",
+        "C": "$16\\text{ tahun}$",
+        "D": "$8\\text{ tahun}$"
+      },
+      "exp": "Hukum III Kepler ($T^2 \\propto r^3$): $\\left(\\frac{T_B}{T_A}\\right)^2 = \\left(\\frac{4r}{r}\\right)^3 = 64 \\Rightarrow T_B = \\sqrt{64} = 8\\text{ tahun}$."
     },
-    "opts": {
-      "A": {
-        "id": "$2\\text{ tahun}$",
-        "en": "$2\\text{ years}$"
+    "en": {
+      "q": "Planet A orbits a star at radius $r$ with period $T = 1\\text{ year}$. Planet B orbits the same star at radius $4r$. What is Planet B’s orbital period?",
+      "opts": {
+        "A": "$2\\text{ years}$",
+        "B": "$4\\text{ years}$",
+        "C": "$16\\text{ years}$",
+        "D": "$8\\text{ years}$"
       },
-      "B": {
-        "id": "$4\\text{ tahun}$",
-        "en": "$4\\text{ years}$"
-      },
-      "C": {
-        "id": "$16\\text{ tahun}$",
-        "en": "$16\\text{ years}$"
-      },
-      "D": {
-        "id": "$8\\text{ tahun}$",
-        "en": "$8\\text{ years}$"
-      }
-    },
-    "fb": {
-      "id": "Hukum III Kepler ($T^2 \\propto r^3$): $\\left(\\frac{T_B}{T_A}\\right)^2 = \\left(\\frac{4r}{r}\\right)^3 = 64 \\Rightarrow T_B = \\sqrt{64} = 8\\text{ tahun}$.",
-      "en": "Kepler’s Third Law ($T^2 \\propto r^3$): $(T_B/T_A)^2 = 4^3 = 64 \\Rightarrow T_B = 8\\text{ years}$."
+      "exp": "Kepler’s Third Law ($T^2 \\propto r^3$): $(T_B/T_A)^2 = 4^3 = 64 \\Rightarrow T_B = 8\\text{ years}$."
     }
   },
   {
@@ -3229,31 +3709,25 @@
     "tier": "sulit",
     "topic": "torsi-inersia",
     "answer": "B",
-    "q": {
-      "id": "Sebuah silinder pejal ($I = \\tfrac12 mR^2$) dilepas dari diam dan menggelinding tanpa selip menuruni bidang miring setinggi $h = 3{,}0\\text{ m}$ ($g = 10\\text{ m/s}^2$). Berapakah kelajuan pusat massanya di dasar?",
-      "en": "A solid cylinder ($I = \\tfrac12 mR^2$) starts from rest and rolls without slipping down a ramp of height $h = 3.0\\text{ m}$ ($g = 10\\text{ m/s}^2$). What is its center-of-mass speed at the bottom?"
+    "id": {
+      "q": "Sebuah silinder pejal ($I = \\tfrac12 mR^2$) dilepas dari diam dan menggelinding tanpa selip menuruni bidang miring setinggi $h = 3{,}0\\text{ m}$ ($g = 10\\text{ m/s}^2$). Berapakah kelajuan pusat massanya di dasar?",
+      "opts": {
+        "A": "$\\sqrt{60}\\text{ m/s}$",
+        "B": "$\\sqrt{40}\\text{ m/s}$",
+        "C": "$\\sqrt{30}\\text{ m/s}$",
+        "D": "$\\sqrt{20}\\text{ m/s}$"
+      },
+      "exp": "$mgh = \\tfrac12 mv^2 + \\tfrac12(\\tfrac12 mR^2)(v/R)^2 = \\tfrac34 mv^2 \\Rightarrow v = \\sqrt{\\tfrac43 gh} = \\sqrt{\\tfrac43(10)(3)} = \\sqrt{40}\\text{ m/s}$ ($\\approx 6{,}32\\text{ m/s}$)."
     },
-    "opts": {
-      "A": {
-        "id": "$\\sqrt{60}\\text{ m/s}$",
-        "en": "$\\sqrt{60}\\text{ m/s}$"
+    "en": {
+      "q": "A solid cylinder ($I = \\tfrac12 mR^2$) starts from rest and rolls without slipping down a ramp of height $h = 3.0\\text{ m}$ ($g = 10\\text{ m/s}^2$). What is its center-of-mass speed at the bottom?",
+      "opts": {
+        "A": "$\\sqrt{60}\\text{ m/s}$",
+        "B": "$\\sqrt{40}\\text{ m/s}$",
+        "C": "$\\sqrt{30}\\text{ m/s}$",
+        "D": "$\\sqrt{20}\\text{ m/s}$"
       },
-      "B": {
-        "id": "$\\sqrt{40}\\text{ m/s}$",
-        "en": "$\\sqrt{40}\\text{ m/s}$"
-      },
-      "C": {
-        "id": "$\\sqrt{30}\\text{ m/s}$",
-        "en": "$\\sqrt{30}\\text{ m/s}$"
-      },
-      "D": {
-        "id": "$\\sqrt{20}\\text{ m/s}$",
-        "en": "$\\sqrt{20}\\text{ m/s}$"
-      }
-    },
-    "fb": {
-      "id": "$mgh = \\tfrac12 mv^2 + \\tfrac12(\\tfrac12 mR^2)(v/R)^2 = \\tfrac34 mv^2 \\Rightarrow v = \\sqrt{\\tfrac43 gh} = \\sqrt{\\tfrac43(10)(3)} = \\sqrt{40}\\text{ m/s}$ ($\\approx 6{,}32\\text{ m/s}$).",
-      "en": "$mgh = \\tfrac12 mv^2 + \\tfrac12(\\tfrac12 mR^2)(v/R)^2 = \\tfrac34 mv^2 \\Rightarrow v = \\sqrt{\\tfrac43 gh} = \\sqrt{40}\\text{ m/s}$."
+      "exp": "$mgh = \\tfrac12 mv^2 + \\tfrac12(\\tfrac12 mR^2)(v/R)^2 = \\tfrac34 mv^2 \\Rightarrow v = \\sqrt{\\tfrac43 gh} = \\sqrt{40}\\text{ m/s}$."
     }
   },
   {
@@ -3262,31 +3736,25 @@
     "tier": "sulit",
     "topic": "melingkar",
     "answer": "C",
-    "q": {
-      "id": "Sebuah batu diputar dalam lingkaran vertikal berjari-jari $r = 1{,}6\\text{ m}$ ($g = 10\\text{ m/s}^2$). Berapakah kelajuan minimum di puncak lingkaran agar tali tidak mengendur?",
-      "en": "A stone whirls in a vertical circle of radius $r = 1.6\\text{ m}$ ($g = 10\\text{ m/s}^2$). What is the minimum speed at the very top so the string stays taut?"
+    "id": {
+      "q": "Sebuah batu diputar dalam lingkaran vertikal berjari-jari $r = 1{,}6\\text{ m}$ ($g = 10\\text{ m/s}^2$). Berapakah kelajuan minimum di puncak lingkaran agar tali tidak mengendur?",
+      "opts": {
+        "A": "$2{,}0\\text{ m/s}$",
+        "B": "$3{,}2\\text{ m/s}$",
+        "C": "$4{,}0\\text{ m/s}$",
+        "D": "$8{,}0\\text{ m/s}$"
+      },
+      "exp": "Di puncak lingkaran, $T + mg = mv^2/r$. Batas tali tidak kendur adalah $T = 0 \\Rightarrow v_{\\min} = \\sqrt{gr} = \\sqrt{10 \\times 1{,}6} = 4{,}0\\text{ m/s}$."
     },
-    "opts": {
-      "A": {
-        "id": "$2{,}0\\text{ m/s}$",
-        "en": "$2{,}0\\text{ m/s}$"
+    "en": {
+      "q": "A stone whirls in a vertical circle of radius $r = 1.6\\text{ m}$ ($g = 10\\text{ m/s}^2$). What is the minimum speed at the very top so the string stays taut?",
+      "opts": {
+        "A": "$2{,}0\\text{ m/s}$",
+        "B": "$3{,}2\\text{ m/s}$",
+        "C": "$4{,}0\\text{ m/s}$",
+        "D": "$8{,}0\\text{ m/s}$"
       },
-      "B": {
-        "id": "$3{,}2\\text{ m/s}$",
-        "en": "$3{,}2\\text{ m/s}$"
-      },
-      "C": {
-        "id": "$4{,}0\\text{ m/s}$",
-        "en": "$4{,}0\\text{ m/s}$"
-      },
-      "D": {
-        "id": "$8{,}0\\text{ m/s}$",
-        "en": "$8{,}0\\text{ m/s}$"
-      }
-    },
-    "fb": {
-      "id": "Di puncak lingkaran, $T + mg = mv^2/r$. Batas tali tidak kendur adalah $T = 0 \\Rightarrow v_{\\min} = \\sqrt{gr} = \\sqrt{10 \\times 1{,}6} = 4{,}0\\text{ m/s}$.",
-      "en": "At the top, $T + mg = mv^2/r$. The slack threshold is $T = 0 \\Rightarrow v_{\\min} = \\sqrt{gr} = \\sqrt{16} = 4.0\\text{ m/s}$."
+      "exp": "At the top, $T + mg = mv^2/r$. The slack threshold is $T = 0 \\Rightarrow v_{\\min} = \\sqrt{gr} = \\sqrt{16} = 4.0\\text{ m/s}$."
     }
   },
   {
@@ -3295,31 +3763,25 @@
     "tier": "sulit",
     "topic": "gravitasi",
     "answer": "A",
-    "q": {
-      "id": "Kuat medan gravitasi di permukaan Bumi (jari-jari $R$) adalah $g$. Berapakah kuat medan gravitasi pada ketinggian $h = 2R$ di atas permukaan Bumi?",
-      "en": "Gravitational field strength at Earth’s surface (radius $R$) is $g$. What is the gravitational field strength at altitude $h = 2R$ above Earth’s surface?"
+    "id": {
+      "q": "Kuat medan gravitasi di permukaan Bumi (jari-jari $R$) adalah $g$. Berapakah kuat medan gravitasi pada ketinggian $h = 2R$ di atas permukaan Bumi?",
+      "opts": {
+        "A": "$\\tfrac19 g$",
+        "B": "$\\tfrac14 g$",
+        "C": "$\\tfrac13 g$",
+        "D": "$\\tfrac12 g$"
+      },
+      "exp": "Hati-hati jebakan klasik! Jarak dari <em>pusat</em> Bumi adalah $r = R + h = R + 2R = 3R$, bukan $2R$! Jadi $g' = g\\left(\\frac{R}{3R}\\right)^2 = \\tfrac19 g$."
     },
-    "opts": {
-      "A": {
-        "id": "$\\tfrac19 g$",
-        "en": "$\\tfrac19 g$"
+    "en": {
+      "q": "Gravitational field strength at Earth’s surface (radius $R$) is $g$. What is the gravitational field strength at altitude $h = 2R$ above Earth’s surface?",
+      "opts": {
+        "A": "$\\tfrac19 g$",
+        "B": "$\\tfrac14 g$",
+        "C": "$\\tfrac13 g$",
+        "D": "$\\tfrac12 g$"
       },
-      "B": {
-        "id": "$\\tfrac14 g$",
-        "en": "$\\tfrac14 g$"
-      },
-      "C": {
-        "id": "$\\tfrac13 g$",
-        "en": "$\\tfrac13 g$"
-      },
-      "D": {
-        "id": "$\\tfrac12 g$",
-        "en": "$\\tfrac12 g$"
-      }
-    },
-    "fb": {
-      "id": "Hati-hati jebakan klasik! Jarak dari <em>pusat</em> Bumi adalah $r = R + h = R + 2R = 3R$, bukan $2R$! Jadi $g' = g\\left(\\frac{R}{3R}\\right)^2 = \\tfrac19 g$.",
-      "en": "Watch the classic trap! Distance from Earth’s <em>center</em> is $r = R + h = 3R$, not $2R$! Thus $g' = g(R/3R)^2 = \\tfrac19 g$."
+      "exp": "Watch the classic trap! Distance from Earth’s <em>center</em> is $r = R + h = 3R$, not $2R$! Thus $g' = g(R/3R)^2 = \\tfrac19 g$."
     }
   },
   {
@@ -3328,31 +3790,25 @@
     "tier": "sulit",
     "topic": "torsi-inersia",
     "answer": "D",
-    "q": {
-      "id": "Sebuah kopel terdiri atas dua gaya berlawanan masing-masing $15\\text{ N}$ pada roda setir berdiameter $0{,}40\\text{ m}$. Berapakah resultan gaya dan torsi kopel tersebut?",
-      "en": "A couple consists of two opposite $15\\text{ N}$ forces acting on a steering wheel of diameter $0.40\\text{ m}$. What are the net force and torque of the couple?"
+    "id": {
+      "q": "Sebuah kopel terdiri atas dua gaya berlawanan masing-masing $15\\text{ N}$ pada roda setir berdiameter $0{,}40\\text{ m}$. Berapakah resultan gaya dan torsi kopel tersebut?",
+      "opts": {
+        "A": "$30\\text{ N}$ dan $6{,}0\\text{ N}\\cdot\\text{m}$",
+        "B": "$0\\text{ N}$ dan $3{,}0\\text{ N}\\cdot\\text{m}$",
+        "C": "$15\\text{ N}$ dan $6{,}0\\text{ N}\\cdot\\text{m}$",
+        "D": "$0\\text{ N}$ dan $6{,}0\\text{ N}\\cdot\\text{m}$"
+      },
+      "exp": "Definisi kopel (9702 §4): dua gaya sama besar berlawanan arah menghasilkan resultan gaya $\\sum F = 0\\text{ N}$, sedangkan torsi kopel $\\tau = F \\cdot d_{\\text{pisah}} = 15 \\times 0{,}40 = 6{,}0\\text{ N}\\cdot\\text{m}$."
     },
-    "opts": {
-      "A": {
-        "id": "$30\\text{ N}$ dan $6{,}0\\text{ N}\\cdot\\text{m}$",
-        "en": "$30\\text{ N}$ and $6.0\\text{ N}\\cdot\\text{m}$"
+    "en": {
+      "q": "A couple consists of two opposite $15\\text{ N}$ forces acting on a steering wheel of diameter $0.40\\text{ m}$. What are the net force and torque of the couple?",
+      "opts": {
+        "A": "$30\\text{ N}$ and $6.0\\text{ N}\\cdot\\text{m}$",
+        "B": "$0\\text{ N}$ and $3.0\\text{ N}\\cdot\\text{m}$",
+        "C": "$15\\text{ N}$ and $6.0\\text{ N}\\cdot\\text{m}$",
+        "D": "$0\\text{ N}$ and $6.0\\text{ N}\\cdot\\text{m}$"
       },
-      "B": {
-        "id": "$0\\text{ N}$ dan $3{,}0\\text{ N}\\cdot\\text{m}$",
-        "en": "$0\\text{ N}$ and $3.0\\text{ N}\\cdot\\text{m}$"
-      },
-      "C": {
-        "id": "$15\\text{ N}$ dan $6{,}0\\text{ N}\\cdot\\text{m}$",
-        "en": "$15\\text{ N}$ and $6.0\\text{ N}\\cdot\\text{m}$"
-      },
-      "D": {
-        "id": "$0\\text{ N}$ dan $6{,}0\\text{ N}\\cdot\\text{m}$",
-        "en": "$0\\text{ N}$ and $6.0\\text{ N}\\cdot\\text{m}$"
-      }
-    },
-    "fb": {
-      "id": "Definisi kopel (9702 §4): dua gaya sama besar berlawanan arah menghasilkan resultan gaya $\\sum F = 0\\text{ N}$, sedangkan torsi kopel $\\tau = F \\cdot d_{\\text{pisah}} = 15 \\times 0{,}40 = 6{,}0\\text{ N}\\cdot\\text{m}$.",
-      "en": "Definition of a couple (9702 §4): equal opposite forces give zero net force ($0\\text{ N}$), while torque $\\tau = F \\cdot d = 15 \\times 0.40 = 6.0\\text{ N}\\cdot\\text{m}$."
+      "exp": "Definition of a couple (9702 §4): equal opposite forces give zero net force ($0\\text{ N}$), while torque $\\tau = F \\cdot d = 15 \\times 0.40 = 6.0\\text{ N}\\cdot\\text{m}$."
     }
   },
   {
@@ -3361,31 +3817,25 @@
     "tier": "olimpiade",
     "topic": "torsi-inersia",
     "answer": "C",
-    "q": {
-      "id": "Sebuah yo-yo berbentuk cakram pejal ($I = \\tfrac12 mR^2$) dililitkan tali di tepi luarnya ($R$), ujung tali dipegang diam, lalu yo-yo dilepas jatuh vertikal. Berapakah percepatan turunnya pusat massa yo-yo?",
-      "en": "A yo-yo modeled as a solid disk ($I = \\tfrac12 mR^2$) has string wound around its outer rim ($R$). With the top end held fixed, it falls vertically unwinding without slip. What is its downward acceleration?"
+    "id": {
+      "q": "Sebuah yo-yo berbentuk cakram pejal ($I = \\tfrac12 mR^2$) dililitkan tali di tepi luarnya ($R$), ujung tali dipegang diam, lalu yo-yo dilepas jatuh vertikal. Berapakah percepatan turunnya pusat massa yo-yo?",
+      "opts": {
+        "A": "$\\tfrac12 g$",
+        "B": "$\\tfrac13 g$",
+        "C": "$\\tfrac23 g$",
+        "D": "$\\tfrac57 g$"
+      },
+      "exp": "Yo-yo persis seperti silinder menggelinding pada sudut $\\theta = 90^\\circ$! $a = \\frac{g\\sin 90^\\circ}{1 + k} = \\frac{g}{1 + 1/2} = \\tfrac23 g$ (dan tegangan talinya $T = \\tfrac13 mg$)."
     },
-    "opts": {
-      "A": {
-        "id": "$\\tfrac12 g$",
-        "en": "$\\tfrac12 g$"
+    "en": {
+      "q": "A yo-yo modeled as a solid disk ($I = \\tfrac12 mR^2$) has string wound around its outer rim ($R$). With the top end held fixed, it falls vertically unwinding without slip. What is its downward acceleration?",
+      "opts": {
+        "A": "$\\tfrac12 g$",
+        "B": "$\\tfrac13 g$",
+        "C": "$\\tfrac23 g$",
+        "D": "$\\tfrac57 g$"
       },
-      "B": {
-        "id": "$\\tfrac13 g$",
-        "en": "$\\tfrac13 g$"
-      },
-      "C": {
-        "id": "$\\tfrac23 g$",
-        "en": "$\\tfrac23 g$"
-      },
-      "D": {
-        "id": "$\\tfrac57 g$",
-        "en": "$\\tfrac57 g$"
-      }
-    },
-    "fb": {
-      "id": "Yo-yo persis seperti silinder menggelinding pada sudut $\\theta = 90^\\circ$! $a = \\frac{g\\sin 90^\\circ}{1 + k} = \\frac{g}{1 + 1/2} = \\tfrac23 g$ (dan tegangan talinya $T = \\tfrac13 mg$).",
-      "en": "A yo-yo is identical to a solid cylinder rolling down a $\\theta = 90^\\circ$ incline! $a = \\frac{g}{1 + k} = \\frac{g}{1 + 1/2} = \\tfrac23 g$."
+      "exp": "A yo-yo is identical to a solid cylinder rolling down a $\\theta = 90^\\circ$ incline! $a = \\frac{g}{1 + k} = \\frac{g}{1 + 1/2} = \\tfrac23 g$."
     }
   },
   {
@@ -3394,31 +3844,25 @@
     "tier": "olimpiade",
     "topic": "gravitasi",
     "answer": "A",
-    "q": {
-      "id": "Sebuah satelit mengorbit melingkar dekat planet dengan kelajuan $v_0$. Agar lepas total dari gravitasi planet ke tak hingga ($E = 0$), kelajuannya harus dilipatgandakan oleh faktor berapa?",
-      "en": "A satellite moves in a circular orbit at speed $v_0$. By what factor must its speed be multiplied to escape the planet’s gravity completely ($E = 0$)?"
+    "id": {
+      "q": "Sebuah satelit mengorbit melingkar dekat planet dengan kelajuan $v_0$. Agar lepas total dari gravitasi planet ke tak hingga ($E = 0$), kelajuannya harus dilipatgandakan oleh faktor berapa?",
+      "opts": {
+        "A": "$\\sqrt{2}$",
+        "B": "$2$",
+        "C": "$\\sqrt{3}$",
+        "D": "$1{,}5$"
+      },
+      "exp": "$v_{\\text{orbit}} = \\sqrt{GM/r}$ dan $v_{\\text{lepas}} = \\sqrt{2GM/r} = \\sqrt{2}\\,v_0$ ($\\approx 41{,}4\\%$ lebih cepat dari kelajuan orbit melingkarnya!)."
     },
-    "opts": {
-      "A": {
-        "id": "$\\sqrt{2}$",
-        "en": "$\\sqrt{2}$"
+    "en": {
+      "q": "A satellite moves in a circular orbit at speed $v_0$. By what factor must its speed be multiplied to escape the planet’s gravity completely ($E = 0$)?",
+      "opts": {
+        "A": "$\\sqrt{2}$",
+        "B": "$2$",
+        "C": "$\\sqrt{3}$",
+        "D": "$1{,}5$"
       },
-      "B": {
-        "id": "$2$",
-        "en": "$2$"
-      },
-      "C": {
-        "id": "$\\sqrt{3}$",
-        "en": "$\\sqrt{3}$"
-      },
-      "D": {
-        "id": "$1{,}5$",
-        "en": "$1{,}5$"
-      }
-    },
-    "fb": {
-      "id": "$v_{\\text{orbit}} = \\sqrt{GM/r}$ dan $v_{\\text{lepas}} = \\sqrt{2GM/r} = \\sqrt{2}\\,v_0$ ($\\approx 41{,}4\\%$ lebih cepat dari kelajuan orbit melingkarnya!).",
-      "en": "$v_{\\text{orbit}} = \\sqrt{GM/r}$ and $v_{\\text{escape}} = \\sqrt{2GM/r} = \\sqrt{2}\\,v_0$ ($\\approx 41.4\\%$ faster!)."
+      "exp": "$v_{\\text{orbit}} = \\sqrt{GM/r}$ and $v_{\\text{escape}} = \\sqrt{2GM/r} = \\sqrt{2}\\,v_0$ ($\\approx 41.4\\%$ faster!)."
     }
   },
   {
@@ -3427,31 +3871,25 @@
     "tier": "olimpiade",
     "topic": "torsi-inersia",
     "answer": "B",
-    "q": {
-      "id": "Batang homogen bermassa $m$ dan panjang $L$ ($I_{\\text{cm}} = \\tfrac{1}{12}mL^2$) berengsel licin di salah satu ujungnya, dilepas dari posisi horizontal. Berapakah percepatan linier ujung bebasnya tepat saat dilepas?",
-      "en": "A uniform rod of mass $m$ and length $L$ ($I_{\\text{cm}} = \\tfrac{1}{12}mL^2$) is hinged smoothly at one end and released from horizontal. What is the initial linear acceleration of its free tip?"
+    "id": {
+      "q": "Batang homogen bermassa $m$ dan panjang $L$ ($I_{\\text{cm}} = \\tfrac{1}{12}mL^2$) berengsel licin di salah satu ujungnya, dilepas dari posisi horizontal. Berapakah percepatan linier ujung bebasnya tepat saat dilepas?",
+      "opts": {
+        "A": "$g$",
+        "B": "$\\tfrac32 g$",
+        "C": "$\\tfrac34 g$",
+        "D": "$2g$"
+      },
+      "exp": "Paradoks klasik OSN! Momen inersia terhadap ujung $I = \\tfrac13 mL^2$ dan torsi berat $\\tau = mg(L/2) \\Rightarrow \\alpha = \\frac{mgL/2}{mL^2/3} = \\frac{3g}{2L}$. Maka ujung bebasnya jatuh dengan $a_{\\text{ujung}} = \\alpha L = \\mathbf{\\tfrac32 g} &gt; g$ &mdash; lebih cepat dari benda jatuh bebas!"
     },
-    "opts": {
-      "A": {
-        "id": "$g$",
-        "en": "$g$"
+    "en": {
+      "q": "A uniform rod of mass $m$ and length $L$ ($I_{\\text{cm}} = \\tfrac{1}{12}mL^2$) is hinged smoothly at one end and released from horizontal. What is the initial linear acceleration of its free tip?",
+      "opts": {
+        "A": "$g$",
+        "B": "$\\tfrac32 g$",
+        "C": "$\\tfrac34 g$",
+        "D": "$2g$"
       },
-      "B": {
-        "id": "$\\tfrac32 g$",
-        "en": "$\\tfrac32 g$"
-      },
-      "C": {
-        "id": "$\\tfrac34 g$",
-        "en": "$\\tfrac34 g$"
-      },
-      "D": {
-        "id": "$2g$",
-        "en": "$2g$"
-      }
-    },
-    "fb": {
-      "id": "Paradoks klasik OSN! Momen inersia terhadap ujung $I = \\tfrac13 mL^2$ dan torsi berat $\\tau = mg(L/2) \\Rightarrow \\alpha = \\frac{mgL/2}{mL^2/3} = \\frac{3g}{2L}$. Maka ujung bebasnya jatuh dengan $a_{\\text{ujung}} = \\alpha L = \\mathbf{\\tfrac32 g} &gt; g$ &mdash; lebih cepat dari benda jatuh bebas!",
-      "en": "Classic OSN paradox! About the hinge, $I = \\tfrac13 mL^2$ and $\\tau = mg(L/2) \\Rightarrow \\alpha = \\frac{3g}{2L}$, so $a_{\\text{tip}} = \\alpha L = \\mathbf{\\tfrac32 g} > g$ &mdash; faster than free fall!"
+      "exp": "Classic OSN paradox! About the hinge, $I = \\tfrac13 mL^2$ and $\\tau = mg(L/2) \\Rightarrow \\alpha = \\frac{3g}{2L}$, so $a_{\\text{tip}} = \\alpha L = \\mathbf{\\tfrac32 g} > g$ &mdash; faster than free fall!"
     }
   },
   {
@@ -3460,31 +3898,25 @@
     "tier": "olimpiade",
     "topic": "gravitasi",
     "answer": "D",
-    "q": {
-      "id": "Sebuah satelit dalam orbit melingkar terkena sedikit gesekan atmosfer sangat tipis di ketinggian rendah. Apa yang terjadi pada jari-jari orbit $r$ dan kelajuan orbit $v$-nya?",
-      "en": "A satellite in circular orbit encounters slight drag from Earth’s thin upper atmosphere. What happens to its orbital radius $r$ and orbital speed $v$?"
+    "id": {
+      "q": "Sebuah satelit dalam orbit melingkar terkena sedikit gesekan atmosfer sangat tipis di ketinggian rendah. Apa yang terjadi pada jari-jari orbit $r$ dan kelajuan orbit $v$-nya?",
+      "opts": {
+        "A": "$r$ mengecil dan $v$ melambat",
+        "B": "$r$ membesar dan $v$ melambat",
+        "C": "$r$ tetap dan $v$ melambat",
+        "D": "$r$ mengecil, tetapi $v$ justru bertambah cepat!"
+      },
+      "exp": "<strong>Paradoks Satelit!</strong> Gesekan mengurangi energi total $E = -\\frac{GMm}{2r}$ (makin negatif), memaksa $r$ turun ke orbit lebih rendah. Karena $v = \\sqrt{GM/r}$, turunnya $r$ membuat gravitasi mempercepat satelit lebih kuat daripada perlambatan gesekan &mdash; sehingga satelit jatuh makin rendah sekaligus <em>makin ngebut</em>!"
     },
-    "opts": {
-      "A": {
-        "id": "$r$ mengecil dan $v$ melambat",
-        "en": "$r$ shrinks and $v$ slows down"
+    "en": {
+      "q": "A satellite in circular orbit encounters slight drag from Earth’s thin upper atmosphere. What happens to its orbital radius $r$ and orbital speed $v$?",
+      "opts": {
+        "A": "$r$ shrinks and $v$ slows down",
+        "B": "$r$ grows and $v$ slows down",
+        "C": "$r$ stays fixed and $v$ slows down",
+        "D": "$r$ shrinks, yet $v$ actually speeds up!"
       },
-      "B": {
-        "id": "$r$ membesar dan $v$ melambat",
-        "en": "$r$ grows and $v$ slows down"
-      },
-      "C": {
-        "id": "$r$ tetap dan $v$ melambat",
-        "en": "$r$ stays fixed and $v$ slows down"
-      },
-      "D": {
-        "id": "$r$ mengecil, tetapi $v$ justru bertambah cepat!",
-        "en": "$r$ shrinks, yet $v$ actually speeds up!"
-      }
-    },
-    "fb": {
-      "id": "<strong>Paradoks Satelit!</strong> Gesekan mengurangi energi total $E = -\\frac{GMm}{2r}$ (makin negatif), memaksa $r$ turun ke orbit lebih rendah. Karena $v = \\sqrt{GM/r}$, turunnya $r$ membuat gravitasi mempercepat satelit lebih kuat daripada perlambatan gesekan &mdash; sehingga satelit jatuh makin rendah sekaligus <em>makin ngebut</em>!",
-      "en": "<strong>The Satellite Paradox!</strong> Drag makes total energy $E = -GMm/(2r)$ more negative, shrinking $r$. Because $v = \\sqrt{GM/r}$, dropping to a lower orbit speeds the satellite <em>up</em>!"
+      "exp": "<strong>The Satellite Paradox!</strong> Drag makes total energy $E = -GMm/(2r)$ more negative, shrinking $r$. Because $v = \\sqrt{GM/r}$, dropping to a lower orbit speeds the satellite <em>up</em>!"
     }
   },
   {
@@ -3493,31 +3925,25 @@
     "tier": "teka-teki",
     "topic": "gravitasi",
     "answer": "B",
-    "q": {
-      "id": "Kamu punya dua telur identik di dapur: satu <strong>rebus matang (padat)</strong> dan satu <strong>mentah (cair)</strong>. Tanpa memecahkannya, keduanya diputar di atas meja lalu disentuh pelan sebentar hingga berhenti, lalu dilepas. Telur mana yang tiba-tiba mulai berputar lagi sendiri?",
-      "en": "Two identical eggs sit on the kitchen counter: one <strong>hard-boiled (solid)</strong> and one <strong>raw (liquid)</strong>. You spin both, tap each briefly to stop it, then release. Which egg mysteriously starts spinning again?"
+    "id": {
+      "q": "Kamu punya dua telur identik di dapur: satu <strong>rebus matang (padat)</strong> dan satu <strong>mentah (cair)</strong>. Tanpa memecahkannya, keduanya diputar di atas meja lalu disentuh pelan sebentar hingga berhenti, lalu dilepas. Telur mana yang tiba-tiba mulai berputar lagi sendiri?",
+      "opts": {
+        "A": "Telur rebus karena lebih padat",
+        "B": "Telur mentah karena cairan di dalamnya masih berputar membawa momentum sudut",
+        "C": "Keduanya diam total",
+        "D": "Tergantung arah putaran awal"
+      },
+      "exp": "Sentuhan singkat hanya menghentikan cangkang luar telur mentah. Kuning dan putih telur cair di dalam masih berputar mempertahankan momentum sudutnya, lalu menyeret cangkang berputar lagi begitu jarimu diangkat!"
     },
-    "opts": {
-      "A": {
-        "id": "Telur rebus karena lebih padat",
-        "en": "The hard-boiled egg because it is denser"
+    "en": {
+      "q": "Two identical eggs sit on the kitchen counter: one <strong>hard-boiled (solid)</strong> and one <strong>raw (liquid)</strong>. You spin both, tap each briefly to stop it, then release. Which egg mysteriously starts spinning again?",
+      "opts": {
+        "A": "The hard-boiled egg because it is denser",
+        "B": "The raw egg because its swirling liquid interior still carries angular momentum",
+        "C": "Both stay completely still",
+        "D": "Depends on the spin direction"
       },
-      "B": {
-        "id": "Telur mentah karena cairan di dalamnya masih berputar membawa momentum sudut",
-        "en": "The raw egg because its swirling liquid interior still carries angular momentum"
-      },
-      "C": {
-        "id": "Keduanya diam total",
-        "en": "Both stay completely still"
-      },
-      "D": {
-        "id": "Tergantung arah putaran awal",
-        "en": "Depends on the spin direction"
-      }
-    },
-    "fb": {
-      "id": "Sentuhan singkat hanya menghentikan cangkang luar telur mentah. Kuning dan putih telur cair di dalam masih berputar mempertahankan momentum sudutnya, lalu menyeret cangkang berputar lagi begitu jarimu diangkat!",
-      "en": "Your brief tap stops only the raw egg’s outer shell. Inside, the liquid yolk and white keep swirling with angular momentum, dragging the shell back into rotation once you let go!"
+      "exp": "Your brief tap stops only the raw egg’s outer shell. Inside, the liquid yolk and white keep swirling with angular momentum, dragging the shell back into rotation once you let go!"
     }
   },
   {
@@ -3526,31 +3952,25 @@
     "tier": "teka-teki",
     "topic": "gravitasi",
     "answer": "A",
-    "q": {
-      "id": "Astronot di Stasiun Luar Angkasa Internasional (ISS, ketinggian $400\\text{ km}$) tampak melayang bebas. Mengapa mereka melayang?",
-      "en": "Astronauts aboard the International Space Station (altitude $400\\text{ km}$) float weightlessly. Why do they float?"
+    "id": {
+      "q": "Astronot di Stasiun Luar Angkasa Internasional (ISS, ketinggian $400\\text{ km}$) tampak melayang bebas. Mengapa mereka melayang?",
+      "opts": {
+        "A": "Gravitasi Bumi di ISS masih ~89% dari di darat; mereka dan ISS terus jatuh bebas bersamaan mengelilingi Bumi",
+        "B": "Di ketinggian 400 km gravitasi Bumi sudah nol total",
+        "C": "Karena ruang angkasa hampa udara sehingga tidak ada berat",
+        "D": "Karena tarikan Bulan meniadakan gravitasi Bumi persis di sana"
+      },
+      "exp": "Miskonsepsi #1 tentang luar angkasa! Pada $r = 6370 + 400 = 6770\\text{ km}$, $g_{\\text{ISS}} \\approx 8{,}7\\text{ m/s}^2$ (masih $89\\%$!). Mereka melayang karena <strong>jatuh bebas terus-menerus</strong> ($N = 0$) persis seperti orang di lift yang kabelnya putus &mdash; namun kelajuan menyamping $7{,}7\\text{ km/s}$ membuat lintasannya selalu melengkung mengikuti kelengkungan Bumi!"
     },
-    "opts": {
-      "A": {
-        "id": "Gravitasi Bumi di ISS masih ~89% dari di darat; mereka dan ISS terus jatuh bebas bersamaan mengelilingi Bumi",
-        "en": "Earth’s gravity there is still ~89% of surface strength; they and the ISS are perpetually free-falling around Earth together"
+    "en": {
+      "q": "Astronauts aboard the International Space Station (altitude $400\\text{ km}$) float weightlessly. Why do they float?",
+      "opts": {
+        "A": "Earth’s gravity there is still ~89% of surface strength; they and the ISS are perpetually free-falling around Earth together",
+        "B": "Earth’s gravity drops to zero at 400 km altitude",
+        "C": "There is no air in space so weight disappears",
+        "D": "The Moon’s gravity exactly cancels Earth’s pull there"
       },
-      "B": {
-        "id": "Di ketinggian 400 km gravitasi Bumi sudah nol total",
-        "en": "Earth’s gravity drops to zero at 400 km altitude"
-      },
-      "C": {
-        "id": "Karena ruang angkasa hampa udara sehingga tidak ada berat",
-        "en": "There is no air in space so weight disappears"
-      },
-      "D": {
-        "id": "Karena tarikan Bulan meniadakan gravitasi Bumi persis di sana",
-        "en": "The Moon’s gravity exactly cancels Earth’s pull there"
-      }
-    },
-    "fb": {
-      "id": "Miskonsepsi #1 tentang luar angkasa! Pada $r = 6370 + 400 = 6770\\text{ km}$, $g_{\\text{ISS}} \\approx 8{,}7\\text{ m/s}^2$ (masih $89\\%$!). Mereka melayang karena <strong>jatuh bebas terus-menerus</strong> ($N = 0$) persis seperti orang di lift yang kabelnya putus &mdash; namun kelajuan menyamping $7{,}7\\text{ km/s}$ membuat lintasannya selalu melengkung mengikuti kelengkungan Bumi!",
-      "en": "Space’s #1 misconception! At $r = 6770\\text{ km}$, $g_{\\text{ISS}} \\approx 8.7\\text{ m/s}^2$ (89%!). They float in continuous <strong>free fall</strong> ($N = 0$) while moving sideways at $7.7\\text{ km/s}$ so their fall curves neatly around Earth!"
+      "exp": "Space’s #1 misconception! At $r = 6770\\text{ km}$, $g_{\\text{ISS}} \\approx 8.7\\text{ m/s}^2$ (89%!). They float in continuous <strong>free fall</strong> ($N = 0$) while moving sideways at $7.7\\text{ km/s}$ so their fall curves neatly around Earth!"
     }
   },
   {
@@ -3559,31 +3979,25 @@
     "tier": "teka-teki",
     "topic": "gravitasi",
     "answer": "C",
-    "q": {
-      "id": "Bayangkan seluruh penduduk Bumi serentak berjalan menuju kutub utara dan kutub selatan. Apa yang terjadi pada panjang satu hari di Bumi (lama satu rotasi Bumi)?",
-      "en": "Suppose everyone on Earth simultaneously walked to the North and South Poles. What would happen to the length of an Earth day?"
+    "id": {
+      "q": "Bayangkan seluruh penduduk Bumi serentak berjalan menuju kutub utara dan kutub selatan. Apa yang terjadi pada panjang satu hari di Bumi (lama satu rotasi Bumi)?",
+      "opts": {
+        "A": "Hari menjadi sedikit lebih panjang (Bumi melambat)",
+        "B": "Tidak berubah sama sekali karena massa Bumi tetap",
+        "C": "Hari menjadi sangat sedikit lebih pendek (Bumi berputar lebih cepat)",
+        "D": "Bumi berhenti berputar"
+      },
+      "exp": "Efek penari es skala planet! Mendekati kutub berarti memperkecil jarak $r$ massa terhadap sumbu rotasi Bumi, sehingga $I_{\\text{Bumi}}$ mengecil. Karena $L = I\\omega$ kekal, $\\omega$ naik sangat sedikit dan panjang hari memendek (efek serupa bahkan terukur nyata saat gempa raksasa atau pencairan es kutub!)."
     },
-    "opts": {
-      "A": {
-        "id": "Hari menjadi sedikit lebih panjang (Bumi melambat)",
-        "en": "Days would get slightly longer (Earth slows down)"
+    "en": {
+      "q": "Suppose everyone on Earth simultaneously walked to the North and South Poles. What would happen to the length of an Earth day?",
+      "opts": {
+        "A": "Days would get slightly longer (Earth slows down)",
+        "B": "No change at all since Earth’s mass is unchanged",
+        "C": "Days would get minutely shorter (Earth spins slightly faster)",
+        "D": "Earth would stop spinning"
       },
-      "B": {
-        "id": "Tidak berubah sama sekali karena massa Bumi tetap",
-        "en": "No change at all since Earth’s mass is unchanged"
-      },
-      "C": {
-        "id": "Hari menjadi sangat sedikit lebih pendek (Bumi berputar lebih cepat)",
-        "en": "Days would get minutely shorter (Earth spins slightly faster)"
-      },
-      "D": {
-        "id": "Bumi berhenti berputar",
-        "en": "Earth would stop spinning"
-      }
-    },
-    "fb": {
-      "id": "Efek penari es skala planet! Mendekati kutub berarti memperkecil jarak $r$ massa terhadap sumbu rotasi Bumi, sehingga $I_{\\text{Bumi}}$ mengecil. Karena $L = I\\omega$ kekal, $\\omega$ naik sangat sedikit dan panjang hari memendek (efek serupa bahkan terukur nyata saat gempa raksasa atau pencairan es kutub!).",
-      "en": "Planetary ice-skater effect! Moving closer to the spin axis shrinks Earth’s moment of inertia $I$. Because $L = I\\omega$ is conserved, $\\omega$ rises slightly and the day gets infinitesimally shorter!"
+      "exp": "Planetary ice-skater effect! Moving closer to the spin axis shrinks Earth’s moment of inertia $I$. Because $L = I\\omega$ is conserved, $\\omega$ rises slightly and the day gets infinitesimally shorter!"
     }
   },
   {

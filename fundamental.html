@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pengukuran, Ketidakpastian, Dimensi &amp; Vektor (Fase E/F &middot; Cambridge 9702 §1) | Khusni Academy</title>
-<meta name="description" content="Materi Fisika SMA Kurikulum Merdeka (Fase E &amp; F) dengan Pendekatan Cambridge (IGCSE 0625 &amp; AS Level 9702): satuan SI, jangka sorong &amp; mikrometer, akurasi vs presisi, angka penting, rambat ketidakpastian, analisis dimensi, estimasi Fermi, vektor 2D, dan soal Paper 2.">
-<meta name="keywords" content="besaran dan satuan kelas 10, analisis dimensi fisika, cara menentukan dimensi fisika, penjumlahan vektor fisika SMA, penguraian vektor, estimasi Fermi, materi fisika dasar SMA, soal vektor dan pembahasan">
+<title>Besaran, Pengukuran, Ketidakpastian &amp; Analisis Dimensi (Fase E &middot; Cambridge 9702 §1.1–1.3) | Khusni Academy</title>
+<meta name="description" content="Materi Fisika SMA Kurikulum Merdeka Fase E dengan Pendekatan Cambridge (IGCSE 0625 §1.1 &amp; AS Level 9702 §1.1–1.3): satuan SI, jangka sorong &amp; mikrometer sekrup, akurasi vs presisi, angka penting, rambat ketidakpastian, analisis dimensi, estimasi Fermi, dan soal Paper 2.">
+<meta name="keywords" content="besaran dan satuan kelas 10, pengukuran fisika SMA, jangka sorong mikrometer sekrup, angka penting ketidakpastian, analisis dimensi fisika, cara menentukan dimensi fisika, estimasi Fermi, materi fisika dasar SMA">
 <meta name="author" content="Khusni Academy">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#f3eadb">
@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <script>try{if(localStorage.getItem("ka-tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap");var _p=new URLSearchParams(location.search).get("lang"),_b=_p==="en"||_p==="id"?_p:localStorage.getItem("ka-bahasa");if(_b==="en"){document.documentElement.lang="en";document.documentElement.setAttribute("data-bahasa","en");document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending");},450);}}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=20261220a">
+<link rel="stylesheet" href="style.css?v=20261222a">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script type="application/ld+json">
 {
@@ -76,7 +76,8 @@
         <div class="nav-drop-menu">
           <span class="nav-drop-label" data-i18n="nav.avail">Tersedia &mdash; Fase E–F Merdeka &times; Cambridge</span>
           <div class="nav-drop-group">
-            <a href="fundamental.html" class="active" data-i18n="nav.ch00"><strong>00 &middot; Cara Berpikir Fisika</strong><em>Pengukuran, ketidakpastian, dimensi &amp; vektor (Fase E/F &middot; 9702 §1)</em></a>
+            <a href="fundamental.html" class="active" data-i18n="nav.ch00"><strong>00 &middot; Pengukuran &amp; Dimensi</strong><em>Satuan SI, jangka sorong, ketidakpastian &amp; dimensi (Fase E &middot; 9702 §1.1–1.3)</em></a>
+            <a href="vektor.html" data-i18n="nav.ch00b"><strong>00B &middot; Vektor &amp; Aljabar Arah</strong><em>Skalar vs vektor, penguraian, vektor satuan, dot &amp; cross (Fase F &middot; 9702 §1.4)</em></a>
             <a href="kinematika.html" data-i18n="nav.ch01"><strong>01 &middot; Kinematika</strong><em>Gerak lurus, SUVAT, grafik &amp; parabola (Fase F &middot; 9702 §2)</em></a>
             <a href="dinamika.html" data-i18n="nav.ch02"><strong>02 &middot; Dinamika Newton</strong><em>Hukum Newton, hambatan udara, DBB &amp; gesekan (Fase F &middot; 9702 §3)</em></a>
             <a href="energi.html" data-i18n="nav.ch03"><strong>03 &middot; Usaha, Energi &amp; Kekekalan</strong><em>Teorema usaha-energi, pegas, daya &amp; efisiensi (Fase F &middot; 9702 §5)</em></a>
@@ -122,13 +123,13 @@
 
 <header class="page-hero" id="konten">
   <div class="container">
-    <div class="breadcrumb"><a href="index.html" data-i18n="bc.home">Beranda</a><span>/</span><a href="index.html#materi" data-i18n="bc.materi">Materi</a><span>/</span><span data-i18n="fnd.bc">Bab 00 &middot; Cara Berpikir Fisika</span></div>
-    <span class="eyebrow" data-i18n="fnd.eye">Bab 00 &middot; Fondasi Utama</span>
-    <h1 data-i18n="fnd.h1">Cara Berpikir Fisika: Pengukuran, Ketidakpastian, Dimensi &amp; Vektor</h1>
-    <p class="hero-sub" data-i18n="fnd.sub">Sebelum mempelajari hukum gerak, medan, atau atom, kita perlu menguasai <em>tata bahasa</em> yang dipakai alam semesta: bagaimana kita mengukur realitas secara presisi, menghitung ketidakpastian, menebak bentuk hukum fisika dari satuannya, dan melukiskan arah dengan vektor.</p>
+    <div class="breadcrumb"><a href="index.html" data-i18n="bc.home">Beranda</a><span>/</span><a href="index.html#materi" data-i18n="bc.materi">Materi</a><span>/</span><span data-i18n="fnd.bc">Bab 00 &middot; Pengukuran &amp; Dimensi</span></div>
+    <span class="eyebrow" data-i18n="fnd.eye">Bab 00 &middot; Fondasi Kerja Ilmiah</span>
+    <h1 data-i18n="fnd.h1">Besaran, Pengukuran, Ketidakpastian &amp; Analisis Dimensi</h1>
+    <p class="hero-sub" data-i18n="fnd.sub">Sebelum mempelajari hukum gerak, medan, atau atom, kita perlu menguasai <em>tata bahasa</em> pengukuran alam semesta: memilih alat ukur presisi, menghitung angka penting &amp; rambat ketidakpastian, hingga menebak bentuk hukum fisika dari analisis dimensi dan estimasi Fermi.</p>
     <div class="curr-bar">
-      <span class="curr-pill merdeka" data-i18n="fnd.cpM">Kurikulum Merdeka &middot; Fase E (Pengukuran) &amp; Fase F (Vektor)</span>
-      <span class="curr-pill cambridge" data-i18n="fnd.cpC">Pendekatan Cambridge &middot; IGCSE 0625 §1.1 &amp; AS Level 9702 §1</span>
+      <span class="curr-pill merdeka" data-i18n="fnd.cpM">Kurikulum Merdeka &middot; Fase E (Kelas X)</span>
+      <span class="curr-pill cambridge" data-i18n="fnd.cpC">Pendekatan Cambridge &middot; IGCSE 0625 §1.1 &amp; AS Level 9702 §1.1–1.3</span>
     </div>
   </div>
 </header>
@@ -144,8 +145,6 @@
       <a href="#analisis-dimensi" data-i18n="fnd.nav3">Keajaiban Analisis Dimensi</a>
       <a href="#lab-dimensi" data-i18n="fnd.nav4">Lab Penebak Rumus</a>
       <a href="#fermi" data-i18n="fnd.nav5">Seni Menaksir (Fermi)</a>
-      <a href="#vektor" data-i18n="fnd.nav6">Vektor &amp; Penguraian</a>
-      <a href="#lab-vektor" data-i18n="fnd.nav7">Lab Vektor 2D</a>
       <a href="#jembatan" data-i18n="fnd.nav8">Jembatan Olimpiade</a>
       <a href="#latihan" data-i18n="fnd.nav9">Latihan Bertingkat</a>
       <a href="#teka-teki" data-i18n="fnd.nav10">Teka-Teki &amp; Fermi</a>
@@ -164,15 +163,14 @@
         <div class="lo-box">
           <div class="lo-head">
             <span class="lo-kicker" data-i18n="fnd.lo.k">Tujuan Pembelajaran &middot; Learning Objectives</span>
-            <span class="lo-code" data-i18n="fnd.lo.c">CP Fase E/F &times; Cambridge 0625 / 9702 §1.1–1.4</span>
+            <span class="lo-code" data-i18n="fnd.lo.c">CP Fase E &times; Cambridge 0625 / 9702 §1.1–1.3</span>
           </div>
-          <p class="lo-cp" data-i18n="fnd.lo.cp"><strong>Capaian Kurikulum Merdeka:</strong> Menerapkan prinsip pengukuran presisi, aturan angka penting, dan ketidakpastian dalam kerja ilmiah (Fase E), serta operasi vektor dua dimensi untuk pemodelan fisika (Fase F).</p>
+          <p class="lo-cp" data-i18n="fnd.lo.cp"><strong>Capaian Kurikulum Merdeka (Fase E):</strong> Menerapkan prinsip pengukuran presisi, aturan angka penting, galat &amp; rambat ketidakpastian, serta analisis dimensi dan estimasi dalam kerja ilmiah fisika.</p>
           <ul class="lo-list">
             <li data-i18n="fnd.lo.1"><span class="cmd-tag">State &amp; Use</span><span>Menggunakan tujuh besaran &amp; satuan pokok SI beserta awalan pangkat sepuluh ($10^n$) secara tepat.</span></li>
             <li data-i18n="fnd.lo.2"><span class="cmd-tag">Distinguish</span><span>Membedakan <em>akurasi vs presisi</em> serta <em>galat acak vs galat sistematis</em> saat membaca alat ukur.</span></li>
             <li data-i18n="fnd.lo.3"><span class="cmd-tag">Calculate</span><span>Menentukan ketidakpastian mutlak/persentase, rambat ketidakpastian, dan pembulatan angka penting (<em>significant figures</em>).</span></li>
             <li data-i18n="fnd.lo.4"><span class="cmd-tag">Deduce</span><span>Menguji homogenitas persamaan fisika dan menurunkan hubungan antarbesaran memakai Analisis Dimensi &amp; Estimasi Fermi.</span></li>
-            <li data-i18n="fnd.lo.5"><span class="cmd-tag">Resolve</span><span>Membedakan skalar &amp; vektor serta menguraikan vektor 2D menjadi komponen saling tegak lurus ($F_x, F_y$).</span></li>
           </ul>
         </div>
 
@@ -371,98 +369,21 @@
           <p style="margin-bottom:0.4rem;" data-i18n="fnd.s5.ep2"><strong>Pecah bertahap:</strong> Detak istirahat rata-rata sekitar $1$ detak per detik ($\sim 60\text{–}70\text{ detak/menit}$). Berapa detik dalam satu tahun? $60 \times 60 \times 24 \times 365 \approx 3{,}15 \times 10^7\text{ s}$ (trik hafalan cantik fisikawan: $1\text{ tahun} \approx \pi \times 10^7\text{ s}$!).</p>
           <p style="margin-bottom:0;" data-i18n="fnd.s5.ep3">Untuk usia harapan hidup sekitar $70\text{ tahun}$: total detak $\approx 70 \times (3 \times 10^7) \approx 2{,}1 \times 10^9$ &mdash; sekitar <strong>$2\text{ miliar}$ detak jantung</strong>! Taksiran yang meleset sedikit ke atas di satu langkah biasanya saling mengimbangi dengan yang meleset sedikit ke bawah di langkah lain.</p>
         </div>
-      </div>
-
-      <div class="lesson-section" id="vektor">
-        <h2 data-i18n="fnd.s6.h">Bahasa Arah: Skalar vs Vektor</h2>
-        <p data-i18n="fnd.s6.p1">Sebagian besaran fisika cukup dinyatakan dengan satu angka dan satuan: massa ($5\text{ kg}$), suhu ($300\text{ K}$), waktu ($10\text{ s}$), dan energi ($50\text{ J}$). Kelompok ini disebut <strong>skalar</strong>, dan dijumlahkan memakai aritmetika biasa.</p>
-        <p data-i18n="fnd.s6.p2">Namun dorongan gaya sebesar $10\text{ N}$ ke timur dan $10\text{ N}$ ke utara tidak menghasilkan $20\text{ N}$! Besaran yang memiliki <strong>besar (nilai) sekaligus arah</strong> disebut <strong>vektor</strong> &mdash; contohnya perpindahan $\Delta\vec{r}$, kecepatan $\vec{v}$, percepatan $\vec{a}$, gaya $\vec{F}$, momentum $\vec{p}$, dan medan listrik $\vec{E}$.</p>
-
-        <figure class="figure-card">
-          <div class="figure-stage">
-            <svg viewBox="0 0 600 225" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram penguraian komponen vektor pada sumbu x dan y serta aturan jajaran genjang" data-i18n-aria="fnd.s6.svgAria">
-              <!-- Panel Kiri: Penguraian Komponen -->
-              <line x1="40" y1="185" x2="255" y2="185" stroke="var(--garis-kuat)" stroke-width="1.6"/>
-              <line x1="55" y1="198" x2="55" y2="32" stroke="var(--garis-kuat)" stroke-width="1.6"/>
-              <!-- Proyeksi -->
-              <line x1="215" y1="68" x2="215" y2="185" stroke="var(--medal)" stroke-width="1.5" stroke-dasharray="5 4"/>
-              <line x1="55" y1="68" x2="215" y2="68" stroke="var(--signal)" stroke-width="1.5" stroke-dasharray="5 4"/>
-              <!-- Komponen Fx & Fy -->
-              <line x1="55" y1="185" x2="211" y2="185" stroke="var(--tier-mudah)" stroke-width="3.2"/>
-              <polygon points="215,185 205,180 205,190" fill="var(--tier-mudah)"/>
-              <line x1="55" y1="185" x2="55" y2="72" stroke="var(--medal)" stroke-width="3.2"/>
-              <polygon points="55,68 50,78 60,78" fill="var(--medal)"/>
-              <!-- Vektor F -->
-              <line x1="55" y1="185" x2="211" y2="71" stroke="var(--signal)" stroke-width="3"/>
-              <polygon points="215,68 204,70 210,78" fill="var(--signal)"/>
-              <path d="M 93 185 A 38 38 0 0 0 86 162" stroke="var(--chalk)" stroke-width="1.5" fill="none"/>
-              <text x="100" y="176" font-family="var(--font-mono)" font-size="12" fill="var(--chalk)">&theta;</text>
-              <text x="132" y="114" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--signal)">F</text>
-              <text x="122" y="205" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--tier-mudah)">F_x = F cos &theta;</text>
-              <text x="64" y="54" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--medal)">F_y = F sin &theta;</text>
-
-              <!-- Garis pemisah tengah -->
-              <line x1="300" y1="28" x2="300" y2="202" stroke="var(--ink-line)" stroke-width="1"/>
-
-              <!-- Panel Kanan: Jajaran Genjang -->
-              <line x1="345" y1="175" x2="485" y2="175" stroke="var(--signal)" stroke-width="3"/>
-              <polygon points="490,175 480,170 480,180" fill="var(--signal)"/>
-              <line x1="345" y1="175" x2="410" y2="75" stroke="var(--medal)" stroke-width="3"/>
-              <polygon points="413,70 403,76 412,81" fill="var(--medal)"/>
-              <line x1="413" y1="70" x2="553" y2="70" stroke="var(--chalk-mute)" stroke-width="1.5" stroke-dasharray="5 4"/>
-              <line x1="490" y1="175" x2="553" y2="70" stroke="var(--chalk-mute)" stroke-width="1.5" stroke-dasharray="5 4"/>
-              <line x1="345" y1="175" x2="548" y2="73" stroke="var(--tier-mudah)" stroke-width="3"/>
-              <polygon points="553,70 542,70 546,79" fill="var(--tier-mudah)"/>
-              <path d="M 380 175 A 35 35 0 0 0 364 145" stroke="var(--chalk)" stroke-width="1.5" fill="none"/>
-              <text x="385" y="162" font-family="var(--font-mono)" font-size="12" fill="var(--chalk)">&alpha;</text>
-              <text x="415" y="196" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--signal)">A</text>
-              <text x="360" y="116" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--medal)">B</text>
-              <text x="448" y="112" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--tier-mudah)">R = A + B</text>
-            </svg>
-          </div>
-          <figcaption data-i18n="fnd.s6.cap"><strong>Gambar 0.1</strong> Kiri: Menguraikan satu vektor $\vec{F}$ menjadi dua komponen saling tegak lurus ($F_x$ dan $F_y$). Kanan: Menjumlahkan dua vektor $\vec{A}$ dan $\vec{B}$ yang mengapit sudut $\alpha$ lewat metode jajaran genjang.</figcaption>
-        </figure>
-
-        <p data-i18n="fnd.s6.p3">Strategi paling rapi ketika menjumlahkan banyak vektor (tiga, empat, atau sepuluh gaya sekaligus!) adalah <strong>metode komponen sumbu tegak lurus</strong>:</p>
-        <ol>
-          <li data-i18n="fnd.s6.l1">Uraikan tiap vektor ke sumbu-$x$ dan sumbu-$y$: $A_x = A\cos\theta$ (sisi yang <em>mengapit</em> sudut $\theta$) dan $A_y = A\sin\theta$ (sisi di <em>hadapan</em> sudut $\theta$).</li>
-          <li data-i18n="fnd.s6.l2">Jumlahkan sesama komponen-$x$ ($R_x = \sum A_x$) dan sesama komponen-$y$ ($R_y = \sum A_y$) dengan memperhatikan tanda positif/negatif arahnya.</li>
-          <li data-i18n="fnd.s6.l3">Gabungkan kembali dengan Pythagoras: $|\vec{R}| = \sqrt{R_x^2 + R_y^2}$ dan arah $\tan\theta_R = \dfrac{R_y}{R_x}$.</li>
-        </ol>
-        <p data-i18n="fnd.s6.p4">Khusus bila hanya ada <strong>dua vektor</strong> $\vec{A}$ dan $\vec{B}$ yang mengapit sudut $\alpha$, rumus jajaran genjang memberi jalan pintas langsung:</p>
-        <div class="box formula"><span class="box-label" data-i18n="fnd.s6.fl">Resultan Dua Vektor</span>$$R = \sqrt{A^2 + B^2 + 2AB\cos\alpha}$$</div>
-        <div class="box warn">
-          <span class="box-label" data-i18n="fnd.s6.wl">Perhatikan Tanda Plus!</span>
-          <p style="margin-bottom:0;" data-i18n="fnd.s6.wp">Pada aturan kosinus segitiga di matematika tertulis $-2ab\cos C$, tetapi pada resultan jajaran genjang fisika tandanya <strong>$+2AB\cos\alpha$</strong> (dengan $\alpha$ sudut apit saat kedua pangkal vektor dipertemukan). Uji cepat dengan kasus batas: bila searah ($\alpha = 0^\circ$, $\cos 0^\circ = 1$), rumus harus memberi $\sqrt{A^2 + B^2 + 2AB} = A + B$. Langsung terbukti tandanya wajib plus!</p>
-        </div>
-      </div>
-
-      <div class="lesson-section" id="lab-vektor">
-        <h2 data-i18n="fnd.s7.h">Laboratorium 3: Meja Penjumlahan Vektor 2D</h2>
-        <p data-i18n="fnd.s7.p">Atur besar dan arah sudut vektor $\vec{A}$ serta $\vec{B}$, lalu amati diagonal jajaran genjang $\vec{R} = \vec{A} + \vec{B}$ berubah secara langsung.</p>
-        <div class="widget-card reveal" id="widget-vektor-fisika">
-          <div class="widget-head">
-            <span class="widget-tag" data-i18n="fnd.s7.wt">Simulasi Interaktif &middot; Vektor</span>
-            <h3 data-i18n="fnd.s7.wh">Meja Gaya &amp; Resultan Jajaran Genjang</h3>
-            <p data-i18n="fnd.s7.wp">Coba keempat tombol preset untuk melihat kapan resultan bernilai maksimum ($A+B$), minimum ($|A-B|$), Pythagoras ($\sqrt{A^2+B^2}$), dan simetri unik $120^\circ$.</p>
-          </div>
-          <div class="widget-mount">
-            <p class="w-fallback" data-i18n="w.fallback">Aktifkan JavaScript untuk memainkan laboratorium ini.</p>
-          </div>
+        <div class="box insight">
+          <span class="box-label" data-i18n="fnd.vecNote.L">Langkah Berikutnya &middot; Bab Vektor Berdiri Sendiri</span>
+          <p style="margin-bottom:0;" data-i18n="fnd.vecNote.p">Setelah menguasai besar, satuan, dan ketidakpastian di bab ini, lanjutkan ke bab tersendiri <strong><a href="vektor.html">Bab 00B &middot; Vektor &amp; Aljabar Arah &rarr;</a></strong> untuk mendalami penguraian komponen, vektor satuan 3D, segitiga kesetimbangan, <em>dot &amp; cross product</em>, serta Lab Meja Vektor 2D!</p>
         </div>
       </div>
 
       <div class="lesson-section" id="jembatan">
         <h2 data-i18n="fnd.s8.h">Jembatan ke Olimpiade</h2>
         <div class="box olympiad">
-          <span class="box-label" data-i18n="fnd.s8.bl">&#9733; Wawasan Olimpiade &middot; Dua Perkalian Vektor &amp; Aproksimasi Sudut Kecil</span>
-          <p data-i18n="fnd.s8.p">Di fisika lanjut dan soal OSN, ada dua cara mengalikan vektor yang maknanya berbeda total:</p>
+          <span class="box-label" data-i18n="fnd.s8.bl">&#9733; Wawasan Olimpiade &middot; Aproksimasi Sudut Kecil, Deret Binomial &amp; Hukum Skala</span>
+          <p data-i18n="fnd.s8.p">Di seleksi OSN hingga IPhO, penguasaan dimensi, orde besaran, dan aproksimasi matematis sering memangkas hitungan rumit menjadi dua baris:</p>
           <ul>
-            <li data-i18n="fnd.s8.l1"><strong>Perkalian Titik (<em>Dot Product</em>):</strong> $\vec{A}\cdot\vec{B} = AB\cos\alpha = A_x B_x + A_y B_y$. Hasilnya <strong>skalar</strong>. Mengukur seberapa searah kedua vektor; bernilai $0$ bila saling tegak lurus ($\alpha = 90^\circ$). Contoh fisikanya: Usaha $W = \vec{F}\cdot\Delta\vec{r}$.</li>
-            <li data-i18n="fnd.s8.l2"><strong>Perkalian Silang (<em>Cross Product</em>):</strong> $|\vec{A}\times\vec{B}| = AB\sin\alpha$. Hasilnya <strong>vektor baru</strong> yang tegak lurus bidang $\vec{A}$ dan $\vec{B}$ (aturan tangan kanan). Mengukur seberapa tegak lurus keduanya; bernilai $0$ bila sejajar. Contoh fisikanya: Torsi $\vec{\tau} = \vec{r}\times\vec{F}$ dan Gaya Lorentz $\vec{F} = q\vec{v}\times\vec{B}$.</li>
-            <li data-i18n="fnd.s8.l3"><strong>Aproksimasi Sudut Kecil (Senjata Wajib OSN!):</strong> Untuk sudut $\theta$ yang sangat kecil (diukur dalam <strong>radian</strong>, misal $|\theta| \lesssim 0{,}15\text{ rad} \approx 8^\circ$), berlaku pendekatan deret Taylor:
-            $$\sin\theta \approx \theta, \qquad \tan\theta \approx \theta, \qquad \cos\theta \approx 1 - \tfrac12\theta^2, \qquad (1+x)^n \approx 1 + nx \;\;(|x| \ll 1)$$
-            Pendekatan inilah kunci menyelesaikan hampir semua soal osilasi kecil di Olimpiade Fisika!</li>
+            <li data-i18n="fnd.s8.l1"><strong>Aproksimasi Sudut Kecil:</strong> Untuk sudut $\theta$ yang sangat kecil (wajib dalam <strong>radian</strong>, $|\theta| \lesssim 0{,}15\text{ rad} \approx 8^\circ$), berlaku $\sin\theta \approx \tan\theta \approx \theta$ dan $\cos\theta \approx 1 - \tfrac12\theta^2$ &mdash; fondasi seluruh soal osilasi kecil!</li>
+            <li data-i18n="fnd.s8.l2"><strong>Ekspansi Binomial Cepat:</strong> Untuk $|x| \ll 1$, berlaku $(1 + x)^n \approx 1 + nx$. Berguna luar biasa untuk menaksir akar pangkat, faktor relativitas $\gamma = (1 - v^2/c^2)^{-1/2}$, dan koreksi gravitasi pada ketinggian kecil $h \ll R$!</li>
+            <li data-i18n="fnd.s8.l3"><strong>Hukum Skala (<em>Scaling Laws</em>):</strong> Membandingkan dua keadaan dengan rasio pangkat ($y \propto x^n$) melenyapkan seluruh konstanta tak dikenal &mdash; mulai dari Hukum Kuadrat-Kubik Galileo hingga Panjang Planck $\ell_P = \sqrt{\hbar G/c^3}$!</li>
           </ul>
         </div>
       </div>
@@ -488,14 +409,14 @@
               <button class="tier-reset" type="button" data-i18n="quiz.reset">&#8635; Ulangi</button>
             </div>
             <div class="quiz-card" data-answer="C" data-qid="fnd-m1">
-              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question" data-i18n="fnd.m1.q">Manakah di bawah ini yang merupakan kelompok <strong>besaran vektor</strong> seluruhnya?</p></div>
+              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question" data-i18n="fnd.m1.q">Manakah di bawah ini yang merupakan kelompok <strong>besaran pokok SI</strong> seluruhnya?</p></div>
               <div class="quiz-options">
-                <button class="quiz-option" data-option="A" data-i18n="fnd.m1.a">Jarak, kelajuan, dan massa</button>
-                <button class="quiz-option" data-option="B" data-i18n="fnd.m1.b">Energi kinetik, gaya, dan waktu</button>
-                <button class="quiz-option" data-option="C" data-i18n="fnd.m1.c">Perpindahan, kecepatan, dan gaya</button>
-                <button class="quiz-option" data-option="D" data-i18n="fnd.m1.d">Percepatan, usaha, dan suhu</button>
+                <button class="quiz-option" data-option="A" data-i18n="fnd.m1.a">Panjang, kecepatan, dan waktu</button>
+                <button class="quiz-option" data-option="B" data-i18n="fnd.m1.b">Massa, gaya, dan suhu</button>
+                <button class="quiz-option" data-option="C" data-i18n="fnd.m1.c">Massa, waktu, suhu, dan kuat arus listrik</button>
+                <button class="quiz-option" data-option="D" data-i18n="fnd.m1.d">Energi, panjang, dan jumlah zat</button>
               </div>
-              <div class="quiz-feedback" hidden data-i18n="fnd.m1.fb"><strong></strong>Perpindahan, kecepatan, dan gaya semuanya memiliki besar sekaligus arah. Jarak, kelajuan, massa, waktu, suhu, usaha, dan energi adalah besaran skalar.</div>
+              <div class="quiz-feedback" hidden data-i18n="fnd.m1.fb"><strong></strong>Tujuh besaran pokok SI adalah panjang, massa, waktu, suhu, kuat arus listrik, intensitas cahaya, dan jumlah zat. Kecepatan, gaya, dan energi merupakan besaran turunan.</div>
             </div>
             <div class="quiz-card" data-answer="B" data-qid="fnd-m2">
               <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question" data-i18n="fnd.m2.q">Dimensi dari <strong>energi kinetik</strong> $E_k = \tfrac12 m v^2$ adalah&hellip;</p></div>
@@ -508,24 +429,24 @@
               <div class="quiz-feedback" hidden data-i18n="fnd.m2.fb"><strong></strong>Angka $\tfrac12$ tak berdimensi. Massa berdimensi $[\text{M}]$ dan kecepatan $[\text{L}\,\text{T}^{-1}]$, sehingga $[v^2] = [\text{L}^2\,\text{T}^{-2}]$. Hasil kalinya $[\text{M}\,\text{L}^2\,\text{T}^{-2}]$.</div>
             </div>
             <div class="quiz-card" data-answer="D" data-qid="fnd-m3">
-              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question" data-i18n="fnd.m3.q">Sebuah gaya $F = 10\text{ N}$ membentuk sudut $60^\circ$ terhadap sumbu-$x$ positif ($\cos 60^\circ = \tfrac12$, $\sin 60^\circ = \tfrac12\sqrt{3}$). Besar komponen $F_x$ adalah&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question" data-i18n="fnd.m3.q">Hasil pengukuran tebal pelat logam tercatat sebagai $0{,}04050\text{ m}$. Berapakah jumlah <strong>angka penting</strong> (<em>significant figures</em>) pada bacaan tersebut?</p></div>
               <div class="quiz-options">
-                <button class="quiz-option" data-option="A">$10\text{ N}$</button>
-                <button class="quiz-option" data-option="B">$5\sqrt{3}\text{ N}$</button>
-                <button class="quiz-option" data-option="C">$5\sqrt{2}\text{ N}$</button>
-                <button class="quiz-option" data-option="D">$5\text{ N}$</button>
+                <button class="quiz-option" data-option="A">$6$</button>
+                <button class="quiz-option" data-option="B">$2$</button>
+                <button class="quiz-option" data-option="C">$3$</button>
+                <button class="quiz-option" data-option="D">$4$</button>
               </div>
-              <div class="quiz-feedback" hidden data-i18n="fnd.m3.fb"><strong></strong>Sumbu-$x$ mengapit langsung sudut $60^\circ$, sehingga $F_x = F\cos 60^\circ = 10 \times \tfrac12 = 5\text{ N}$ (sedangkan $F_y = 5\sqrt{3}\text{ N}$).</div>
+              <div class="quiz-feedback" hidden data-i18n="fnd.m3.fb"><strong></strong>Nol di depan ($0{,}0$) bukan angka penting, sedangkan nol apit ($4\mathbf{0}5$) dan nol di ujung desimal ($5\mathbf{0}$) adalah angka penting. Dalam notasi ilmiah: $4{,}050 \times 10^{-2}\text{ m}$ &rarr; tepat <strong>$4$ angka penting</strong>!</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="fnd-m4">
-              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question" data-i18n="fnd.m4.q">Dua gaya saling tegak lurus bekerja pada satu titik: $6\text{ N}$ ke timur dan $8\text{ N}$ ke utara. Besar resultan keduanya adalah&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question" data-i18n="fnd.m4.q">Sebuah mikrometer sekrup memiliki Nilai Skala Terkecil ($\text{NST}$) sebesar $0{,}01\text{ mm}$. Berapakah ketidakpastian pengukuran tunggal ($\Delta x = \tfrac12\text{ NST}$)-nya?</p></div>
               <div class="quiz-options">
-                <button class="quiz-option" data-option="A">$10\text{ N}$</button>
-                <button class="quiz-option" data-option="B">$14\text{ N}$</button>
-                <button class="quiz-option" data-option="C">$2\text{ N}$</button>
-                <button class="quiz-option" data-option="D">$7\text{ N}$</button>
+                <button class="quiz-option" data-option="A" data-i18n="fnd.m4.a">$0{,}005\text{ mm}$</button>
+                <button class="quiz-option" data-option="B" data-i18n="fnd.m4.b">$0{,}01\text{ mm}$</button>
+                <button class="quiz-option" data-option="C" data-i18n="fnd.m4.c">$0{,}05\text{ mm}$</button>
+                <button class="quiz-option" data-option="D" data-i18n="fnd.m4.d">$0{,}5\text{ mm}$</button>
               </div>
-              <div class="quiz-feedback" hidden data-i18n="fnd.m4.fb"><strong></strong>Karena tegak lurus ($\alpha = 90^\circ$), pakai Pythagoras: $R = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = \sqrt{100} = 10\text{ N}$.</div>
+              <div class="quiz-feedback" hidden data-i18n="fnd.m4.fb"><strong></strong>Untuk alat ukur analog tunggal, ketidakpastian baku $\Delta x = \tfrac12 \times \text{NST} = \tfrac12 \times 0{,}01\text{ mm} = 0{,}005\text{ mm}$.</div>
             </div>
             <div class="tier-complete" hidden data-i18n="fnd.m.done"><strong>Tingkat Mudah selesai!</strong> Kamu menjawab benar <span data-final>0 dari 4</span> soal.</div>
           </div>
@@ -548,14 +469,14 @@
               <div class="quiz-feedback" hidden data-i18n="fnd.s1.fb"><strong></strong>Menurut homogenitas dimensi, setiap suku yang dijumlahkan harus berdimensi sama dengan $x$ (meter). Maka $[Q\,t^3] = \text{m} \implies [Q] = \text{m/s}^3$ (besaran ini dikenal sebagai <em>jerk</em> atau sentakan!).</div>
             </div>
             <div class="quiz-card" data-answer="C" data-qid="fnd-s2">
-              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question" data-i18n="fnd.s2.q">Dua vektor gaya masing-masing besarnya $10\text{ N}$ mengapit sudut $120^\circ$ ($\cos 120^\circ = -\tfrac12$). Besar resultan kedua gaya tersebut adalah&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question" data-i18n="fnd.s2.q">Dua batang diukur panjangnya: $L_1 = (20{,}0 \pm 0{,}2)\text{ cm}$ dan $L_2 = (12{,}0 \pm 0{,}1)\text{ cm}$. Berapakah selisih panjang $L_1 - L_2$ beserta ketidakpastiannya?</p></div>
               <div class="quiz-options">
-                <button class="quiz-option" data-option="A">$20\text{ N}$</button>
-                <button class="quiz-option" data-option="B">$10\sqrt{3}\text{ N}$</button>
-                <button class="quiz-option" data-option="C">$10\text{ N}$</button>
-                <button class="quiz-option" data-option="D">$5\text{ N}$</button>
+                <button class="quiz-option" data-option="A" data-i18n="fnd.s2.a">$(8{,}0 \pm 0{,}1)\text{ cm}$</button>
+                <button class="quiz-option" data-option="B" data-i18n="fnd.s2.b">$(8{,}0 \pm 0{,}2)\text{ cm}$</button>
+                <button class="quiz-option" data-option="C" data-i18n="fnd.s2.c">$(8{,}0 \pm 0{,}3)\text{ cm}$</button>
+                <button class="quiz-option" data-option="D" data-i18n="fnd.s2.d">$(32{,}0 \pm 0{,}3)\text{ cm}$</button>
               </div>
-              <div class="quiz-feedback" hidden data-i18n="fnd.s2.fb"><strong></strong>$R = \sqrt{10^2 + 10^2 + 2(10)(10)(-\tfrac12)} = \sqrt{100 + 100 - 100} = 10\text{ N}$. Ingat sifat cantik ini: dua vektor sama besar yang mengapit $120^\circ$ selalu menghasilkan resultan yang besarnya persis sama!</div>
+              <div class="quiz-feedback" hidden data-i18n="fnd.s2.fb"><strong></strong>Jebakan paling terkenal di Cambridge 9702! Meski besaran utamanya dikurangkan ($20{,}0 - 12{,}0 = 8{,}0\text{ cm}$), <strong>ketidakpastian mutlak selalu DIJUMLAHKAN</strong>: $\Delta(L_1 - L_2) = 0{,}2 + 0{,}1 = 0{,}3\text{ cm}$!</div>
             </div>
             <div class="quiz-card" data-answer="D" data-qid="fnd-s3">
               <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question" data-i18n="fnd.s3.q">Hukum Gravitasi Umum Newton menyatakan $F = G\dfrac{m_1 m_2}{r^2}$. Dimensi dari tetapan gravitasi universal $G$ adalah&hellip;</p></div>
@@ -588,14 +509,14 @@
               <button class="tier-reset" type="button" data-i18n="quiz.reset">&#8635; Ulangi</button>
             </div>
             <div class="quiz-card" data-answer="C" data-qid="fnd-x1">
-              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question" data-i18n="fnd.x1.q">Dua vektor $\vec{A}$ dan $\vec{B}$ memenuhi $|\vec{A} + \vec{B}| = |\vec{A} - \vec{B}|$ dengan keduanya tak nol. Sudut apit antara $\vec{A}$ dan $\vec{B}$ pasti sebesar&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question" data-i18n="fnd.x1.q">Sisi sebuah kubus logam diukur dengan ketidakpastian persentase $2\%$. Berapakah ketidakpastian persentase dari <strong>volume kubus</strong> $V = s^3$?</p></div>
               <div class="quiz-options">
-                <button class="quiz-option" data-option="A">$0^\circ$</button>
-                <button class="quiz-option" data-option="B">$60^\circ$</button>
-                <button class="quiz-option" data-option="C">$90^\circ$</button>
-                <button class="quiz-option" data-option="D">$120^\circ$</button>
+                <button class="quiz-option" data-option="A">$2\%$</button>
+                <button class="quiz-option" data-option="B">$8\%$</button>
+                <button class="quiz-option" data-option="C">$6\%$</button>
+                <button class="quiz-option" data-option="D">$4\%$</button>
               </div>
-              <div class="quiz-feedback" hidden data-i18n="fnd.x1.fb"><strong></strong>Kuadratkan kedua ruas: $A^2 + B^2 + 2AB\cos\alpha = A^2 + B^2 - 2AB\cos\alpha \implies 4AB\cos\alpha = 0 \implies \cos\alpha = 0 \implies \alpha = 90^\circ$. Secara geometri: sebuah jajaran genjang yang kedua diagonalnya sama panjang pastilah persegi panjang!</div>
+              <div class="quiz-feedback" hidden data-i18n="fnd.x1.fb"><strong></strong>Aturan rambat pangkat: untuk $V = s^3$, berlaku $\frac{\Delta V}{V} = 3\,\frac{\Delta s}{s} = 3 \times 2\% = \mathbf{6\%}$ (bukan $2^3 = 8\%$!).</div>
             </div>
             <div class="quiz-card" data-answer="B" data-qid="fnd-x2">
               <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question" data-i18n="fnd.x2.q">Gaya hambat udara pada mobil berkecepatan tinggi memenuhi $F_d = c\,\rho\,A\,v^n$, dengan $c$ konstanta murni, $\rho$ massa jenis udara ($\text{kg/m}^3$), $A$ luas penampang ($\text{m}^2$), dan $v$ kelajuan ($\text{m/s}$). Nilai eksponen $n$ adalah&hellip;</p></div>
@@ -608,24 +529,24 @@
               <div class="quiz-feedback" hidden data-i18n="fnd.x2.fb"><strong></strong>Samakan dimensi: $[\text{M}\,\text{L}\,\text{T}^{-2}] = [\text{M}\,\text{L}^{-3}][\text{L}^2][\text{L}\,\text{T}^{-1}]^n = [\text{M}\,\text{L}^{n-1}\,\text{T}^{-n}]$. Dari pangkat $\text{T}$ langsung diperoleh $-2 = -n \implies n = 2$ (dan pangkat $\text{L}$ juga cocok: $n - 1 = 1$).</div>
             </div>
             <div class="quiz-card" data-answer="A" data-qid="fnd-x3">
-              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question" data-i18n="fnd.x3.q">Tiga gaya bekerja sebidang: $F_1 = 10\text{ N}$ ke sumbu-$x$ positif, $F_2 = 10\text{ N}$ membentuk $120^\circ$ dari sumbu-$x$ positif, dan $F_3 = 10\text{ N}$ membentuk $240^\circ$ dari sumbu-$x$ positif. Besar resultan ketiganya adalah&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question" data-i18n="fnd.x3.q">Jangka sorong ($\text{NST} = 0{,}01\text{ cm}$) memiliki <em>zero error</em> sebesar $+0{,}03\text{ cm}$ saat rahang rapat. Saat mengukur kelereng, skala utama terbaca $2{,}3\text{ cm}$ dan garis nonius ke-$6$ berimpit lurus. Diameter sejati kelereng adalah&hellip;</p></div>
               <div class="quiz-options">
-                <button class="quiz-option" data-option="A">$0\text{ N}$</button>
-                <button class="quiz-option" data-option="B">$10\text{ N}$</button>
-                <button class="quiz-option" data-option="C">$15\text{ N}$</button>
-                <button class="quiz-option" data-option="D">$30\text{ N}$</button>
+                <button class="quiz-option" data-option="A" data-i18n="fnd.x3.a">$2{,}33\text{ cm}$</button>
+                <button class="quiz-option" data-option="B" data-i18n="fnd.x3.b">$2{,}39\text{ cm}$</button>
+                <button class="quiz-option" data-option="C" data-i18n="fnd.x3.c">$2{,}36\text{ cm}$</button>
+                <button class="quiz-option" data-option="D" data-i18n="fnd.x3.d">$2{,}27\text{ cm}$</button>
               </div>
-              <div class="quiz-feedback" hidden data-i18n="fnd.x3.fb"><strong></strong>Gunakan argumen <strong>simetri</strong> ala Olimpiade tanpa perlu menghitung komponen! Ketiga vektor sama besar dan terpisah sudut $120^\circ$ yang simetris sempurna ke segala arah. Jika ada resultan ke satu arah tertentu, simetri putar $120^\circ$ akan dilanggar &mdash; maka resultannya wajib $\vec{0}$!</div>
+              <div class="quiz-feedback" hidden data-i18n="fnd.x3.fb"><strong></strong>Bacaan mentah $= 2{,}3 + 6(0{,}01) = 2{,}36\text{ cm}$. Karena <em>zero error</em> positif ($+0{,}03\text{ cm}$), kurangkan galat sistematisnya: $d = 2{,}36 - 0{,}03 = \mathbf{2{,}33\text{ cm}}$!</div>
             </div>
             <div class="quiz-card" data-answer="D" data-qid="fnd-x4">
-              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question" data-i18n="fnd.x4.q">Diketahui vektor $\vec{A} = 3\hat{i} + 4\hat{j}$ dan $\vec{B} = 2\hat{i} - c\hat{j}$ saling <strong>tegak lurus</strong>. Nilai $c$ adalah&hellip;</p></div>
+              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question" data-i18n="fnd.x4.q">Hasil eksperimen percepatan gravitasi menghasilkan nilai pusat $g = 9{,}836\text{ m/s}^2$ dengan ketidakpastian mutlak $\Delta g = 0{,}241\text{ m/s}^2$. Cara penulisan baku sesuai standar Cambridge 9702 adalah&hellip;</p></div>
               <div class="quiz-options">
-                <button class="quiz-option" data-option="A" data-i18n="fnd.x4.a">$-1{,}5$</button>
-                <button class="quiz-option" data-option="B">$2$</button>
-                <button class="quiz-option" data-option="C">$8/3$</button>
-                <button class="quiz-option" data-option="D" data-i18n="fnd.x4.d">$1{,}5$</button>
+                <button class="quiz-option" data-option="A" data-i18n="fnd.x4.a">$(9{,}836 \pm 0{,}241)\text{ m/s}^2$</button>
+                <button class="quiz-option" data-option="B" data-i18n="fnd.x4.b">$(9{,}84 \pm 0{,}2)\text{ m/s}^2$</button>
+                <button class="quiz-option" data-option="C" data-i18n="fnd.x4.c">$(10 \pm 0{,}2)\text{ m/s}^2$</button>
+                <button class="quiz-option" data-option="D" data-i18n="fnd.x4.d">$(9{,}8 \pm 0{,}2)\text{ m/s}^2$</button>
               </div>
-              <div class="quiz-feedback" hidden data-i18n="fnd.x4.fb"><strong></strong>Dua vektor tegak lurus bila perkalian titiknya nol: $\vec{A}\cdot\vec{B} = 0 \implies (3)(2) + (4)(-c) = 0 \implies 6 - 4c = 0 \implies c = 1{,}5$.</div>
+              <div class="quiz-feedback" hidden data-i18n="fnd.x4.fb"><strong></strong>Aturan emas pelaporan data: bulatkan $\Delta g$ ke $1$ angka penting dahulu ($0{,}241 \to 0{,}2$, satu desimal), lalu samakan presisi desimal nilai pusatnya ($9{,}836 \to 9{,}8$): <strong>$(9{,}8 \pm 0{,}2)\text{ m/s}^2$</strong>!</div>
             </div>
             <div class="tier-complete" hidden data-i18n="fnd.x.done"><strong>Tingkat Sulit selesai!</strong> Kamu menjawab benar <span data-final>0 dari 4</span> soal.</div>
           </div>
@@ -684,7 +605,7 @@
 
       <div class="lesson-section" id="teka-teki">
         <h2 data-i18n="fnd.tt.h">Teka-Teki Logika &amp; Estimasi Fermi</h2>
-        <p data-i18n="fnd.tt.p">Tiga teka-teki klasik untuk mengasah naluri skala dan geometri vektormu.</p>
+        <p data-i18n="fnd.tt.p">Tiga teka-teki klasik untuk mengasah naluri skala, orde besaran, dan estimasi Fermimu.</p>
         <div data-tier-group>
           <div class="tier-tabs">
             <button class="tier-tab active" data-tier="teka-teki" data-i18n="quiz.riddles"><span class="dot"></span>Teka-Teki</button>
@@ -706,14 +627,14 @@
               <div class="quiz-feedback" hidden data-i18n="fnd.tt1.fb"><strong></strong>Inilah <em>Hukum Kuadrat-Kubik Galileo (1638)</em>! Kekuatan tulang/otot bergantung pada <strong>luas penampang</strong> ($\propto L^2$, naik $10.000\times$), sedangkan massa/berat badan bergantung pada <strong>volume</strong> ($\propto L^3$, naik $1.000.000\times$). Itulah alasan biologis mengapa semut punya kaki ramping sementara gajah membutuhkan kaki seperti pilar beton, dan film monster semut raksasa melanggar fisika!</div>
             </div>
             <div class="quiz-card" data-answer="B" data-qid="fnd-tt2">
-              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question" data-i18n="fnd.tt2.q">Sebanyak $2026$ vektor dengan besar sama diletakkan berurutan dari pusat sebuah segi-$2026$ beraturan menuju tiap titik sudutnya. Jika satu saja vektor dihapus, lalu ke-$2025$ vektor sisanya dijumlahkan, ke mana arah resultannya?</p></div>
+              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question" data-i18n="fnd.tt2.q"><strong>Eksperimen Benjamin Franklin:</strong> Setetes minyak zaitun bervolume $1\text{ cm}^3$ ($10^{-6}\text{ m}^3$) dituang ke permukaan danau tenang hingga menyebar menjadi lapisan tipis setebal satu molekul ($\approx 1\text{ nm} = 10^{-9}\text{ m}$). Kira-kira seluas apakah lapisan minyak tersebut?</p></div>
               <div class="quiz-options">
-                <button class="quiz-option" data-option="A" data-i18n="fnd.tt2.a">Searah vektor yang dihapus</button>
-                <button class="quiz-option" data-option="B" data-i18n="fnd.tt2.b">Berlawanan arah tepat dengan vektor yang dihapus, dan besarnya sama</button>
-                <button class="quiz-option" data-option="C" data-i18n="fnd.tt2.c">Tetap nol</button>
-                <button class="quiz-option" data-option="D" data-i18n="fnd.tt2.d">Tegak lurus vektor yang dihapus</button>
+                <button class="quiz-option" data-option="A" data-i18n="fnd.tt2.a">$\sim 1\text{ m}^2$ (seukuran meja makan)</button>
+                <button class="quiz-option" data-option="B" data-i18n="fnd.tt2.b">$\sim 1000\text{ m}^2$ (sekitar seperempat lapangan sepak bola!)</button>
+                <button class="quiz-option" data-option="C" data-i18n="fnd.tt2.c">$\sim 10\text{ m}^2$ (seukuran kamar tidur)</button>
+                <button class="quiz-option" data-option="D" data-i18n="fnd.tt2.d">$\sim 10^6\text{ m}^2$ (seukuran satu kota kecil)</button>
               </div>
-              <div class="quiz-feedback" hidden data-i18n="fnd.tt2.fb"><strong></strong>Karena simetri segi-$2026$ beraturan, jumlah seluruh $2026$ vektor adalah $\vec{0}$: $\;\vec{v}_1 + \vec{v}_2 + \dots + \vec{v}_{2026} = \vec{0}$. Pindahkan vektor yang dihapus ($\vec{v}_k$) ke ruas kanan: jumlah $2025$ vektor sisanya $= -\vec{v}_k$! Tak peduli ada dua ribu vektor, jawabannya selesai dalam satu baris.</div>
+              <div class="quiz-feedback" hidden data-i18n="fnd.tt2.fb"><strong></strong>Volume tetap: $V = A \cdot d \implies A = \dfrac{V}{d} = \dfrac{10^{-6}\text{ m}^3}{10^{-9}\text{ m}} = \mathbf{1000\text{ m}^2}$! Lewat eksperimen sederhana di kolam London tahun 1774, Franklin dan Lord Rayleigh berhasil menaksir ukuran molekul nanometer seabad sebelum mikroskop elektron ada!</div>
             </div>
             <div class="quiz-card" data-answer="B" data-qid="fnd-tt3">
               <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question" data-i18n="fnd.tt3.q"><strong>Taksiran Fermi:</strong> Berapa orde besaran jumlah lembar kertas HVS yang bila ditumpuk rapi dari permukaan Bumi akan mencapai Bulan ($\approx 384.000\text{ km}$)?</p></div>
@@ -733,7 +654,7 @@
       <div class="lesson-section" id="video-belajar">
         <span class="vid-kicker-top" data-i18n="vid.kicker">Video Pembelajaran Berbahasa Inggris &middot; Selaras Cambridge</span>
         <h2 data-i18n="fnd.vid.h">Video Pembelajaran (English)</h2>
-        <p data-i18n="fnd.vid.p">Ingin mendengar materi besaran, pengukuran, analisis dimensi, estimasi &amp; vektor diajarkan dalam bahasa Inggris ala kelas Cambridge? Berikut kurasi video YouTube berbahasa Inggris &mdash; diutamakan yang disusun mengikuti silabus <strong>Cambridge IGCSE 0625</strong> dan <strong>AS &amp; A Level 9702</strong>, ditambah video pendukung dari kanal sains tepercaya. Tiap video ditautkan ke subbab yang relevan.</p>
+        <p data-i18n="fnd.vid.p">Ingin mendengar materi besaran SI, alat ukur presisi, ketidakpastian, analisis dimensi &amp; estimasi Fermi diajarkan dalam bahasa Inggris ala kelas Cambridge? Berikut 6 video kurasi terbaik (video khusus Vektor kini ada di <a href="vektor.html#video-belajar">Bab 00B &middot; Vektor</a>).</p>
         <div class="vid-legend">
           <span><span class="vid-badge cambridge">Cambridge</span> <span data-i18n="vid.legendC">Mengikuti silabus Cambridge (IGCSE 0625 / AS &amp; A Level 9702)</span></span>
           <span><span class="vid-badge general" data-i18n="vid.support">Pendukung</span> <span data-i18n="vid.legendG">Rujukan pendukung dari kanal tepercaya (umum / A Level board lain)</span></span>
@@ -824,34 +745,6 @@
               <a class="vid-rel" href="#fermi"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="fnd.nav5">Seni Menaksir (Fermi)</span></a>
             </div>
           </article>
-          <article class="vid-card">
-            <a class="yt-lite" href="https://www.youtube.com/watch?v=-K2UlYfG9pc" data-yt="-K2UlYfG9pc" target="_blank" rel="noopener noreferrer" aria-label="&#9654; Scalars &amp; Vectors &mdash; Alpha Learning (YouTube)">
-              <img src="https://i.ytimg.com/vi/-K2UlYfG9pc/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="yt-play" aria-hidden="true"></span>
-              <span class="yt-dur">14:27</span>
-            </a>
-            <div class="vid-body">
-              <div class="vid-tags"><span class="vid-badge cambridge">Cambridge AS Level 9702</span><span class="vid-lang">EN</span></div>
-              <h4 class="vid-title">Scalars &amp; Vectors</h4>
-              <span class="vid-channel">Alpha Learning</span>
-              <p data-i18n="fnd.vid.v__K2UlYfG9pc">Membedakan besaran skalar dan vektor, menjumlahkan vektor sebidang, serta menguraikannya menjadi dua komponen yang saling tegak lurus.</p>
-              <a class="vid-rel" href="#vektor"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="fnd.nav6">Vektor &amp; Penguraian</span></a>
-            </div>
-          </article>
-          <article class="vid-card">
-            <a class="yt-lite" href="https://www.youtube.com/watch?v=2kHCvtTjOJs" data-yt="2kHCvtTjOJs" target="_blank" rel="noopener noreferrer" aria-label="&#9654; Resolving Vectors &mdash; Physics Online (YouTube)">
-              <img src="https://i.ytimg.com/vi/2kHCvtTjOJs/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="yt-play" aria-hidden="true"></span>
-              <span class="yt-dur">5:29</span>
-            </a>
-            <div class="vid-body">
-              <div class="vid-tags"><span class="vid-badge general" data-i18n="vid.support">Pendukung</span><span class="vid-lang">EN</span></div>
-              <h4 class="vid-title">Resolving Vectors</h4>
-              <span class="vid-channel">Physics Online</span>
-              <p data-i18n="fnd.vid.v_2kHCvtTjOJs">Cara cepat menguraikan vektor miring menjadi komponen cos&nbsp;&theta; dan sin&nbsp;&theta; &mdash; pemanasan sempurna sebelum mencoba Meja Penjumlahan Vektor.</p>
-              <a class="vid-rel" href="#lab-vektor"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="fnd.nav7">Lab Vektor 2D</span></a>
-            </div>
-          </article>
         </div>
         <p class="vid-note" data-i18n="vid.note"><strong>Tips:</strong> aktifkan subtitle bahasa Inggris (CC) dan perlambat ke 0,75&times; bila perlu. Video diputar langsung dari YouTube dalam mode privasi (youtube-nocookie.com) dan baru dimuat saat tombol putar ditekan. Hak cipta sepenuhnya milik kanal masing-masing; Khusni Academy hanya menyematkannya sebagai rujukan belajar.</p>
       </div>
@@ -860,17 +753,17 @@
         <h2 data-i18n="fnd.ref.h">Jelajahi Lebih Lanjut</h2>
         <p data-i18n="fnd.ref.p">Ingin memperdalam topik bab ini langsung dari sumber rujukan dunia? Kunjungi tautan pilihan berikut:</p>
         <div class="further-grid">
-          <a class="ext-card" href="https://www.feynmanlectures.caltech.edu/I_11.html" target="_blank" rel="noopener noreferrer">
+          <a class="ext-card" href="https://www.feynmanlectures.caltech.edu/I_05.html" target="_blank" rel="noopener noreferrer">
             <div class="ext-head"><span class="ext-domain gold">feynmanlectures.caltech.edu</span><span class="ext-arrow">&#8599;</span></div>
-            <h4 data-i18n="fnd.ref.c1h">Feynman Lectures Vol. I Bab 11: Vectors</h4>
-            <p data-i18n="fnd.ref.c1p">Penjelasan klasik Richard Feynman mengapa hukum fisika harus tetap sama walau sumbu koordinat kita diputar.</p>
+            <h4 data-i18n="fnd.ref.c1h">Feynman Lectures Vol. I Bab 5: Time and Distance</h4>
+            <p data-i18n="fnd.ref.c1p">Cara Feynman menelusuri skala panjang dan waktu dari inti atom ($10^{-15}\text{ m}$) hingga gugus galaksi ($10^{26}\text{ m}$).</p>
             <span class="ext-meta" data-i18n="fnd.ref.c1m">Bacaan Konsep</span>
           </a>
-          <a class="ext-card" href="https://phet.colorado.edu/in/simulations/vector-addition" data-i18n-href="href.phet.vec" target="_blank" rel="noopener noreferrer">
-            <div class="ext-head"><span class="ext-domain">phet.colorado.edu</span><span class="ext-arrow">&#8599;</span></div>
-            <h4 data-i18n="fnd.ref.c2h">PhET: Penjumlahan Vektor</h4>
-            <p data-i18n="fnd.ref.c2p">Seret panah vektor secara bebas di kertas berpetak untuk mencoba penjumlahan ekor-ke-kepala tiga vektor atau lebih.</p>
-            <span class="ext-meta" data-i18n="fnd.ref.c2m">Lab Interaktif Luar</span>
+          <a class="ext-card" href="https://www.nist.gov/pml/owm/metric-si/si-units" target="_blank" rel="noopener noreferrer">
+            <div class="ext-head"><span class="ext-domain">nist.gov</span><span class="ext-arrow">&#8599;</span></div>
+            <h4 data-i18n="fnd.ref.c2h">NIST: Standar Resmi 7 Satuan Pokok SI</h4>
+            <p data-i18n="fnd.ref.c2p">Definisi modern 7 satuan pokok SI berdasarkan konstanta fundamental alam (laju cahaya $c$, konstanta Planck $h$, dan frekuensi atom Sesium).</p>
+            <span class="ext-meta" data-i18n="fnd.ref.c2m">Referensi Metrologi Dunia</span>
           </a>
         </div>
       </div>
@@ -880,9 +773,9 @@
           <span data-i18n="fnd.pg1s">&larr; Kembali</span>
           <strong data-i18n="fnd.pg1b">Beranda Khusni Academy</strong>
         </a>
-        <a href="kinematika.html" class="pager-card next">
+        <a href="vektor.html" class="pager-card next">
           <span data-i18n="fnd.pg2s">Bab Berikutnya &rarr;</span>
-          <strong data-i18n="fnd.pg2b">Bab 01 &middot; Kinematika Gerak</strong>
+          <strong data-i18n="fnd.pg2b">Bab 00B &middot; Vektor &amp; Aljabar Arah</strong>
         </a>
       </nav>
 
@@ -900,7 +793,8 @@
       <div class="footer-cols">
         <div class="footer-col">
           <h4 data-i18n="foot.col1">Materi Tersedia</h4>
-          <a href="fundamental.html" data-i18n="foot.ch00">00 &middot; Cara Berpikir Fisika</a>
+          <a href="fundamental.html" data-i18n="foot.ch00">00 &middot; Pengukuran &amp; Dimensi</a>
+          <a href="vektor.html" data-i18n="foot.ch00b">00B &middot; Vektor &amp; Aljabar Arah</a>
           <a href="kinematika.html" data-i18n="foot.ch01">01 &middot; Kinematika</a>
           <a href="dinamika.html" data-i18n="foot.ch02">02 &middot; Dinamika Newton</a>
           <a href="energi.html" data-i18n="foot.ch03">03 &middot; Usaha &amp; Energi</a>
@@ -933,9 +827,9 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-<script src="i18n/common.js?v=20261220a"></script>
-<script src="i18n/fundamental.js?v=20261220a"></script>
-<script src="i18n/hints.js?v=20261220a"></script>
-<script src="script.js?v=20261220a"></script>
+<script src="i18n/common.js?v=20261222a"></script>
+<script src="i18n/fundamental.js?v=20261222a"></script>
+<script src="i18n/hints.js?v=20261222a"></script>
+<script src="script.js?v=20261222a"></script>
 </body>
 </html>

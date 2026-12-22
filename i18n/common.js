@@ -25,7 +25,8 @@
     'nav.home': 'Home',
     'nav.materi': 'Lessons',
     'nav.avail': 'Available &mdash; Merdeka Phase E–F &times; Cambridge',
-    'nav.ch00': '<strong>00 &middot; Thinking Like a Physicist</strong><em>Measurement, uncertainties, dimensions &amp; vectors (Phase E/F &middot; 9702 §1)</em>',
+    'nav.ch00': '<strong>00 &middot; Measurement &amp; Dimensions</strong><em>SI units, calipers, uncertainties &amp; dimensions (Phase E &middot; 9702 §1.1–1.3)</em>',
+    'nav.ch00b': '<strong>00B &middot; Vectors &amp; Algebra of Direction</strong><em>Scalars vs vectors, resolution, unit vectors, dot &amp; cross (Phase F &middot; 9702 §1.4)</em>',
     'nav.ch01': '<strong>01 &middot; Kinematics</strong><em>Linear motion, SUVAT, graphs &amp; projectiles (Phase F &middot; 9702 §2)</em>',
     'nav.ch02': '<strong>02 &middot; Newtonian Dynamics</strong><em>Newton’s laws, drag, FBD &amp; friction (Phase F &middot; 9702 §3)</em>',
     'nav.ch03': '<strong>03 &middot; Work, Energy &amp; Conservation</strong><em>Work–energy theorem, springs, power &amp; efficiency (Phase F &middot; 9702 §5)</em>',
@@ -70,7 +71,8 @@
     // Footer
     'foot.desc': 'A free bilingual Indonesian National Curriculum (Kurikulum Merdeka) physics platform taught with the Cambridge Approach (IGCSE 0625 &amp; AS/A Level 9702) &mdash; uniting conceptual rigor, practical inquiry, interactive labs, and Olympiad preparation.',
     'foot.col1': 'Available Lessons',
-    'foot.ch00': '00 &middot; Thinking Like a Physicist',
+    'foot.ch00': '00 &middot; Measurement &amp; Dimensions',
+    'foot.ch00b': '00B &middot; Vectors &amp; Algebra of Direction',
     'foot.ch01': '01 &middot; Kinematics',
     'foot.ch02': '02 &middot; Newtonian Dynamics',
     'foot.ch03': '03 &middot; Work &amp; Energy',
@@ -101,11 +103,15 @@
   window.KA_PAGE_META_EN = {
     index: {
       title: 'Khusni Academy — Indonesian National Curriculum Physics with the Cambridge Approach (ID & EN)',
-      desc: 'Free bilingual high-school physics platform pairing Indonesia’s Kurikulum Merdeka (Phase E–F) with the Cambridge Approach (IGCSE 0625 & AS/A Level 9702): 6 full mechanics chapters, 9 interactive labs, timed mock exams, offline PWA, and Olympiad prep.'
+      desc: 'Free bilingual high-school physics platform pairing Indonesia’s Kurikulum Merdeka (Phase E–F) with the Cambridge Approach (IGCSE 0625 & AS/A Level 9702): 7 full mechanics chapters including standalone Vectors, 9 interactive labs, timed mock exams, offline PWA, and Olympiad prep.'
     },
     fundamental: {
-      title: 'Measurement, Uncertainties, Dimensions & Vectors (Phase E/F · Cambridge 9702 §1) | Khusni Academy',
-      desc: 'Kurikulum Merdeka Phase E/F with Cambridge 0625/9702 Approach: SI units, Vernier & micrometer gauges, accuracy vs precision, significant figures, uncertainty propagation, dimensional homogeneity, Fermi estimation & 2D vectors.'
+      title: 'Quantities, Measurement, Uncertainties & Dimensional Analysis (Phase E · Cambridge 9702 §1.1–1.3) | Khusni Academy',
+      desc: 'Kurikulum Merdeka Phase E with Cambridge 0625/9702 Approach: SI units, Vernier & micrometer gauges, accuracy vs precision, significant figures, uncertainty propagation, dimensional homogeneity & Fermi estimation.'
+    },
+    vektor: {
+      title: 'Vectors & Algebra of Direction — Resolution, Unit Vectors, Dot & Cross Products (Phase F · Cambridge 9702 §1.4) | Khusni Academy',
+      desc: 'Kurikulum Merdeka Phase F Vectors with Cambridge 0625/9702 Approach: scalars vs vectors, graphical triangle & parallelogram methods, component resolution, 3D unit vectors, 3-force equilibrium, dot & cross products, 2D Vector Lab & 8 curated videos.'
     },
     kinematika: {
       title: 'High School Kinematics — Linear Motion, SUVAT, Graphs & Projectiles (Phase F · Cambridge 9702 §2) | Khusni Academy',
@@ -436,7 +442,8 @@
       searchPh: 'Cari rumus, simbol, konstanta, atau jebakan (mis. SUVAT, gesek, Atwood, 9.81)...',
       all: 'Semua',
       constants: 'Konstanta & SI',
-      fundamental: 'Bab 00 \u00b7 Pengukuran & Vektor',
+      fundamental: 'Bab 00 \u00b7 Pengukuran & Dimensi',
+      vektor: 'Bab 00B \u00b7 Vektor',
       kinematika: 'Bab 01 \u00b7 Kinematika',
       dinamika: 'Bab 02 \u00b7 Dinamika',
       energi: 'Bab 03 \u00b7 Usaha & Energi',
@@ -459,7 +466,8 @@
       searchPh: 'Search formula, symbol, constant, or trap (e.g. SUVAT, friction, Atwood, 9.81)...',
       all: 'All',
       constants: 'Constants & SI',
-      fundamental: 'Ch 00 \u00b7 Measurement & Vectors',
+      fundamental: 'Ch 00 \u00b7 Measurement & Dimensions',
+      vektor: 'Ch 00B \u00b7 Vectors',
       kinematika: 'Ch 01 \u00b7 Kinematics',
       dinamika: 'Ch 02 \u00b7 Dynamics',
       energi: 'Ch 03 \u00b7 Work & Energy',
@@ -512,16 +520,24 @@
       validEn: 'Small independent errors (standard in Kurikulum Merdeka & Cambridge 9702 practicals).',
       trapId: 'Pada pengurangan Q = A \u2212 B, ketidakpastian TETAP dijumlahkan (\u0394A + \u0394B), bukan dikurangkan!',
       trapEn: 'Even when subtracting Q = A \u2212 B, absolute uncertainties ALWAYS add (\u0394A + \u0394B), never subtract!' },
-    { cat: 'fundamental', href: 'fundamental.html#vektor',
-      id: 'Penguraian Komponen & Resultan Vektor 2D', en: '2D Vector Components & Resultant',
-      tex: '$$A_x = A\\cos\\theta,\\quad A_y = A\\sin\\theta$$$$R = \\sqrt{A^2 + B^2 + 2AB\\cos\\alpha}$$',
-      validId: '\u03b8 diukur dari sumbu-+x; \u03b1 adalah sudut apit antar-pangkal kedua vektor.',
-      validEn: '\u03b8 measured from the +x axis; \u03b1 is the tail-to-tail angle between vectors.',
+    // --- BAB 00B: VEKTOR & ALJABAR ARAH ---
+    { cat: 'vektor', href: 'vektor.html#grafis',
+      id: 'Resultan, Selisih & Rentang Dua Vektor', en: 'Resultant, Difference & Two-Vector Bounds',
+      tex: '$$|\\vec{A} \\pm \\vec{B}| = \\sqrt{A^2 + B^2 \\pm 2AB\\cos\\alpha}$$$$|A - B| \\le R \\le A + B$$',
+      validId: '\u03b1 adalah sudut apit antar-pangkal kedua vektor; rentang |A\u2212B| s.d. A+B berlaku untuk semua sudut.',
+      validEn: '\u03b1 is the tail-to-tail angle; the bounds |A\u2212B| to A+B hold for every angle.',
       trapId: 'Tanda di aturan jajaran genjang adalah PLUS (+2AB cos \u03b1), berkebalikan dengan aturan kosinus segitiga!',
       trapEn: 'The parallelogram law uses PLUS (+2AB cos \u03b1), opposite in sign to the triangle law of cosines!' },
-    { cat: 'fundamental', href: 'fundamental.html#vektor',
+    { cat: 'vektor', href: 'vektor.html#komponen',
+      id: 'Penguraian Komponen & Vektor Satuan 3D', en: 'Component Resolution & 3D Unit Vectors',
+      tex: '$$A_x = A\\cos\\theta,\\quad A_y = A\\sin\\theta, \\qquad \\vec{A} = A_x\\hat{i} + A_y\\hat{j} + A_z\\hat{k}$$$$|\\vec{A}| = \\sqrt{A_x^2 + A_y^2 + A_z^2}, \\qquad \\hat{u}_A = \\frac{\\vec{A}}{|\\vec{A}|}$$',
+      validId: '\u03b8 diukur dari sumbu-+x; selalu cek kuadran (R_x, R_y) saat menghitung arah \u03b8_R = arctan(R_y/R_x).',
+      validEn: '\u03b8 measured from +x axis; always check the quadrant of (R_x, R_y) when using \u03b8_R = arctan(R_y/R_x).',
+      trapId: 'Bila sudut diukur dari sumbu-y, F_y yang memakai cos dan F_x memakai sin \u2014 jangan hafal mati!',
+      trapEn: 'If angle is measured from the y-axis, F_y uses cos and F_x uses sin \u2014 never blindly memorize!' },
+    { cat: 'vektor', href: 'vektor.html#perkalian',
       id: 'Perkalian Titik (Dot) & Silang (Cross)', en: 'Dot Product & Cross Product',
-      tex: '$$\\vec{A}\\cdot\\vec{B} = AB\\cos\\alpha \\qquad |\\vec{A}\\times\\vec{B}| = AB\\sin\\alpha$$',
+      tex: '$$\\vec{A}\\cdot\\vec{B} = AB\\cos\\alpha = A_xB_x + A_yB_y + A_zB_z$$$$|\\vec{A}\\times\\vec{B}| = AB\\sin\\alpha$$',
       validId: 'Dot menghasilkan skalar (mis. Usaha W = F\u00b7s); Cross menghasilkan vektor tegak lurus bidang (mis. Torsi \u03c4 = r \u00d7 F).',
       validEn: 'Dot yields a scalar (e.g. Work W = F\u00b7s); Cross yields a perpendicular vector (e.g. Torque \u03c4 = r \u00d7 F).',
       trapId: 'A \u00d7 B = \u2212(B \u00d7 A): urutan perkalian silang tidak boleh ditukar tanpa membalik arah vektornya.',
@@ -664,7 +680,7 @@
       trapEn: 'Classic trap: at altitude h above a planet of radius R, center-to-center distance is r = R + h!' },
 
     // --- ALAT MATEMATIKA FISIKA ---
-    { cat: 'math', href: 'fundamental.html#vektor',
+    { cat: 'math', href: 'vektor.html#komponen',
       id: 'Segitiga Istimewa Fisika (37\u00b0 / 53\u00b0 & 30\u00b0 / 45\u00b0 / 60\u00b0)', en: 'Physics Special Angles (37\u00b0/53\u00b0 & 30\u00b0/45\u00b0/60\u00b0)',
       tex: '$$\\sin 37^\\circ \\approx \\tfrac{3}{5}, \\quad \\cos 37^\\circ \\approx \\tfrac{4}{5}$$$$\\sin 30^\\circ = \\tfrac{1}{2}, \\quad \\sin 45^\\circ = \\tfrac{\\sqrt{2}}{2}, \\quad \\sin 60^\\circ = \\tfrac{\\sqrt{3}}{2}$$',
       validId: 'Segitiga Pythagoras 3\u20134\u20135 dipakai amat luas pada soal mekanika SMA & UTBK.',
@@ -687,7 +703,7 @@
     // --- 8 Laboratorium Interaktif ---
     { type: 'lab', href: 'fundamental.html#lab-alat-ukur', id: 'Lab Jangka Sorong & Mikrometer Sekrup', en: 'Vernier Caliper & Micrometer Gauge Lab', subId: 'Bab 00 \u00b7 Kaca pembesar 3\u00d7, galat nol & tantangan angka penting', subEn: 'Ch 00 \u00b7 3\u00d7 magnifier, zero error & s.f. drills', kw: 'vernier caliper micrometer nst alat ukur zero error skala nonius' },
     { type: 'lab', href: 'fundamental.html#lab-dimensi', id: 'Lab Mesin Penebak Rumus (Analisis Dimensi)', en: 'Dimensional Formula-Finder Lab', subId: 'Bab 00 \u00b7 Bandul, gelombang dawai & bola api G.I. Taylor', subEn: 'Ch 00 \u00b7 Pendulum, string wave & G.I. Taylor fireball', kw: 'dimensi m l t homogenitas taylor bandul' },
-    { type: 'lab', href: 'fundamental.html#lab-vektor', id: 'Lab Meja Penjumlahan Vektor 2D', en: '2D Vector Addition Table Lab', subId: 'Bab 00 \u00b7 Penguraian komponen Fx Fy & resultan', subEn: 'Ch 00 \u00b7 Component resolution Fx Fy & resultant', kw: 'vektor vector resultan kosinus sudut jajaran genjang' },
+    { type: 'lab', href: 'vektor.html#lab-vektor', id: 'Lab Meja Penjumlahan Vektor 2D', en: '2D Vector Addition Table Lab', subId: 'Bab 00B \u00b7 Penguraian komponen Fx Fy, jajaran genjang & 3 misi', subEn: 'Ch 00B \u00b7 Component resolution Fx Fy, parallelogram & 3 missions', kw: 'vektor vector resultan kosinus sudut jajaran genjang' },
     { type: 'lab', href: 'kinematika.html#lab-gerak', id: 'Lab Grafik Gerak Lurus (x\u2013t & v\u2013t)', en: 'Linear Motion x\u2013t & v\u2013t Graph Lab', subId: 'Bab 01 \u00b7 GLB, GLBB, titik balik & penanda waktu', subEn: 'Ch 01 \u00b7 Constant velocity, SUVAT & turning point probe', kw: 'grafik glb glbb suvat percepatan kecepatan perpindahan' },
     { type: 'lab', href: 'kinematika.html#lab-parabola', id: 'Lab Gerak Parabola & Gravitasi Planet', en: 'Projectile Motion & Planetary Gravity Lab', subId: 'Bab 01 \u00b7 Sudut komplemen, Bumi/Mars/Bulan & vektor vx vy', subEn: 'Ch 01 \u00b7 Complementary angles, Earth/Mars/Moon & vx vy', kw: 'parabola peluru jangkauan elevasi gravitasi bulan mars' },
     { type: 'lab', href: 'dinamika.html#lab-miring', id: 'Lab Bidang Miring & Gaya Gesek', en: 'Inclined Plane & Friction Lab', subId: 'Bab 02 \u00b7 Sudut kritis tan \u03b8 = \u03bcs, DBB & invariansi massa', subEn: 'Ch 02 \u00b7 Critical angle tan \u03b8 = \u03bcs, FBD & mass invariance', kw: 'bidang miring gesek statis kinetis normal dbb fbd newton' },
@@ -697,7 +713,7 @@
 
     // --- Halaman Evaluasi & Hub ---
     { type: 'page', href: 'kemajuan.html#tryout', id: 'Mode Tryout Berwaktu (Paper 1 / PAS / OSN-K)', en: 'Timed Mock Exam Mode (Paper 1 / Term / OSN-K)', subId: 'Simulasi ujian berwaktu lintas Bab 00\u201305 dengan diagnostik topik', subEn: 'Timed cross-chapter exam (Ch 00\u201305) with topic diagnostics', kw: 'tryout ujian mock exam paper 1 pas utbk osn timer' },
-    { type: 'page', href: 'kemajuan.html', id: 'Dashboard Kemajuan & Bank Soal Salah', en: 'Learning Progress Dashboard & Mistake Bank', subId: 'Pantau 124 soal bab, 27 misi lab & ulangi soal yang salah saja', subEn: 'Track 124 quizzes, 27 lab missions & redo missed questions', kw: 'dashboard kemajuan progres bank soal salah backup json' },
+    { type: 'page', href: 'kemajuan.html', id: 'Dashboard Kemajuan & Bank Soal Salah', en: 'Learning Progress Dashboard & Mistake Bank', subId: 'Pantau 143 soal bab, 27 misi lab & ulangi soal yang salah saja', subEn: 'Track 143 quizzes, 27 lab missions & redo missed questions', kw: 'dashboard kemajuan progres bank soal salah backup json' },
     { type: 'page', href: 'olimpiade.html', id: 'Jalur Ambis Olimpiade Fisika (OSN \u2013 IPhO)', en: 'Physics Olympiad Roadmap (OSN \u2013 IPhO)', subId: 'Perencana jadwal belajar, rak buku Morin/Irodov & checklist', subEn: 'Study planner, Morin/Irodov booklist & readiness checklist', kw: 'olimpiade osn osnk osnp apho ipho morin irodov kalda halliday' },
     { type: 'page', href: 'tokoh.html', id: 'Kisah 8 Fisikawan & Eksperimen Agung', en: '8 Great Physicists & Landmark Experiments', subId: 'Archimedes, Ibn al-Haytham, Galileo, Newton, Faraday, Einstein, Noether, Feynman', subEn: 'Archimedes, Ibn al-Haytham, Galileo, Newton, Faraday, Einstein, Noether, Feynman', kw: 'tokoh sejarah fisikawan galileo newton einstein feynman noether faraday archimedes' },
 
@@ -705,7 +721,9 @@
     { type: 'materi', href: 'fundamental.html#satuan', id: 'Bab 00 \u00b7 Tujuh Besaran Pokok SI & Dimensi', en: 'Ch 00 \u00b7 Seven SI Base Quantities & Dimensions', subId: 'Panjang, massa, waktu, ampere, kelvin, mol & kandela', subEn: 'Length, mass, time, ampere, kelvin, mole & candela', kw: 'satuan pokok si dimensi mars climate orbiter' },
     { type: 'materi', href: 'fundamental.html#pengukuran-cambridge', id: 'Bab 00 \u00b7 Akurasi vs Presisi, Galat & Rambat Ketidakpastian', en: 'Ch 00 \u00b7 Accuracy vs Precision, Errors & Uncertainty Propagation', subId: 'Galat acak vs sistematis, angka penting (s.f.) & Cambridge Paper 2', subEn: 'Random vs systematic errors, significant figures & Paper 2', kw: 'akurasi presisi galat ketidakpastian rambat angka penting sf' },
     { type: 'materi', href: 'fundamental.html#analisis-dimensi', id: 'Bab 00 \u00b7 Analisis Dimensi & Estimasi Fermi', en: 'Ch 00 \u00b7 Dimensional Analysis & Fermi Estimation', subId: 'Homogenitas dimensi, penurunan periode bandul & taksiran orde', subEn: 'Dimensional homogeneity, pendulum derivation & order estimation', kw: 'analisis dimensi fermi bandul taylor bom atom' },
-    { type: 'materi', href: 'fundamental.html#vektor', id: 'Bab 00 \u00b7 Skalar, Vektor 2D, Dot & Cross Product', en: 'Ch 00 \u00b7 Scalars, 2D Vectors, Dot & Cross Product', subId: 'Penguraian komponen Fx Fy, resultan & vektor satuan i j', subEn: 'Component resolution Fx Fy, resultant & unit vectors i j', kw: 'skalar vektor dot cross komponen cos sin' },
+    { type: 'materi', href: 'vektor.html#grafis', id: 'Bab 00B \u00b7 Skalar vs Vektor, Metode Poligon & Jajaran Genjang', en: 'Ch 00B \u00b7 Scalars vs Vectors, Polygon & Parallelogram Rules', subId: 'Penjumlahan grafis, pengurangan A\u2212B, rentang resultan & aturan sinus', subEn: 'Graphical addition, subtraction A\u2212B, bounds & sine rule', kw: 'skalar vektor poligon segitiga jajaran genjang selisih resultan' },
+    { type: 'materi', href: 'vektor.html#komponen', id: 'Bab 00B \u00b7 Penguraian Komponen, Vektor Satuan 3D & Kesetimbangan', en: 'Ch 00B \u00b7 Component Resolution, 3D Unit Vectors & Equilibrium', subId: 'Komponen Fx Fy, i j k, perahu sungai & segitiga 3 gaya Cambridge', subEn: 'Fx Fy components, i j k, river crossing & 3-force triangle', kw: 'komponen penguraian vektor satuan i j k kesetimbangan segitiga sungai' },
+    { type: 'materi', href: 'vektor.html#perkalian', id: 'Bab 00B \u00b7 Perkalian Titik (Dot), Silang (Cross) & Paper 2', en: 'Ch 00B \u00b7 Dot Product, Cross Product & Cambridge Paper 2', subId: 'A\u00b7B = AB cos \u03b1, A\u00d7B = AB sin \u03b1, aturan tangan kanan & Teorema Lami', subEn: 'A\u00b7B = AB cos \u03b1, A\u00d7B = AB sin \u03b1, right-hand rule & Lami’s Theorem', kw: 'dot product cross product perkalian titik silang determinan lami torsi' },
     { type: 'materi', href: 'kinematika.html#glbb', id: 'Bab 01 \u00b7 Persamaan GLBB \u2194 Cambridge SUVAT', en: 'Ch 01 \u00b7 UAM Equations (GLBB \u2194 SUVAT Bridge)', subId: 'Jembatan notasi v0/vt/x dengan u/v/s & gerak jatuh bebas', subEn: 'Notation bridge & vertical free-fall kinematics', kw: 'glbb suvat jatuh bebas percepatan kinematika' },
     { type: 'materi', href: 'kinematika.html#grafik', id: 'Bab 01 \u00b7 Membaca Grafik x\u2013t, v\u2013t & Ticker-Timer', en: 'Ch 01 \u00b7 Reading x\u2013t, v\u2013t Graphs & Ticker-Timer', subId: 'Gradien sebagai kecepatan/percepatan & luas sebagai perpindahan', subEn: 'Slope as velocity/acceleration & area as displacement', kw: 'grafik gradien luas ticker timer perpindahan jarak' },
     { type: 'materi', href: 'kinematika.html#parabola', id: 'Bab 01 \u00b7 Gerak Parabola 2D & Hambatan Udara', en: 'Ch 01 \u00b7 2D Projectile Motion & Air Drag', subId: 'Pemisahan sumbu x–y, jangkauan maksimum 45\u00b0 & Paper 2', subEn: 'Axis independence, 45\u00b0 max range & Paper 2 practice', kw: 'parabola proyektil peluru sudut elevasi puncak' },

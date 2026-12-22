@@ -255,7 +255,8 @@ em.accent-word { font-style: italic; color: var(--signal); }
 .navbar {
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 250;
+  isolation: isolate;
   background: var(--ink-glass);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -3875,6 +3876,9 @@ html.i18n-pending body { opacity: 0; }
 /* Upgraded Interactive Video Theater shell */
 .vid-source-hidden { display: none !important; }
 .vid-theater {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
   background: var(--ink-raised);
   border: 1px solid var(--ink-line);
   border-radius: 6px;

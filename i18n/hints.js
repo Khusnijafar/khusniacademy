@@ -1,7 +1,8 @@
 // ==========================================================================
 // KHUSNI ACADEMY — i18n/hints.js
 // Petunjuk bertahap (Petunjuk 1: Konsep Kunci -> Petunjuk 2: Langkah Awal)
-// dalam Bahasa Indonesia & Inggris untuk seluruh 68 soal kuis & 3 soal Paper 2.
+// dalam Bahasa Indonesia & Inggris untuk seluruh 143 soal bab + 8 bonus Tryout
+// + 1 pemanasan beranda & 7 soal terstruktur Cambridge Paper 2.
 // ==========================================================================
 
 (function () {
@@ -20,15 +21,15 @@
       ]
     },
 
-    // --- BAB 00: FUNDAMENTAL ---
+    // --- BAB 00: PENGUKURAN, KETIDAKPASTIAN & DIMENSI ---
     'fnd-m1': {
       id: [
-        'Besaran vektor wajib memiliki nilai sekaligus ARAH (ingat: massa, waktu, suhu, kelajuan, dan energi adalah skalar).',
-        'Eliminasi pilihan yang masih mengandung besaran skalar seperti massa, kelajuan, jarak, atau usaha.'
+        'Hafalkan 7 besaran pokok SI (panjang, massa, waktu, suhu, kuat arus listrik, intensitas cahaya, jumlah zat).',
+        'Eliminasi pilihan yang mengandung besaran turunan seperti kecepatan, gaya, atau energi!'
       ],
       en: [
-        'A vector quantity must have both magnitude AND direction (mass, time, temperature, speed, and energy are scalars).',
-        'Eliminate any option containing a scalar such as mass, speed, distance, or work.'
+        'Recall the 7 SI base quantities (length, mass, time, temperature, electric current, luminous intensity, amount of substance).',
+        'Eliminate any choice containing a derived quantity like velocity, force, or energy!'
       ]
     },
     'fnd-m2': {
@@ -43,22 +44,22 @@
     },
     'fnd-m3': {
       id: [
-        'Proyeksikan vektor gaya ke sumbu-$x$ (sisi samping sudut) dan sumbu-$y$ (sisi depan sudut).',
-        'Hitung $F_x = F\\cos 60^\\circ$ dan $F_y = F\\sin 60^\\circ$ menggunakan nilai kosinus dan sinus yang diberikan.'
+        'Nol di depan angka bukan nol ($0{,}0\\dots$) HANYA penunjuk posisi koma (bukan angka penting), sedangkan nol apit dan nol di akhir desimal adalah angka penting.',
+        'Ubah $0{,}04050$ ke notasi ilmiah: $4{,}050 \\times 10^{-2}$ — sekarang hitung jumlah digit di depannya!'
       ],
       en: [
-        'Resolve the force onto the $x$-axis (adjacent to $60^\\circ$) and $y$-axis (opposite to $60^\\circ$).',
-        'Compute $F_x = F\\cos 60^\\circ$ and $F_y = F\\sin 60^\\circ$ using the given values.'
+        'Leading zeros ($0.0\\dots$) are merely placeholders (not significant), while captive zeros and trailing zeros after a decimal point ARE significant.',
+        'Write $0.04050$ in scientific notation: $4.050 \\times 10^{-2}$ — now count the digits!'
       ]
     },
     'fnd-m4': {
       id: [
-        'Dua vektor saling tegak lurus membentuk sisi siku-siku sebuah segitiga siku-siku.',
-        'Gunakan Teorema Pythagoras $R = \\sqrt{F_1^2 + F_2^2}$ (kenali tripel klasik 6–8–…!).'
+        'Untuk pengukuran tunggal dengan alat ukur skala analog, ketidakpastian baku adalah setengah dari Nilai Skala Terkecil ($\\text{NST}$).',
+        'Hitung $\\Delta x = \\tfrac12 \\times 0{,}01\\text{ mm}$.'
       ],
       en: [
-        'Two perpendicular vectors form the legs of a right-angled triangle.',
-        'Apply the Pythagorean theorem $R = \\sqrt{F_1^2 + F_2^2}$ (spot the classic 6–8–… triple!).'
+        'For a single analog-scale reading, standard uncertainty is half the smallest scale division (resolution).',
+        'Compute $\\Delta x = \\tfrac12 \\times 0.01\\text{ mm}$.'
       ]
     },
     'fnd-s1': {
@@ -73,12 +74,12 @@
     },
     'fnd-s2': {
       id: [
-        'Gunakan rumus resultan aturan jajaran genjang untuk dua vektor sama besar dengan sudut apit $120^\\circ$.',
-        'Masukkan $A = B = 10$ dan $\\cos 120^\\circ = -\\tfrac12$ ke $R = \\sqrt{A^2 + B^2 + 2AB\\cos\\alpha}$.'
+        'Jebakan klasik rambat galat! Meskipun dua panjang DIKURANGKAN ($L_1 - L_2$), ketidakpastian tidak pernah saling mengurangi!',
+        'Hitung nilai pusat $20{,}0 - 12{,}0 = 8{,}0\\text{ cm}$, lalu JUMLAHKAN ketidakpastian mutlaknya: $0{,}2 + 0{,}1$.'
       ],
       en: [
-        'Use the parallelogram law for two equal-magnitude vectors separated by $120^\\circ$.',
-        'Plug $A = B = 10$ and $\\cos 120^\\circ = -\\tfrac12$ into $R = \\sqrt{A^2 + B^2 + 2AB\\cos\\alpha}$.'
+        'Classic uncertainty trap! Even when subtracting two lengths ($L_1 - L_2$), uncertainties NEVER subtract!',
+        'Subtract central values ($20.0 - 12.0 = 8.0\\text{ cm}$), then ADD the absolute uncertainties: $0.2 + 0.1$.'
       ]
     },
     'fnd-s3': {
@@ -103,12 +104,12 @@
     },
     'fnd-x1': {
       id: [
-        'Kuadratkan kedua ruas persamaan $|\\vec{A} + \\vec{B}|^2 = |\\vec{A} - \\vec{B}|^2$ memakai aturan jajaran genjang.',
-        '$A^2 + B^2 + 2AB\\cos\\alpha = A^2 + B^2 - 2AB\\cos\\alpha \\implies 4AB\\cos\\alpha = 0$. Sudut $\\alpha$ berapa yang membuat $\\cos\\alpha = 0$?'
+        'Pada besaran berpangkat $Q = s^n$, ketidakpastian persentase dikalikan dengan eksponen $n$ (bukan dipangkatkan!).',
+        'Karena $V = s^3$, maka $\\dfrac{\\Delta V}{V} = 3 \\times \\dfrac{\\Delta s}{s} = 3 \\times 2\\%$.'
       ],
       en: [
-        'Square both sides of $|\\vec{A} + \\vec{B}|^2 = |\\vec{A} - \\vec{B}|^2$ using the parallelogram law.',
-        '$A^2 + B^2 + 2AB\\cos\\alpha = A^2 + B^2 - 2AB\\cos\\alpha \\implies \\cos\\alpha = 0$. What angle gives $\\cos\\alpha = 0$?'
+        'For a power law $Q = s^n$, multiply the percentage uncertainty by the exponent $n$ (do not raise the percentage to a power!).',
+        'Since $V = s^3$, compute $\\dfrac{\\Delta V}{V} = 3 \\times 2\\%$.'
       ]
     },
     'fnd-x2': {
@@ -123,22 +124,22 @@
     },
     'fnd-x3': {
       id: [
-        'Cek simetri ketiga vektor! Sudut $0^\\circ, 120^\\circ, 240^\\circ$ membagi lingkaran $360^\\circ$ menjadi tiga bagian persis sama.',
-        'Atau jumlahkan dulu $F_1$ dan $F_2$ yang sama besar ($10\\text{ N}$) mengapit $120^\\circ$: resultannya $10\\text{ N}$ ke arah $60^\\circ$, tepat berlawanan dengan $F_3$!'
+        'Hitung bacaan mentah dulu: Skala Utama ($2{,}3\\text{ cm}$) + Nonius ($6 \\times 0{,}01\\text{ cm}$), baru koreksi <em>zero error</em>.',
+        'Aturan baku koreksi galat nol: $d_{\\text{sejati}} = d_{\\text{terbaca}} - x_0 = 2{,}36 - (+0{,}03)$.'
       ],
       en: [
-        'Spot the rotational symmetry: $0^\\circ, 120^\\circ, 240^\\circ$ divide a full circle into three equal angles.',
-        'Or add $F_1$ and $F_2$ ($10\\text{ N}$ each, $120^\\circ$ apart): their resultant is $10\\text{ N}$ at $60^\\circ$, opposite to $F_3$!'
+        'Compute the raw reading first: Main scale ($2.3\\text{ cm}$) + Vernier ($6 \\times 0.01\\text{ cm}$), then apply zero-error correction.',
+        'Standard zero-error rule: $d_{\\text{true}} = d_{\\text{read}} - x_0 = 2.36 - (+0.03)$.'
       ]
     },
     'fnd-x4': {
       id: [
-        'Dua vektor saling tegak lurus jika dan hanya jika perkalian titik (dot product) keduanya sama dengan nol.',
-        'Tulis $\\vec{A}\\cdot\\vec{B} = A_x B_x + A_y B_y = 0 \\implies (3)(2) + (4)(-c) = 0$, lalu selesaikan untuk $c$.'
+        'Mulailah SELALU dari membulatkan ketidakpastian $\\Delta g$ ke $1$ angka penting dahulu ($0{,}241 \\to 0{,}2$).',
+        'Setelah tahu $\\Delta g$ punya $1$ tempat desimal, samakan jumlah desimal nilai pusat $g = 9{,}836$ menjadi $1$ tempat desimal!'
       ],
       en: [
-        'Two non-zero vectors are perpendicular if and only if their dot product equals zero.',
-        'Write $\\vec{A}\\cdot\\vec{B} = A_x B_x + A_y B_y = 0 \\implies (3)(2) + (4)(-c) = 0$ and solve for $c$.'
+        'ALWAYS round the uncertainty $\\Delta g$ to 1 significant figure first ($0.241 \\to 0.2$).',
+        'Once $\\Delta g$ is rounded to 1 decimal place, match the central value $g = 9.836$ to the exact same decimal place!'
       ]
     },
     'fnd-o1': {
@@ -193,12 +194,12 @@
     },
     'fnd-tt2': {
       id: [
-        'Karena segi-$2026$ beraturan sangat simetris, jumlah SELURUH $2026$ vektor bersama-sama adalah tepat nol.',
-        'Jika $\\vec{v}_1 + (\\text{2025 vektor lain}) = \\vec{0}$, maka jumlah $2025$ vektor sisanya pasti sama dengan $-\\vec{v}_1$!'
+        'Volume minyak tidak berubah saat menyebar menjadi lapisan tipis: $V = \\text{Luas } A \\times \\text{tebal } d$.',
+        'Samakan satuannya ke SI: $A = V / d = 10^{-6}\\text{ m}^3 / 10^{-9}\\text{ m} = 10^{3}\\text{ m}^2$!'
       ],
       en: [
-        'By perfect rotational symmetry of a regular $2026$-gon, the sum of ALL $2026$ vectors is identically zero.',
-        'If $\\vec{v}_1 + (\\text{remaining }2025) = \\vec{0}$, then the sum of the remaining $2025$ vectors equals $-\\vec{v}_1$!'
+        'Oil volume is conserved as it spreads into a monolayer: $V = \\text{Area } A \\times \\text{thickness } d$.',
+        'Divide in SI units: $A = V / d = 10^{-6}\\text{ m}^3 / 10^{-9}\\text{ m} = 10^{3}\\text{ m}^2$!'
       ]
     },
     'fnd-tt3': {
@@ -209,6 +210,198 @@
       en: [
         'Estimate the thickness of one sheet: a 500-sheet ream is about $5\\text{ cm}$ thick, so 1 sheet $\\approx 0.1\\text{ mm} = 10^{-4}\\text{ m}$.',
         'Divide the Earth–Moon distance ($\\approx 3.8\\times 10^8\\text{ m}$) by $10^{-4}\\text{ m}$ to find the order of magnitude.'
+      ]
+    },
+
+    // --- BAB 00B: VEKTOR & ALJABAR ARAH (19 soal) ---
+    'vek-m1': {
+      id: [
+        'Besaran vektor wajib memiliki nilai sekaligus ARAH (ingat: massa, jarak, kelajuan, waktu, suhu, usaha, dan energi adalah skalar).',
+        'Eliminasi pilihan yang masih menyelipkan besaran skalar seperti jarak, waktu, atau suhu!'
+      ],
+      en: [
+        'A vector quantity must carry both magnitude AND direction (distance, speed, mass, time, temperature, work, and energy are scalars).',
+        'Eliminate any option sneaking in a scalar like distance, time, or temperature!'
+      ]
+    },
+    'vek-m2': {
+      id: [
+        'Sumbu-$x$ menempel langsung (sisi samping) pada sudut $60^\\circ$, sehingga gunakan fungsi kosinus.',
+        'Hitung $F_x = F\\cos 60^\\circ = 10 \\times \\tfrac12$.'
+      ],
+      en: [
+        'The $x$-axis is adjacent to the $60^\\circ$ angle, so resolve with cosine.',
+        'Compute $F_x = F\\cos 60^\\circ = 10 \\times \\tfrac12$.'
+      ]
+    },
+    'vek-m3': {
+      id: [
+        'Timur dan utara saling tegak lurus ($90^\\circ$), membentuk dua sisi siku-siku segitiga.',
+        'Gunakan Pythagoras $R = \\sqrt{6^2 + 8^2}$ (tripel klasik 6–8–10!).'
+      ],
+      en: [
+        'East and north are perpendicular ($90^\\circ$), forming the legs of a right triangle.',
+        'Apply Pythagoras $R = \\sqrt{6^2 + 8^2}$ (classic 6–8–10 triple!).'
+      ]
+    },
+    'vek-m4': {
+      id: [
+        'Jarak (skalar) selalu dijumlahkan positif, sedangkan perpindahan (vektor) memperhitungkan arah berlawanan (timur $+$, barat $-$).',
+        'Jarak $= 300 + 100$; perpindahan $= +300 - 100$.'
+      ],
+      en: [
+        'Distance (scalar) adds all path lengths positively, while displacement (vector) uses opposite signs (east $+$, west $-$).',
+        'Distance $= 300 + 100$; displacement $= +300 - 100$.'
+      ]
+    },
+    'vek-s1': {
+      id: [
+        'Gunakan aturan kosinus jajaran genjang: $R = \\sqrt{A^2 + B^2 + 2AB\\cos\\alpha}$.',
+        'Substitusikan $A = B = 10$ dan $\\cos 120^\\circ = -\\tfrac12$ (hasilnya sama persis dengan salah satu gaya!).'
+      ],
+      en: [
+        'Use the parallelogram cosine law: $R = \\sqrt{A^2 + B^2 + 2AB\\cos\\alpha}$.',
+        'Substitute $A = B = 10$ and $\\cos 120^\\circ = -\\tfrac12$ (a famous special symmetry!).'
+      ]
+    },
+    'vek-s2': {
+      id: [
+        'Panjang vektor 3D menggunakan perluasan Teorema Pythagoras pada ketiga komponen $x, y, z$.',
+        'Hitung $|\\vec{r}| = \\sqrt{2^2 + (-3)^2 + 6^2} = \\sqrt{4 + 9 + 36}$.'
+      ],
+      en: [
+        '3D vector magnitude extends Pythagoras across all three components $x, y, z$.',
+        'Compute $|\\vec{r}| = \\sqrt{2^2 + (-3)^2 + 6^2} = \\sqrt{4 + 9 + 36}$.'
+      ]
+    },
+    'vek-s3': {
+      id: [
+        'Jebakan klasik Cambridge! Kelajuan memang tetap $10\\text{ m/s}$, tetapi arahnya berubah $90^\\circ$ sehingga $\\Delta\\vec{v} = \\vec{v}_2 - \\vec{v}_1 \\ne 0$!',
+        'Tulis $\\vec{v}_1 = 10\\hat{i}$ dan $\\vec{v}_2 = 10\\hat{j}$, lalu cari besar $\\Delta\\vec{v} = 10\\hat{j} - 10\\hat{i}$ dengan Pythagoras.'
+      ],
+      en: [
+        'Classic Cambridge trap! Speed stays $10\\text{ m/s}$, yet direction turns $90^\\circ$, so $\\Delta\\vec{v} = \\vec{v}_2 - \\vec{v}_1 \\ne 0$!',
+        'Write $\\vec{v}_1 = 10\\hat{i}$ and $\\vec{v}_2 = 10\\hat{j}$, then find $|10\\hat{j} - 10\\hat{i}|$ via Pythagoras.'
+      ]
+    },
+    'vek-s4': {
+      id: [
+        'Jumlahkan semua komponen $\\hat{i}$ tersendiri untuk $R_x$, dan semua komponen $\\hat{j}$ tersendiri untuk $R_y$.',
+        '$R_x = 5 - 2 + 1 = 4\\text{ N}$ dan $R_y = 2 + 7 - 6 = 3\\text{ N}$. Sekarang gunakan Pythagoras!'
+      ],
+      en: [
+        'Sum all $\\hat{i}$ components separately for $R_x$, and all $\\hat{j}$ components for $R_y$.',
+        '$R_x = 5 - 2 + 1 = 4\\text{ N}$ and $R_y = 2 + 7 - 6 = 3\\text{ N}$. Now apply Pythagoras!'
+      ]
+    },
+    'vek-x1': {
+      id: [
+        'Kuadratkan kedua ruas $|\\vec{A} + \\vec{B}|^2 = |\\vec{A} - \\vec{B}|^2$ dengan aturan jajaran genjang.',
+        '$A^2 + B^2 + 2AB\\cos\\alpha = A^2 + B^2 - 2AB\\cos\\alpha \\implies 4AB\\cos\\alpha = 0$. Sudut berapa yang membuat $\\cos\\alpha = 0$?'
+      ],
+      en: [
+        'Square both sides of $|\\vec{A} + \\vec{B}|^2 = |\\vec{A} - \\vec{B}|^2$ using the parallelogram law.',
+        '$A^2 + B^2 + 2AB\\cos\\alpha = A^2 + B^2 - 2AB\\cos\\alpha \\implies \\cos\\alpha = 0$. What angle gives $\\cos\\alpha = 0$?'
+      ]
+    },
+    'vek-x2': {
+      id: [
+        'Cek simetri sudutnya: $0^\\circ, 120^\\circ, 240^\\circ$ membagi lingkaran $360^\\circ$ menjadi tiga bagian persis sama!',
+        'Atau jumlahkan $F_1$ dan $F_2$ dulu ($10\\text{ N}$ pada $60^\\circ$): tepat berlawanan dengan $F_3$ ($10\\text{ N}$ pada $240^\\circ$).'
+      ],
+      en: [
+        'Spot the rotational symmetry: $0^\\circ, 120^\\circ, 240^\\circ$ divide $360^\\circ$ into three identical $120^\\circ$ sectors!',
+        'Or add $F_1$ and $F_2$ first ($10\\text{ N}$ at $60^\\circ$): directly opposite $F_3$ ($10\\text{ N}$ at $240^\\circ$).'
+      ]
+    },
+    'vek-x3': {
+      id: [
+        'Dua vektor tak nol saling tegak lurus jika dan hanya jika perkalian titiknya ($\\vec{A}\\cdot\\vec{B}$) bernilai nol.',
+        'Tulis $A_x B_x + A_y B_y = (3)(2) + (4)(-c) = 0$ lalu selesaikan untuk $c$.'
+      ],
+      en: [
+        'Two non-zero vectors are perpendicular if and only if their dot product equals zero.',
+        'Solve $A_x B_x + A_y B_y = (3)(2) + (4)(-c) = 0$ for $c$.'
+      ]
+    },
+    'vek-x4': {
+      id: [
+        'Agar melintas tepat tegak lurus sungai, haluan perahu ($10\\text{ m/s}$ = sisi miring) harus miring melawan arus ($6\\text{ m/s}$)!',
+        'Cari komponen kecepatan penyeberangan $v_\\perp = \\sqrt{10^2 - 6^2} = 8\\text{ m/s}$, lalu hitung $t = \\text{lebar} / v_\\perp$.'
+      ],
+      en: [
+        'To cross straight across, the boat’s heading ($10\\text{ m/s}$ = hypotenuse) must angle upstream to cancel the $6\\text{ m/s}$ current!',
+        'Find the cross-river speed $v_\\perp = \\sqrt{10^2 - 6^2} = 8\\text{ m/s}$, then compute $t = 80 / v_\\perp$.'
+      ]
+    },
+    'vek-o1': {
+      id: [
+        'Karena $\\vec{r}$ dan $\\vec{F}$ keduanya di bidang $xy$, torsi $\\vec{\\tau} = \\vec{r}\\times\\vec{F}$ hanya memiliki komponen $\\hat{k}$ (sumbu-$z$)!',
+        'Gunakan determinan 2D: $\\tau_z = r_x F_y - r_y F_x = (4)(3) - (-1)(2)$ (hati-hati tanda minus!).'
+      ],
+      en: [
+        'Both $\\vec{r}$ and $\\vec{F}$ lie in the $xy$-plane, so $\\vec{\\tau} = \\vec{r}\\times\\vec{F}$ points purely along $\\hat{k}$!',
+        'Evaluate the 2D determinant $\\tau_z = r_x F_y - r_y F_x = (4)(3) - (-1)(2)$ (watch the double minus!).'
+      ]
+    },
+    'vek-o2': {
+      id: [
+        'Gunakan syarat ketegaklurusan dengan <em>dot product</em>: $\\vec{R}\\perp\\vec{F}_1 \\iff (\\vec{F}_1 + \\vec{F}_2)\\cdot\\vec{F}_1 = 0$!',
+        'Uraikan menjadi $F_1^2 + F_1 F_2\\cos\\alpha = 0 \\implies \\cos\\alpha = -F_1 / F_2 = -6/12 = -\\tfrac12$.'
+      ],
+      en: [
+        'Apply the dot-product perpendicularity condition: $\\vec{R}\\perp\\vec{F}_1 \\iff (\\vec{F}_1 + \\vec{F}_2)\\cdot\\vec{F}_1 = 0$!',
+        'Expand to get $F_1^2 + F_1 F_2\\cos\\alpha = 0 \\implies \\cos\\alpha = -F_1/F_2 = -6/12 = -\\tfrac12$.'
+      ]
+    },
+    'vek-o3': {
+      id: [
+        'Proyeksi skalar $\\vec{A}$ pada arah $\\vec{B}$ adalah $A_\\parallel = \\vec{A}\\cdot\\hat{u}_B = (\\vec{A}\\cdot\\vec{B}) / |\\vec{B}|$.',
+        'Hitung $\\vec{A}\\cdot\\vec{B} = (6)(3) + (2)(4) = 26$ dan $|\\vec{B}| = \\sqrt{3^2 + 4^2} = 5$, lalu bagi keduanya!'
+      ],
+      en: [
+        'The scalar projection of $\\vec{A}$ onto $\\vec{B}$ is $A_\\parallel = (\\vec{A}\\cdot\\vec{B}) / |\\vec{B}|$.',
+        'Compute $\\vec{A}\\cdot\\vec{B} = 6(3) + 2(4) = 26$ and $|\\vec{B}| = \\sqrt{3^2 + 4^2} = 5$, then divide!'
+      ]
+    },
+    'vek-o4': {
+      id: [
+        'Tali kiri mendatar tidak punya komponen vertikal — jadi seluruh berat lampu $W = 100\\text{ N}$ ditopang seorang diri oleh komponen vertikal tali $T_2$!',
+        'Tulis $\\sum F_y = 0 \\implies T_2\\sin 30^\\circ = 100\\text{ N}$, lalu selesaikan untuk $T_2$.'
+      ],
+      en: [
+        'The horizontal left string has zero vertical component — so $T_2$’s vertical component supports the entire $100\\text{ N}$ weight alone!',
+        'Write $\\sum F_y = 0 \\implies T_2\\sin 30^\\circ = 100\\text{ N}$ and solve for $T_2$.'
+      ]
+    },
+    'vek-tt1': {
+      id: [
+        'Karena segi-$2026$ beraturan sangat simetris, jumlah SELURUH $2026$ vektor sekaligus adalah tepat $\\vec{0}$.',
+        'Pindahkan vektor yang dihapus $\\vec{v}_k$ ke ruas kanan: jumlah $2025$ vektor sisanya pasti sama dengan $-\\vec{v}_k$!'
+      ],
+      en: [
+        'By rotational symmetry of a regular $2026$-gon, the sum of ALL $2026$ vectors is identically $\\vec{0}$.',
+        'Move the removed vector $\\vec{v}_k$ to the other side: the remaining $2025$ vectors sum to $-\\vec{v}_k$!'
+      ]
+    },
+    'vek-tt2': {
+      id: [
+        'Agar 3 gaya setimbang ($\\sum\\vec{F}=0$), ketiga panahnya wajib bisa menutup membentuk segitiga (ketidaksamaan segitiga)!',
+        'Bandingkan jumlah maksimum dua gaya terkecil ($3 + 4 = 7\\text{ N}$) terhadap gaya terbesar ($8\\text{ N}$)!'
+      ],
+      en: [
+        'For 3 forces to balance ($\\sum\\vec{F}=0$), their arrows must form a closed triangle (the triangle inequality)!',
+        'Compare the maximum combined pull of the two smaller forces ($3 + 4 = 7\\text{ N}$) against the largest ($8\\text{ N}$)!'
+      ]
+    },
+    'vek-tt3': {
+      id: [
+        'Kutub Utara jelas memenuhi — tapi jangan berhenti di situ! Pikirkan lingkaran lintang kecil di sekitar Kutub Selatan!',
+        'Jika keliling lintang dekat Kutub Selatan tepat $10\\text{ km}$ (atau $10/n\\text{ km}$), berjalan ke timur $10\\text{ km}$ akan memutari kutub tepat $n$ putaran penuh!'
+      ],
+      en: [
+        'The North Pole clearly works — but don’t stop there! Picture a tiny circle of latitude near the South Pole!',
+        'If a southern latitude circle has circumference $10\\text{ km}$ (or $10/n\\text{ km}$), walking $10\\text{ km}$ east loops around the pole exactly $n$ full turns!'
       ]
     },
 
@@ -1012,7 +1205,7 @@
     }
   };
 
-  // Petunjuk bertahap untuk 3 kotak latihan terstruktur Cambridge Paper 2
+  // Petunjuk bertahap untuk 7 kotak latihan terstruktur Cambridge Paper 2
   window.KA_P2_HINTS = {
     fundamental: {
       id: [
@@ -1022,6 +1215,16 @@
       en: [
         '<strong>Step 1 (Command Words):</strong> For <em>State</em> (a), separate reducing random error (repeat & average) from eliminating systematic error (check zero error). For (b), percentage uncertainty is $(\\Delta d / d)\\times 100\\%$.',
         '<strong>Step 2 (Propagation & s.f.):</strong> Since $A = \\tfrac14 \\pi d^2 \\propto d^2$, apply $\\dfrac{\\Delta A}{A} = 2\\,\\dfrac{\\Delta d}{d}$. Round $\\Delta A$ to 1 s.f. first, then match $A$ to the same decimal place.'
+      ]
+    },
+    vektor: {
+      id: [
+        '<strong>Langkah 1 (Tanda Komponen Timur–Utara):</strong> Tetapkan Timur $= +x$ dan Utara $= +y$. Karena kapal tunda kedua menarik ke <em>selatan</em> dari timur, komponen $y$-nya bertanda <strong>negatif</strong>: $R_x = F_1\\cos 30^\\circ + F_2\\cos 45^\\circ$ dan $R_y = F_1\\sin 30^\\circ - F_2\\sin 45^\\circ$.',
+        '<strong>Langkah 2 (Resultan & 2 s.f.):</strong> Simpan minimal 3–4 angka penting di tengah hitungan, lalu hitung $R = \\sqrt{R_x^2 + R_y^2}$ dan $\\theta = \\arctan(|R_y|/R_x)$ (tanda negatif $R_y$ artinya sedikit ke <em>selatan</em> dari timur!), baru bulatkan hasil akhir ke $2$ angka penting.'
+      ],
+      en: [
+        '<strong>Step 1 (East–North Signs):</strong> Take East $= +x$ and North $= +y$. Because tugboat 2 pulls <em>south</em> of east, its $y$-component is <strong>negative</strong>: $R_x = F_1\\cos 30^\\circ + F_2\\cos 45^\\circ$ and $R_y = F_1\\sin 30^\\circ - F_2\\sin 45^\\circ$.',
+        '<strong>Step 2 (Resultant & 2 s.f.):</strong> Keep 3–4 significant figures during intermediate steps, compute $R = \\sqrt{R_x^2 + R_y^2}$ and $\\theta = \\arctan(|R_y|/R_x)$ (negative $R_y$ means <em>south</em> of east!), then round both final answers to 2 s.f.'
       ]
     },
     kinematika: {
