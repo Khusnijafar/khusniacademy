@@ -70,6 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initEnergiLab();
   initTumbukanLab();
   initRotasiLab();
+  initFluidaLab();
   initOlimpiadePlanner();
   initKemajuanHub();
   initGradeFilter();
@@ -4201,6 +4202,7 @@ function initFormulaBooklet() {
       ['energi', u.energi],
       ['momentum', u.momentum],
       ['rotasi', u.rotasi],
+      ['fluida', u.fluida],
       ['math', u.math]
     ];
     catsWrap.innerHTML = cats.map(c =>
@@ -4452,8 +4454,9 @@ function initKemajuanHub() {
     { key: 'kinematika',  code: '01',  href: 'kinematika.html',  id: 'Kinematika Gerak',      en: 'Kinematics' },
     { key: 'dinamika',    code: '02',  href: 'dinamika.html',    id: 'Dinamika Newton',       en: 'Newtonian Dynamics' },
     { key: 'energi',      code: '03',  href: 'energi.html',      id: 'Usaha & Energi',        en: 'Work & Energy' },
-    { key: 'momentum',    code: '04',  href: 'momentum.html',    id: 'Momentum & Tumbukan',   en: 'Momentum & Collisions' },
-    { key: 'rotasi',      code: '05',  href: 'rotasi.html',      id: 'Rotasi & Gravitasi',    en: 'Rotation & Gravity' }
+    { key: 'momentum',    code: '04',  href: 'momentum.html',    id: 'Momentum & Tumbukan',     en: 'Momentum & Collisions' },
+    { key: 'rotasi',      code: '05',  href: 'rotasi.html',      id: 'Rotasi & Gravitasi',      en: 'Rotation & Gravity' },
+    { key: 'fluida',      code: '06',  href: 'fluida.html',      id: 'Fluida Statis & Dinamis', en: 'Fluid Statics & Dynamics' }
   ];
 
   const TIERS = [
@@ -4472,8 +4475,9 @@ function initKemajuanHub() {
     { key: 'parabola',      href: 'kinematika.html#lab-parabola',    ch: '01', id: 'Gerak Parabola & Planet',    en: 'Projectile & Planetary Gravity' },
     { key: 'bidang-miring', href: 'dinamika.html#lab-miring',        ch: '02', id: 'Bidang Miring & Gaya Gesek', en: 'Inclined Plane & Friction' },
     { key: 'energi',        href: 'energi.html#lab-energi',          ch: '03', id: 'Roller Coaster Energi',      en: 'Energy Roller Coaster' },
-    { key: 'tumbukan',      href: 'momentum.html#lab-tumbukan',      ch: '04', id: 'Meja Tumbukan 1D',           en: '1D Collision Bench' },
-    { key: 'rotasi',        href: 'rotasi.html#lab-rotasi',          ch: '05', id: 'Lomba Rotasi & Orbit Kepler', en: 'Rolling Race & Kepler Orbit' }
+    { key: 'tumbukan',      href: 'momentum.html#lab-tumbukan',      ch: '04', id: 'Meja Tumbukan 1D',            en: '1D Collision Bench' },
+    { key: 'rotasi',        href: 'rotasi.html#lab-rotasi',          ch: '05', id: 'Lomba Rotasi & Orbit Kepler', en: 'Rolling Race & Kepler Orbit' },
+    { key: 'fluida',        href: 'fluida.html#lab-fluida',          ch: '06', id: 'Tangki Archimedes & Venturi', en: 'Archimedes & Venturi Tunnel' }
   ];
 
   const PRESETS = [
@@ -4481,25 +4485,25 @@ function initKemajuanHub() {
       id: 'sprint', count: 10, mins: 12,
       tagId: 'Pemanasan Cepat', tagEn: 'Quick Warmup',
       titleId: 'Kuis Kilat Lintas Bab', titleEn: 'Cross-Chapter Quick Sprint',
-      descId: '10 soal acak tingkat Mudah & Sedang dari Bab 00\u201305 untuk menjaga ketajaman konsep dasar Mekanika.',
-      descEn: '10 randomized Easy & Medium questions across Ch 00\u201305 to keep core Mechanics concepts sharp.',
+      descId: '10 soal acak tingkat Mudah & Sedang dari Bab 00\u201306 untuk menjaga ketajaman konsep dasar Mekanika & Fluida.',
+      descEn: '10 randomized Easy & Medium questions across Ch 00\u201306 to keep core Mechanics & Fluids concepts sharp.',
       filter: q => !q.tryoutOnly && (q.tier === 'mudah' || q.tier === 'sedang')
     },
     {
       id: 'pas', count: 15, mins: 20,
       tagId: 'PAS / UTBK-SNBT', tagEn: 'Term Exam / UTBK',
       titleId: 'Simulasi PAS & UTBK Fisika', titleEn: 'High-School Term & Entrance Mock',
-      descId: '15 soal campuran proporsional Bab 00\u201305 meliputi pengukuran, SUVAT, dinamika, energi, tumbukan & rotasi.',
-      descEn: '15 balanced questions spanning Ch 00\u201305 covering measurement, SUVAT, dynamics, energy, collisions & rotation.',
+      descId: '15 soal campuran proporsional Bab 00\u201306 meliputi pengukuran, vektor, SUVAT, dinamika, energi, tumbukan, rotasi & fluida.',
+      descEn: '15 balanced questions spanning Ch 00\u201306 covering measurement, vectors, SUVAT, dynamics, energy, collisions, rotation & fluids.',
       filter: () => true
     },
     {
       id: 'cambridge', count: 15, mins: 20,
       tagId: 'Cambridge AS/A2 9702', tagEn: 'Cambridge AS/A2 9702',
       titleId: 'Simulasi Cambridge Paper 1', titleEn: 'Cambridge Paper 1 Style Mock',
-      descId: '15 soal bergaya Paper 1 (mengutamakan alat ukur presisi, rambat galat, grafik, daya, momentum, & orbit).',
-      descEn: '15 Paper 1–style items prioritizing precision gauges, uncertainties, graphs, power, momentum & orbits.',
-      prioritize: q => !!q.tryoutOnly || q.topic === 'ukur' || q.topic === 'vektor-komponen' || q.topic === 'gerak-grafik' || q.topic === 'newton-dbb' || q.topic === 'kekekalan-energi' || q.topic === 'tumbukan' || q.topic === 'melingkar' || q.topic === 'gravitasi'
+      descId: '15 soal bergaya Paper 1 (mengutamakan alat ukur presisi, vektor, grafik, daya, momentum, orbit & tekanan fluida).',
+      descEn: '15 Paper 1–style items prioritizing precision gauges, vectors, graphs, power, momentum, orbits & fluid pressure.',
+      prioritize: q => !!q.tryoutOnly || q.topic === 'ukur' || q.topic === 'vektor-komponen' || q.topic === 'gerak-grafik' || q.topic === 'newton-dbb' || q.topic === 'kekekalan-energi' || q.topic === 'tumbukan' || q.topic === 'melingkar' || q.topic === 'gravitasi' || q.topic === 'hidrostatis' || q.topic === 'archimedes'
     },
     {
       id: 'osnk', count: 12, mins: 25,
@@ -5013,7 +5017,8 @@ function initKemajuanHub() {
       ['dinamika',    (en ? 'Ch 02' : 'Bab 02') + ' (' + st.wrongList.filter(x => x.q.chapter === 'dinamika').length + ')'],
       ['energi',      (en ? 'Ch 03' : 'Bab 03') + ' (' + st.wrongList.filter(x => x.q.chapter === 'energi').length + ')'],
       ['momentum',    (en ? 'Ch 04' : 'Bab 04') + ' (' + st.wrongList.filter(x => x.q.chapter === 'momentum').length + ')'],
-      ['rotasi',      (en ? 'Ch 05' : 'Bab 05') + ' (' + st.wrongList.filter(x => x.q.chapter === 'rotasi').length + ')']
+      ['rotasi',      (en ? 'Ch 05' : 'Bab 05') + ' (' + st.wrongList.filter(x => x.q.chapter === 'rotasi').length + ')'],
+      ['fluida',      (en ? 'Ch 06' : 'Bab 06') + ' (' + st.wrongList.filter(x => x.q.chapter === 'fluida').length + ')']
     ];
 
     mistakesHost.innerHTML =
@@ -5333,7 +5338,7 @@ function initKemajuanHub() {
       '<div class="tr-custom-grid">' +
         '<label><span>' + (en ? 'Chapter scope' : 'Cakupan Bab') + '</span>' +
           '<select id="tr-c-ch">' +
-            '<option value="all">' + (en ? 'All 7 Chapters (00\u201305)' : 'Semua 7 Bab (00\u201305)') + '</option>' +
+            '<option value="all">' + (en ? 'All 8 Chapters (00\u201306)' : 'Semua 8 Bab (00\u201306)') + '</option>' +
             '<option value="fundamental">' + (en ? 'Ch 00 \u00b7 Measurement &amp; Dimensions' : 'Bab 00 \u00b7 Pengukuran &amp; Dimensi') + '</option>' +
             '<option value="vektor">' + (en ? 'Ch 00B \u00b7 Vectors &amp; Directional Algebra' : 'Bab 00B \u00b7 Vektor &amp; Aljabar Arah') + '</option>' +
             '<option value="kinematika">' + (en ? 'Ch 01 \u00b7 Kinematics' : 'Bab 01 \u00b7 Kinematika') + '</option>' +
@@ -5341,6 +5346,7 @@ function initKemajuanHub() {
             '<option value="energi">' + (en ? 'Ch 03 \u00b7 Work &amp; Energy' : 'Bab 03 \u00b7 Usaha &amp; Energi') + '</option>' +
             '<option value="momentum">' + (en ? 'Ch 04 \u00b7 Momentum &amp; Collisions' : 'Bab 04 \u00b7 Momentum &amp; Tumbukan') + '</option>' +
             '<option value="rotasi">' + (en ? 'Ch 05 \u00b7 Rotation &amp; Gravity' : 'Bab 05 \u00b7 Rotasi &amp; Gravitasi') + '</option>' +
+            '<option value="fluida">' + (en ? 'Ch 06 \u00b7 Fluid Statics &amp; Dynamics' : 'Bab 06 \u00b7 Fluida Statis &amp; Dinamis') + '</option>' +
           '</select>' +
         '</label>' +
         '<label><span>' + (en ? 'Difficulty focus' : 'Fokus Tingkat') + '</span>' +
@@ -7391,6 +7397,506 @@ function initRotasiLab() {
       hintId: 'Klik tab "2. Orbit Satelit & Hukum Kepler", pastikan M = 1,0 M\u2295, lalu geser r mendekati 6,62 R\u2295 (atau klik tombol Preset: Geostasioner).',
       hintEn: 'Open "2. Satellite Orbit & Kepler’s Law", keep M = 1.0 M\u2295, and tune r near 6.62 R\u2295 (or click Preset: Geostationary).',
       test: s => s.mode === 'orbit' && Math.abs(s.orbM - 1.0) < 0.06 && s.periodHrs >= 23.0 && s.periodHrs <= 25.0
+    }
+  ]);
+
+  render();
+  window.addEventListener('ka:langchange', render);
+}
+
+
+/* ==========================================================================
+   SIMULASI FISIKA 10 — Tangki Apung Archimedes & Terowongan Venturi (fluida.html)
+   Dual-mode interactive SVG lab:
+   1. Archimedes Buoyancy Tank: live submerged fraction, displaced level rise,
+      FBD arrows (W, F_A, N), 4 liquids & 4 materials.
+   2. Venturi & Bernoulli Flow Tunnel: animated streamlines, live pressure
+      piezometer columns, cavitation check & continuity speed multiplier.
+   ========================================================================== */
+function initFluidaLab() {
+  const host = document.getElementById('widget-fluida');
+  if (!host) return;
+  const mount = host.querySelector('.widget-mount');
+  if (!mount) return;
+
+  const isEn = () => window.KA_getLang && window.KA_getLang() === 'en';
+  const fmt = (v, d = 1) => {
+    const s = Number(v).toFixed(d);
+    return isEn() ? s : s.replace('.', ',');
+  };
+
+  const G_ACC = 10.0;
+  const FLUIDS = [
+    { key: 'oil',   rho: 800,   fill: 'rgba(204,152,48,0.34)',  stroke: '#b58122', id: 'Minyak (800)',     en: 'Oil (800)' },
+    { key: 'water', rho: 1000,  fill: 'rgba(56,136,198,0.28)',  stroke: '#2e72a8', id: 'Air Tawar (1000)', en: 'Fresh Water (1000)' },
+    { key: 'sea',   rho: 1025,  fill: 'rgba(34,118,142,0.34)',  stroke: '#1f6478', id: 'Air Laut (1025)',  en: 'Seawater (1025)' },
+    { key: 'hg',    rho: 13600, fill: 'rgba(138,146,158,0.52)', stroke: '#6c7480', id: 'Raksa (13600)',    en: 'Mercury (13600)' }
+  ];
+  const MATERIALS = [
+    { rho: 600,  id: 'Kayu (600)',       en: 'Wood (600)' },
+    { rho: 917,  id: 'Es (917)',         en: 'Ice (917)' },
+    { rho: 1000, id: 'Air (1000)',       en: 'Water (1000)' },
+    { rho: 2700, id: 'Aluminium (2700)', en: 'Aluminum (2700)' }
+  ];
+
+  // State
+  let mode = 'arch';          // 'arch' | 'venturi'
+  let fluidKey = 'sea';       // default seawater so Iceberg mission is 1 click away!
+  let rhoB = 600;             // kg/m^3
+  let volL = 4;               // Liters (1 L = 0.001 m^3)
+
+  let d1 = 12;                // cm
+  let d2 = 6;                 // cm
+  let v1 = 1.5;               // m/s
+  let p1 = 140;               // kPa
+  let flowPhase = 0;
+  let flowPaused = false;
+  let rafId = null;
+  let lastTs = 0;
+
+  mount.innerHTML = '';
+  const body = elDiv('widget-body');
+  mount.appendChild(body);
+
+  // Mode tabs (reusing .rot-tabs/.rot-tab style)
+  const tabs = elDiv('rot-tabs');
+  const tabArch = document.createElement('button');
+  tabArch.type = 'button';
+  tabArch.className = 'rot-tab active';
+  const tabVent = document.createElement('button');
+  tabVent.type = 'button';
+  tabVent.className = 'rot-tab';
+  tabs.append(tabArch, tabVent);
+
+  const svgWrap = elDiv('w-svg-wrap');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 640 300');
+  svg.setAttribute('role', 'img');
+  svg.style.width = '100%';
+  svg.style.height = 'auto';
+  svg.style.display = 'block';
+  svgWrap.appendChild(svg);
+
+  // Helper slider builder
+  function makeRange(parent, min, max, step, val, onInput) {
+    const g = elDiv('w-field');
+    const lbl = document.createElement('label');
+    const nameEl = elSpan('');
+    const valEl = document.createElement('strong');
+    lbl.append(nameEl, valEl);
+    const inp = document.createElement('input');
+    inp.type = 'range';
+    inp.min = String(min);
+    inp.max = String(max);
+    inp.step = String(step);
+    inp.value = String(val);
+    inp.addEventListener('input', () => onInput(parseFloat(inp.value)));
+    g.append(lbl, inp);
+    parent.appendChild(g);
+    return { g, nameEl, valEl, inp };
+  }
+
+  // --- Tab 1 Controls: Archimedes ---
+  const archWrap = elDiv('flu-ctrl-wrap');
+  const fluidRow = elDiv('chips');
+  fluidRow.style.marginBottom = '0.55rem';
+  const fluidBtns = FLUIDS.map(fl => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (fl.key === fluidKey ? ' active' : '');
+    b.addEventListener('click', () => {
+      fluidKey = fl.key;
+      render();
+    });
+    fluidRow.appendChild(b);
+    return { fl, btn: b };
+  });
+
+  const archCtrl = elDiv('w-controls');
+  const fRhoB = makeRange(archCtrl, 200, 3000, 10, rhoB, v => { rhoB = v; render(); });
+  const fVol = makeRange(archCtrl, 1, 10, 0.5, volL, v => { volL = v; render(); });
+
+  const matRow = elDiv('chips');
+  matRow.style.marginTop = '0.45rem';
+  const matBtns = MATERIALS.map(m => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.addEventListener('click', () => {
+      rhoB = m.rho;
+      fRhoB.inp.value = String(rhoB);
+      render();
+    });
+    matRow.appendChild(b);
+    return { m, btn: b };
+  });
+  archWrap.append(fluidRow, archCtrl, matRow);
+
+  // --- Tab 2 Controls: Venturi ---
+  const ventWrap = elDiv('flu-ctrl-wrap');
+  ventWrap.hidden = true;
+  const ventCtrl = elDiv('w-controls');
+  const fD1 = makeRange(ventCtrl, 8, 16, 1, d1, v => {
+    d1 = v;
+    if (d2 > d1 - 1) { d2 = d1 - 1; fD2.inp.value = String(d2); }
+    render();
+  });
+  const fD2 = makeRange(ventCtrl, 3, 12, 1, d2, v => {
+    d2 = Math.min(v, d1 - 1);
+    fD2.inp.value = String(d2);
+    render();
+  });
+  const fV1 = makeRange(ventCtrl, 0.5, 4.0, 0.1, v1, v => { v1 = v; render(); });
+  const fP1 = makeRange(ventCtrl, 100, 200, 5, p1, v => { p1 = v; render(); });
+
+  const ventBtns = elDiv('w-actions');
+  const btnRatio2 = document.createElement('button');
+  btnRatio2.type = 'button';
+  btnRatio2.className = 'btn btn-primary';
+  const btnRatio3 = document.createElement('button');
+  btnRatio3.type = 'button';
+  btnRatio3.className = 'btn btn-ghost';
+  const btnFlowPause = document.createElement('button');
+  btnFlowPause.type = 'button';
+  btnFlowPause.className = 'btn btn-ghost';
+  ventBtns.append(btnRatio2, btnRatio3, btnFlowPause);
+  ventWrap.append(ventCtrl, ventBtns);
+
+  const stats = elDiv('w-stats');
+  const note = elDiv('w-note');
+
+  body.append(tabs, svgWrap, archWrap, ventWrap, stats, note);
+
+  function getArchMetrics() {
+    const fl = FLUIDS.find(x => x.key === fluidKey) || FLUIDS[1];
+    const volM3 = volL * 0.001;
+    const weight = rhoB * volM3 * G_ACC;
+    const subFrac = Math.min(1, rhoB / fl.rho);
+    const vSub = volM3 * subFrac;
+    const upthrust = fl.rho * G_ACC * vSub;
+    const normal = Math.max(0, weight - upthrust);
+    let state = 'float';
+    if (Math.abs(rhoB - fl.rho) <= 12) state = 'neutral';
+    else if (rhoB > fl.rho) state = 'sink';
+    return { fl, weight, upthrust, normal, subFrac, vSubL: vSub * 1000, state };
+  }
+
+  function getVentMetrics() {
+    const rho = 1000; // water
+    const a1 = Math.PI * Math.pow((d1 / 100) / 2, 2);
+    const a2 = Math.PI * Math.pow((d2 / 100) / 2, 2);
+    const ratio = d1 / d2;
+    const v2 = v1 * ratio * ratio;
+    const qLs = a1 * v1 * 1000; // L/s
+    const dP_kPa = 0.5 * rho * (v2 * v2 - v1 * v1) / 1000;
+    const p2 = p1 - dP_kPa;
+    const dhM = (dP_kPa * 1000) / (rho * G_ACC);
+    return { a1, a2, ratio, v2, qLs, dP_kPa, p2, dhM, cavitate: p2 <= 0 };
+  }
+
+  function drawArchSVG(m) {
+    const en = isEn();
+    const tankX = 108, tankY = 54, tankW = 240, tankH = 216;
+    const baseWaterY = 128;
+    const risePx = Math.min(28, m.vSubL * 2.8);
+    const waterY = baseWaterY - risePx;
+    const blockSide = 44 + (volL - 1) * 3.4; // 44..75 px
+    const bx = tankX + (tankW - blockSide) / 2;
+    let by;
+    if (m.state === 'sink') {
+      by = tankY + tankH - blockSide - 2;
+    } else if (m.state === 'neutral') {
+      by = waterY + 34;
+    } else {
+      by = waterY - blockSide * (1 - m.subFrac);
+    }
+
+    // Block color based on density
+    let blockFill = '#b08652', blockStroke = '#6d4c23';
+    if (rhoB >= 890 && rhoB <= 940) { blockFill = '#d7ecf5'; blockStroke = '#5c8da6'; }
+    else if (rhoB > 1600) { blockFill = '#9ba4b0'; blockStroke = '#4e5662'; }
+
+    // Force arrow scaling (relative to max force)
+    const maxF = Math.max(m.weight, m.upthrust, 1);
+    const arrowScale = 64 / maxF;
+    const wLen = Math.max(18, Math.min(72, m.weight * arrowScale));
+    const faLen = Math.max(18, Math.min(72, m.upthrust * arrowScale));
+    const cx = bx + blockSide / 2;
+    const cy = by + blockSide / 2;
+
+    const statusTxt = m.state === 'float'
+      ? (en ? 'FLOATING (\u03c1_b < \u03c1_f)' : 'TERAPUNG (\u03c1_b < \u03c1_f)')
+      : m.state === 'neutral'
+        ? (en ? 'NEUTRALLY BUOYANT (\u03c1_b \u2248 \u03c1_f)' : 'MELAYANG (\u03c1_b \u2248 \u03c1_f)')
+        : (en ? 'SUNK ON FLOOR (\u03c1_b > \u03c1_f)' : 'TENGGELAM DI DASAR (\u03c1_b > \u03c1_f)');
+    const statusCol = m.state === 'sink' ? '#b9382c' : '#2c7a4b';
+
+    const nArrow = m.normal > 0.1
+      ? '<line x1="' + (cx + 16) + '" y1="' + (by + blockSide) + '" x2="' + (cx + 16) + '" y2="' + (by + blockSide - Math.max(14, Math.min(54, m.normal * arrowScale))) + '" stroke="#74532d" stroke-width="2.4"/>' +
+        '<polygon points="' + (cx + 16) + ',' + (by + blockSide - Math.max(14, Math.min(54, m.normal * arrowScale)) - 5) + ' ' + (cx + 12) + ',' + (by + blockSide - Math.max(14, Math.min(54, m.normal * arrowScale)) + 2) + ' ' + (cx + 20) + ',' + (by + blockSide - Math.max(14, Math.min(54, m.normal * arrowScale)) + 2) + '" fill="#74532d"/>' +
+        '<text x="' + (cx + 24) + '" y="' + (by + blockSide - 8) + '" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="#74532d">N</text>'
+      : '';
+
+    // Waterline gauge ticks
+    let ticks = '';
+    for (let i = 0; i <= 5; i++) {
+      const ty = tankY + tankH - i * 36;
+      ticks += '<line x1="' + (tankX - 6) + '" y1="' + ty + '" x2="' + tankX + '" y2="' + ty + '" stroke="var(--chalk-mute)" stroke-width="1.2"/>';
+    }
+
+    svg.innerHTML =
+      '<rect x="0" y="0" width="640" height="300" rx="6" fill="var(--ink-parchment)"/>' +
+      // Status pill top-left
+      '<text x="20" y="26" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="' + statusCol + '">' + statusTxt + '</text>' +
+      '<text x="620" y="26" text-anchor="end" font-family="var(--font-mono)" font-size="10.5" fill="var(--chalk-mute)">' +
+        (en ? 'Submerged: ' : 'Tercelup: ') + fmt(m.subFrac * 100, 1) + '% (' + fmt(m.vSubL, 2) + ' L)' +
+      '</text>' +
+      // Reference initial water level line
+      '<line x1="' + (tankX - 18) + '" y1="' + baseWaterY + '" x2="' + (tankX + tankW + 12) + '" y2="' + baseWaterY + '" stroke="var(--ink-line)" stroke-width="1" stroke-dasharray="4 3"/>' +
+      '<text x="' + (tankX - 22) + '" y="' + (baseWaterY + 3) + '" text-anchor="end" font-family="var(--font-mono)" font-size="9" fill="var(--chalk-mute)">V\u2080</text>' +
+      // Fluid fill
+      '<rect x="' + (tankX + 1) + '" y="' + waterY.toFixed(1) + '" width="' + (tankW - 2) + '" height="' + (tankY + tankH - waterY).toFixed(1) + '" fill="' + m.fl.fill + '"/>' +
+      '<line x1="' + tankX + '" y1="' + waterY.toFixed(1) + '" x2="' + (tankX + tankW) + '" y2="' + waterY.toFixed(1) + '" stroke="' + m.fl.stroke + '" stroke-width="2.2"/>' +
+      // Block
+      '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + blockSide.toFixed(1) + '" height="' + blockSide.toFixed(1) + '" rx="3" fill="' + blockFill + '" stroke="' + blockStroke + '" stroke-width="2"/>' +
+      '<text x="' + cx.toFixed(1) + '" y="' + (cy + 3.5).toFixed(1) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="#2a1e12">' + rhoB + '</text>' +
+      // Tank walls (drawn over fluid)
+      '<path d="M ' + tankX + ' ' + tankY + ' L ' + tankX + ' ' + (tankY + tankH) + ' L ' + (tankX + tankW) + ' ' + (tankY + tankH) + ' L ' + (tankX + tankW) + ' ' + tankY + '" stroke="var(--chalk)" stroke-width="2.4" fill="none"/>' +
+      ticks +
+      // Displaced ΔV indicator
+      '<line x1="' + (tankX + tankW + 10) + '" y1="' + waterY.toFixed(1) + '" x2="' + (tankX + tankW + 10) + '" y2="' + baseWaterY + '" stroke="' + m.fl.stroke + '" stroke-width="1.8"/>' +
+      '<text x="' + (tankX + tankW + 16) + '" y="' + ((waterY + baseWaterY) / 2 + 3).toFixed(1) + '" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="' + m.fl.stroke + '">+\u0394V = ' + fmt(m.vSubL, 1) + ' L</text>' +
+      // Weight Arrow W (downward red)
+      '<line x1="' + (cx - 10) + '" y1="' + cy.toFixed(1) + '" x2="' + (cx - 10) + '" y2="' + (cy + wLen).toFixed(1) + '" stroke="#b9382c" stroke-width="2.6"/>' +
+      '<polygon points="' + (cx - 10) + ',' + (cy + wLen + 5).toFixed(1) + ' ' + (cx - 14.5) + ',' + (cy + wLen - 2).toFixed(1) + ' ' + (cx - 5.5) + ',' + (cy + wLen - 2).toFixed(1) + '" fill="#b9382c"/>' +
+      '<text x="' + (cx - 20) + '" y="' + (cy + wLen + 2).toFixed(1) + '" text-anchor="end" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="#b9382c">W</text>' +
+      // Upthrust Arrow F_A (upward green)
+      '<line x1="' + (cx + 10) + '" y1="' + cy.toFixed(1) + '" x2="' + (cx + 10) + '" y2="' + (cy - faLen).toFixed(1) + '" stroke="#2c7a4b" stroke-width="2.6"/>' +
+      '<polygon points="' + (cx + 10) + ',' + (cy - faLen - 5).toFixed(1) + ' ' + (cx + 5.5) + ',' + (cy - faLen + 2).toFixed(1) + ' ' + (cx + 14.5) + ',' + (cy - faLen + 2).toFixed(1) + '" fill="#2c7a4b"/>' +
+      '<text x="' + (cx + 20) + '" y="' + (cy - faLen + 3).toFixed(1) + '" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="#2c7a4b">F_A</text>' +
+      nArrow +
+      // Right FBD Legend Box
+      '<rect x="456" y="64" width="166" height="142" rx="5" fill="var(--ink-raised)" stroke="var(--ink-line)" stroke-width="1"/>' +
+      '<text x="468" y="84" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="var(--signal)">' + (en ? 'LIVE FBD READOUT' : 'DIAGRAM GAYA LIVE') + '</text>' +
+      '<text x="468" y="106" font-family="var(--font-mono)" font-size="10" fill="#b9382c">W = mg = ' + fmt(m.weight, 1) + ' N</text>' +
+      '<text x="468" y="128" font-family="var(--font-mono)" font-size="10" fill="#2c7a4b">F_A = ' + fmt(m.upthrust, 1) + ' N</text>' +
+      '<text x="468" y="150" font-family="var(--font-mono)" font-size="10" fill="#74532d">' + (en ? 'Normal N = ' : 'Normal N = ') + fmt(m.normal, 1) + ' N</text>' +
+      '<text x="468" y="176" font-family="var(--font-mono)" font-size="9.5" fill="var(--chalk-mute)">\u03c1_b / \u03c1_f = ' + fmt(rhoB / m.fl.rho, 2) + '</text>' +
+      '<text x="468" y="194" font-family="var(--font-mono)" font-size="9.5" fill="var(--chalk-mute)">' + (en ? m.fl.en : m.fl.id) + ' kg/m\u00b3</text>';
+  }
+
+  function drawVentSVG(vm) {
+    const en = isEn();
+    const midY = 216;
+    const h1 = d1 * 4.4;          // wide pipe height (35..70 px)
+    const h2 = Math.max(14, d2 * 4.4);
+    const top1 = midY - h1 / 2, bot1 = midY + h1 / 2;
+    const top2 = midY - h2 / 2, bot2 = midY + h2 / 2;
+
+    // Piezometer column heights (0..112 px mapped from 0..200 kPa)
+    const colMax = 112;
+    const colBase1 = top1;
+    const colBase2 = top2;
+    const fill1 = Math.max(6, Math.min(colMax, (p1 / 200) * colMax));
+    const fill2 = Math.max(0, Math.min(colMax, (Math.max(0, vm.p2) / 200) * colMax));
+    const topCol1 = colBase1 - fill1;
+    const topCol2 = colBase2 - fill2;
+
+    // Animated streamline particles (14 particles along 3 lanes)
+    let dots = '';
+    const lanes = [-0.52, 0, 0.52];
+    for (let l = 0; l < lanes.length; l++) {
+      for (let i = 0; i < 6; i++) {
+        const u = (flowPhase + i / 6 + l * 0.11) % 1;
+        // Nonlinear x mapping so particles move faster in throat (x in 250..390)
+        const x = 36 + u * 568;
+        let halfH = h1 / 2;
+        let stretch = 7;
+        if (x > 190 && x < 260) {
+          const t = (x - 190) / 70;
+          halfH = (h1 / 2) * (1 - t) + (h2 / 2) * t;
+          stretch = 7 + t * Math.min(18, vm.ratio * 4);
+        } else if (x >= 260 && x <= 380) {
+          halfH = h2 / 2;
+          stretch = 7 + Math.min(18, vm.ratio * 4);
+        } else if (x > 380 && x < 450) {
+          const t = (x - 380) / 70;
+          halfH = (h2 / 2) * (1 - t) + (h1 / 2) * t;
+          stretch = 7 + (1 - t) * Math.min(18, vm.ratio * 4);
+        }
+        const y = midY + lanes[l] * halfH;
+        const inThroat = x >= 245 && x <= 395;
+        dots += '<line x1="' + (x - stretch / 2).toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + (x + stretch / 2).toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + (inThroat ? '#b9382c' : '#2e72a8') + '" stroke-width="2.4" stroke-linecap="round"/>';
+      }
+    }
+
+    const cavNote = vm.cavitate
+      ? '<text x="320" y="286" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="#b9382c">\u26a0 ' +
+        (en ? 'CAVITATION ZONE (P\u2082 \u2264 0 kPa \u2014 water vaporizes!)' : 'ZONA KAVITASI (P\u2082 \u2264 0 kPa \u2014 air mulai mendidih dingin!)') + '</text>'
+      : '<text x="320" y="286" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--chalk-mute)">' +
+        'v\u2082 / v\u2081 = (d\u2081/d\u2082)\u00b2 = ' + fmt(vm.ratio * vm.ratio, 2) + '\u00d7  \u00b7  \u0394P = ' + fmt(vm.dP_kPa, 1) + ' kPa' +
+      '</text>';
+
+    svg.innerHTML =
+      '<rect x="0" y="0" width="640" height="300" rx="6" fill="var(--ink-parchment)"/>' +
+      '<text x="20" y="24" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--signal)">' +
+        (en ? 'VENTURI TUBE & BERNOULLI MANOMETERS' : 'TEROWONGAN VENTURI & MANOMETER BERNOULLI') + '</text>' +
+      '<text x="620" y="24" text-anchor="end" font-family="var(--font-mono)" font-size="10" fill="var(--chalk-mute)">Q = ' + fmt(vm.qLs, 1) + ' L/s</text>' +
+      // Venturi pipe body
+      '<path d="M 32 ' + top1 + ' L 190 ' + top1 + ' C 225 ' + top1 + ' 235 ' + top2 + ' 260 ' + top2 + ' L 380 ' + top2 + ' C 405 ' + top2 + ' 415 ' + top1 + ' 450 ' + top1 + ' L 608 ' + top1 +
+        ' L 608 ' + bot1 + ' L 450 ' + bot1 + ' C 415 ' + bot1 + ' 405 ' + bot2 + ' 380 ' + bot2 + ' L 260 ' + bot2 + ' C 235 ' + bot2 + ' 225 ' + bot1 + ' 190 ' + bot1 + ' L 32 ' + bot1 + ' Z" ' +
+        'fill="rgba(56,136,198,0.18)" stroke="var(--signal)" stroke-width="2.2"/>' +
+      // Manometer Column 1 (Wide section)
+      '<rect x="108" y="' + (colBase1 - colMax) + '" width="22" height="' + colMax + '" fill="var(--ink-raised)" stroke="var(--chalk)" stroke-width="1.5"/>' +
+      '<rect x="109" y="' + topCol1.toFixed(1) + '" width="20" height="' + fill1.toFixed(1) + '" fill="rgba(46,114,168,0.52)"/>' +
+      '<text x="100" y="' + Math.max(46, topCol1 + 4).toFixed(1) + '" text-anchor="end" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="#2e72a8">P\u2081 = ' + fmt(p1, 0) + ' kPa</text>' +
+      // Manometer Column 2 (Throat)
+      '<rect x="309" y="' + (colBase2 - colMax) + '" width="22" height="' + colMax + '" fill="var(--ink-raised)" stroke="var(--chalk)" stroke-width="1.5"/>' +
+      (fill2 > 0 ? '<rect x="310" y="' + topCol2.toFixed(1) + '" width="20" height="' + fill2.toFixed(1) + '" fill="rgba(185,56,44,0.52)"/>' : '') +
+      '<text x="340" y="' + Math.max(46, Math.min(colBase2 - 8, topCol2 + 4)).toFixed(1) + '" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="#b9382c">P\u2082 = ' + fmt(vm.p2, 1) + ' kPa</text>' +
+      // Height diff dashed guide
+      '<line x1="132" y1="' + topCol1.toFixed(1) + '" x2="306" y2="' + topCol1.toFixed(1) + '" stroke="var(--medal)" stroke-width="1.1" stroke-dasharray="4 3"/>' +
+      // Streamline particles
+      dots +
+      // Speed labels
+      '<text x="119" y="' + (bot1 + 16) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--chalk)">d\u2081=' + d1 + 'cm \u00b7 v\u2081=' + fmt(v1, 1) + ' m/s</text>' +
+      '<text x="320" y="' + (bot2 + 18) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="#b9382c">d\u2082=' + d2 + 'cm \u00b7 v\u2082=' + fmt(vm.v2, 2) + ' m/s</text>' +
+      cavNote;
+  }
+
+  function stepFlow(ts) {
+    if (mode !== 'venturi' || flowPaused || REDUCE_MOTION) { rafId = null; return; }
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    flowPhase = (flowPhase + dt * (0.14 + v1 * 0.11)) % 1;
+    drawVentSVG(getVentMetrics());
+    rafId = requestAnimationFrame(stepFlow);
+  }
+
+  function ensureFlowLoop() {
+    if (mode === 'venturi' && !flowPaused && !REDUCE_MOTION && !rafId) {
+      lastTs = 0;
+      rafId = requestAnimationFrame(stepFlow);
+    } else if ((mode !== 'venturi' || flowPaused) && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  function render() {
+    const en = isEn();
+    tabArch.textContent = en ? '1. Archimedes Buoyancy Tank' : '1. Tangki Apung Archimedes';
+    tabVent.textContent = en ? '2. Venturi & Bernoulli Tunnel' : '2. Terowongan Venturi & Bernoulli';
+    tabArch.classList.toggle('active', mode === 'arch');
+    tabVent.classList.toggle('active', mode === 'venturi');
+
+    archWrap.hidden = mode !== 'arch';
+    ventWrap.hidden = mode !== 'venturi';
+
+    fluidBtns.forEach(fb => {
+      fb.btn.textContent = en ? fb.fl.en : fb.fl.id;
+      fb.btn.classList.toggle('active', fb.fl.key === fluidKey);
+    });
+    matBtns.forEach(mb => {
+      mb.btn.textContent = en ? mb.m.en : mb.m.id;
+      mb.btn.classList.toggle('active', Math.abs(rhoB - mb.m.rho) <= 10);
+    });
+
+    fRhoB.nameEl.textContent = en ? 'Object Density \u03c1_b' : 'Massa Jenis Benda \u03c1_b';
+    fRhoB.valEl.textContent = rhoB + ' kg/m\u00b3';
+    fVol.nameEl.textContent = en ? 'Object Volume V' : 'Volume Benda V';
+    fVol.valEl.textContent = fmt(volL, 1) + ' L';
+
+    fD1.nameEl.textContent = en ? 'Wide Diameter d\u2081' : 'Diameter Pipa Besar d\u2081';
+    fD1.valEl.textContent = d1 + ' cm';
+    fD2.nameEl.textContent = en ? 'Throat Diameter d\u2082' : 'Diameter Leher d\u2082';
+    fD2.valEl.textContent = d2 + ' cm';
+    fV1.nameEl.textContent = en ? 'Inlet Speed v\u2081' : 'Kelajuan Masuk v\u2081';
+    fV1.valEl.textContent = fmt(v1, 1) + ' m/s';
+    fP1.nameEl.textContent = en ? 'Inlet Pressure P\u2081' : 'Tekanan Masuk P\u2081';
+    fP1.valEl.textContent = p1 + ' kPa';
+
+    btnRatio2.textContent = en ? 'Preset: 2:1 Ratio (4\u00d7 Speed)' : 'Preset: Rasio 2:1 (4\u00d7 Cepat)';
+    btnRatio3.textContent = en ? 'Preset: 3:1 Ratio (9\u00d7 Speed)' : 'Preset: Rasio 3:1 (9\u00d7 Cepat)';
+    btnFlowPause.textContent = flowPaused
+      ? (en ? '\u25b6 Resume Flow' : '\u25b6 Lanjutkan Aliran')
+      : (en ? '\u23f8 Pause Flow' : '\u23f8 Jeda Aliran');
+
+    const am = getArchMetrics();
+    const vm = getVentMetrics();
+
+    if (mode === 'arch') {
+      drawArchSVG(am);
+      stats.innerHTML =
+        '<div class="w-stat"><span>' + (en ? 'Weight W = mg' : 'Berat W = mg') + '</span><strong>' + fmt(am.weight, 1) + ' N</strong></div>' +
+        '<div class="w-stat"><span>' + (en ? 'Upthrust F_A' : 'Gaya Apung F_A') + '</span><strong>' + fmt(am.upthrust, 1) + ' N</strong></div>' +
+        '<div class="w-stat"><span>' + (en ? 'Apparent Weight N' : 'Berat Semu / Normal') + '</span><strong>' + fmt(am.normal, 1) + ' N</strong></div>' +
+        '<div class="w-stat"><span>' + (en ? 'Submerged Fraction' : 'Bagian Tercelup') + '</span><strong>' + fmt(am.subFrac * 100, 1) + '%</strong></div>';
+      note.innerHTML = en
+        ? '<strong>Archimedes Insight:</strong> Change volume <code>V</code> while floating &mdash; both <code>W</code> and <code>F_A</code> scale together, yet the <strong>submerged percentage</strong> stays fixed at <code>\u03c1_b / \u03c1_f = ' + fmt(am.subFrac * 100, 1) + '%</code>! Try dropping Aluminum (<code>2700 kg/m\u00b3</code>) into Mercury (<code>13600 kg/m\u00b3</code>) to see solid metal float!'
+        : '<strong>Intuisi Archimedes:</strong> Ubah volume <code>V</code> saat benda terapung &mdash; baik <code>W</code> maupun <code>F_A</code> ikut membesar, namun <strong>persentase tercelup</strong> tetap tepat <code>\u03c1_b / \u03c1_f = ' + fmt(am.subFrac * 100, 1) + '%</code>! Coba masukkan Aluminium (<code>2700 kg/m\u00b3</code>) ke dalam Raksa (<code>13600 kg/m\u00b3</code>) dan lihat logam padat mengapung!';
+    } else {
+      drawVentSVG(vm);
+      stats.innerHTML =
+        '<div class="w-stat"><span>' + (en ? 'Volume Flow Q' : 'Debit Aliran Q') + '</span><strong>' + fmt(vm.qLs, 1) + ' L/s</strong></div>' +
+        '<div class="w-stat"><span>' + (en ? 'Throat Speed v\u2082' : 'Kelajuan Leher v\u2082') + '</span><strong>' + fmt(vm.v2, 2) + ' m/s</strong></div>' +
+        '<div class="w-stat"><span>' + (en ? 'Throat Pressure P\u2082' : 'Tekanan Leher P\u2082') + '</span><strong>' + fmt(vm.p2, 1) + ' kPa</strong></div>' +
+        '<div class="w-stat"><span>' + (en ? 'Pressure Drop \u0394P' : 'Penurunan \u0394P') + '</span><strong>' + fmt(vm.dP_kPa, 1) + ' kPa</strong></div>';
+      note.innerHTML = en
+        ? '<strong>Bernoulli Energy Exchange:</strong> Narrowing <code>d\u2082</code> boosts throat speed quadratically (<code>v\u2082 = v\u2081(d\u2081/d\u2082)\u00b2</code>). That surge in kinetic energy density <code>\u00bd\u03c1v\u00b2</code> directly drains static pressure <code>P\u2082</code>, dropping the red manometer column by <code>\u0394h = ' + fmt(vm.dhM, 2) + ' m</code>!'
+        : '<strong>Tukar Energi Bernoulli:</strong> Menyempitkan <code>d\u2082</code> menaikkan kelajuan secara kuadratis (<code>v\u2082 = v\u2081(d\u2081/d\u2082)\u00b2</code>). Lonjakan energi kinetik <code>\u00bd\u03c1v\u00b2</code> itu langsung menyedot tekanan statis <code>P\u2082</code> sehingga kolom manometer merah anjlok setara <code>\u0394h = ' + fmt(vm.dhM, 2) + ' m</code> air!';
+    }
+
+    ensureFlowLoop();
+
+    missions.check({
+      mode, fluidKey, rhoB, subPct: am.subFrac * 100,
+      ratio: vm.ratio, v1
+    });
+  }
+
+  tabArch.addEventListener('click', () => { mode = 'arch'; render(); });
+  tabVent.addEventListener('click', () => { mode = 'venturi'; render(); });
+  btnRatio2.addEventListener('click', () => {
+    d1 = 12; d2 = 6; v1 = 1.5;
+    fD1.inp.value = '12'; fD2.inp.value = '6'; fV1.inp.value = '1.5';
+    render();
+  });
+  btnRatio3.addEventListener('click', () => {
+    d1 = 12; d2 = 4; v1 = 1.2;
+    fD1.inp.value = '12'; fD2.inp.value = '4'; fV1.inp.value = '1.2';
+    render();
+  });
+  btnFlowPause.addEventListener('click', () => {
+    flowPaused = !flowPaused;
+    render();
+  });
+
+  const missions = createLabMissions(host, 'fluida', [
+    {
+      id: 'm1',
+      idTxt: 'Misi 1 (Rahasia Gunung Es): Di Tab Archimedes dengan Air Laut (1025), pilih atau atur balok Es (\u03c1_b = 900\u2013930 kg/m\u00b3) hingga bagian tercelupnya 87%\u201392%!',
+      en: 'Mission 1 (Iceberg Secret): In Archimedes Tab with Seawater (1025), set Ice (\u03c1_b = 900\u2013930 kg/m\u00b3) and verify 87%\u201392% sits underwater!',
+      hintId: 'Pastikan cairan "Air Laut (1025)" aktif, lalu klik tombol preset material "Es (917)".',
+      hintEn: 'Select "Seawater (1025)", then click the material preset "Ice (917)".',
+      test: s => s.mode === 'arch' && s.fluidKey === 'sea' && s.rhoB >= 900 && s.rhoB <= 930 && s.subPct >= 87 && s.subPct <= 92
+    },
+    {
+      id: 'm2',
+      idTxt: 'Misi 2 (Logam Mengapung di Raksa): Di Tab Archimedes, ganti cairan ke Raksa (13600) dan uji logam berat (\u03c1_b \u2265 2000 kg/m\u00b3) \u2014 amati ia terapung tinggi!',
+      en: 'Mission 2 (Metal Floating on Mercury): In Archimedes Tab, switch liquid to Mercury (13600) and test heavy metal (\u03c1_b \u2265 2000 kg/m\u00b3) \u2014 watch it float high!',
+      hintId: 'Klik chip "Raksa (13600)" lalu klik preset "Aluminium (2700)" \u2014 kurang dari 20% volumenya yang tercelup!',
+      hintEn: 'Click "Mercury (13600)" then "Aluminum (2700)" \u2014 less than 20% of the metal submerges!',
+      test: s => s.mode === 'arch' && s.fluidKey === 'hg' && s.rhoB >= 2000
+    },
+    {
+      id: 'm3',
+      idTxt: 'Misi 3 (Efek Venturi 4\u00d7 Cepat): Pindah ke Tab Venturi, atur rasio diameter d\u2081/d\u2082 \u2265 2,0 dengan v\u2081 \u2265 1,0 m/s agar kelajuan leher melonjak minimal 4\u00d7 dan tekanan anjlok!',
+      en: 'Mission 3 (4\u00d7 Venturi Speedup): Switch to Venturi Tab, set diameter ratio d\u2081/d\u2082 \u2265 2.0 with v\u2081 \u2265 1.0 m/s so throat speed jumps at least 4\u00d7 while pressure drops!',
+      hintId: 'Klik tab "2. Terowongan Venturi & Bernoulli" lalu klik tombol "Preset: Rasio 2:1 (4\u00d7 Cepat)" (atau atur d\u2081 = 12 cm, d\u2082 = 6 cm).',
+      hintEn: 'Open "2. Venturi & Bernoulli Tunnel" and click "Preset: 2:1 Ratio (4\u00d7 Speed)" (or set d\u2081 = 12 cm, d\u2082 = 6 cm).',
+      test: s => s.mode === 'venturi' && s.ratio >= 1.98 && s.v1 >= 1.0
     }
   ]);
 

@@ -1,8 +1,8 @@
 // ==========================================================================
 // KHUSNI ACADEMY — i18n/hints.js
 // Petunjuk bertahap (Petunjuk 1: Konsep Kunci -> Petunjuk 2: Langkah Awal)
-// dalam Bahasa Indonesia & Inggris untuk seluruh 143 soal bab + 8 bonus Tryout
-// + 1 pemanasan beranda & 7 soal terstruktur Cambridge Paper 2.
+// dalam Bahasa Indonesia & Inggris untuk seluruh 162 soal bab + 8 bonus Tryout
+// + 1 pemanasan beranda & 8 soal terstruktur Cambridge Paper 2.
 // ==========================================================================
 
 (function () {
@@ -1202,10 +1202,88 @@
     'rot-tt3': {
       id: ['Perhatikan apa yang terjadi pada jarak $r$ massa penduduk terhadap sumbu putar kutub utara&ndash;selatan saat semua menuju kutub!', 'Momen inersia $I = \\sum m r^2$ mengecil; karena $L = I\\omega$ kekal, apa yang terjadi pada $\\omega$ dan periode rotasi $T$?'],
       en: ['Think about each person’s distance $r$ from Earth’s spin axis as everyone walks to the poles!', 'Moment of inertia $I = \\sum m r^2$ shrinks; since $L = I\\omega$ stays constant, what happens to $\\omega$ and day length $T$?']
+    },
+
+    // --- BAB 06: FLUIDA STATIS & DINAMIS (19 soal) ---
+    'flu-m1': {
+      id: ['Bedakan tekanan hidrostatis ($\\rho g h$) dengan <strong>tekanan mutlak</strong> ($P_0 + \\rho g h$)!', 'Hitung $\\rho g h = 1000 \\times 10 \\times 10 = 1{,}0\\times 10^5\\text{ Pa}$, lalu tambahkan tekanan atmosfer $P_0 = 1{,}0\\times 10^5\\text{ Pa}$.'],
+      en: ['Distinguish hydrostatic gauge pressure ($\\rho g h$) from <strong>absolute pressure</strong> ($P_0 + \\rho g h$)!', 'Compute $\\rho g h = 1000 \\times 10 \\times 10 = 1.0\\times 10^5\\text{ Pa}$, then add atmospheric pressure $P_0$.']
+    },
+    'flu-m2': {
+      id: ['Gunakan Hukum Pascal: tekanan di kedua piston sama besar ($F_1/A_1 = F_2/A_2$).', 'Karena $A_1$ dan $A_2$ sama-sama dalam $\\text{cm}^2$, langsung hitung $F_2 = 40 \\times (500 / 20)$.'],
+      en: ['Apply Pascal’s law: equal pressure on both pistons ($F_1/A_1 = F_2/A_2$).', 'Since both areas are in $\\text{cm}^2$, simply compute $F_2 = 40 \\times (500 / 20)$.']
+    },
+    'flu-m3': {
+      id: ['Gunakan Hukum Archimedes: $F_A = \\rho_f g V_{\\text{tercelup}}$ dengan $\\rho_f$ massa jenis air!', 'Substitusikan $\\rho_f = 1000$, $g = 10$, dan $V = 2{,}0\\times 10^{-3}\\text{ m}^3$.'],
+      en: ['Apply Archimedes’ principle: $F_A = \\rho_f g V_{\\text{sub}}$ using water density $\\rho_f$!', 'Substitute $\\rho_f = 1000$, $g = 10$, and $V = 2.0\\times 10^{-3}\\text{ m}^3$.']
+    },
+    'flu-m4': {
+      id: ['Debit aliran fluida ideal tetap di sepanjang pipa: $A_1 v_1 = A_2 v_2$.', 'Masukkan $6 \\times 2 = 2 \\times v_2$ lalu selesaikan untuk $v_2$.'],
+      en: ['Volume flow rate is conserved along the pipe: $A_1 v_1 = A_2 v_2$.', 'Plug in $6 \\times 2 = 2 \\times v_2$ and solve for $v_2$.']
+    },
+    'flu-s1': {
+      id: ['Pada ketinggian garis horizontal batas minyak–air di pipa-U, tekanan kedua kaki sama: $\\rho_1 h_1 = \\rho_2 h_2$.', 'Substitusikan $\\rho_{\\text{minyak}} \\times 10 = 1000 \\times 8$!'],
+      en: ['At the horizontal oil–water interface in the U-tube, pressures balance: $\\rho_1 h_1 = \\rho_2 h_2$.', 'Substitute $\\rho_{\\text{oil}} \\times 10 = 1000 \\times 8$!']
+    },
+    'flu-s2': {
+      id: ['Selisih berat di udara dan di dalam air adalah gaya apung: $F_A = W_{\\text{udara}} - W_{\\text{air}} = 10\\text{ N}$.', 'Bandingkan $W / F_A = (\\rho_b g V) / (\\rho_f g V) = \\rho_b / \\rho_f$ untuk langsung menemukan $\\rho_b$!'],
+      en: ['The apparent weight loss in water equals the upthrust: $F_A = 50 - 40 = 10\\text{ N}$.', 'Take the ratio $W / F_A = \\rho_b / \\rho_f$ so $g$ and $V$ cancel cleanly!']
+    },
+    'flu-s3': {
+      id: ['Untuk benda terapung, fraksi yang <em>tercelup</em> adalah $\\rho_b / \\rho_f = 750 / 1000 = 75\\%$.', 'Baca ulang pertanyaan: yang ditanya adalah bagian yang <strong>muncul di atas air</strong> ($100\\% - 75\\%$)!'],
+      en: ['For a floating block, the <em>submerged</em> fraction is $\\rho_b / \\rho_f = 750 / 1000 = 75\\%$.', 'Re-read carefully: it asks for the percentage <strong>above</strong> the surface ($100\\% - 75\\%$)!']
+    },
+    'flu-s4': {
+      id: ['Gunakan Teorema Torricelli untuk lubang kecil pada kedalaman $h$ di bawah permukaan air terbuka.', 'Hitung $v = \\sqrt{2gh} = \\sqrt{2 \\times 10 \\times 5}$.'],
+      en: ['Use Torricelli’s Theorem for a small leak at depth $h$ below an open surface.', 'Evaluate $v = \\sqrt{2gh} = \\sqrt{2 \\times 10 \\times 5}$.']
+    },
+    'flu-x1': {
+      id: ['Hati-hati: yang diberikan adalah <strong>jari-jari $r$</strong>, bukan luas penampang $A$! Ingat $A = \\pi r^2$.', 'Rasio jari-jari $12/4 = 3$, maka rasio luasnya $3^2 = 9$! Bagi $9000\\text{ N}$ dengan $9$.'],
+      en: ['Watch out: you are given piston <strong>radii $r$</strong>, not areas $A$! Recall $A = \\pi r^2$.', 'Radius ratio is $12/4 = 3$, so area ratio is $3^2 = 9$! Divide $9000\\text{ N}$ by $9$.']
+    },
+    'flu-x2': {
+      id: ['Pada pipa mendatar ($y_1 = y_2$), Persamaan Bernoulli menjadi $P_1 + \\tfrac12\\rho v_1^2 = P_2 + \\tfrac12\\rho v_2^2$.', 'Hitung $\\Delta P = \\tfrac12(1000)(6^2 - 2^2) = 16\\,000\\text{ Pa} = 16\\text{ kPa}$, lalu kurangkan dari $P_1 = 120\\text{ kPa}$!'],
+      en: ['Along a horizontal pipe ($y_1 = y_2$), Bernoulli simplifies to $P_1 + \\tfrac12\\rho v_1^2 = P_2 + \\tfrac12\\rho v_2^2$.', 'Compute $\\Delta P = \\tfrac12(1000)(6^2 - 2^2) = 16\\text{ kPa}$ and subtract from $P_1 = 120\\text{ kPa}$!']
+    },
+    'flu-x3': {
+      id: ['Gabungkan Torricelli ($v = \\sqrt{2gh}$) dengan gerak parabola mendatar dari ketinggian $H - h$ ($t = \\sqrt{2(H-h)/g}$).', 'Diperoleh $x = vt = 2\\sqrt{h(H-h)}$. Hasil kali $h(H-h)$ mencapai maksimum persis di tengah $h = H/2$!'],
+      en: ['Combine Torricelli ($v = \\sqrt{2gh}$) with horizontal projectile drop from $(H-h)$ ($t = \\sqrt{2(H-h)/g}$).', 'That gives $x = 2\\sqrt{h(H-h)}$, which peaks right at mid-depth $h = H/2$!']
+    },
+    'flu-x4': {
+      id: ['Gaya angkat berasal dari beda tekanan Bernoulli: $F_{\\text{angkat}} = \\Delta P \\cdot A = \\tfrac12\\rho(v_{\\text{atas}}^2 - v_{\\text{bawah}}^2)A$.', 'Hitung $0{,}5 \\times 1{,}2 \\times (100^2 - 80^2) \\times 40$ (ingat: $100^2 - 80^2 = 3600$, bukan $20^2$!).'],
+      en: ['Lift comes from Bernoulli pressure difference: $F_{\\text{lift}} = \\tfrac12\\rho(v_{\\text{top}}^2 - v_{\\text{bottom}}^2)A$.', 'Evaluate $0.5 \\times 1.2 \\times (100^2 - 80^2) \\times 40$ (note $100^2 - 80^2 = 3600$, not $20^2$!).']
+    },
+    'flu-o1': {
+      id: ['Di dalam kerangka tangki yang dipercepat $a$ ke kanan, muncul percepatan semu $-a$ ke kiri; permukaan air selalu tegak lurus $\\vec{g}_{\\text{eff}}$.', 'Gunakan $\\tan\\theta = a / g = 1 / \\sqrt{3}$ untuk menemukan sudut $\\theta$!'],
+      en: ['In the accelerating tank’s frame, the free surface tilts perpendicular to $\\vec{g}_{\\text{eff}} = \\vec{g} - \\vec{a}$.', 'Solve $\\tan\\theta = a / g = 1 / \\sqrt{3}$ for $\\theta$!']
+    },
+    'flu-o2': {
+      id: ['Total berat kubus ditopang oleh DUA gaya apung sekaligus: bagian yang di minyak ($40\\%$) + bagian yang di air ($60\\%$).', 'Coret $V$ dan $g$ dari $\\rho_b V g = \\rho_1(0{,}4V)g + \\rho_2(0{,}6V)g$ — hasilnya rata-rata berbobot!'],
+      en: ['Total cube weight equals the sum of BOTH upthrusts: the oil portion ($40\\%$) plus the water portion ($60\\%$).', 'Cancel $V$ and $g$ in $\\rho_b = 0.4\\rho_1 + 0.6\\rho_2$ — a clean weighted average!']
+    },
+    'flu-o3': {
+      id: ['Tekanan pada dinding bendungan tidak seragam ($0$ di permukaan, $\\rho g H$ di dasar), melainkan naik linear terhadap kedalaman!', 'Gunakan tekanan rata-rata $\\bar{P} = \\tfrac12\\rho g H$ dikali luas dinding $(H \\cdot L)$: $F = \\tfrac12\\rho g H^2 L$.'],
+      en: ['Pressure on the dam wall is not uniform ($0$ at the surface, $\\rho g H$ at the base) — it grows linearly with depth!', 'Multiply average pressure $\\bar{P} = \\tfrac12\\rho g H$ by wall area $(H\\cdot L)$: $F = \\tfrac12\\rho g H^2 L$.']
+    },
+    'flu-o4': {
+      id: ['Pada ember berputar, gaya sentripetal pada elemen air membentuk permukaan paraboloida $y(r) = \\dfrac{\\omega^2 r^2}{2g}$.', 'Substitusikan $r = R = 0{,}20\\text{ m}$, $\\omega = 10\\text{ rad/s}$, dan $g = 10\\text{ m/s}^2$.'],
+      en: ['In a spinning cylinder, the water’s free surface forms a paraboloid $y(r) = \\dfrac{\\omega^2 r^2}{2g}$.', 'Plug in $r = R = 0.20\\text{ m}$, $\\omega = 10\\text{ rad/s}$, and $g = 10\\text{ m/s}^2$.']
+    },
+    'flu-tt1': {
+      id: ['Bandingkan volume air yang <em>didesak es saat terapung</em> dengan volume air yang <em>terbentuk setelah es mencair</em>!', 'Saat terapung, berat air terdesak = berat es ($V_1 = m_{\\text{es}}/\\rho_{\\text{air}}$). Setelah mencair, massa es tetap $m_{\\text{es}}$ menjadi air ($V_2 = m_{\\text{es}}/\\rho_{\\text{air}}$)!'],
+      en: ['Compare the volume of water <em>displaced while floating</em> against the volume of meltwater produced!', 'Floating ice displaces its weight in water ($V_1 = m_{\\text{ice}}/\\rho_{\\text{water}}$); once melted, it occupies the exact same volume $V_2 = m_{\\text{ice}}/\\rho_{\\text{water}}$!']
+    },
+    'flu-tt2': {
+      id: ['Bandingkan dua kondisi: batu <em>terapung di perahu</em> (mendesak air sebesar BERATNYA) vs <em>tenggelam di dasar</em> (mendesak air sebesar VOLUMENYA)!', 'Karena massa jenis batu lebih besar dari air ($\\rho_{\\text{batu}} > \\rho_{\\text{air}}$), volume air seberat batu jauh lebih BESAR daripada volume batu itu sendiri!'],
+      en: ['Compare two states: boulder <em>floating in boat</em> (displaces its WEIGHT in water) vs <em>sunk on bottom</em> (displaces only its VOLUME)!', 'Since rock is denser than water ($\\rho_{\\text{rock}} > \\rho_{\\text{water}}$), displacing its weight moves MORE water than displacing its volume!']
+    },
+    'flu-tt3': {
+      id: ['Gunakan Asas Bernoulli di antara kedua lembar kertas: udara yang ditiup melaju kencang di celah sempit, sementara udara di sisi luar diam.', 'Laju udara naik di celah $\\implies$ tekanan di celah TURUN dibanding tekanan atmosfer di sisi luar!'],
+      en: ['Apply Bernoulli’s principle between the sheets: blown air rushes fast through the gap while outside air stays still.', 'Faster air in the gap $\\implies$ pressure between the sheets DROPS below outside atmospheric pressure!']
     }
   };
 
-  // Petunjuk bertahap untuk 7 kotak latihan terstruktur Cambridge Paper 2
+  // Petunjuk bertahap untuk 8 kotak latihan terstruktur Cambridge Paper 2
   window.KA_P2_HINTS = {
     fundamental: {
       id: [
@@ -1275,6 +1353,16 @@
       en: [
         '<strong>Step 1 (Geostationary Criteria & Orbit):</strong> For (a), state both plane & direction: above the <em>equatorial plane</em>, orbiting <em>west to east</em>. For (b), equate $\\frac{GMm}{r^2} = m\\omega^2 r$ with $\\omega = 2\\pi/T$.',
         '<strong>Step 2 (Substitution & Altitude):</strong> Convert $T = 24\\text{ h} = 86\\,400\\text{ s}$ to compute $r$ from Earth’s center, then subtract $R_{\\text{Earth}}$ for altitude $h = r - R_{\\text{Earth}}$ and evaluate $v = 2\\pi r / T$!'
+      ]
+    },
+    fluida: {
+      id: [
+        '<strong>Langkah 1 (Penjelasan Tekanan & Gaya Apung):</strong> Untuk <em>Explain</em> (a), kaitkan langsung dengan $P = \\rho g h$: alas bawah lebih dalam $\\to$ tekanan bawah lebih besar dari atas $\\to$ gaya neto ke atas. Untuk (b), hitung $\\Delta P = \\rho g h$ dulu memakai $h = 0{,}18\\text{ m}$ (kedalaman tercelup!), lalu $F_A = \\Delta P \\cdot A$.',
+        '<strong>Langkah 2 (Massa & Massa Jenis):</strong> Karena silinder terapung diam, $mg = F_A \\implies m = F_A / 9{,}81$. Massa jenis kayu bisa dicari cepat dari $\\rho_{\\text{kayu}} = \\rho_{\\text{laut}}(h/H)$ atau $m / (A\\cdot H)$, lalu bulatkan ke $2$ angka penting!'
+      ],
+      en: [
+        '<strong>Step 1 (Pressure Explanation & Upthrust):</strong> For <em>Explain</em> (a), link depth to $P = \\rho g h$: bottom face is deeper $\\to$ higher upward pressure than top $\\to$ net upward force. For (b), use submerged depth $h = 0.18\\text{ m}$ in $\\Delta P = \\rho g h$, then $F_A = \\Delta P \\cdot A$.',
+        '<strong>Step 2 (Mass & Density):</strong> Floating equilibrium gives $mg = F_A \\implies m = F_A / 9.81$. Find wood density via $\\rho_{\\text{wood}} = \\rho_{\\text{sea}}(h/H)$ or $m / (A\\cdot H)$ and round to 2 s.f.!'
       ]
     }
   };

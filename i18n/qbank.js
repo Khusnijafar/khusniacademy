@@ -1,7 +1,7 @@
 // ==========================================================================
 // KHUSNI ACADEMY — i18n/qbank.js
-// Bank soal Fisika SMA bilingual (ID <-> EN): 143 soal latihan lintas 7 bab
-// (Bab 00, Bab 00B Vektor, & Bab 01–05) tersinkronisasi dengan ka:quiz:<qid>
+// Bank soal Fisika SMA bilingual (ID <-> EN): 162 soal latihan lintas 8 bab
+// (Bab 00, Bab 00B Vektor, & Bab 01–06 Fluida) tersinkronisasi dengan ka:quiz:<qid>
 // + 8 soal eksklusif Tryout Paper 1.
 // Dipakai oleh Dashboard Kemajuan, Bank Soal Salah, dan Mode Tryout Berwaktu.
 // ==========================================================================
@@ -135,6 +135,27 @@
     "href": "rotasi.html#gravitasi",
     "id": "Momentum Sudut & Gravitasi Kepler",
     "en": "Angular Momentum & Kepler Gravity"
+  },
+  {
+    "key": "hidrostatis",
+    "chapter": "fluida",
+    "href": "fluida.html#hidrostatis",
+    "id": "Tekanan Hidrostatis, Pascal & Bendungan",
+    "en": "Hydrostatic Pressure, Pascal & Dams"
+  },
+  {
+    "key": "archimedes",
+    "chapter": "fluida",
+    "href": "fluida.html#archimedes",
+    "id": "Gaya Apung Archimedes & Fluida Statis",
+    "en": "Archimedes Upthrust & Static Equilibrium"
+  },
+  {
+    "key": "bernoulli",
+    "chapter": "fluida",
+    "href": "fluida.html#dinamis",
+    "id": "Kontinuitas, Asas Bernoulli & Torricelli",
+    "en": "Continuity, Bernoulli & Torricelli"
   }
 ];
 
@@ -3998,6 +4019,519 @@
         "D": "Earth would stop spinning"
       },
       "exp": "Planetary ice-skater effect! Moving closer to the spin axis shrinks Earth’s moment of inertia $I$. Because $L = I\\omega$ is conserved, $\\omega$ rises slightly and the day gets infinitesimally shorter!"
+    }
+  },
+  {
+    "qid": "flu-m1",
+    "chapter": "fluida",
+    "tier": "mudah",
+    "topic": "hidrostatis",
+    "answer": "B",
+    "id": {
+      "q": "Seorang penyelam berada pada kedalaman $10\\text{ m}$ di bawah permukaan danau air tawar ($\\rho = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$, $P_0 = 1{,}0\\times 10^5\\text{ Pa}$). Berapakah <strong>tekanan mutlak</strong> yang dialami penyelam?",
+      "opts": {
+        "A": "$1{,}0\\times 10^5\\text{ Pa}$",
+        "B": "$2{,}0\\times 10^5\\text{ Pa}$",
+        "C": "$1{,}1\\times 10^5\\text{ Pa}$",
+        "D": "$1{,}0\\times 10^4\\text{ Pa}$"
+      },
+      "exp": "Tekanan hidrostatis $P_{\\text{hid}} = \\rho g h = 1000 \\times 10 \\times 10 = 1{,}0\\times 10^5\\text{ Pa}$. Jangan lupa menambahkan tekanan atmosfer $P_0$ untuk tekanan mutlak: $P = 1{,}0\\times 10^5 + 1{,}0\\times 10^5 = \\mathbf{2{,}0\\times 10^5\\text{ Pa}}$!"
+    },
+    "en": {
+      "q": "A diver swims at depth $10\\text{ m}$ below the surface of a freshwater lake ($\\rho = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$, $P_0 = 1.0\\times 10^5\\text{ Pa}$). What is the <strong>absolute pressure</strong> on the diver?",
+      "opts": {
+        "A": "$1{,}0\\times 10^5\\text{ Pa}$",
+        "B": "$2{,}0\\times 10^5\\text{ Pa}$",
+        "C": "$1{,}1\\times 10^5\\text{ Pa}$",
+        "D": "$1{,}0\\times 10^4\\text{ Pa}$"
+      },
+      "exp": "Hydrostatic pressure is $P_{\\text{hyd}} = \\rho g h = 1000 \\times 10 \\times 10 = 1.0\\times 10^5\\text{ Pa}$. Add atmospheric pressure $P_0$ for absolute pressure: $P = 1.0\\times 10^5 + 1.0\\times 10^5 = \\mathbf{2.0\\times 10^5\\text{ Pa}}$!"
+    }
+  },
+  {
+    "qid": "flu-m2",
+    "chapter": "fluida",
+    "tier": "mudah",
+    "topic": "hidrostatis",
+    "answer": "C",
+    "id": {
+      "q": "Pada dongkrak hidrolik, luas piston kecil $A_1 = 20\\text{ cm}^2$ dan luas piston besar $A_2 = 500\\text{ cm}^2$. Jika gaya $F_1 = 40\\text{ N}$ menekan piston kecil, beban maksimum yang sanggup diangkat piston besar adalah&hellip;",
+      "opts": {
+        "A": "$250\\text{ N}$",
+        "B": "$500\\text{ N}$",
+        "C": "$1000\\text{ N}$",
+        "D": "$2000\\text{ N}$"
+      },
+      "exp": "Hukum Pascal: $F_2 = F_1 \\dfrac{A_2}{A_1} = 40 \\times \\dfrac{500}{20} = 40 \\times 25 = \\mathbf{1000\\text{ N}}$ (satuan $\\text{cm}^2$ langsung saling mencoret!)."
+    },
+    "en": {
+      "q": "In a hydraulic lift, the small piston has area $A_1 = 20\\text{ cm}^2$ and the large piston has area $A_2 = 500\\text{ cm}^2$. If $F_1 = 40\\text{ N}$ pushes the small piston, what maximum load can the large piston lift?",
+      "opts": {
+        "A": "$250\\text{ N}$",
+        "B": "$500\\text{ N}$",
+        "C": "$1000\\text{ N}$",
+        "D": "$2000\\text{ N}$"
+      },
+      "exp": "Pascal’s law: $F_2 = F_1 \\dfrac{A_2}{A_1} = 40 \\times \\dfrac{500}{20} = 40 \\times 25 = \\mathbf{1000\\text{ N}}$ ($\\text{cm}^2$ cancels cleanly!)."
+    }
+  },
+  {
+    "qid": "flu-m3",
+    "chapter": "fluida",
+    "tier": "mudah",
+    "topic": "archimedes",
+    "answer": "A",
+    "id": {
+      "q": "Sebuah batu bervolume $2{,}0\\times 10^{-3}\\text{ m}^3$ dicelupkan seluruhnya ke dalam air ($\\rho = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$). Berapakah besar gaya apung (<em>upthrust</em>) yang bekerja pada batu?",
+      "opts": {
+        "A": "$20\\text{ N}$",
+        "B": "$2\\text{ N}$",
+        "C": "$200\\text{ N}$",
+        "D": "$5\\text{ N}$"
+      },
+      "exp": "Hukum Archimedes: $F_A = \\rho_f g V_{\\text{tercelup}} = 1000 \\times 10 \\times 2{,}0\\times 10^{-3} = \\mathbf{20\\text{ N}}$."
+    },
+    "en": {
+      "q": "A stone of volume $2.0\\times 10^{-3}\\text{ m}^3$ is fully submerged in water ($\\rho = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$). What is the upthrust acting on the stone?",
+      "opts": {
+        "A": "$20\\text{ N}$",
+        "B": "$2\\text{ N}$",
+        "C": "$200\\text{ N}$",
+        "D": "$5\\text{ N}$"
+      },
+      "exp": "Archimedes’ principle: $F_A = \\rho_f g V_{\\text{sub}} = 1000 \\times 10 \\times 2.0\\times 10^{-3} = \\mathbf{20\\text{ N}}$."
+    }
+  },
+  {
+    "qid": "flu-m4",
+    "chapter": "fluida",
+    "tier": "mudah",
+    "topic": "bernoulli",
+    "answer": "D",
+    "id": {
+      "q": "Air mengalir melalui pipa berpenampang $A_1 = 6\\text{ cm}^2$ dengan kelajuan $v_1 = 2\\text{ m/s}$, lalu masuk ke pipa lebih sempit $A_2 = 2\\text{ cm}^2$. Berapakah kelajuan air $v_2$ di pipa sempit?",
+      "opts": {
+        "A": "$0{,}67\\text{ m/s}$",
+        "B": "$3\\text{ m/s}$",
+        "C": "$4\\text{ m/s}$",
+        "D": "$6\\text{ m/s}$"
+      },
+      "exp": "Persamaan kontinuitas: $A_1 v_1 = A_2 v_2 \\Rightarrow v_2 = \\dfrac{6 \\times 2}{2} = \\mathbf{6\\text{ m/s}}$."
+    },
+    "en": {
+      "q": "Water flows through a pipe of cross-sectional area $A_1 = 6\\text{ cm}^2$ at speed $v_1 = 2\\text{ m/s}$ into a narrower section of area $A_2 = 2\\text{ cm}^2$. What is the speed $v_2$ in the narrow section?",
+      "opts": {
+        "A": "$0{,}67\\text{ m/s}$",
+        "B": "$3\\text{ m/s}$",
+        "C": "$4\\text{ m/s}$",
+        "D": "$6\\text{ m/s}$"
+      },
+      "exp": "Continuity equation: $A_1 v_1 = A_2 v_2 \\Rightarrow v_2 = \\dfrac{6 \\times 2}{2} = \\mathbf{6\\text{ m/s}}$."
+    }
+  },
+  {
+    "qid": "flu-s1",
+    "chapter": "fluida",
+    "tier": "sedang",
+    "topic": "hidrostatis",
+    "answer": "C",
+    "id": {
+      "q": "Pada sebuah pipa-U berisi air ($\\rho_{\\text{air}} = 1000\\text{ kg/m}^3$), kaki kiri dituangi minyak setinggi $h_1 = 10\\text{ cm}$. Jika kolom air di kaki kanan yang setinggi bidang batas adalah $h_2 = 8\\text{ cm}$, berapakah massa jenis minyak?",
+      "opts": {
+        "A": "$1250\\text{ kg/m}^3$",
+        "B": "$900\\text{ kg/m}^3$",
+        "C": "$800\\text{ kg/m}^3$",
+        "D": "$750\\text{ kg/m}^3$"
+      },
+      "exp": "Kesetimbangan tekanan pada garis batas horizontal: $\\rho_1 h_1 = \\rho_2 h_2 \\Rightarrow \\rho_{\\text{minyak}}(10) = 1000(8) \\Rightarrow \\rho_{\\text{minyak}} = \\mathbf{800\\text{ kg/m}^3}$."
+    },
+    "en": {
+      "q": "In a U-tube containing water ($\\rho_{\\text{water}} = 1000\\text{ kg/m}^3$), a column of oil $h_1 = 10\\text{ cm}$ tall is poured into the left arm. If the water column above the interface level in the right arm is $h_2 = 8\\text{ cm}$, what is the oil’s density?",
+      "opts": {
+        "A": "$1250\\text{ kg/m}^3$",
+        "B": "$900\\text{ kg/m}^3$",
+        "C": "$800\\text{ kg/m}^3$",
+        "D": "$750\\text{ kg/m}^3$"
+      },
+      "exp": "Equal pressure along the horizontal interface gives $\\rho_1 h_1 = \\rho_2 h_2 \\Rightarrow \\rho_{\\text{oil}}(10) = 1000(8) \\Rightarrow \\rho_{\\text{oil}} = \\mathbf{800\\text{ kg/m}^3}$."
+    }
+  },
+  {
+    "qid": "flu-s2",
+    "chapter": "fluida",
+    "tier": "sedang",
+    "topic": "archimedes",
+    "answer": "A",
+    "id": {
+      "q": "Sebuah patung logam ditimbang di udara menunjukkan berat $50\\text{ N}$, tetapi saat dicelupkan seluruhnya ke dalam air ($\\rho = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$) neraca pegas hanya membaca $40\\text{ N}$. Berapakah massa jenis logam tersebut?",
+      "opts": {
+        "A": "$5000\\text{ kg/m}^3$",
+        "B": "$4000\\text{ kg/m}^3$",
+        "C": "$2500\\text{ kg/m}^3$",
+        "D": "$1250\\text{ kg/m}^3$"
+      },
+      "exp": "Trik mahkota Raja Hiero! Gaya apung $F_A = 50 - 40 = 10\\text{ N}$. Karena $\\dfrac{W}{F_A} = \\dfrac{\\rho_b g V}{\\rho_f g V} = \\dfrac{\\rho_b}{\\rho_f}$, langsung didapat $\\rho_b = \\dfrac{50}{10} \\times 1000 = \\mathbf{5000\\text{ kg/m}^3}$!"
+    },
+    "en": {
+      "q": "A metal statue weighs $50\\text{ N}$ in air, but when fully submerged in water ($\\rho = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$) a spring scale reads only $40\\text{ N}$. What is the metal’s density?",
+      "opts": {
+        "A": "$5000\\text{ kg/m}^3$",
+        "B": "$4000\\text{ kg/m}^3$",
+        "C": "$2500\\text{ kg/m}^3$",
+        "D": "$1250\\text{ kg/m}^3$"
+      },
+      "exp": "King Hiero’s crown trick! Upthrust $F_A = 50 - 40 = 10\\text{ N}$. Since $\\dfrac{W}{F_A} = \\dfrac{\\rho_b}{\\rho_f}$, immediately $\\rho_b = \\dfrac{50}{10} \\times 1000 = \\mathbf{5000\\text{ kg/m}^3}$!"
+    }
+  },
+  {
+    "qid": "flu-s3",
+    "chapter": "fluida",
+    "tier": "sedang",
+    "topic": "archimedes",
+    "answer": "D",
+    "id": {
+      "q": "Sebuah balok kayu bermassa jenis $\\rho_{\\text{kayu}} = 750\\text{ kg/m}^3$ terapung di kolam air tawar ($\\rho_{\\text{air}} = 1000\\text{ kg/m}^3$). Berapa persen volume balok yang <strong>muncul di atas</strong> permukaan air?",
+      "opts": {
+        "A": "$75\\%$",
+        "B": "$50\\%$",
+        "C": "$33\\%$",
+        "D": "$25\\%$"
+      },
+      "exp": "Hati-hati baca soal! Bagian <em>tercelup</em> $= \\rho_b/\\rho_f = 750/1000 = 75\\%$. Jadi bagian yang <strong>muncul di atas air</strong> adalah $100\\% - 75\\% = \\mathbf{25\\%}$!"
+    },
+    "en": {
+      "q": "A wooden block of density $\\rho_{\\text{wood}} = 750\\text{ kg/m}^3$ floats in fresh water ($\\rho_{\\text{water}} = 1000\\text{ kg/m}^3$). What percentage of the block’s volume stays <strong>above</strong> the water surface?",
+      "opts": {
+        "A": "$75\\%$",
+        "B": "$50\\%$",
+        "C": "$33\\%$",
+        "D": "$25\\%$"
+      },
+      "exp": "Read carefully! The <em>submerged</em> fraction is $\\rho_b/\\rho_f = 750/1000 = 75\\%$, leaving $100\\% - 75\\% = \\mathbf{25\\%}$ <strong>above</strong> the surface!"
+    }
+  },
+  {
+    "qid": "flu-s4",
+    "chapter": "fluida",
+    "tier": "sedang",
+    "topic": "bernoulli",
+    "answer": "B",
+    "id": {
+      "q": "Sebuah tangki air sangat lebar terbuka di atasnya memiliki lubang bocor kecil pada kedalaman $h = 5\\text{ m}$ di bawah permukaan air ($g = 10\\text{ m/s}^2$). Berapakah kelajuan semburan air keluar lubang (Teorema Torricelli)?",
+      "opts": {
+        "A": "$5\\text{ m/s}$",
+        "B": "$10\\text{ m/s}$",
+        "C": "$50\\text{ m/s}$",
+        "D": "$100\\text{ m/s}$"
+      },
+      "exp": "Teorema Torricelli (kasus khusus Bernoulli dengan $P_1 = P_2 = P_0$ dan $v_1 \\approx 0$): $v = \\sqrt{2gh} = \\sqrt{2 \\times 10 \\times 5} = \\sqrt{100} = \\mathbf{10\\text{ m/s}}$ (sama persis seperti kelajuan jatuh bebas dari ketinggian $h$!)."
+    },
+    "en": {
+      "q": "A very wide open water tank springs a small leak at depth $h = 5\\text{ m}$ below the water surface ($g = 10\\text{ m/s}^2$). What is the exit speed of the water jet (Torricelli’s Theorem)?",
+      "opts": {
+        "A": "$5\\text{ m/s}$",
+        "B": "$10\\text{ m/s}$",
+        "C": "$50\\text{ m/s}$",
+        "D": "$100\\text{ m/s}$"
+      },
+      "exp": "Torricelli’s Theorem (Bernoulli with $P_1 = P_2 = P_0$ and $v_1 \\approx 0$): $v = \\sqrt{2gh} = \\sqrt{2 \\times 10 \\times 5} = \\mathbf{10\\text{ m/s}}$ (identical to free fall from height $h$!)."
+    }
+  },
+  {
+    "qid": "flu-x1",
+    "chapter": "fluida",
+    "tier": "sulit",
+    "topic": "hidrostatis",
+    "answer": "C",
+    "id": {
+      "q": "Piston hidrolik berbentuk silinder memiliki jari-jari kecil $r_1 = 4\\text{ cm}$ dan jari-jari besar $r_2 = 12\\text{ cm}$. Berapa gaya minimum $F_1$ yang diperlukan untuk mengangkat mobil seberat $9000\\text{ N}$?",
+      "opts": {
+        "A": "$3000\\text{ N}$",
+        "B": "$1500\\text{ N}$",
+        "C": "$1000\\text{ N}$",
+        "D": "$450\\text{ N}$"
+      },
+      "exp": "Luas lingkaran sebanding kuadrat jari-jari ($A = \\pi r^2$)! Karena $r_2/r_1 = 12/4 = 3$, maka $A_2/A_1 = 3^2 = 9$, sehingga $F_1 = 9000 / 9 = \\mathbf{1000\\text{ N}}$!"
+    },
+    "en": {
+      "q": "A cylindrical hydraulic lift has a small piston of radius $r_1 = 4\\text{ cm}$ and a large piston of radius $r_2 = 12\\text{ cm}$. What minimum force $F_1$ is needed to lift a $9000\\text{ N}$ car?",
+      "opts": {
+        "A": "$3000\\text{ N}$",
+        "B": "$1500\\text{ N}$",
+        "C": "$1000\\text{ N}$",
+        "D": "$450\\text{ N}$"
+      },
+      "exp": "Circular area scales with radius squared ($A = \\pi r^2$)! Since $r_2/r_1 = 3$, area ratio is $3^2 = 9$, giving $F_1 = 9000 / 9 = \\mathbf{1000\\text{ N}}$!"
+    }
+  },
+  {
+    "qid": "flu-x2",
+    "chapter": "fluida",
+    "tier": "sulit",
+    "topic": "bernoulli",
+    "answer": "A",
+    "id": {
+      "q": "Air ($\\rho = 1000\\text{ kg/m}^3$) mengalir dalam pipa mendatar dari bagian bertekanan $P_1 = 120\\text{ kPa}$ dan kelajuan $v_1 = 2\\text{ m/s}$ menuju penyempitan dengan kelajuan $v_2 = 6\\text{ m/s}$. Berapakah tekanan $P_2$ di bagian sempit?",
+      "opts": {
+        "A": "$104\\text{ kPa}$",
+        "B": "$136\\text{ kPa}$",
+        "C": "$112\\text{ kPa}$",
+        "D": "$88\\text{ kPa}$"
+      },
+      "exp": "Bernoulli mendatar: $P_2 = P_1 - \\tfrac12\\rho(v_2^2 - v_1^2) = 120\\,000 - 500(36 - 4) = 120\\,000 - 16\\,000 = \\mathbf{104\\text{ kPa}}$."
+    },
+    "en": {
+      "q": "Water ($\\rho = 1000\\text{ kg/m}^3$) flows through a horizontal pipe from a wide section at $P_1 = 120\\text{ kPa}$, $v_1 = 2\\text{ m/s}$ into a constriction at $v_2 = 6\\text{ m/s}$. What is the pressure $P_2$ inside the constriction?",
+      "opts": {
+        "A": "$104\\text{ kPa}$",
+        "B": "$136\\text{ kPa}$",
+        "C": "$112\\text{ kPa}$",
+        "D": "$88\\text{ kPa}$"
+      },
+      "exp": "Horizontal Bernoulli: $P_2 = P_1 - \\tfrac12\\rho(v_2^2 - v_1^2) = 120\\,000 - 500(36 - 4) = 120\\,000 - 16\\,000 = \\mathbf{104\\text{ kPa}}$."
+    }
+  },
+  {
+    "qid": "flu-x3",
+    "chapter": "fluida",
+    "tier": "sulit",
+    "topic": "bernoulli",
+    "answer": "B",
+    "id": {
+      "q": "Tangki air terbuka setinggi $H = 4\\text{ m}$ diletakkan di atas lantai datar. Di kedalaman berapakah $h$ di bawah permukaan air sebuah lubang kecil harus dibuat agar jarak pancaran mendatar $x$ di lantai <strong>maksimum</strong>, dan berapa nilai $x_{\\text{maks}}$?",
+      "opts": {
+        "A": "$h = 1\\text{ m}$, $x_{\\text{maks}} = 2\\text{ m}$",
+        "B": "$h = 2\\text{ m}$, $x_{\\text{maks}} = 4\\text{ m}$",
+        "C": "$h = 3\\text{ m}$, $x_{\\text{maks}} = 3\\text{ m}$",
+        "D": "$h = 2\\text{ m}$, $x_{\\text{maks}} = 2\\text{ m}$"
+      },
+      "exp": "Kelajuan pancaran $v = \\sqrt{2gh}$ dan waktu jatuh dari ketinggian $(H-h)$ adalah $t = \\sqrt{2(H-h)/g}$. Maka $x = vt = 2\\sqrt{h(H-h)}$. Hasil kali $h(H-h)$ maksimum tepat di tengah $h = H/2 = \\mathbf{2\\text{ m}}$, menghasilkan $x_{\\text{maks}} = H = \\mathbf{4\\text{ m}}$!"
+    },
+    "en": {
+      "q": "An open tank filled to height $H = 4\\text{ m}$ sits on a flat floor. At what depth $h$ below the water surface should a small hole be punched for the horizontal jet range $x$ to be <strong>maximum</strong>, and what is $x_{\\max}$?",
+      "opts": {
+        "A": "$h = 1\\text{ m}$, $x_{\\max} = 2\\text{ m}$",
+        "B": "$h = 2\\text{ m}$, $x_{\\max} = 4\\text{ m}$",
+        "C": "$h = 3\\text{ m}$, $x_{\\max} = 3\\text{ m}$",
+        "D": "$h = 2\\text{ m}$, $x_{\\max} = 2\\text{ m}$"
+      },
+      "exp": "Jet speed $v = \\sqrt{2gh}$ and drop time from $(H-h)$ is $t = \\sqrt{2(H-h)/g}$, giving $x = 2\\sqrt{h(H-h)}$. This peaks right at mid-depth $h = H/2 = \\mathbf{2\\text{ m}}$, with $x_{\\max} = H = \\mathbf{4\\text{ m}}$!"
+    }
+  },
+  {
+    "qid": "flu-x4",
+    "chapter": "fluida",
+    "tier": "sulit",
+    "topic": "bernoulli",
+    "answer": "D",
+    "id": {
+      "q": "Sayap pesawat seluas $A = 40\\text{ m}^2$ dilalui udara ($\\rho = 1{,}2\\text{ kg/m}^3$) dengan kelajuan $v_{\\text{atas}} = 100\\text{ m/s}$ di sisi atas dan $v_{\\text{bawah}} = 80\\text{ m/s}$ di sisi bawah. Berapakah gaya angkat neto sayap tersebut?",
+      "opts": {
+        "A": "$48{,}0\\text{ kN}$",
+        "B": "$172{,}8\\text{ kN}$",
+        "C": "$9{,}6\\text{ kN}$",
+        "D": "$86{,}4\\text{ kN}$"
+      },
+      "exp": "$F_{\\text{angkat}} = \\Delta P \\cdot A = \\tfrac12\\rho(v_{\\text{atas}}^2 - v_{\\text{bawah}}^2)A = 0{,}5(1{,}2)(10\\,000 - 6400)(40) = 0{,}6 \\times 3600 \\times 40 = \\mathbf{86\\,400\\text{ N} = 86{,}4\\text{ kN}}$!"
+    },
+    "en": {
+      "q": "Air ($\\rho = 1.2\\text{ kg/m}^3$) streams past an aircraft wing of area $A = 40\\text{ m}^2$ at $v_{\\text{top}} = 100\\text{ m/s}$ above and $v_{\\text{bottom}} = 80\\text{ m/s}$ below. What is the net aerodynamic lift force?",
+      "opts": {
+        "A": "$48{,}0\\text{ kN}$",
+        "B": "$172{,}8\\text{ kN}$",
+        "C": "$9{,}6\\text{ kN}$",
+        "D": "$86{,}4\\text{ kN}$"
+      },
+      "exp": "$F_{\\text{lift}} = \\Delta P \\cdot A = \\tfrac12\\rho(v_{\\text{top}}^2 - v_{\\text{bottom}}^2)A = 0.5(1.2)(10\\,000 - 6400)(40) = \\mathbf{86.4\\text{ kN}}$!"
+    }
+  },
+  {
+    "qid": "flu-o1",
+    "chapter": "fluida",
+    "tier": "olimpiade",
+    "topic": "hidrostatis",
+    "answer": "B",
+    "id": {
+      "q": "Sebuah tangki terbuka berisi air dipercepat mendatar ke kanan dengan percepatan konstan $a = g/\\sqrt{3}$. Berapakah sudut kemiringan permukaan air terhadap bidang datar?",
+      "opts": {
+        "A": "$60^\\circ$",
+        "B": "$30^\\circ$",
+        "C": "$45^\\circ$",
+        "D": "$15^\\circ$"
+      },
+      "exp": "Dalam kerangka tangki, gravitasi efektif miring ke belakang bawah dengan $\\tan\\theta = \\dfrac{a}{g} = \\dfrac{1}{\\sqrt{3}} \\Rightarrow \\theta = \\mathbf{30^\\circ}$ (sisi belakang tangki naik lebih tinggi!)."
+    },
+    "en": {
+      "q": "An open water tank accelerates horizontally to the right at constant acceleration $a = g/\\sqrt{3}$. What angle does the tilted water surface make with the horizontal?",
+      "opts": {
+        "A": "$60^\\circ$",
+        "B": "$30^\\circ$",
+        "C": "$45^\\circ$",
+        "D": "$15^\\circ$"
+      },
+      "exp": "In the tank’s frame, effective gravity tilts backward with $\\tan\\theta = a/g = 1/\\sqrt{3} \\Rightarrow \\theta = \\mathbf{30^\\circ}$!"
+    }
+  },
+  {
+    "qid": "flu-o2",
+    "chapter": "fluida",
+    "tier": "olimpiade",
+    "topic": "archimedes",
+    "answer": "C",
+    "id": {
+      "q": "Sebuah kubus pejal berada setimbang tepat di bidang batas minyak ($\\rho_1 = 800\\text{ kg/m}^3$) di atas dan air ($\\rho_2 = 1000\\text{ kg/m}^3$) di bawah, sehingga $60\\%$ volumenya tercelup dalam air dan $40\\%$ dalam minyak. Berapakah massa jenis kubus?",
+      "opts": {
+        "A": "$880\\text{ kg/m}^3$",
+        "B": "$900\\text{ kg/m}^3$",
+        "C": "$920\\text{ kg/m}^3$",
+        "D": "$960\\text{ kg/m}^3$"
+      },
+      "exp": "Kesetimbangan dua gaya apung: $\\rho_b V g = \\rho_1 (0{,}4V)g + \\rho_2 (0{,}6V)g \\Rightarrow \\rho_b = 0{,}4(800) + 0{,}6(1000) = 320 + 600 = \\mathbf{920\\text{ kg/m}^3}$!"
+    },
+    "en": {
+      "q": "A solid cube floats in equilibrium straddling the boundary between oil ($\\rho_1 = 800\\text{ kg/m}^3$) on top and water ($\\rho_2 = 1000\\text{ kg/m}^3$) below, with $60\\%$ of its volume in water and $40\\%$ in oil. What is the cube’s density?",
+      "opts": {
+        "A": "$880\\text{ kg/m}^3$",
+        "B": "$900\\text{ kg/m}^3$",
+        "C": "$920\\text{ kg/m}^3$",
+        "D": "$960\\text{ kg/m}^3$"
+      },
+      "exp": "Balance weight against both upthrusts: $\\rho_b = 0.4(800) + 0.6(1000) = 320 + 600 = \\mathbf{920\\text{ kg/m}^3}$!"
+    }
+  },
+  {
+    "qid": "flu-o3",
+    "chapter": "fluida",
+    "tier": "olimpiade",
+    "topic": "hidrostatis",
+    "answer": "A",
+    "id": {
+      "q": "Sebuah bendungan vertikal selebar $L = 20\\text{ m}$ menahan waduk air ($\\rho = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$) setinggi $H = 10\\text{ m}$. Berapakah <strong>gaya hidrostatis horizontal total</strong> yang mendorong dinding bendungan?",
+      "opts": {
+        "A": "$10\\text{ MN}$",
+        "B": "$20\\text{ MN}$",
+        "C": "$5\\text{ MN}$",
+        "D": "$2\\text{ MN}$"
+      },
+      "exp": "Tekanan naik linear dari $0$ ke $\\rho g H$, sehingga tekanan rata-rata $\\bar{P} = \\tfrac12\\rho g H$. Maka $F = \\bar{P}\\cdot(HL) = \\tfrac12\\rho g H^2 L = 0{,}5(1000)(10)(100)(20) = 1{,}0\\times 10^7\\text{ N} = \\mathbf{10\\text{ MN}}$!"
+    },
+    "en": {
+      "q": "A vertical dam wall of width $L = 20\\text{ m}$ holds back a freshwater reservoir ($\\rho = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$) of depth $H = 10\\text{ m}$. What is the <strong>total horizontal hydrostatic force</strong> on the dam?",
+      "opts": {
+        "A": "$10\\text{ MN}$",
+        "B": "$20\\text{ MN}$",
+        "C": "$5\\text{ MN}$",
+        "D": "$2\\text{ MN}$"
+      },
+      "exp": "Pressure rises linearly from $0$ to $\\rho g H$, so average pressure is $\\bar{P} = \\tfrac12\\rho g H$. Total force $F = \\tfrac12\\rho g H^2 L = 0.5(1000)(10)(100)(20) = \\mathbf{10\\text{ MN}}$!"
+    }
+  },
+  {
+    "qid": "flu-o4",
+    "chapter": "fluida",
+    "tier": "olimpiade",
+    "topic": "hidrostatis",
+    "answer": "D",
+    "id": {
+      "q": "Sebuah silinder berisi air berjari-jari $R = 0{,}20\\text{ m}$ diputar pada sumbu vertikalnya dengan kecepatan sudut $\\omega = 10\\text{ rad/s}$ ($g = 10\\text{ m/s}^2$). Berapakah selisih ketinggian air antara dinding tepi dan pusat silinder?",
+      "opts": {
+        "A": "$0{,}40\\text{ m}$",
+        "B": "$0{,}10\\text{ m}$",
+        "C": "$0{,}05\\text{ m}$",
+        "D": "$0{,}20\\text{ m}$"
+      },
+      "exp": "Profil paraboloida fluida berputar memenuhi $y(r) = \\dfrac{\\omega^2 r^2}{2g}$. Pada tepi $r = R$: $\\Delta h = \\dfrac{10^2 \\times (0{,}20)^2}{2 \\times 10} = \\dfrac{4}{20} = \\mathbf{0{,}20\\text{ m}}$!"
+    },
+    "en": {
+      "q": "A cylindrical bucket of radius $R = 0.20\\text{ m}$ filled with water spins about its vertical axis at $\\omega = 10\\text{ rad/s}$ ($g = 10\\text{ m/s}^2$). What is the height difference between the water at the outer wall and at the center?",
+      "opts": {
+        "A": "$0{,}40\\text{ m}$",
+        "B": "$0{,}10\\text{ m}$",
+        "C": "$0{,}05\\text{ m}$",
+        "D": "$0{,}20\\text{ m}$"
+      },
+      "exp": "The spinning free surface forms a paraboloid $y(r) = \\dfrac{\\omega^2 r^2}{2g}$. At $r = R$: $\\Delta h = \\dfrac{10^2 (0.20)^2}{2(10)} = \\mathbf{0.20\\text{ m}}$!"
+    }
+  },
+  {
+    "qid": "flu-tt1",
+    "chapter": "fluida",
+    "tier": "teka-teki",
+    "topic": "archimedes",
+    "answer": "B",
+    "id": {
+      "q": "Segelas air tawar diisi hingga tepat penuh ke bibir gelas dengan sebutir es batu murni terapung di atasnya (sebagian es menonjol di atas bibir gelas). Saat seluruh es mencair, apakah air akan meluap?",
+      "opts": {
+        "A": "Ya, meluap karena es tadinya menonjol keluar",
+        "B": "Tidak! Tinggi permukaan air tetap sama persis sampai ke bibir gelas",
+        "C": "Permukaan air justru turun drastis",
+        "D": "Tergantung suhu ruangannya"
+      },
+      "exp": "Saat terapung, es mendesak air yang beratnya sama dengan berat es itu sendiri ($V_{\\text{desak}} = m_{\\text{es}}/\\rho_{\\text{air}}$). Ketika mencair, massa es berubah menjadi air dengan volume persis $V_{\\text{leleh}} = m_{\\text{es}}/\\rho_{\\text{air}}$ &mdash; pas mengisi lubang bekas celupannya tanpa meluap setetes pun!"
+    },
+    "en": {
+      "q": "A glass of fresh water is filled right to the brim with a pure ice cube floating inside (part of the ice sticks up above the rim). When all the ice melts, will the water overflow?",
+      "opts": {
+        "A": "Yes, it overflows because the ice stuck above the rim",
+        "B": "No! The water level stays right at the exact same brim level",
+        "C": "The water level drops sharply",
+        "D": "It depends on room temperature"
+      },
+      "exp": "While floating, the ice displaces a volume of water equal to its own weight ($V_{\\text{disp}} = m_{\\text{ice}}/\\rho_{\\text{water}}$). When melted, that exact mass turns into water of volume $V_{\\text{melt}} = m_{\\text{ice}}/\\rho_{\\text{water}}$ &mdash; filling the submerged cavity with zero overflow!"
+    }
+  },
+  {
+    "qid": "flu-tt2",
+    "chapter": "fluida",
+    "tier": "teka-teki",
+    "topic": "archimedes",
+    "answer": "C",
+    "id": {
+      "q": "<strong>Teka-Teki Perahu &amp; Jangkar:</strong> Kamu mendayung perahu di kolam renang kecil sambil membawa sebuah batu granit berat di dalam perahu. Jika batu itu kamu lempar ke air hingga tenggelam ke dasar kolam, apa yang terjadi pada tinggi permukaan air kolam?",
+      "opts": {
+        "A": "Naik, karena batu masuk ke dalam air",
+        "B": "Tetap sama persis",
+        "C": "TURUN! Di dalam perahu batu mendesak air lebih banyak daripada saat tenggelam",
+        "D": "Naik lalu turun lagi"
+      },
+      "exp": "Paradoks legendaris George Gamow! Saat berada di dalam perahu (terapung), batu mendesak air seberat massanya: $V_1 = m/\\rho_{\\text{air}}$. Saat tenggelam di dasar, batu hanya mendesak air sebesar volumenya sendiri: $V_2 = m/\\rho_{\\text{batu}}$. Karena $\\rho_{\\text{batu}} &gt; \\rho_{\\text{air}}$, maka $V_2 &lt; V_1$ &mdash; permukaan kolam <strong>TURUN</strong>!"
+    },
+    "en": {
+      "q": "<strong>The Boat &amp; Anchor Puzzle:</strong> You row a boat in a small swimming pool carrying a heavy granite boulder aboard. If you toss the boulder overboard and it sinks to the pool bottom, what happens to the pool’s water level?",
+      "opts": {
+        "A": "It rises because the boulder enters the water",
+        "B": "It stays completely unchanged",
+        "C": "It DROPS! Inside the boat the boulder displaced more water than when sunk",
+        "D": "It rises then drops back"
+      },
+      "exp": "George Gamow’s famous puzzle! Floating in the boat, the boulder displaces its <em>weight</em> in water ($V_1 = m/\\rho_{\\text{water}}$). Sunk on the bottom, it displaces only its own <em>volume</em> ($V_2 = m/\\rho_{\\text{rock}}$). Since $\\rho_{\\text{rock}} > \\rho_{\\text{water}}$, $V_2 < V_1$ &mdash; the pool level <strong>DROPS</strong>!"
+    }
+  },
+  {
+    "qid": "flu-tt3",
+    "chapter": "fluida",
+    "tier": "teka-teki",
+    "topic": "bernoulli",
+    "answer": "A",
+    "id": {
+      "q": "Pegang dua lembar kertas HVS sejajar berjarak $3\\text{ cm}$ di depan mulutmu, lalu tiup udara kencang lurus tepat di <em>celah di antara keduanya</em>. Apa yang terjadi pada kedua kertas?",
+      "opts": {
+        "A": "Keduanya justru saling MENDEKAT menempel karena tekanan udara di celah turun!",
+        "B": "Keduanya terdorong saling menjauh lebar",
+        "C": "Keduanya diam tidak terpengaruh",
+        "D": "Hanya kertas kanan yang bergerak"
+      },
+      "exp": "Demonstrasi Asas Bernoulli paling mudah di rumah! Aliran udara kencang di antara kedua kertas menurunkan tekanan statis di celah, sehingga tekanan atmosfer yang lebih besar di sisi luar langsung mendorong kedua kertas saling merapat (alasan sama mengapa dua kapal laut dilarang berlayar terlalu dekat sejajar!)."
+    },
+    "en": {
+      "q": "Hold two parallel sheets of paper $3\\text{ cm}$ apart in front of your mouth and blow briskly straight into the <em>gap between them</em>. What happens to the two sheets?",
+      "opts": {
+        "A": "They pull CLOSER together because fast air lowers pressure in the gap!",
+        "B": "They get blown wide apart",
+        "C": "They stay motionless",
+        "D": "Only the right sheet moves"
+      },
+      "exp": "The simplest at-home Bernoulli demo! Fast-moving air between the sheets lowers static pressure inside the gap, so higher outside atmospheric pressure pushes both sheets together (the same reason ships avoid sailing too close side by side!)."
     }
   },
   {

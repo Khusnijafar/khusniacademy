@@ -205,7 +205,7 @@
 
     'rot.pg1s': '&larr; Previous Chapter',
     'rot.pg1b': 'Ch 04 &middot; Momentum &amp; Collisions',
-    'rot.pg2s': 'Test All Mechanics &rarr;',
-    'rot.pg2b': 'Timed Mock Exam (Chapters 00–05)'
+    'rot.pg2s': 'Next Chapter &rarr;',
+    'rot.pg2b': 'Ch 06 &middot; Fluid Statics &amp; Dynamics'
   });
 })();

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Khusni Academy — Fisika SMA Kurikulum Nasional dengan Pendekatan Cambridge (ID &amp; EN)</title>
-<meta name="description" content="Sumber belajar Fisika SMA bilingual gratis memadukan Kurikulum Nasional (Kurikulum Merdeka Fase E–F) dengan Pendekatan Cambridge (IGCSE 0625 &amp; AS/A Level 9702): 7 bab lengkap termasuk Bab Vektor mandiri, praktikum &amp; ketidakpastian, 9 simulasi interaktif, soal terstruktur, dan jembatan OSN/IPhO.">
+<meta name="description" content="Sumber belajar Fisika SMA bilingual gratis memadukan Kurikulum Nasional (Kurikulum Merdeka Fase E–F) dengan Pendekatan Cambridge (IGCSE 0625 &amp; AS/A Level 9702): 8 bab lengkap termasuk Vektor dan Fluida, praktikum &amp; ketidakpastian, 10 simulasi interaktif, soal terstruktur, dan jembatan OSN/IPhO.">
 <meta name="keywords" content="fisika SMA kurikulum merdeka, fisika pendekatan cambridge, IGCSE physics 0625, AS A Level physics 9702, belajar fisika bilingual, olimpiade fisika OSN, simulasi fisika interaktif, Khusni Academy">
 <meta name="author" content="Khusni Academy">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <script>try{if(localStorage.getItem("ka-tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap");var _p=new URLSearchParams(location.search).get("lang"),_b=_p==="en"||_p==="id"?_p:localStorage.getItem("ka-bahasa");if(_b==="en"){document.documentElement.lang="en";document.documentElement.setAttribute("data-bahasa","en");document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending");},450);}}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=20261222a">
+<link rel="stylesheet" href="style.css?v=20261224a">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script type="application/ld+json">
 {
@@ -74,6 +74,7 @@
         { "@type": "LearningResource", "name": "Bab 03: Usaha, Energi & Kekekalan", "url": "https://khusniacademy.netlify.app/energi.html" },
         { "@type": "LearningResource", "name": "Bab 04: Momentum & Tumbukan", "url": "https://khusniacademy.netlify.app/momentum.html" },
         { "@type": "LearningResource", "name": "Bab 05: Rotasi Benda Tegar & Gravitasi", "url": "https://khusniacademy.netlify.app/rotasi.html" },
+        { "@type": "LearningResource", "name": "Bab 06: Fluida Statis & Dinamis", "url": "https://khusniacademy.netlify.app/fluida.html" },
         { "@type": "LearningResource", "name": "Jalur Ambis Persiapan Olimpiade Fisika (OSN hingga IPhO)", "url": "https://khusniacademy.netlify.app/olimpiade.html" }
       ]
     },
@@ -140,10 +141,11 @@
             <a href="energi.html" data-i18n="nav.ch03"><strong>03 &middot; Usaha, Energi &amp; Kekekalan</strong><em>Teorema usaha-energi, pegas, daya &amp; efisiensi (Fase F &middot; 9702 §5)</em></a>
             <a href="momentum.html" data-i18n="nav.ch04"><strong>04 &middot; Momentum &amp; Tumbukan</strong><em>Impuls, kekekalan momentum, elastis vs tak elastis (Fase F &middot; 9702 §3.3)</em></a>
             <a href="rotasi.html" data-i18n="nav.ch05"><strong>05 &middot; Rotasi Benda Tegar &amp; Gravitasi</strong><em>Gerak melingkar, torsi, momen inersia &amp; orbit Kepler (Fase F &middot; 9702 §4, §12–13)</em></a>
+            <a href="fluida.html" data-i18n="nav.ch06"><strong>06 &middot; Fluida Statis &amp; Dinamis</strong><em>Tekanan hidrostatis, Pascal, Archimedes, kontinuitas &amp; Bernoulli (Fase F &middot; 9702 §4.3)</em></a>
           </div>
           <div class="nav-drop-sep"></div>
           <span class="nav-drop-label" data-i18n="nav.soonLabel">Segera Menyusul</span>
-          <span class="nav-drop-soon" data-i18n="nav.ch06Soon">06 &middot; Gelombang, Termodinamika &amp; Listrik <i>Segera</i></span>
+          <span class="nav-drop-soon" data-i18n="nav.ch06Soon">07 &middot; Termodinamika, Gelombang &amp; Listrik <i>Segera</i></span>
         </div>
       </div>
       <a href="olimpiade.html" data-i18n="nav.olim">Jalur Olimpiade</a>
@@ -191,7 +193,7 @@
         </div>
         <span class="ren-hero-eyebrow" data-i18n="idx.eyebrow">Kurikulum Nasional &times; Pendekatan Cambridge</span>
         <h1 class="ren-hero-title" data-i18n="idx.h1">Memahami Alam Semesta dari Prinsip Pertama</h1>
-        <p class="ren-hero-lead" data-i18n="idx.sub">Memadukan <strong>Kurikulum Nasional (Kurikulum Merdeka Fase E&ndash;F)</strong> dengan kedalaman pedagogi <strong>Cambridge (IGCSE 0625 &amp; AS/A Level 9702)</strong>: belajar lewat tujuan terukur, inkuiri praktikum &amp; ketidakpastian, 9 laboratorium visual, dan <em>command words</em> terstruktur &mdash; dalam dua bahasa (ID &amp; EN).</p>
+        <p class="ren-hero-lead" data-i18n="idx.sub">Memadukan <strong>Kurikulum Nasional (Kurikulum Merdeka Fase E&ndash;F)</strong> dengan kedalaman pedagogi <strong>Cambridge (IGCSE 0625 &amp; AS/A Level 9702)</strong>: belajar lewat tujuan terukur, inkuiri praktikum &amp; ketidakpastian, 10 laboratorium visual, dan <em>command words</em> terstruktur &mdash; dalam dua bahasa (ID &amp; EN).</p>
         <div class="ren-hero-actions">
           <a href="fundamental.html" class="btn-bronze" data-i18n="idx.cta1">Mulai Bab 00 &rarr;</a>
           <a href="#materi" class="btn-vellum" data-i18n="idx.cta2">Jelajahi Kurikulum</a>
@@ -199,7 +201,7 @@
         <div class="ren-hero-meta">
           <span data-i18n="idx.b1">Kurikulum Merdeka Fase E–F</span>
           <span data-i18n="idx.b2">Cambridge 0625 / 9702</span>
-          <span data-i18n="idx.b3">9 Lab Interaktif</span>
+          <span data-i18n="idx.b3">10 Lab Interaktif</span>
           <span data-i18n="idx.b4">Bilingual ID &amp; EN &middot; Gratis</span>
         </div>
       </div>
@@ -281,9 +283,9 @@
 
 <section class="stats-strip">
   <div class="container">
-    <div class="stat-item"><span class="stat-num" data-count="7">7</span><span class="stat-label" data-i18n="idx.stat1">Bab Mendalam Siap Dipelajari</span></div>
-    <div class="stat-item"><span class="stat-num" data-count="9">9</span><span class="stat-label" data-i18n="idx.stat2">Laboratorium Interaktif</span></div>
-    <div class="stat-item"><span class="stat-num" data-count="151" data-suffix="+">151+</span><span class="stat-label" data-i18n="idx.stat3">Soal Bertingkat &amp; Teka-Teki</span></div>
+    <div class="stat-item"><span class="stat-num" data-count="8">8</span><span class="stat-label" data-i18n="idx.stat1">Bab Mendalam Siap Dipelajari</span></div>
+    <div class="stat-item"><span class="stat-num" data-count="10">10</span><span class="stat-label" data-i18n="idx.stat2">Laboratorium Interaktif</span></div>
+    <div class="stat-item"><span class="stat-num" data-count="170" data-suffix="+">170+</span><span class="stat-label" data-i18n="idx.stat3">Soal Bertingkat &amp; Teka-Teki</span></div>
     <div class="stat-item"><span class="stat-num" data-count="15" data-suffix="+">15+</span><span class="stat-label" data-i18n="idx.stat4">Buku &amp; Rujukan Kelas Dunia</span></div>
   </div>
 </section>
@@ -310,12 +312,12 @@
       <div class="card feature-card reveal">
         <div class="icon-box"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M3 17l5-5 4 4 7-8"/><path d="M3 21h18"/></svg></div>
         <h4 data-i18n="idx.phil.c3h">Lab Visual &amp; Soal Paper 2</h4>
-        <p data-i18n="idx.phil.c3p">9 simulasi interaktif dipasangkan dengan latihan uraian terstruktur ala <em>Cambridge Paper 2</em> lengkap dengan rubrik poin <em>Mark Scheme</em>.</p>
+        <p data-i18n="idx.phil.c3p">10 simulasi interaktif dipasangkan dengan latihan uraian terstruktur ala <em>Cambridge Paper 2</em> lengkap dengan rubrik poin <em>Mark Scheme</em>.</p>
       </div>
       <div class="card feature-card reveal">
         <div class="icon-box gold"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4Z"/></svg></div>
         <h4 data-i18n="idx.phil.c4h">Bilingual &amp; Jembatan OSN</h4>
-        <p data-i18n="idx.phil.c4p">Tukar bahasa ID &harr; EN kapan saja, jembatan notasi GLBB &harr; SUVAT, Kamus 78 istilah, hingga tangga persiapan menuju OSN, APhO, dan IPhO.</p>
+        <p data-i18n="idx.phil.c4p">Tukar bahasa ID &harr; EN kapan saja, jembatan notasi GLBB &harr; SUVAT, Kamus 86 istilah, hingga tangga persiapan menuju OSN, APhO, dan IPhO.</p>
       </div>
     </div>
 
@@ -648,7 +650,16 @@
           <p data-i18n="idx.m5.p">Percepatan sentripetal, torsi &amp; kopel, momen inersia, momentum sudut, gravitasi Newton &amp; Kepler, hingga <strong>Lab Lomba Rotasi &amp; Orbit Satelit</strong>.</p>
           <a href="rotasi.html" class="subject-link" data-i18n="idx.m5.link">Pelajari Bab 05 &rarr;</a>
         </div>
-        <div class="card subject-card disabled"><div class="subject-top"><span class="subject-num" data-i18n="idx.m6.num">BAB 06 &middot; KELAS XI</span><span class="badge soon" data-i18n="idx.soon.badge">Segera</span></div><h3 data-i18n="idx.m6.h">Fluida Statis &amp; Dinamis</h3><span class="subject-curr" data-i18n="idx.m6.curr">Merdeka Fase F (XI) &middot; Cambridge 0625 §1.8 &amp; 9702 §4.3</span><p data-i18n="idx.m6.p">Tekanan hidrostatis, paradoks Pascal, gaya apung Archimedes, persamaan kontinuitas, dan asas Bernoulli pada aliran fluida.</p><span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span></div>
+        <div class="card subject-card">
+          <div class="subject-top">
+            <span class="subject-num" data-i18n="idx.m6.num">BAB 06 &middot; KELAS XI</span>
+            <span class="badge live" data-i18n="idx.m6.badge">Tersedia + Lab &amp; 8 Video</span>
+          </div>
+          <h3 data-i18n="idx.m6.h">Fluida Statis &amp; Dinamis</h3>
+          <span class="subject-curr" data-i18n="idx.m6.curr">Merdeka Fase F (XI) &middot; Cambridge 0625 §1.8 &amp; 9702 §4.3</span>
+          <p data-i18n="idx.m6.p">Tekanan hidrostatis, Hukum Pascal, gaya apung Archimedes, tegangan permukaan, viskositas Stokes, kontinuitas, Asas Bernoulli &amp; <strong>Lab Apung–Venturi</strong>.</p>
+          <a href="fluida.html" class="subject-link" data-i18n="idx.m6.link">Pelajari Bab 06 &rarr;</a>
+        </div>
         <div class="card subject-card disabled"><div class="subject-top"><span class="subject-num" data-i18n="idx.m7.num">BAB 07 &middot; KELAS XI</span><span class="badge soon" data-i18n="idx.soon.badge">Segera</span></div><h3 data-i18n="idx.m7.h">Suhu, Kalor &amp; Termodinamika</h3><span class="subject-curr" data-i18n="idx.m7.curr">Merdeka Fase F (XI) &middot; Cambridge 0625 §2 &amp; 9702 §14–16</span><p data-i18n="idx.m7.p">Teori kinetik gas ideal, kapasitas kalor &amp; perubahan wujud, Hukum Pertama &amp; Kedua Termodinamika, mesin Carnot, dan entropi.</p><span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span></div>
         <div class="card subject-card disabled"><div class="subject-top"><span class="subject-num" data-i18n="idx.m8.num">BAB 08 &middot; KELAS XI</span><span class="badge soon" data-i18n="idx.soon.badge">Segera</span></div><h3 data-i18n="idx.m8.h">Getaran, Gelombang &amp; Bunyi</h3><span class="subject-curr" data-i18n="idx.m8.curr">Merdeka Fase F (XI) &middot; Cambridge 0625 §3.1, §3.4 &amp; 9702 §7, §17</span><p data-i18n="idx.m8.p">Gerak harmonik sederhana, gelombang berjalan &amp; stasioner, resonansi dawai/pipa organa, intensitas bunyi, dan efek Doppler.</p><span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span></div>
         <div class="card subject-card disabled"><div class="subject-top"><span class="subject-num" data-i18n="idx.m8b.num">BAB 09 &middot; KELAS XI</span><span class="badge soon" data-i18n="idx.soon.badge">Segera</span></div><h3 data-i18n="idx.m8b.h">Cahaya &amp; Optik Geometri&ndash;Fisis</h3><span class="subject-curr" data-i18n="idx.m8b.curr">Merdeka Fase F (XI) &middot; Cambridge 0625 §3.2 &amp; 9702 §8</span><p data-i18n="idx.m8b.p">Pemantulan &amp; pembiasan Snellius, cermin dan lensa tipis, superposisi, interferensi celah ganda Young, serta difraksi kisi.</p><span class="subject-link" data-i18n="idx.soon.link">Segera menyusul</span></div>
@@ -842,6 +853,7 @@
           <a href="energi.html" data-i18n="foot.ch03">03 &middot; Usaha &amp; Energi</a>
           <a href="momentum.html" data-i18n="foot.ch04">04 &middot; Momentum &amp; Tumbukan</a>
           <a href="rotasi.html" data-i18n="foot.ch05">05 &middot; Rotasi &amp; Gravitasi</a>
+          <a href="fluida.html" data-i18n="foot.ch06">06 &middot; Fluida Statis &amp; Dinamis</a>
         </div>
         <div class="footer-col">
           <h4 data-i18n="foot.col2">Pengayaan &amp; Olimpiade</h4>
@@ -869,9 +881,9 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-<script src="i18n/common.js?v=20261222a"></script>
-<script src="i18n/index.js?v=20261222a"></script>
-<script src="i18n/hints.js?v=20261222a"></script>
-<script src="script.js?v=20261222a"></script>
+<script src="i18n/common.js?v=20261224a"></script>
+<script src="i18n/index.js?v=20261224a"></script>
+<script src="i18n/hints.js?v=20261224a"></script>
+<script src="script.js?v=20261224a"></script>
 </body>
 </html>

@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fluida Statis &amp; Dinamis — Hidrostatis, Pascal, Archimedes &amp; Bernoulli (Fase F &middot; Cambridge 0625 §1.8 / 9702 §4.3) | Khusni Academy</title>
+<meta name="description" content="Bab 06 Fisika SMA Kurikulum Merdeka Fase F x Cambridge 0625/9702: tekanan hidrostatis, paradoks hidrostatis, Hukum Pascal, gaya apung Archimedes, tegangan permukaan, viskositas Stokes, persamaan kontinuitas, Asas Bernoulli, Lab Interaktif Tangki Apung &amp; Venturi, 19 soal bertingkat, dan 8 video kurasi.">
+<meta name="keywords" content="fisika sma fluida statis dinamis, tekanan hidrostatis, hukum pascal, hukum archimedes gaya apung, asas bernoulli, persamaan kontinuitas, tabung venturi, teorema torricelli, cambridge 9702 density pressure upthrust, cambridge 0625 pressure">
+<meta name="author" content="Khusni Academy">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#f3eadb">
+<link rel="canonical" href="https://khusniacademy.netlify.app/fluida.html">
+<link rel="alternate" hreflang="id" href="https://khusniacademy.netlify.app/fluida.html">
+<link rel="alternate" hreflang="en" href="https://khusniacademy.netlify.app/fluida.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://khusniacademy.netlify.app/fluida.html">
+<link rel="manifest" href="site.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Khusni Academy">
+<meta property="og:title" content="Bab 06: Fluida Statis &amp; Dinamis — Khusni Academy">
+<meta property="og:description" content="Tekanan hidrostatis, Hukum Pascal, gaya apung Archimedes, kontinuitas, Asas Bernoulli, Lab Interaktif Tangki Apung &amp; Venturi, 19 latihan soal, dan 8 video kurasi.">
+<meta property="og:url" content="https://khusniacademy.netlify.app/fluida.html">
+<meta property="og:image" content="https://khusniacademy.netlify.app/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bab 06: Fluida Statis &amp; Dinamis — Khusni Academy">
+<meta name="twitter:image" content="https://khusniacademy.netlify.app/img/og-cover.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2374532d'/%3E%3Ctext x='50' y='69' font-size='56' font-family='Georgia, serif' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<script>try{if(localStorage.getItem("ka-tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap");var _p=new URLSearchParams(location.search).get("lang"),_b=_p==="en"||_p==="id"?_p:localStorage.getItem("ka-bahasa");if(_b==="en"){document.documentElement.lang="en";document.documentElement.setAttribute("data-bahasa","en");document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending");},450);}}catch(e){}</script>
+<link rel="stylesheet" href="style.css?v=20261224a">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://khusniacademy.netlify.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Bab 06 · Fluida Statis & Dinamis", "item": "https://khusniacademy.netlify.app/fluida.html" }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "name": "Bab 06: Fluida Statis & Dinamis",
+      "description": "Materi Fisika SMA Kurikulum Merdeka Fase F x Cambridge 0625 §1.8 & 9702 §4.3: tekanan hidrostatis, Hukum Pascal, gaya apung Archimedes, tegangan permukaan, viskositas Stokes, persamaan kontinuitas, dan Asas Bernoulli.",
+      "url": "https://khusniacademy.netlify.app/fluida.html",
+      "educationalLevel": "SMA / High School (Fase F · IGCSE 0625 & AS 9702)",
+      "learningResourceType": "Interactive Lesson",
+      "inLanguage": ["id", "en"],
+      "isAccessibleForFree": true,
+      "provider": { "@type": "Organization", "name": "Khusni Academy", "url": "https://khusniacademy.netlify.app/" }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="fluida">
+
+<a class="skip-link" href="#konten" data-i18n="ui.skip">Langsung ke konten</a>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 28.5C7.6 25.4 5.2 20 6 14.1c.6-4.1 2.9-7.5 6.4-9.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><path d="M23.5 28.5c4.9-3.1 7.3-8.5 6.5-14.4-.6-4.1-2.9-7.5-6.4-9.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><path d="M7.6 22.8c-2-.9-2.8-2.6-2.4-4.2 1.7.3 3 1.4 3.4 3M6.4 17.5c-1.8-1.2-2.2-3-1.4-4.5 1.6.6 2.6 1.9 2.7 3.5M8.2 12c-1.3-1.6-1.2-3.4.1-4.6 1.4 1 2 2.4 1.7 4M11.6 7.8c-.7-1.6-.1-3.1 1.3-3.9.9 1.2 1 2.5.4 3.7" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.4 22.8c2-.9 2.8-2.6 2.4-4.2-1.7.3-3 1.4-3.4 3M29.6 17.5c1.8-1.2 2.2-3 1.4-4.5-1.6.6-2.6 1.9-2.7 3.5M27.8 12c1.3-1.6 1.2-3.4-.1-4.6-1.4 1-2 2.4-1.7 4M24.4 7.8c.7-1.6.1-3.1-1.3-3.9-.9 1.2-1 2.5-.4 3.7" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.2 29.8c2.3.8 5.3.8 7.6 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><text x="18" y="21.5" text-anchor="middle" font-family="Georgia,serif" font-size="11.5" font-weight="600" fill="currentColor">K</text></svg></span><span class="brand-text"><span class="brand-name">Khusni Academy</span><span class="brand-sub" data-i18n="brand.sub">Fisika &middot; Merdeka &times; Cambridge</span></span></a>
+    <div class="nav-links">
+      <a href="index.html" data-i18n="nav.home">Beranda</a>
+      <div class="nav-drop">
+        <button class="nav-drop-btn active" type="button" aria-expanded="false" aria-haspopup="true"><span data-i18n="nav.materi">Materi</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-drop-menu">
+          <span class="nav-drop-label" data-i18n="nav.avail">Tersedia &mdash; Fase E–F Merdeka &times; Cambridge</span>
+          <div class="nav-drop-group">
+            <a href="fundamental.html" data-i18n="nav.ch00"><strong>00 &middot; Pengukuran &amp; Dimensi</strong><em>Satuan SI, jangka sorong, ketidakpastian &amp; dimensi (Fase E &middot; 9702 §1.1–1.3)</em></a>
+            <a href="vektor.html" data-i18n="nav.ch00b"><strong>00B &middot; Vektor &amp; Aljabar Arah</strong><em>Skalar vs vektor, penguraian, vektor satuan, dot &amp; cross (Fase F &middot; 9702 §1.4)</em></a>
+            <a href="kinematika.html" data-i18n="nav.ch01"><strong>01 &middot; Kinematika</strong><em>Gerak lurus, SUVAT, grafik &amp; parabola (Fase F &middot; 9702 §2)</em></a>
+            <a href="dinamika.html" data-i18n="nav.ch02"><strong>02 &middot; Dinamika Newton</strong><em>Hukum Newton, hambatan udara, DBB &amp; gesekan (Fase F &middot; 9702 §3)</em></a>
+            <a href="energi.html" data-i18n="nav.ch03"><strong>03 &middot; Usaha, Energi &amp; Kekekalan</strong><em>Teorema usaha-energi, pegas, daya &amp; efisiensi (Fase F &middot; 9702 §5)</em></a>
+            <a href="momentum.html" data-i18n="nav.ch04"><strong>04 &middot; Momentum &amp; Tumbukan</strong><em>Impuls, kekekalan momentum, elastis vs tak elastis (Fase F &middot; 9702 §3.3)</em></a>
+            <a href="rotasi.html" data-i18n="nav.ch05"><strong>05 &middot; Rotasi Benda Tegar &amp; Gravitasi</strong><em>Gerak melingkar, torsi, momen inersia &amp; orbit Kepler (Fase F &middot; 9702 §4, §12–13)</em></a>
+            <a href="fluida.html" class="active" data-i18n="nav.ch06"><strong>06 &middot; Fluida Statis &amp; Dinamis</strong><em>Tekanan hidrostatis, Pascal, Archimedes, kontinuitas &amp; Bernoulli (Fase F &middot; 9702 §4.3)</em></a>
+          </div>
+          <div class="nav-drop-sep"></div>
+          <span class="nav-drop-label" data-i18n="nav.soonLabel">Segera Menyusul</span>
+          <span class="nav-drop-soon" data-i18n="nav.ch06Soon">07 &middot; Termodinamika, Gelombang &amp; Listrik <i>Segera</i></span>
+        </div>
+      </div>
+      <a href="olimpiade.html" data-i18n="nav.olim">Jalur Olimpiade</a>
+      <a href="tokoh.html" data-i18n="nav.tokoh">Kisah &amp; Tokoh</a>
+      <a href="kemajuan.html" data-i18n="nav.kemajuan">Tryout &amp; Progres</a>
+    </div>
+    <div class="nav-cta">
+      <a href="olimpiade.html" class="nav-cta-olim" data-i18n="nav.ctaOlim">&#9733; Ambis OSN</a>
+      <div class="nav-tools">
+        <button class="tool-btn search-btn" type="button" aria-label="Cari materi, rumus, atau lab (Ctrl+K)" data-i18n-aria="nav.searchAria" title="Cari Lintas Bab (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="search-btn-lbl" data-i18n="nav.search">Cari</span>
+        </button>
+        <button class="tool-btn lang-btn" type="button" aria-label="Switch to English" title="Indonesia / English">
+          <span data-bahasa="id" class="aktif">ID</span><span class="lang-sep" aria-hidden="true">/</span><span data-bahasa="en">EN</span>
+        </button>
+        <button class="tool-btn glos-btn" type="button" aria-label="Buka Kamus Istilah Fisika ID–EN" data-i18n-aria="nav.glosAria" title="Kamus Fisika ID ↔ EN">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M9 7h6M9 11h4"/></svg>
+          <span class="glos-btn-lbl" data-i18n="nav.glos">Kamus</span>
+        </button>
+        <button class="tool-btn formula-btn" type="button" aria-label="Buka Lembar Rumus & Konstanta Fisika" data-i18n-aria="nav.formulasAria" title="Lembar Rumus & Konstanta (Data Booklet)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5H7l6 7-6 7h11"/></svg>
+          <span class="formula-btn-lbl" data-i18n="nav.formulas">Rumus</span>
+        </button>
+        <button class="tool-btn tema-btn" type="button" aria-pressed="false" aria-label="Aktifkan tema gelap">
+          <svg class="ikon-gelap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="ikon-terang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>
+        </button>
+      </div>
+      <button class="nav-toggle" aria-label="Buka menu" data-i18n-aria="nav.openMenu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero" id="konten">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html" data-i18n="bc.home">Beranda</a><span>/</span><a href="index.html#materi" data-i18n="bc.materi">Materi</a><span>/</span><span data-i18n="flu.bc">Bab 06 &middot; Fluida Statis &amp; Dinamis</span></div>
+    <span class="eyebrow" data-i18n="flu.eye">Bab 06 &middot; Mekanika Fluida</span>
+    <h1 data-i18n="flu.h1">Fluida Statis &amp; Dinamis</h1>
+    <p class="hero-sub" data-i18n="flu.sub">Mengapa kapal baja seberat 100.000 ton bisa mengapung mulus sementara paku besi kecil langsung tenggelam? Bagaimana dongkrak hidrolik mengangkat mobil hanya dengan satu tuas, dan mengapa sayap pesawat ratusan ton sanggup terangkat oleh udara tipis? Jawabannya ada pada <strong>tekanan, gaya apung, dan aliran energi fluida</strong>.</p>
+    <div class="curr-bar">
+      <span class="curr-pill merdeka" data-i18n="flu.cpM">Kurikulum Merdeka &middot; Fase F (Kelas XI)</span>
+      <span class="curr-pill cambridge" data-i18n="flu.cpC">Pendekatan Cambridge &middot; IGCSE 0625 §1.8 &amp; AS 9702 §4.3</span>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container lesson-layout">
+    <aside class="lesson-nav">
+      <div class="lesson-nav-title" data-i18n="flu.navTitle">Isi Bab 06</div>
+      <a href="#pengantar" data-i18n="flu.nav1">Apa Itu Fluida?</a>
+      <a href="#hidrostatis" data-i18n="flu.nav2">Tekanan Hidrostatis &amp; Pascal</a>
+      <a href="#archimedes" data-i18n="flu.nav3">Archimedes, Permukaan &amp; Stokes</a>
+      <a href="#dinamis" data-i18n="flu.nav4">Kontinuitas &amp; Asas Bernoulli</a>
+      <a href="#lab-fluida" data-i18n="flu.nav5">Lab Apung &amp; Venturi</a>
+      <a href="#paper2" data-i18n="flu.nav6">Latihan Cambridge Paper 2</a>
+      <a href="#jembatan" data-i18n="flu.nav7">Jembatan Olimpiade</a>
+      <a href="#latihan" data-i18n="flu.nav8">Latihan Bertingkat</a>
+      <a href="#teka-teki" data-i18n="flu.nav9">Teka-Teki Fluida</a>
+      <a href="#video-belajar" data-i18n="flu.navVid">Video Pembelajaran (EN)</a>
+      <a href="#rujukan-bab" data-i18n="flu.nav10">Rujukan Lanjut</a>
+    </aside>
+
+    <div class="lesson">
+
+      <!-- SECTION 1: PENGANTAR & LEARNING OBJECTIVES -->
+      <div class="lesson-section" id="pengantar">
+        <div class="epigraph">
+          <blockquote data-i18n="flu.epi.q">&ldquo;Setiap benda yang tercelup seluruhnya atau sebagian di dalam fluida mengalami gaya dorong ke atas yang besarnya tepat sama dengan berat fluida yang dipindahkannya.&rdquo;</blockquote>
+          <cite data-i18n="flu.epi.c">Archimedes dari Sirakusa &middot; On Floating Bodies (&plusmn; 246 SM)</cite>
+        </div>
+
+        <div class="lo-box">
+          <div class="lo-head">
+            <span class="lo-kicker" data-i18n="flu.lo.k">Tujuan Pembelajaran &middot; Learning Objectives</span>
+            <span class="lo-code" data-i18n="flu.lo.code">CP Fase F Fluida &times; Cambridge 0625 §1.8 / 9702 §4.3</span>
+          </div>
+          <p style="font-size:0.9rem;color:var(--chalk-dim);margin-bottom:0.65rem;" data-i18n="flu.lo.cp"><strong>Capaian Kurikulum Merdeka (Fase F):</strong> Menerapkan prinsip fluida statis (tekanan hidrostatis, Hukum Pascal, Hukum Archimedes, tegangan permukaan, viskositas) dan fluida dinamis (persamaan kontinuitas, Asas Bernoulli) dalam teknologi hidrolik, pelayaran, penerbangan, dan sistem aliran nyata.</p>
+          <ul class="lo-list">
+            <li data-i18n="flu.lo.1"><span class="cmd-tag">Define &amp; Derive</span> massa jenis $\rho = m/V$, tekanan $P = F/A$, dan menurunkan tekanan hidrostatis $\Delta P = \rho g \Delta h$ dari kesetimbangan kolom cairan.</li>
+            <li data-i18n="flu.lo.2"><span class="cmd-tag">Apply</span> Hukum Pascal pada dongkrak hidrolik dan pipa-U manometer, serta menurunkan gaya apung (<em>upthrust</em>) $F_A = \rho_f g V_{\text{tercelup}}$ dari selisih tekanan sisi bawah dan atas benda (9702 §4.3).</li>
+            <li data-i18n="flu.lo.3"><span class="cmd-tag">Explain</span> gejala tegangan permukaan, kapilaritas, serta gaya gesek kental Hukum Stokes $F_s = 6\pi\eta r v$ yang memunculkan kecepatan terminal di cairan.</li>
+            <li data-i18n="flu.lo.4"><span class="cmd-tag">Analyze</span> fluida ideal dengan Persamaan Kontinuitas ($A_1 v_1 = A_2 v_2$) dan Asas Bernoulli pada tabung Venturi, tangki bocor Torricelli, pipa Pitot, dan gaya angkat sayap pesawat.</li>
+          </ul>
+        </div>
+
+        <h2 data-i18n="flu.s1.h">Mengapa Kita Memakai Massa Jenis ($\rho$) dan Tekanan ($P$)?</h2>
+        <p data-i18n="flu.s1.p1"><strong>Fluida</strong> adalah zat yang dapat mengalir dan selalu mengikuti bentuk wadahnya &mdash; mencakup <strong>zat cair</strong> (hampir tak termampatkan) dan <strong>gas</strong> (mudah dimampatkan). Karena bentuk fluida terus berubah, membicarakan &ldquo;massa total samudra&rdquo; atau &ldquo;gaya tunggal pada satu titik air&rdquo; tidak praktis. Fisikawan menggantinya dengan dua besaran lokal: <strong>massa jenis</strong> ($\rho$) dan <strong>tekanan</strong> ($P$).</p>
+
+        <div class="box formula" data-i18n="flu.s1.f1">
+          <span class="box-label">Definisi Massa Jenis &amp; Tekanan (SI: $\text{kg/m}^3$ dan $\text{Pa} = \text{N/m}^2$)</span>
+          $$\rho = \frac{m}{V}, \qquad P = \frac{F_{\perp}}{A} \qquad (1\text{ g/cm}^3 = 1000\text{ kg/m}^3, \;\; 1\text{ atm} = 1{,}013\times 10^5\text{ Pa})$$
+        </div>
+        <p data-i18n="flu.s1.p2">Perhatikan keunikan tekanan dalam fluida diam: <strong>tekanan adalah besaran skalar</strong>, tetapi gaya tekan $F = P\cdot A$ selalu bekerja <strong>tegak lurus menekan setiap permukaan</strong> yang disentuh fluida &mdash; ke bawah, ke samping, bahkan ke atas! Inilah sebabnya kapal selam di kedalaman laut diremas merata dari segala penjuru.</p>
+      </div>
+
+      <!-- SECTION 2: TEKANAN HIDROSTATIS & HUKUM PASCAL -->
+      <div class="lesson-section" id="hidrostatis">
+        <h2 data-i18n="flu.s2.h">Tekanan Hidrostatis, Paradoks Bejana &amp; Hukum Pascal</h2>
+        <p data-i18n="flu.s2.p1">Bayangkan kolom cairan silinder setinggi $h$ dan luas alas $A$ yang diam di bawah atmosfer bertekanan $P_0$. Berat kolom cairan itu adalah $W = mg = (\rho A h)g$. Agar kolom setimbang, gaya ke atas dari dasar ($P A$) harus menopang tekanan atmosfer dari atas ($P_0 A$) ditambah berat cairan itu sendiri: $PA = P_0 A + \rho A h g$. Coret $A$ di kedua ruas!</p>
+
+        <div class="box formula" data-i18n="flu.s2.f1">
+          <span class="box-label">Tekanan Hidrostatis &amp; Tekanan Mutlak (Absolute vs Gauge Pressure)</span>
+          $$P_{\text{hid}} = \rho g h, \qquad P_{\text{mutlak}} = P_0 + \rho g h$$
+        </div>
+
+        <p data-i18n="flu.s2.p2"><strong>Paradoks Hidrostatis:</strong> Luas penampang $A$ saling mencoret total! Artinya tekanan di dasar bejana <strong>sama sekali tidak bergantung pada bentuk wadah atau volume total air</strong> &mdash; hanya bergantung pada massa jenis $\rho$, gravitasi $g$, dan <strong>kedalaman vertikal $h$</strong> dari permukaan bebas! Menyelam sedalam $10{,}3\text{ m}$ di kolam renang atau di Samudra Pasifik memberi tambahan tekanan yang persis sama: $+1\text{ atm}$ ($\approx 10^5\text{ Pa}$)!</p>
+
+        <div class="box formula" data-i18n="flu.s2.f2">
+          <span class="box-label">Hukum Pascal &amp; Pipa-U Manometer Dua Cairan</span>
+          $$\Delta P_1 = \Delta P_2 \implies \frac{F_1}{A_1} = \frac{F_2}{A_2} = \frac{F_2}{\pi r_2^2}, \qquad \rho_1 h_1 = \rho_2 h_2$$
+        </div>
+        <p data-i18n="flu.s2.p3"><strong>Hukum Pascal (1647):</strong> Tekanan yang diberikan pada fluida tertutup dalam ruang tak termampatkan diteruskan <em>sama besar ke segala arah</em>. Di bengkel mobil, piston kecil ($A_1$) ditekan gaya ringan $F_1$ untuk mengangkat mobil berat ($F_2 = F_1 \frac{A_2}{A_1}$) di piston besar ($A_2$). Apakah ini menciptakan &ldquo;energi gratis&rdquo;? <strong>Tidak!</strong> Karena volume cairan yang berpindah sama ($A_1 d_1 = A_2 d_2$), usaha masuk persis sama dengan usaha keluar: $F_1 d_1 = F_2 d_2$ &mdash; kamu harus memompa jauh lebih panjang agar mobil terangkat beberapa sentimeter!</p>
+
+        <!-- CUSTOM SVG 1: DONGKRAK HIDROLIK PASCAL & PIPA-U -->
+        <figure class="diagram-card">
+          <svg viewBox="0 0 640 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram Dongkrak Hidrolik Hukum Pascal dan Pipa-U Manometer dua cairan" data-i18n-aria="flu.fig1.aria">
+            <!-- Panel Kiri: Dongkrak Hidrolik -->
+            <rect x="10" y="10" width="305" height="210" rx="6" fill="var(--ink-parchment)" stroke="var(--ink-line)" stroke-width="1"/>
+            <text x="24" y="30" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--signal)" data-i18n-text="flu.fig1.p1">1. HUKUM PASCAL (HIDROLIK)</text>
+            <!-- Wadah Fluida Hidrolik -->
+            <path d="M 52 88 L 52 192 L 278 192 L 278 102 L 194 102 L 194 156 L 96 156 L 96 88 Z" fill="rgba(59,130,196,0.18)" stroke="var(--signal)" stroke-width="2"/>
+            <!-- Piston Kecil A1 -->
+            <rect x="53" y="76" width="42" height="14" rx="2" fill="var(--chalk-dim)"/>
+            <line x1="74" y1="44" x2="74" y2="71" stroke="#b9382c" stroke-width="2.6"/>
+            <polygon points="74,75 69,66 79,66" fill="#b9382c"/>
+            <text x="104" y="60" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="#b9382c">F₁ (kecil)</text>
+            <text x="74" y="110" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--chalk)">A₁</text>
+            <!-- Piston Besar A2 -->
+            <rect x="195" y="92" width="82" height="14" rx="2" fill="var(--chalk-dim)"/>
+            <line x1="236" y1="90" x2="236" y2="54" stroke="#2c7a4b" stroke-width="3.2"/>
+            <polygon points="236,48 229,59 243,59" fill="#2c7a4b"/>
+            <text x="236" y="42" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="#2c7a4b">F₂ = F₁(A₂/A₁)</text>
+            <text x="236" y="124" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--chalk)">A₂</text>
+            <!-- Panah tekanan merata -->
+            <text x="166" y="178" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="600" fill="var(--signal)">ΔP diteruskan sama besar</text>
+            <text x="166" y="209" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--chalk-mute)">F₁/A₁ = F₂/A₂  ·  F₁d₁ = F₂d₂</text>
+
+            <!-- Panel Kanan: Pipa-U Dua Cairan -->
+            <rect x="325" y="10" width="305" height="210" rx="6" fill="var(--ink-parchment)" stroke="var(--ink-line)" stroke-width="1"/>
+            <text x="339" y="30" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--medal)" data-i18n-text="flu.fig1.p2">2. PIPA-U DUA CAIRAN</text>
+            <!-- Cairan 2 (Air, lebih rapat - biru) -->
+            <path d="M 402 140 L 402 178 Q 402 194 420 194 L 516 194 Q 534 194 534 178 L 534 86 L 560 86 L 560 182 Q 560 212 522 212 L 414 212 Q 376 212 376 182 L 376 140 Z" fill="rgba(59,130,196,0.25)"/>
+            <!-- Cairan 1 (Minyak, kurang rapat - emas) -->
+            <rect x="376" y="54" width="26" height="86" fill="rgba(202,148,54,0.38)"/>
+            <!-- Dinding Pipa-U -->
+            <path d="M 376 42 L 376 182 Q 376 212 414 212 L 522 212 Q 560 212 560 182 L 560 42" stroke="var(--chalk)" stroke-width="2" fill="none"/>
+            <path d="M 402 42 L 402 178 Q 402 192 420 192 L 516 192 Q 534 192 534 178 L 534 42" stroke="var(--chalk)" stroke-width="2" fill="none"/>
+            <!-- Garis Batas Horizontal P_A = P_B -->
+            <line x1="354" y1="140" x2="582" y2="140" stroke="#b9382c" stroke-width="1.4" stroke-dasharray="5 3"/>
+            <circle cx="389" cy="140" r="3.2" fill="#b9382c"/>
+            <circle cx="547" cy="140" r="3.2" fill="#b9382c"/>
+            <text x="468" y="135" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="#b9382c">P_A = P_B</text>
+            <!-- Dimensi h1 & h2 -->
+            <line x1="364" y1="54" x2="364" y2="140" stroke="var(--medal)" stroke-width="1.6"/>
+            <text x="357" y="100" text-anchor="end" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--medal)">h₁</text>
+            <text x="412" y="72" font-family="var(--font-mono)" font-size="9.5" fill="var(--medal)">ρ₁ (minyak)</text>
+            <line x1="572" y1="86" x2="572" y2="140" stroke="var(--signal)" stroke-width="1.6"/>
+            <text x="580" y="116" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--signal)">h₂</text>
+            <text x="525" y="102" text-anchor="end" font-family="var(--font-mono)" font-size="9.5" fill="var(--signal)">ρ₂ (air)</text>
+            <text x="468" y="168" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="600" fill="var(--chalk)">ρ₁ h₁ = ρ₂ h₂</text>
+          </svg>
+          <figcaption data-i18n="flu.fig1.cap"><strong>Gambar 6.1:</strong> Kiri &mdash; Pengali gaya hidrolik Hukum Pascal (tekanan sama, usaha kekal). Kanan &mdash; Pipa-U dua cairan: tarik garis mendatar tepat di batas kedua cairan, maka $P_A = P_B \Rightarrow \rho_1 h_1 = \rho_2 h_2$.</figcaption>
+        </figure>
+
+        <div class="micro-check" data-answer="B" data-mcid="flu-mc1">
+          <div class="mc-head">
+            <span class="mc-kicker" data-i18n="flu.mc1.k">Cek Pemahaman Cepat &middot; Paradoks Hidrostatis</span>
+            <span class="mc-status"></span>
+          </div>
+          <p class="mc-q" data-i18n="flu.mc1.q">Tiga gelas berbentuk berbeda (satu silinder lebar, satu corong menyempit ke atas, satu tabung tipis) diisi air hingga ketinggian permukaan $h = 20\text{ cm}$ yang sama persis. Gelas manakah yang mengalami <strong>tekanan hidrostatis terbesar</strong> di dasarnya?</p>
+          <div class="mc-opts">
+            <button type="button" class="mc-opt" data-opt="A" data-i18n="flu.mc1.a">Silinder lebar karena massa airnya paling berat</button>
+            <button type="button" class="mc-opt" data-opt="B" data-i18n="flu.mc1.b">Ketiganya mengalami tekanan dasar yang SAMA PERSIS</button>
+            <button type="button" class="mc-opt" data-opt="C" data-i18n="flu.mc1.c">Tabung tipis karena luas alasnya paling kecil</button>
+          </div>
+          <div class="mc-fb" hidden data-i18n="flu.mc1.fb"><strong>Tepat sekali!</strong> Tekanan hidrostatis $P = \rho g h$ hanya bergantung pada massa jenis air $\rho$, gravitasi $g$, dan kedalaman vertikal $h$. Ketiganya memiliki $h = 20\text{ cm}$ yang sama, sehingga tekanan dasarnya identik (dinding miring wadah ikut menopang selisih berat air!).</div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: HUKUM ARCHIMEDES, TEGANGAN PERMUKAAN & STOKES -->
+      <div class="lesson-section" id="archimedes">
+        <h2 data-i18n="flu.s3.h">Gaya Apung (<em>Upthrust</em>), Hukum Archimedes &amp; Fluida Nyata</h2>
+        <p data-i18n="flu.s3.p1">Dari mana sebenarnya gaya dorong ke atas (<strong>gaya apung / <em>upthrust</em></strong>) muncul? Silabus Cambridge AS 9702 §4.3 menegaskan jawabannya langsung dari prinsip pertama tekanan hidrostatis! Tinjau balok dengan luas alas $A$ dan tinggi $\Delta h$ yang tercelup dalam cairan bermassa jenis $\rho_f$. Karena sisi bawah balok berada lebih dalam daripada sisi atasnya, tekanan di bawah lebih besar: $P_{\text{bawah}} - P_{\text{atas}} = \rho_f g \Delta h$. Maka resultan gaya tekanan vertikal ke atas adalah:</p>
+
+        <div class="box formula" data-i18n="flu.s3.f1">
+          <span class="box-label">Penurunan Gaya Apung (Archimedes &middot; Cambridge 9702 §4.3)</span>
+          $$F_A = (P_{\text{bawah}} - P_{\text{atas}})\,A = (\rho_f g \Delta h)\,A = \rho_f \, g \, V_{\text{tercelup}} = W_{\text{fluida dipindahkan}}$$
+        </div>
+
+        <p data-i18n="flu.s3.p2">Dari persamaan emas ini lahir tiga keadaan benda dalam fluida, plus rumus fraksi tercelup gunung es:</p>
+        <div class="table-scroll">
+          <table class="math-table">
+            <thead>
+              <tr>
+                <th data-i18n="flu.t1.h1">Keadaan</th>
+                <th data-i18n="flu.t1.h2">Syarat Massa Jenis</th>
+                <th data-i18n="flu.t1.h3">Kesetimbangan Gaya &amp; Rumus Kunci</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="flu.t1.r1a"><strong>Terapung</strong></td>
+                <td>$\rho_b &lt; \rho_f$</td>
+                <td data-i18n="flu.t1.r1c">$F_A = W_{\text{benda}} \implies \dfrac{V_{\text{tercelup}}}{V_{\text{total}}} = \dfrac{\rho_b}{\rho_f}$ (mis. es di laut $\approx 90\%$ tercelup!)</td>
+              </tr>
+              <tr>
+                <td data-i18n="flu.t1.r2a"><strong>Melayang</strong></td>
+                <td>$\rho_b = \rho_f$</td>
+                <td data-i18n="flu.t1.r2c">$F_A = W_{\text{benda}}$ saat seluruh volume $V$ tercelup (prinsip kapal selam mengatur tangki balast!)</td>
+              </tr>
+              <tr>
+                <td data-i18n="flu.t1.r3a"><strong>Tenggelam</strong></td>
+                <td>$\rho_b &gt; \rho_f$</td>
+                <td data-i18n="flu.t1.r3c">$W &gt; F_A$; berat semu di dalam cairan $W_{\text{semu}} = W - F_A = N$ (gaya normal dasar)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box warning" data-i18n="flu.s3.warn">
+          <span class="box-label">Jebakan Klasik Ujian: $\rho_f$ vs $\rho_b$ &amp; $V_{\text{tercelup}}$!</span>
+          Pada rumus $F_A = \rho_f g V_{\text{tercelup}}$, yang dipakai SELALU massa jenis <strong>FLUIDA</strong> ($\rho_f$), bukan massa jenis benda! Dan bila benda terapung, $V_{\text{tercelup}}$ hanyalah bagian volume yang <em>berada di bawah permukaan cairan</em>, sehingga besar gaya apungnya otomatis persis sama dengan berat benda ($F_A = mg$)!
+        </div>
+
+        <h3 data-i18n="flu.s3.sub">Tegangan Permukaan, Kapilaritas &amp; Viskositas (Kurikulum Merdeka Fase F)</h3>
+        <p data-i18n="flu.s3.p3">Pada fluida nyata, gaya tarik antarmolekul (<strong>kohesi</strong> sesama cairan vs <strong>adesi</strong> cairan–dinding) memunculkan tiga gejala indah yang sering muncul di soal Kurikulum Merdeka dan OSN:</p>
+        <div class="box formula" data-i18n="flu.s3.f2">
+          <span class="box-label">Tegangan Permukaan, Kenaikan Kapiler &amp; Hukum Stokes</span>
+          $$\gamma = \frac{F}{2L}\;(\text{lapisan tipis}), \qquad h = \frac{2\gamma\cos\theta}{\rho g r}, \qquad F_{\text{Stokes}} = 6\pi\eta r v$$
+        </div>
+        <p data-i18n="flu.s3.p4"><strong>Tegangan permukaan</strong> $\gamma$ membuat permukaan air bekerja seperti selaput elastis sehingga anggang-anggang dapat berjalan di atas air dan tetes hujan membulat. Di pipa sangat sempit (berjari-jari $r$), <strong>kapilaritas</strong> menaikkan air hingga ketinggian $h$ (sudut kontak $\theta &lt; 90^\circ$ cekung seperti air di kaca; sedangkan raksa memiliki $\theta &gt; 90^\circ$ cembung sehingga justru turun!). Sementara <strong>Hukum Stokes</strong> memberi gaya gesek kental pada bola berjari-jari $r$ di cairan berviskositas $\eta$, yang bila diseimbangkan dengan $mg - F_A$ menghasilkan <strong>kecepatan terminal</strong> $v_T = \dfrac{2 r^2 g (\rho_b - \rho_f)}{9\eta}$!</p>
+      </div>
+
+      <!-- SECTION 4: FLUIDA DINAMIS (KONTINUITAS & BERNOULLI) -->
+      <div class="lesson-section" id="dinamis">
+        <h2 data-i18n="flu.s4.h">Fluida Dinamis: Persamaan Kontinuitas &amp; Asas Bernoulli</h2>
+        <p data-i18n="flu.s4.p1">Untuk menganalisis aliran fluida yang bergerak, kita memodelkan <strong>fluida ideal</strong>: alirannya <em>tunak/laminer</em> (tidak bergolak), <em>tak termampatkan</em> ($\rho$ konstan), <em>tak kental</em> ($\eta = 0$), dan <em>tidak berotasi</em>. Dari kekekalan massa dan kekekalan energi mekanik lahirlah dua hukum pilar aerodinamika dan hidrolika modern:</p>
+
+        <div class="box formula" data-i18n="flu.s4.f1">
+          <span class="box-label">Persamaan Kontinuitas (Kekekalan Massa &middot; Debit $Q$ dalam $\text{m}^3/\text{s}$)</span>
+          $$Q = \frac{\Delta V}{\Delta t} = A_1 v_1 = A_2 v_2 = \text{konstan} \implies \frac{v_2}{v_1} = \frac{A_1}{A_2} = \left(\frac{d_1}{d_2}\right)^2$$
+        </div>
+        <p data-i18n="flu.s4.p2">Saat kamu memencet ujung selang kebun sehingga luas penampangnya mengecil, debit air $Q$ yang lewat tiap detik harus sama &mdash; akibatnya air menyembur jauh lebih cepat! Perhatikan bahwa karena luas lingkaran $A = \tfrac14 \pi d^2$, memperkecil diameter menjadi <strong>setengahnya</strong> langsung melipatgandakan kelajuan aliran menjadi <strong>$4\times$ lebih cepat</strong>!</p>
+
+        <div class="box formula" data-i18n="flu.s4.f2">
+          <span class="box-label">Persamaan Bernoulli (Teorema Usaha&ndash;Energi per Satuan Volume)</span>
+          $$P_1 + \tfrac12\rho v_1^2 + \rho g y_1 = P_2 + \tfrac12\rho v_2^2 + \rho g y_2 = \text{konstan}$$
+        </div>
+        <p data-i18n="flu.s4.p3">Perhatikan betapa cantiknya makna fisik ketiga suku Bernoulli: $P$ adalah energi tekan per volume, $\tfrac12\rho v^2$ adalah energi kinetik per volume, dan $\rho g y$ adalah energi potensial gravitasi per volume! Untuk pipa mendatar ($y_1 = y_2$), <strong>di tempat fluida mengalir lebih cepat ($v$ besar), tekanan statisnya ($P$) justru LEBIH RENDAH</strong>! Prinsip inilah yang menggerakkan tabung Venturi, karburator, penyemprot parfum, tangki bocor Torricelli ($v = \sqrt{2gh}$), hingga <strong>gaya angkat sayap pesawat</strong> ($F_{\text{angkat}} = \tfrac12\rho_{\text{udara}}(v_{\text{atas}}^2 - v_{\text{bawah}}^2)\,A$).</p>
+
+        <!-- CUSTOM SVG 2: TABUNG VENTURI & TORRICELLI / SAYAP -->
+        <figure class="diagram-card">
+          <svg viewBox="0 0 640 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram Tabung Venturi dan Teorema Torricelli serta gaya angkat sayap pesawat berdasarkan Asas Bernoulli" data-i18n-aria="flu.fig2.aria">
+            <!-- Panel Kiri: Tabung Venturi -->
+            <rect x="10" y="10" width="335" height="210" rx="6" fill="var(--ink-parchment)" stroke="var(--ink-line)" stroke-width="1"/>
+            <text x="24" y="30" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--signal)" data-i18n-text="flu.fig2.p1">1. TABUNG VENTURI (P₁ &gt; P₂, v₂ &gt; v₁)</text>
+            <!-- Pipa Venturi -->
+            <path d="M 28 134 L 118 134 C 142 134 148 152 172 152 L 222 152 C 246 152 252 134 276 134 L 328 134 L 328 192 L 276 192 C 252 192 246 174 222 174 L 172 174 C 148 174 142 192 118 192 L 28 192 Z" fill="rgba(59,130,196,0.2)" stroke="var(--signal)" stroke-width="2"/>
+            <!-- Kolom Manometer 1 (Tinggi = P1 besar) -->
+            <rect x="74" y="48" width="16" height="86" fill="var(--ink-raised)" stroke="var(--chalk)" stroke-width="1.4"/>
+            <rect x="75" y="64" width="14" height="70" fill="rgba(59,130,196,0.45)"/>
+            <text x="68" y="68" text-anchor="end" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="var(--signal)">P₁ tinggi</text>
+            <!-- Kolom Manometer 2 (Rendah = P2 turun) -->
+            <rect x="189" y="48" width="16" height="104" fill="var(--ink-raised)" stroke="var(--chalk)" stroke-width="1.4"/>
+            <rect x="190" y="106" width="14" height="46" fill="rgba(185,56,44,0.45)"/>
+            <text x="212" y="110" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="#b9382c">P₂ turun!</text>
+            <!-- Beda tinggi delta h -->
+            <line x1="94" y1="64" x2="186" y2="64" stroke="var(--medal)" stroke-width="1.1" stroke-dasharray="3 3"/>
+            <line x1="142" y1="64" x2="142" y2="106" stroke="var(--medal)" stroke-width="1.5"/>
+            <line x1="142" y1="106" x2="186" y2="106" stroke="var(--medal)" stroke-width="1.1" stroke-dasharray="3 3"/>
+            <text x="136" y="89" text-anchor="end" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--medal)">Δh</text>
+            <!-- Panah Kecepatan -->
+            <line x1="42" y1="163" x2="80" y2="163" stroke="var(--chalk)" stroke-width="2"/>
+            <polygon points="84,163 76,159 76,167" fill="var(--chalk)"/>
+            <text x="62" y="182" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--chalk)">A₁, v₁</text>
+            <line x1="162" y1="163" x2="226" y2="163" stroke="#b9382c" stroke-width="2.4"/>
+            <polygon points="232,163 223,158 223,168" fill="#b9382c"/>
+            <text x="196" y="209" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="#b9382c">Leher A₂ kecil → v₂ cepat!</text>
+
+            <!-- Panel Kanan: Torricelli & Airfoil -->
+            <rect x="355" y="10" width="275" height="210" rx="6" fill="var(--ink-parchment)" stroke="var(--ink-line)" stroke-width="1"/>
+            <text x="369" y="30" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--medal)" data-i18n-text="flu.fig2.p2">2. TORRICELLI &amp; GAYA ANGKAT</text>
+            <!-- Tangki Torricelli (atas kanan) -->
+            <rect x="372" y="46" width="66" height="82" fill="rgba(59,130,196,0.22)" stroke="var(--chalk)" stroke-width="1.8"/>
+            <line x1="438" y1="92" x2="438" y2="100" stroke="var(--ink-parchment)" stroke-width="3"/>
+            <path d="M 438 96 Q 486 96 508 134" stroke="var(--signal)" stroke-width="2.4" fill="none"/>
+            <line x1="382" y1="46" x2="382" y2="96" stroke="var(--medal)" stroke-width="1.4"/>
+            <text x="390" y="74" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--medal)">h</text>
+            <text x="478" y="88" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--signal)">v = √(2gh)</text>
+            <line x1="368" y1="134" x2="532" y2="134" stroke="var(--ink-line)" stroke-width="1.4"/>
+            <!-- Sayap Pesawat Airfoil (bawah kanan) -->
+            <path d="M 412 184 C 424 166 474 162 544 182 C 492 186 444 190 412 184 Z" fill="var(--chalk-dim)" stroke="var(--chalk)" stroke-width="1.5"/>
+            <path d="M 380 176 Q 456 148 564 176" stroke="var(--signal)" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+            <path d="M 380 192 Q 466 198 564 190" stroke="var(--chalk-mute)" stroke-width="1.4" stroke-dasharray="4 3" fill="none"/>
+            <line x1="476" y1="176" x2="476" y2="146" stroke="#2c7a4b" stroke-width="2.6"/>
+            <polygon points="476,141 471,150 481,150" fill="#2c7a4b"/>
+            <text x="488" y="155" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="#2c7a4b">F_angkat</text>
+            <text x="492" y="211" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--chalk-mute)">v_atas &gt; v_bawah ⇒ P_atas &lt; P_bawah</text>
+          </svg>
+          <figcaption data-i18n="flu.fig2.cap"><strong>Gambar 6.2:</strong> Kiri &mdash; Pada tabung Venturi, penyempitan menaikkan kelajuan $v_2$ sehingga tekanan statis $P_2$ turun ($\Delta P = \rho g \Delta h$). Kanan &mdash; Teorema Torricelli ($v = \sqrt{2gh}$) dan profil sayap pesawat yang menciptakan gaya angkat ke atas.</figcaption>
+        </figure>
+
+        <div class="micro-check" data-answer="C" data-mcid="flu-mc2">
+          <div class="mc-head">
+            <span class="mc-kicker" data-i18n="flu.mc2.k">Cek Pemahaman Cepat &middot; Kontinuitas &amp; Bernoulli</span>
+            <span class="mc-status"></span>
+          </div>
+          <p class="mc-q" data-i18n="flu.mc2.q">Air mengalir tunak dalam pipa mendatar dari bagian lebar berjari-jari $R$ ke bagian sempit berjari-jari $R/2$. Bagaimana kelajuan aliran dan tekanan statis air di bagian sempit?</p>
+          <div class="mc-opts">
+            <button type="button" class="mc-opt" data-opt="A" data-i18n="flu.mc2.a">Kelajuan naik $2\times$, tekanan ikut naik</button>
+            <button type="button" class="mc-opt" data-opt="B" data-i18n="flu.mc2.b">Kelajuan naik $4\times$, tekanan ikut naik</button>
+            <button type="button" class="mc-opt" data-opt="C" data-i18n="flu.mc2.c">Kelajuan naik $4\times$, tekanan justru TURUN</button>
+          </div>
+          <div class="mc-fb" hidden data-i18n="flu.mc2.fb"><strong>Brilian!</strong> Karena luas lingkaran $A = \pi r^2$, jari-jari mengecil setengahnya membuat luas menjadi $\tfrac14\times$ semula, sehingga dari kontinuitas $v_2 = 4 v_1$. Menurut Bernoulli pada pipa mendatar, naiknya energi kinetik $\tfrac12\rho v^2$ dibayar oleh <strong>turunnya tekanan statis $P$</strong>!</div>
+        </div>
+      </div>
+
+      <!-- SECTION 5: LABORATORIUM INTERAKTIF #10 (ARCHIMEDES & VENTURI) -->
+      <div class="lesson-section" id="lab-fluida">
+        <h2 data-i18n="flu.s5.h">Laboratorium Interaktif: Tangki Archimedes &amp; Terowongan Venturi</h2>
+        <p data-i18n="flu.s5.p">Uji langsung dua hukum terbesar mekanika fluida dalam satu laboratorium visual! Di tab pertama, celupkan balok kayu, es, atau aluminium ke minyak, air, hingga raksa sambil memantau Diagram Benda Bebas ($W, F_A, N$) dan persentase tercelup secara langsung. Di tab kedua, sempitkan leher pipa Venturi dan saksikan partikel fluida ngebut sementara kolom tekanan langsung turun!</p>
+        <div class="widget-card reveal" id="widget-fluida">
+          <div class="widget-head">
+            <span class="widget-tag" data-i18n="flu.s5.wt">Simulasi Interaktif &middot; Fluida Statis &amp; Dinamis</span>
+            <h3 data-i18n="flu.s5.wh">Tangki Apung Archimedes &amp; Terowongan Aliran Venturi</h3>
+            <p data-i18n="flu.s5.wp">Selesaikan ketiga misi inkuiri di bawah simulasi untuk mencatat ketuntasan Lab #10 di Dashboard Kemajuanmu.</p>
+          </div>
+          <div class="widget-mount">
+            <p class="w-fallback" data-i18n="w.fallback">Aktifkan JavaScript untuk memainkan laboratorium ini.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 6: CAMBRIDGE PAPER 2 STRUCTURED PRACTICE -->
+      <div class="lesson-section" id="paper2">
+        <h2 data-i18n="flu.p2.h">Latihan Terstruktur Bergaya Cambridge Paper 2</h2>
+        <div class="box cambridge">
+          <span class="box-label" data-i18n="flu.p2.tag">Latihan Terstruktur &middot; Cambridge AS Level 9702 §4.3 (7 Poin)</span>
+          <p data-i18n="flu.p2.intro">Sebuah silinder kayu pejal berpenampang seragam $A = 4{,}0 \times 10^{-3}\text{ m}^2$ dan tinggi total $0{,}25\text{ m}$ terapung tegak diam di atas air laut ($\rho = 1030\text{ kg/m}^3$, gunakan $g = 9{,}81\text{ m/s}^2$). Bagian silinder yang tercelup di bawah permukaan air laut adalah $h = 0{,}18\text{ m}$.</p>
+          <ol style="margin-bottom:0.4rem;">
+            <li data-i18n="flu.p2.q1"><span class="cmd-tag">Explain</span> dalam kerangka tekanan zat cair mengapa timbul gaya apung (<em>upthrust</em>) berarah ke atas pada silinder tersebut. <span class="ms-pts">[2]</span></li>
+            <li data-i18n="flu.p2.q2"><span class="cmd-tag">Calculate</span> tambahan tekanan hidrostatis pada alas bawah silinder terhadap permukaan air, lalu hitung besar gaya apung $F_A$ yang bekerja pada silinder. <span class="ms-pts">[3]</span></li>
+            <li data-i18n="flu.p2.q3"><span class="cmd-tag">Determine</span> massa $m$ dan massa jenis rata-rata $\rho_{\text{kayu}}$ silinder tersebut ($2$ angka penting). <span class="ms-pts">[2]</span></li>
+          </ol>
+          <details class="ms-details">
+            <summary data-i18n="flu.p2.sum">Buka Rubrik Penilaian (Cambridge Mark Scheme &middot; 7 Poin)</summary>
+            <div class="ms-body" data-i18n="flu.p2.ms">
+              <p><strong>(a)</strong> Tekanan zat cair bertambah terhadap kedalaman ($P = \rho g h$), sehingga tekanan pada alas bawah silinder lebih besar daripada tekanan atmosfer di sisi atas <span class="ms-pts">[1]</span>. Selisih tekanan ini menghasilkan resultan gaya neto berarah vertikal ke atas (gaya apung / <em>upthrust</em>) <span class="ms-pts">[1]</span>.</p>
+              <p><strong>(b)</strong> $\Delta P = \rho g h = 1030 \times 9{,}81 \times 0{,}18 = 1818{,}8 \approx \mathbf{1{,}82\text{ kPa}}$ <span class="ms-pts">[1]</span>. Gaya apung $F_A = \Delta P \cdot A = 1818{,}8 \times 4{,}0 \times 10^{-3} = \mathbf{7{,}28\text{ N}}$ (setara $7{,}3\text{ N}$ dalam 2 s.f.) <span class="ms-pts">[2]</span>.</p>
+              <p><strong>(c)</strong> Karena terapung setimbang, $W = mg = F_A \Rightarrow m = \dfrac{7{,}275}{9{,}81} \approx \mathbf{0{,}74\text{ kg}}$ <span class="ms-pts">[1]</span>. Massa jenis kayu: $\rho_{\text{kayu}} = \rho_{\text{laut}}\dfrac{h}{H} = 1030 \times \dfrac{0{,}18}{0{,}25} = 741{,}6 \approx \mathbf{740\text{ kg/m}^3}$ (atau $\frac{0{,}742}{4{,}0\times 10^{-3}\times 0{,}25} \approx 740\text{ kg/m}^3$) <span class="ms-pts">[1]</span>.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- SECTION 7: JEMBATAN OLIMPIADE -->
+      <div class="lesson-section" id="jembatan">
+        <div class="olim-bridge">
+          <div class="olim-bridge-head">
+            <span class="olim-tag" data-i18n="flu.ol.tag">&#9733; Jembatan Olimpiade (OSN / IPhO)</span>
+            <h3 data-i18n="flu.ol.h">Tiga Jurus Fluida Favorit Soal OSN &amp; IPhO</h3>
+          </div>
+          <p data-i18n="flu.ol.p1">Di tingkat Olimpiade, fluida jarang diam di lantai tenang &mdash; wadahnya bisa dipercepat, diputar, atau menahan bendungan raksasa. Simpan tiga jurus klasik ini:</p>
+          <ul class="olim-list">
+            <li data-i18n="flu.ol.1"><strong>Gravitasi Efektif pada Tangki Berakselerasi &amp; Berputar:</strong> Permukaan bebas cairan selalu tegak lurus terhadap vektor gravitasi efektif $\vec{g}_{\text{eff}} = \vec{g} - \vec{a}$. Pada truk yang dipercepat mendatar $a$, permukaan air miring dengan $\tan\theta = a/g$! Pada ember yang diputar dengan kecepatan sudut $\omega$, permukaan cairan membentuk <strong>paraboloida sempurna</strong> $y(r) = \dfrac{\omega^2 r^2}{2g}$!</li>
+            <li data-i18n="flu.ol.2"><strong>Gaya Hidrostatis Total pada Dinding Bendungan:</strong> Karena tekanan hidrostatis naik linear dari $0$ di permukaan ke $\rho g H$ di dasar, tekanan rata-rata pada dinding vertikal selebar $L$ dan tinggi $H$ adalah $\bar{P} = \tfrac12\rho g H$, sehingga gaya total $F = \tfrac12\rho g H^2 L$ (dan titik tangkap torsinya tepat di kedalaman $\tfrac23 H$ dari permukaan!).</li>
+            <li data-i18n="flu.ol.3"><strong>Benda di Batas Dua Cairan &amp; Koreksi Torricelli:</strong> Jika balok mengapung melintasi minyak ($\rho_1$) dan air ($\rho_2$), cukup jumlahkan gaya apung masing-masing bagian: $\rho_b V = \rho_1 V_1 + \rho_2 V_2$. Sedangkan bila lubang tangki tidak teramat kecil dibanding luas tangki ($A_2$ vs $A_1$), kelajuan pancaran eksak dari Bernoulli adalah $v_2 = \sqrt{\dfrac{2gh}{1 - (A_2/A_1)^2}}$!</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SECTION 8: LATIHAN BERTINGKAT (16 SOAL + 3 TEKA-TEKI = 19 SOAL) -->
+      <div class="lesson-section" id="latihan">
+        <h2 data-i18n="flu.qz.h">Latihan Bertingkat: Fluida Statis &amp; Dinamis</h2>
+        <p data-i18n="flu.qz.p">Uji ketajamanmu mulai dari tekanan hidrostatis dan dongkrak Pascal hingga Archimedes, Bernoulli, tangki berakselerasi, dan bendungan OSN.</p>
+        <p class="quiz-note" data-i18n="quiz.noteDefault">Progresmu tersimpan otomatis di peramban perangkat ini.</p>
+
+        <div data-tier-group>
+          <div class="tier-tabs">
+            <button class="tier-tab active" data-tier="mudah" data-i18n="quiz.easy"><span class="dot"></span>Mudah</button>
+            <button class="tier-tab" data-tier="sedang" data-i18n="quiz.medium"><span class="dot"></span>Sedang</button>
+            <button class="tier-tab" data-tier="sulit" data-i18n="quiz.hard"><span class="dot"></span>Sulit</button>
+            <button class="tier-tab" data-tier="olimpiade" data-i18n="quiz.olympiad"><span class="dot"></span>Olimpiade</button>
+          </div>
+
+          <!-- MUDAH -->
+          <div class="tier-panel active" data-tier="mudah">
+            <div class="tier-meta">
+              <div class="tier-score"><span data-i18n="quiz.score">Skor</span> <strong>0/4</strong></div>
+              <div class="tier-progress" aria-hidden="true"><i></i></div>
+              <button class="tier-reset" type="button" data-i18n="quiz.reset">&#8635; Ulangi</button>
+            </div>
+            <div class="quiz-card" data-answer="B" data-qid="flu-m1">
+              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question" data-i18n="flu.m1.q">Seorang penyelam berada pada kedalaman $10\text{ m}$ di bawah permukaan danau air tawar ($\rho = 1000\text{ kg/m}^3$, $g = 10\text{ m/s}^2$, $P_0 = 1{,}0\times 10^5\text{ Pa}$). Berapakah <strong>tekanan mutlak</strong> yang dialami penyelam?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$1{,}0\times 10^5\text{ Pa}$</button>
+                <button class="quiz-option" data-option="B">$2{,}0\times 10^5\text{ Pa}$</button>
+                <button class="quiz-option" data-option="C">$1{,}1\times 10^5\text{ Pa}$</button>
+                <button class="quiz-option" data-option="D">$1{,}0\times 10^4\text{ Pa}$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="flu.m1.fb"><strong></strong>Tekanan hidrostatis $P_{\text{hid}} = \rho g h = 1000 \times 10 \times 10 = 1{,}0\times 10^5\text{ Pa}$. Jangan lupa menambahkan tekanan atmosfer $P_0$ untuk tekanan mutlak: $P = 1{,}0\times 10^5 + 1{,}0\times 10^5 = \mathbf{2{,}0\times 10^5\text{ Pa}}$!</div>
+            </div>
+            <div class="quiz-card" data-answer="C" data-qid="flu-m2">
+              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question" data-i18n="flu.m2.q">Pada dongkrak hidrolik, luas piston kecil $A_1 = 20\text{ cm}^2$ dan luas piston besar $A_2 = 500\text{ cm}^2$. Jika gaya $F_1 = 40\text{ N}$ menekan piston kecil, beban maksimum yang sanggup diangkat piston besar adalah&hellip;</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$250\text{ N}$</button>
+                <button class="quiz-option" data-option="B">$500\text{ N}$</button>
+                <button class="quiz-option" data-option="C">$1000\text{ N}$</button>
+                <button class="quiz-option" data-option="D">$2000\text{ N}$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="flu.m2.fb"><strong></strong>Hukum Pascal: $F_2 = F_1 \dfrac{A_2}{A_1} = 40 \times \dfrac{500}{20} = 40 \times 25 = \mathbf{1000\text{ N}}$ (satuan $\text{cm}^2$ langsung saling mencoret!).</div>
+            </div>
+            <div class="quiz-card" data-answer="A" data-qid="flu-m3">
+              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question" data-i18n="flu.m3.q">Sebuah batu bervolume $2{,}0\times 10^{-3}\text{ m}^3$ dicelupkan seluruhnya ke dalam air ($\rho = 1000\text{ kg/m}^3$, $g = 10\text{ m/s}^2$). Berapakah besar gaya apung (<em>upthrust</em>) yang bekerja pada batu?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$20\text{ N}$</button>
+                <button class="quiz-option" data-option="B">$2\text{ N}$</button>
+                <button class="quiz-option" data-option="C">$200\text{ N}$</button>
+                <button class="quiz-option" data-option="D">$5\text{ N}$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="flu.m3.fb"><strong></strong>Hukum Archimedes: $F_A = \rho_f g V_{\text{tercelup}} = 1000 \times 10 \times 2{,}0\times 10^{-3} = \mathbf{20\text{ N}}$.</div>
+            </div>
+            <div class="quiz-card" data-answer="D" data-qid="flu-m4">
+              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question" data-i18n="flu.m4.q">Air mengalir melalui pipa berpenampang $A_1 = 6\text{ cm}^2$ dengan kelajuan $v_1 = 2\text{ m/s}$, lalu masuk ke pipa lebih sempit $A_2 = 2\text{ cm}^2$. Berapakah kelajuan air $v_2$ di pipa sempit?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$0{,}67\text{ m/s}$</button>
+                <button class="quiz-option" data-option="B">$3\text{ m/s}$</button>
+                <button class="quiz-option" data-option="C">$4\text{ m/s}$</button>
+                <button class="quiz-option" data-option="D">$6\text{ m/s}$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="flu.m4.fb"><strong></strong>Persamaan kontinuitas: $A_1 v_1 = A_2 v_2 \Rightarrow v_2 = \dfrac{6 \times 2}{2} = \mathbf{6\text{ m/s}}$.</div>
+            </div>
+            <div class="tier-complete" hidden data-i18n="flu.m.done"><strong>Tingkat Mudah selesai!</strong> Skor kamu <span data-final>0 dari 4</span>. Lanjut ke Tingkat Sedang!</div>
+          </div>
+
+          <!-- SEDANG -->
+          <div class="tier-panel" data-tier="sedang">
+            <div class="tier-meta">
+              <div class="tier-score"><span data-i18n="quiz.score">Skor</span> <strong>0/4</strong></div>
+              <div class="tier-progress" aria-hidden="true"><i></i></div>
+              <button class="tier-reset" type="button" data-i18n="quiz.reset">&#8635; Ulangi</button>
+            </div>
+            <div class="quiz-card" data-answer="C" data-qid="flu-s1">
+              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question" data-i18n="flu.s1.q">Pada sebuah pipa-U berisi air ($\rho_{\text{air}} = 1000\text{ kg/m}^3$), kaki kiri dituangi minyak setinggi $h_1 = 10\text{ cm}$. Jika kolom air di kaki kanan yang setinggi bidang batas adalah $h_2 = 8\text{ cm}$, berapakah massa jenis minyak?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$1250\text{ kg/m}^3$</button>
+                <button class="quiz-option" data-option="B">$900\text{ kg/m}^3$</button>
+                <button class="quiz-option" data-option="C">$800\text{ kg/m}^3$</button>
+                <button class="quiz-option" data-option="D">$750\text{ kg/m}^3$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="flu.s1.fb"><strong></strong>Kesetimbangan tekanan pada garis batas horizontal: $\rho_1 h_1 = \rho_2 h_2 \Rightarrow \rho_{\text{minyak}}(10) = 1000(8) \Rightarrow \rho_{\text{minyak}} = \mathbf{800\text{ kg/m}^3}$.</div>
+            </div>
+            <div class="quiz-card" data-answer="A" data-qid="flu-s2">
+              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question" data-i18n="flu.s2.q">Sebuah patung logam ditimbang di udara menunjukkan berat $50\text{ N}$, tetapi saat dicelupkan seluruhnya ke dalam air ($\rho = 1000\text{ kg/m}^3$, $g = 10\text{ m/s}^2$) neraca pegas hanya membaca $40\text{ N}$. Berapakah massa jenis logam tersebut?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$5000\text{ kg/m}^3$</button>
+                <button class="quiz-option" data-option="B">$4000\text{ kg/m}^3$</button>
+                <button class="quiz-option" data-option="C">$2500\text{ kg/m}^3$</button>
+                <button class="quiz-option" data-option="D">$1250\text{ kg/m}^3$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="flu.s2.fb"><strong></strong>Trik mahkota Raja Hiero! Gaya apung $F_A = 50 - 40 = 10\text{ N}$. Karena $\dfrac{W}{F_A} = \dfrac{\rho_b g V}{\rho_f g V} = \dfrac{\rho_b}{\rho_f}$, langsung didapat $\rho_b = \dfrac{50}{10} \times 1000 = \mathbf{5000\text{ kg/m}^3}$!</div>
+            </div>
+            <div class="quiz-card" data-answer="D" data-qid="flu-s3">
+              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question" data-i18n="flu.s3.q">Sebuah balok kayu bermassa jenis $\rho_{\text{kayu}} = 750\text{ kg/m}^3$ terapung di kolam air tawar ($\rho_{\text{air}} = 1000\text{ kg/m}^3$). Berapa persen volume balok yang <strong>muncul di atas</strong> permukaan air?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$75\%$</button>
+                <button class="quiz-option" data-option="B">$50\%$</button>
+                <button class="quiz-option" data-option="C">$33\%$</button>
+                <button class="quiz-option" data-option="D">$25\%$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="flu.s3.fb"><strong></strong>Hati-hati baca soal! Bagian <em>tercelup</em> $= \rho_b/\rho_f = 750/1000 = 75\%$. Jadi bagian yang <strong>muncul di atas air</strong> adalah $100\% - 75\% = \mathbf{25\%}$!</div>
+            </div>
+            <div class="quiz-card" data-answer="B" data-qid="flu-s4">
+              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question" data-i18n="flu.s4.q">Sebuah tangki air sangat lebar terbuka di atasnya memiliki lubang bocor kecil pada kedalaman $h = 5\text{ m}$ di bawah permukaan air ($g = 10\text{ m/s}^2$). Berapakah kelajuan semburan air keluar lubang (Teorema Torricelli)?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$5\text{ m/s}$</button>
+                <button class="quiz-option" data-option="B">$10\text{ m/s}$</button>
+                <button class="quiz-option" data-option="C">$50\text{ m/s}$</button>
+                <button class="quiz-option" data-option="D">$100\text{ m/s}$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="flu.s4.fb"><strong></strong>Teorema Torricelli (kasus khusus Bernoulli dengan $P_1 = P_2 = P_0$ dan $v_1 \approx 0$): $v = \sqrt{2gh} = \sqrt{2 \times 10 \times 5} = \sqrt{100} = \mathbf{10\text{ m/s}}$ (sama persis seperti kelajuan jatuh bebas dari ketinggian $h$!).</div>
+            </div>
+            <div class="tier-complete" hidden data-i18n="flu.s.done"><strong>Tingkat Sedang selesai!</strong> Skor kamu <span data-final>0 dari 4</span>. Lanjut ke Tingkat Sulit!</div>
+          </div>
+
+          <!-- SULIT -->
+          <div class="tier-panel" data-tier="sulit">
+            <div class="tier-meta">
+              <div class="tier-score"><span data-i18n="quiz.score">Skor</span> <strong>0/4</strong></div>
+              <div class="tier-progress" aria-hidden="true"><i></i></div>
+              <button class="tier-reset" type="button" data-i18n="quiz.reset">&#8635; Ulangi</button>
+            </div>
+            <div class="quiz-card" data-answer="C" data-qid="flu-x1">
+              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question" data-i18n="flu.x1.q">Piston hidrolik berbentuk silinder memiliki jari-jari kecil $r_1 = 4\text{ cm}$ dan jari-jari besar $r_2 = 12\text{ cm}$. Berapa gaya minimum $F_1$ yang diperlukan untuk mengangkat mobil seberat $9000\text{ N}$?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$3000\text{ N}$</button>
+                <button class="quiz-option" data-option="B">$1500\text{ N}$</button>
+                <button class="quiz-option" data-option="C">$1000\text{ N}$</button>
+                <button class="quiz-option" data-option="D">$450\text{ N}$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="flu.x1.fb"><strong></strong>Luas lingkaran sebanding kuadrat jari-jari ($A = \pi r^2$)! Karena $r_2/r_1 = 12/4 = 3$, maka $A_2/A_1 = 3^2 = 9$, sehingga $F_1 = 9000 / 9 = \mathbf{1000\text{ N}}$!</div>
+            </div>
+            <div class="quiz-card" data-answer="A" data-qid="flu-x2">
+              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question" data-i18n="flu.x2.q">Air ($\rho = 1000\text{ kg/m}^3$) mengalir dalam pipa mendatar dari bagian bertekanan $P_1 = 120\text{ kPa}$ dan kelajuan $v_1 = 2\text{ m/s}$ menuju penyempitan dengan kelajuan $v_2 = 6\text{ m/s}$. Berapakah tekanan $P_2$ di bagian sempit?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$104\text{ kPa}$</button>
+                <button class="quiz-option" data-option="B">$136\text{ kPa}$</button>
+                <button class="quiz-option" data-option="C">$112\text{ kPa}$</button>
+                <button class="quiz-option" data-option="D">$88\text{ kPa}$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="flu.x2.fb"><strong></strong>Bernoulli mendatar: $P_2 = P_1 - \tfrac12\rho(v_2^2 - v_1^2) = 120\,000 - 500(36 - 4) = 120\,000 - 16\,000 = \mathbf{104\text{ kPa}}$.</div>
+            </div>
+            <div class="quiz-card" data-answer="B" data-qid="flu-x3">
+              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question" data-i18n="flu.x3.q">Tangki air terbuka setinggi $H = 4\text{ m}$ diletakkan di atas lantai datar. Di kedalaman berapakah $h$ di bawah permukaan air sebuah lubang kecil harus dibuat agar jarak pancaran mendatar $x$ di lantai <strong>maksimum</strong>, dan berapa nilai $x_{\text{maks}}$?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A" data-i18n="flu.x3.a">$h = 1\text{ m}$, $x_{\text{maks}} = 2\text{ m}$</button>
+                <button class="quiz-option" data-option="B" data-i18n="flu.x3.b">$h = 2\text{ m}$, $x_{\text{maks}} = 4\text{ m}$</button>
+                <button class="quiz-option" data-option="C" data-i18n="flu.x3.c">$h = 3\text{ m}$, $x_{\text{maks}} = 3\text{ m}$</button>
+                <button class="quiz-option" data-option="D" data-i18n="flu.x3.d">$h = 2\text{ m}$, $x_{\text{maks}} = 2\text{ m}$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="flu.x3.fb"><strong></strong>Kelajuan pancaran $v = \sqrt{2gh}$ dan waktu jatuh dari ketinggian $(H-h)$ adalah $t = \sqrt{2(H-h)/g}$. Maka $x = vt = 2\sqrt{h(H-h)}$. Hasil kali $h(H-h)$ maksimum tepat di tengah $h = H/2 = \mathbf{2\text{ m}}$, menghasilkan $x_{\text{maks}} = H = \mathbf{4\text{ m}}$!</div>
+            </div>
+            <div class="quiz-card" data-answer="D" data-qid="flu-x4">
+              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question" data-i18n="flu.x4.q">Sayap pesawat seluas $A = 40\text{ m}^2$ dilalui udara ($\rho = 1{,}2\text{ kg/m}^3$) dengan kelajuan $v_{\text{atas}} = 100\text{ m/s}$ di sisi atas dan $v_{\text{bawah}} = 80\text{ m/s}$ di sisi bawah. Berapakah gaya angkat neto sayap tersebut?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$48{,}0\text{ kN}$</button>
+                <button class="quiz-option" data-option="B">$172{,}8\text{ kN}$</button>
+                <button class="quiz-option" data-option="C">$9{,}6\text{ kN}$</button>
+                <button class="quiz-option" data-option="D">$86{,}4\text{ kN}$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="flu.x4.fb"><strong></strong>$F_{\text{angkat}} = \Delta P \cdot A = \tfrac12\rho(v_{\text{atas}}^2 - v_{\text{bawah}}^2)A = 0{,}5(1{,}2)(10\,000 - 6400)(40) = 0{,}6 \times 3600 \times 40 = \mathbf{86\,400\text{ N} = 86{,}4\text{ kN}}$!</div>
+            </div>
+            <div class="tier-complete" hidden data-i18n="flu.x.done"><strong>Tingkat Sulit ditaklukkan!</strong> Skor kamu <span data-final>0 dari 4</span>. Tantang dirimu di Tingkat Olimpiade!</div>
+          </div>
+
+          <!-- OLIMPIADE -->
+          <div class="tier-panel" data-tier="olimpiade">
+            <div class="tier-meta">
+              <div class="tier-score"><span data-i18n="quiz.score">Skor</span> <strong>0/4</strong></div>
+              <div class="tier-progress" aria-hidden="true"><i></i></div>
+              <button class="tier-reset" type="button" data-i18n="quiz.reset">&#8635; Ulangi</button>
+            </div>
+            <div class="quiz-card" data-answer="B" data-qid="flu-o1">
+              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question" data-i18n="flu.o1.q">Sebuah tangki terbuka berisi air dipercepat mendatar ke kanan dengan percepatan konstan $a = g/\sqrt{3}$. Berapakah sudut kemiringan permukaan air terhadap bidang datar?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$60^\circ$</button>
+                <button class="quiz-option" data-option="B">$30^\circ$</button>
+                <button class="quiz-option" data-option="C">$45^\circ$</button>
+                <button class="quiz-option" data-option="D">$15^\circ$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="flu.o1.fb"><strong></strong>Dalam kerangka tangki, gravitasi efektif miring ke belakang bawah dengan $\tan\theta = \dfrac{a}{g} = \dfrac{1}{\sqrt{3}} \Rightarrow \theta = \mathbf{30^\circ}$ (sisi belakang tangki naik lebih tinggi!).</div>
+            </div>
+            <div class="quiz-card" data-answer="C" data-qid="flu-o2">
+              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question" data-i18n="flu.o2.q">Sebuah kubus pejal berada setimbang tepat di bidang batas minyak ($\rho_1 = 800\text{ kg/m}^3$) di atas dan air ($\rho_2 = 1000\text{ kg/m}^3$) di bawah, sehingga $60\%$ volumenya tercelup dalam air dan $40\%$ dalam minyak. Berapakah massa jenis kubus?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$880\text{ kg/m}^3$</button>
+                <button class="quiz-option" data-option="B">$900\text{ kg/m}^3$</button>
+                <button class="quiz-option" data-option="C">$920\text{ kg/m}^3$</button>
+                <button class="quiz-option" data-option="D">$960\text{ kg/m}^3$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="flu.o2.fb"><strong></strong>Kesetimbangan dua gaya apung: $\rho_b V g = \rho_1 (0{,}4V)g + \rho_2 (0{,}6V)g \Rightarrow \rho_b = 0{,}4(800) + 0{,}6(1000) = 320 + 600 = \mathbf{920\text{ kg/m}^3}$!</div>
+            </div>
+            <div class="quiz-card" data-answer="A" data-qid="flu-o3">
+              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question" data-i18n="flu.o3.q">Sebuah bendungan vertikal selebar $L = 20\text{ m}$ menahan waduk air ($\rho = 1000\text{ kg/m}^3$, $g = 10\text{ m/s}^2$) setinggi $H = 10\text{ m}$. Berapakah <strong>gaya hidrostatis horizontal total</strong> yang mendorong dinding bendungan?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$10\text{ MN}$</button>
+                <button class="quiz-option" data-option="B">$20\text{ MN}$</button>
+                <button class="quiz-option" data-option="C">$5\text{ MN}$</button>
+                <button class="quiz-option" data-option="D">$2\text{ MN}$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="flu.o3.fb"><strong></strong>Tekanan naik linear dari $0$ ke $\rho g H$, sehingga tekanan rata-rata $\bar{P} = \tfrac12\rho g H$. Maka $F = \bar{P}\cdot(HL) = \tfrac12\rho g H^2 L = 0{,}5(1000)(10)(100)(20) = 1{,}0\times 10^7\text{ N} = \mathbf{10\text{ MN}}$!</div>
+            </div>
+            <div class="quiz-card" data-answer="D" data-qid="flu-o4">
+              <div class="quiz-head"><span class="quiz-number">4</span><p class="quiz-question" data-i18n="flu.o4.q">Sebuah silinder berisi air berjari-jari $R = 0{,}20\text{ m}$ diputar pada sumbu vertikalnya dengan kecepatan sudut $\omega = 10\text{ rad/s}$ ($g = 10\text{ m/s}^2$). Berapakah selisih ketinggian air antara dinding tepi dan pusat silinder?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A">$0{,}40\text{ m}$</button>
+                <button class="quiz-option" data-option="B">$0{,}10\text{ m}$</button>
+                <button class="quiz-option" data-option="C">$0{,}05\text{ m}$</button>
+                <button class="quiz-option" data-option="D">$0{,}20\text{ m}$</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="flu.o4.fb"><strong></strong>Profil paraboloida fluida berputar memenuhi $y(r) = \dfrac{\omega^2 r^2}{2g}$. Pada tepi $r = R$: $\Delta h = \dfrac{10^2 \times (0{,}20)^2}{2 \times 10} = \dfrac{4}{20} = \mathbf{0{,}20\text{ m}}$!</div>
+            </div>
+            <div class="tier-complete" hidden data-i18n="flu.o.done"><strong>Tingkat Olimpiade selesai!</strong> Skor kamu <span data-final>0 dari 4</span>. Penguasaan mekanika fluidamu sudah setara OSN!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEKA-TEKI FLUIDA -->
+      <div class="lesson-section" id="teka-teki">
+        <h2 data-i18n="flu.tt.h">Teka-Teki Paradoks Fluida</h2>
+        <p data-i18n="flu.tt.p">Tiga teka-teki klasik yang sering menjebak mahasiswa fisika sekalipun &mdash; pecahkan murni dengan intuisi Archimedes dan Bernoulli!</p>
+        <div data-tier-group>
+          <div class="tier-tabs">
+            <button class="tier-tab active" data-tier="teka-teki" data-i18n="quiz.riddles"><span class="dot"></span>Teka-Teki</button>
+          </div>
+          <div class="tier-panel active" data-tier="teka-teki">
+            <div class="tier-meta">
+              <div class="tier-score"><span data-i18n="quiz.score">Skor</span> <strong>0/3</strong></div>
+              <div class="tier-progress" aria-hidden="true"><i></i></div>
+              <button class="tier-reset" type="button" data-i18n="quiz.reset">&#8635; Ulangi</button>
+            </div>
+            <div class="quiz-card" data-answer="B" data-qid="flu-tt1">
+              <div class="quiz-head"><span class="quiz-number">1</span><p class="quiz-question" data-i18n="flu.tt1.q">Segelas air tawar diisi hingga tepat penuh ke bibir gelas dengan sebutir es batu murni terapung di atasnya (sebagian es menonjol di atas bibir gelas). Saat seluruh es mencair, apakah air akan meluap?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A" data-i18n="flu.tt1.a">Ya, meluap karena es tadinya menonjol keluar</button>
+                <button class="quiz-option" data-option="B" data-i18n="flu.tt1.b">Tidak! Tinggi permukaan air tetap sama persis sampai ke bibir gelas</button>
+                <button class="quiz-option" data-option="C" data-i18n="flu.tt1.c">Permukaan air justru turun drastis</button>
+                <button class="quiz-option" data-option="D" data-i18n="flu.tt1.d">Tergantung suhu ruangannya</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="flu.tt1.fb"><strong></strong>Saat terapung, es mendesak air yang beratnya sama dengan berat es itu sendiri ($V_{\text{desak}} = m_{\text{es}}/\rho_{\text{air}}$). Ketika mencair, massa es berubah menjadi air dengan volume persis $V_{\text{leleh}} = m_{\text{es}}/\rho_{\text{air}}$ &mdash; pas mengisi lubang bekas celupannya tanpa meluap setetes pun!</div>
+            </div>
+            <div class="quiz-card" data-answer="C" data-qid="flu-tt2">
+              <div class="quiz-head"><span class="quiz-number">2</span><p class="quiz-question" data-i18n="flu.tt2.q"><strong>Teka-Teki Perahu &amp; Jangkar:</strong> Kamu mendayung perahu di kolam renang kecil sambil membawa sebuah batu granit berat di dalam perahu. Jika batu itu kamu lempar ke air hingga tenggelam ke dasar kolam, apa yang terjadi pada tinggi permukaan air kolam?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A" data-i18n="flu.tt2.a">Naik, karena batu masuk ke dalam air</button>
+                <button class="quiz-option" data-option="B" data-i18n="flu.tt2.b">Tetap sama persis</button>
+                <button class="quiz-option" data-option="C" data-i18n="flu.tt2.c">TURUN! Di dalam perahu batu mendesak air lebih banyak daripada saat tenggelam</button>
+                <button class="quiz-option" data-option="D" data-i18n="flu.tt2.d">Naik lalu turun lagi</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="flu.tt2.fb"><strong></strong>Paradoks legendaris George Gamow! Saat berada di dalam perahu (terapung), batu mendesak air seberat massanya: $V_1 = m/\rho_{\text{air}}$. Saat tenggelam di dasar, batu hanya mendesak air sebesar volumenya sendiri: $V_2 = m/\rho_{\text{batu}}$. Karena $\rho_{\text{batu}} &gt; \rho_{\text{air}}$, maka $V_2 &lt; V_1$ &mdash; permukaan kolam <strong>TURUN</strong>!</div>
+            </div>
+            <div class="quiz-card" data-answer="A" data-qid="flu-tt3">
+              <div class="quiz-head"><span class="quiz-number">3</span><p class="quiz-question" data-i18n="flu.tt3.q">Pegang dua lembar kertas HVS sejajar berjarak $3\text{ cm}$ di depan mulutmu, lalu tiup udara kencang lurus tepat di <em>celah di antara keduanya</em>. Apa yang terjadi pada kedua kertas?</p></div>
+              <div class="quiz-options">
+                <button class="quiz-option" data-option="A" data-i18n="flu.tt3.a">Keduanya justru saling MENDEKAT menempel karena tekanan udara di celah turun!</button>
+                <button class="quiz-option" data-option="B" data-i18n="flu.tt3.b">Keduanya terdorong saling menjauh lebar</button>
+                <button class="quiz-option" data-option="C" data-i18n="flu.tt3.c">Keduanya diam tidak terpengaruh</button>
+                <button class="quiz-option" data-option="D" data-i18n="flu.tt3.d">Hanya kertas kanan yang bergerak</button>
+              </div>
+              <div class="quiz-feedback" hidden data-i18n="flu.tt3.fb"><strong></strong>Demonstrasi Asas Bernoulli paling mudah di rumah! Aliran udara kencang di antara kedua kertas menurunkan tekanan statis di celah, sehingga tekanan atmosfer yang lebih besar di sisi luar langsung mendorong kedua kertas saling merapat (alasan sama mengapa dua kapal laut dilarang berlayar terlalu dekat sejajar!).</div>
+            </div>
+            <div class="tier-complete" hidden data-i18n="flu.tt.done"><strong>Teka-Teki Fluida selesai!</strong> Kamu menjawab benar <span data-final>0 dari 3</span> soal.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 9: VIDEO PEMBELAJARAN (8 VIDEO TERVERIFIKASI -> AURELIA VIDEO THEATER) -->
+      <div class="lesson-section" id="video-belajar">
+        <span class="vid-kicker-top" data-i18n="vid.kicker">Video Pembelajaran Berbahasa Inggris &middot; Selaras Cambridge</span>
+        <h2 data-i18n="flu.vid.h">Video Pembelajaran Fluida (English)</h2>
+        <p data-i18n="flu.vid.p">Pelajari massa jenis, tekanan hidrostatis, gaya apung Archimedes (<em>upthrust</em>), Hukum Pascal, persamaan kontinuitas, dan Asas Bernoulli melalui 8 video kurasi berikut. Klik judul mana pun di daftar putar untuk memuatnya di layar utama.</p>
+        <div class="vid-legend">
+          <span><span class="vid-badge cambridge">Cambridge</span> <span data-i18n="vid.legendC">Mengikuti silabus Cambridge (IGCSE 0625 / AS &amp; A Level 9702)</span></span>
+          <span><span class="vid-badge general" data-i18n="vid.support">Pendukung</span> <span data-i18n="vid.legendG">Rujukan pendukung dari kanal tepercaya (umum / A Level board lain)</span></span>
+        </div>
+        <article class="vid-card vid-feature">
+          <a class="yt-lite" href="https://www.youtube.com/watch?v=vDxuavgmdhI" data-yt="vDxuavgmdhI" target="_blank" rel="noopener noreferrer" aria-label="&#9654; Unit 4 Forces, Density and Pressure &mdash; Pla Academy (YouTube)">
+            <img src="https://i.ytimg.com/vi/vDxuavgmdhI/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+            <span class="yt-play" aria-hidden="true"></span>
+            <span class="yt-dur">40:27</span>
+          </a>
+          <div class="vid-body">
+            <span class="vid-kicker" data-i18n="vid.featured">Video Utama &middot; Kuliah Satu Unit Penuh</span>
+            <div class="vid-tags"><span class="vid-badge cambridge">Cambridge AS &amp; A Level 9702</span><span class="vid-lang">EN</span></div>
+            <h4 class="vid-title">Unit 4 &middot; Forces, Density, Pressure &amp; Upthrust</h4>
+            <span class="vid-channel">Pla Academy</span>
+            <p data-i18n="flu.vid.v_vDxuavgmdhI">Kuliah utuh Topik 4 silabus Cambridge 9702: massa jenis, tekanan hidrostatis $\Delta P = \rho g \Delta h$, penurunan gaya apung (<em>upthrust</em>), serta latihan soal bertahap ala Paper 2.</p>
+            <a class="vid-rel" href="#hidrostatis"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="flu.nav2">Tekanan Hidrostatis &amp; Pascal</span></a>
+          </div>
+        </article>
+        <div class="vid-grid">
+          <article class="vid-card">
+            <a class="yt-lite" href="https://www.youtube.com/watch?v=WWD7T9SWC6Y" data-yt="WWD7T9SWC6Y" target="_blank" rel="noopener noreferrer" aria-label="&#9654; 4.3b Pressure as Force per Unit Area &mdash; ETphysics (YouTube)">
+              <img src="https://i.ytimg.com/vi/WWD7T9SWC6Y/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+              <span class="yt-play" aria-hidden="true"></span>
+              <span class="yt-dur">8:14</span>
+            </a>
+            <div class="vid-body">
+              <div class="vid-tags"><span class="vid-badge cambridge">Cambridge AS Level 9702</span><span class="vid-lang">EN</span></div>
+              <h4 class="vid-title">4.3b Pressure as Force per Unit Area</h4>
+              <span class="vid-channel">ETphysics</span>
+              <p data-i18n="flu.vid.v_WWD7T9SWC6Y">Konsep presisi tekanan pada zat padat dan kolom fluida, konversi satuan luas $\text{cm}^2 \leftrightarrow \text{m}^2$, dan bedah soal pilihan ganda 9702.</p>
+              <a class="vid-rel" href="#hidrostatis"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="flu.nav2">Tekanan Hidrostatis &amp; Pascal</span></a>
+            </div>
+          </article>
+          <article class="vid-card">
+            <a class="yt-lite" href="https://www.youtube.com/watch?v=v8nuUiEWmag" data-yt="v8nuUiEWmag" target="_blank" rel="noopener noreferrer" aria-label="&#9654; 4.4a Upthrust Buoyant Force (Archimedes Principle) &mdash; ETphysics (YouTube)">
+              <img src="https://i.ytimg.com/vi/v8nuUiEWmag/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+              <span class="yt-play" aria-hidden="true"></span>
+              <span class="yt-dur">18:47</span>
+            </a>
+            <div class="vid-body">
+              <div class="vid-tags"><span class="vid-badge cambridge">Cambridge AS Level 9702</span><span class="vid-lang">EN</span></div>
+              <h4 class="vid-title">4.4a Upthrust &amp; Archimedes&rsquo; Principle</h4>
+              <span class="vid-channel">ETphysics</span>
+              <p data-i18n="flu.vid.v_v8nuUiEWmag">Penurunan $F_A = \rho g V$ dari selisih tekanan sisi bawah–atas beserta pembahasan past-paper asli Cambridge 9702 untuk silinder terapung &amp; digantung tali.</p>
+              <a class="vid-rel" href="#archimedes"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="flu.nav3">Archimedes, Permukaan &amp; Stokes</span></a>
+            </div>
+          </article>
+          <article class="vid-card">
+            <a class="yt-lite" href="https://www.youtube.com/watch?v=KPMGB4CJ1hE" data-yt="KPMGB4CJ1hE" target="_blank" rel="noopener noreferrer" aria-label="&#9654; Unit 1 Pressure &mdash; Cambridge IGCSE Physics 0625 (YouTube)">
+              <img src="https://i.ytimg.com/vi/KPMGB4CJ1hE/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+              <span class="yt-play" aria-hidden="true"></span>
+              <span class="yt-dur">32:10</span>
+            </a>
+            <div class="vid-body">
+              <div class="vid-tags"><span class="vid-badge cambridge">Cambridge IGCSE 0625</span><span class="vid-lang">EN</span></div>
+              <h4 class="vid-title">Unit 1.8 &middot; Pressure in Solids, Liquids &amp; Barometers</h4>
+              <span class="vid-channel">Dr. Karim Onsy</span>
+              <p data-i18n="flu.vid.v_KPMGB4CJ1hE">Kupas tuntas Topik 1.8 IGCSE 0625: tekanan di zat cair $P = \rho g h$, barometer raksa, manometer pipa-U, dan contoh soal terstruktur.</p>
+              <a class="vid-rel" href="#paper2"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="flu.nav6">Latihan Cambridge Paper 2</span></a>
+            </div>
+          </article>
+          <article class="vid-card">
+            <a class="yt-lite" href="https://www.youtube.com/watch?v=b5SqYuWT4-4" data-yt="b5SqYuWT4-4" target="_blank" rel="noopener noreferrer" aria-label="&#9654; Fluids at Rest: Crash Course Physics #14 (YouTube)">
+              <img src="https://i.ytimg.com/vi/b5SqYuWT4-4/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+              <span class="yt-play" aria-hidden="true"></span>
+              <span class="yt-dur">9:58</span>
+            </a>
+            <div class="vid-body">
+              <div class="vid-tags"><span class="vid-badge general" data-i18n="vid.support">Pendukung</span><span class="vid-lang">EN</span></div>
+              <h4 class="vid-title">Fluids at Rest (Crash Course Physics #14)</h4>
+              <span class="vid-channel">CrashCourse</span>
+              <p data-i18n="flu.vid.v_b5SqYuWT4_4">Visualisasi animasi padat tentang tekanan atmosfer, Hukum Pascal pada sistem rem hidrolik, dan gaya apung Archimedes dalam 10 menit.</p>
+              <a class="vid-rel" href="#hidrostatis"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="flu.nav2">Tekanan Hidrostatis &amp; Pascal</span></a>
+            </div>
+          </article>
+          <article class="vid-card">
+            <a class="yt-lite" href="https://www.youtube.com/watch?v=fJefjG3xhW0" data-yt="fJefjG3xhW0" target="_blank" rel="noopener noreferrer" aria-label="&#9654; Fluids in Motion: Crash Course Physics #15 (YouTube)">
+              <img src="https://i.ytimg.com/vi/fJefjG3xhW0/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+              <span class="yt-play" aria-hidden="true"></span>
+              <span class="yt-dur">9:47</span>
+            </a>
+            <div class="vid-body">
+              <div class="vid-tags"><span class="vid-badge general" data-i18n="vid.support">Pendukung</span><span class="vid-lang">EN</span></div>
+              <h4 class="vid-title">Fluids in Motion: Continuity &amp; Bernoulli (#15)</h4>
+              <span class="vid-channel">CrashCourse</span>
+              <p data-i18n="flu.vid.v_fJefjG3xhW0">Penurunan Persamaan Kontinuitas, Asas Bernoulli dari usaha-energi, serta Teorema Torricelli dengan animasi aliran yang super jernih.</p>
+              <a class="vid-rel" href="#dinamis"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="flu.nav4">Kontinuitas &amp; Asas Bernoulli</span></a>
+            </div>
+          </article>
+          <article class="vid-card">
+            <a class="yt-lite" href="https://www.youtube.com/watch?v=16HDJNoXQII" data-yt="16HDJNoXQII" target="_blank" rel="noopener noreferrer" aria-label="&#9654; Fluids, Buoyancy, and Archimedes' Principle &mdash; Professor Dave Explains (YouTube)">
+              <img src="https://i.ytimg.com/vi/16HDJNoXQII/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+              <span class="yt-play" aria-hidden="true"></span>
+              <span class="yt-dur">4:16</span>
+            </a>
+            <div class="vid-body">
+              <div class="vid-tags"><span class="vid-badge general" data-i18n="vid.support">Pendukung</span><span class="vid-lang">EN</span></div>
+              <h4 class="vid-title">Fluids, Buoyancy &amp; Archimedes&rsquo; Principle</h4>
+              <span class="vid-channel">Professor Dave Explains</span>
+              <p data-i18n="flu.vid.v_16HDJNoXQII">Ringkasan cepat 4 menit tentang perbandingan massa jenis, syarat benda terapung vs tenggelam, dan contoh hitung gaya apung.</p>
+              <a class="vid-rel" href="#lab-fluida"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="flu.nav5">Lab Apung &amp; Venturi</span></a>
+            </div>
+          </article>
+          <article class="vid-card">
+            <a class="yt-lite" href="https://www.youtube.com/watch?v=ijj58xD5fDI" data-yt="ijj58xD5fDI" target="_blank" rel="noopener noreferrer" aria-label="&#9654; How Taking a Bath Led to Archimedes' Principle &mdash; TED-Ed (YouTube)">
+              <img src="https://i.ytimg.com/vi/ijj58xD5fDI/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+              <span class="yt-play" aria-hidden="true"></span>
+              <span class="yt-dur">3:01</span>
+            </a>
+            <div class="vid-body">
+              <div class="vid-tags"><span class="vid-badge general" data-i18n="vid.support">Pendukung</span><span class="vid-lang">EN</span></div>
+              <h4 class="vid-title">How Taking a Bath Led to Archimedes&rsquo; Principle</h4>
+              <span class="vid-channel">TED-Ed</span>
+              <p data-i18n="flu.vid.v_ijj58xD5fDI">Kisah legendaris mahkota emas Raja Hiero II dan bagaimana Archimedes memecahkan misteri volume tak beraturan lewat teriakan <em>&ldquo;Eureka!&rdquo;</em>.</p>
+              <a class="vid-rel" href="#teka-teki"><span data-i18n="vid.related">Terkait:</span> <span data-i18n="flu.nav9">Teka-Teki Fluida</span></a>
+            </div>
+          </article>
+        </div>
+        <p class="vid-note" data-i18n="vid.note"><strong>Tips:</strong> aktifkan subtitle bahasa Inggris (CC) dan perlambat ke 0,75&times; bila perlu. Video diputar langsung dari YouTube dalam mode privasi (youtube-nocookie.com) dan baru dimuat saat tombol putar ditekan. Hak cipta sepenuhnya milik kanal masing-masing; Khusni Academy hanya menyematkannya sebagai rujukan belajar.</p>
+      </div>
+
+      <!-- SECTION 10: RUJUKAN LANJUT -->
+      <div class="lesson-section" id="rujukan-bab">
+        <h2 data-i18n="flu.ref.h">Jelajahi Lebih Lanjut</h2>
+        <div class="ext-grid">
+          <a class="ext-card" href="https://www.feynmanlectures.caltech.edu/II_40.html" target="_blank" rel="noopener noreferrer">
+            <div class="ext-head"><span class="ext-domain gold">feynmanlectures.caltech.edu</span><span class="ext-arrow">&#8599;</span></div>
+            <h4 data-i18n="flu.ref.c1h">Feynman Lectures Vol. II Bab 40: The Flow of Dry Water</h4>
+            <p data-i18n="flu.ref.c1p">Kuliah klasik Feynman tentang fluida ideal tak kental, persamaan Bernoulli, hingga mengapa &ldquo;air kering&rdquo; berbeda dari fluida nyata berviskositas.</p>
+            <span class="ext-meta" data-i18n="flu.ref.c1m">Bacaan Klasik</span>
+          </a>
+          <a class="ext-card" href="https://phet.colorado.edu/in/simulations/under-pressure" data-i18n-href="href.phet.fluid" target="_blank" rel="noopener noreferrer">
+            <div class="ext-head"><span class="ext-domain">phet.colorado.edu</span><span class="ext-arrow">&#8599;</span></div>
+            <h4 data-i18n="flu.ref.c2h">PhET: Under Pressure (Tekanan Hidrostatis &amp; Pascal)</h4>
+            <p data-i18n="flu.ref.c2p">Uji langsung alat ukur tekanan pada berbagai kedalaman, bentuk bejana, gravitasi Mars/Jupiter, dan cairan misterius.</p>
+            <span class="ext-meta" data-i18n="flu.ref.c2m">Lab Interaktif Luar</span>
+          </a>
+        </div>
+      </div>
+
+      <nav class="lesson-pager" aria-label="Navigasi antar bab" data-i18n-aria="nav.pagerChapter">
+        <a href="rotasi.html" class="pager-card">
+          <span data-i18n="flu.pg1s">&larr; Bab Sebelumnya</span>
+          <strong data-i18n="flu.pg1b">Bab 05 &middot; Rotasi &amp; Gravitasi</strong>
+        </a>
+        <a href="kemajuan.html" class="pager-card next">
+          <span data-i18n="flu.pg2s">Evaluasi &amp; Tryout &rarr;</span>
+          <strong data-i18n="flu.pg2b">Dashboard Kemajuan &amp; Tryout</strong>
+        </a>
+      </nav>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 28.5C7.6 25.4 5.2 20 6 14.1c.6-4.1 2.9-7.5 6.4-9.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><path d="M23.5 28.5c4.9-3.1 7.3-8.5 6.5-14.4-.6-4.1-2.9-7.5-6.4-9.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><path d="M7.6 22.8c-2-.9-2.8-2.6-2.4-4.2 1.7.3 3 1.4 3.4 3M6.4 17.5c-1.8-1.2-2.2-3-1.4-4.5 1.6.6 2.6 1.9 2.7 3.5M8.2 12c-1.3-1.6-1.2-3.4.1-4.6 1.4 1 2 2.4 1.7 4M11.6 7.8c-.7-1.6-.1-3.1 1.3-3.9.9 1.2 1 2.5.4 3.7" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.4 22.8c2-.9 2.8-2.6 2.4-4.2-1.7.3-3 1.4-3.4 3M29.6 17.5c1.8-1.2 2.2-3 1.4-4.5-1.6.6-2.6 1.9-2.7 3.5M27.8 12c1.3-1.6 1.2-3.4-.1-4.6-1.4 1-2 2.4-1.7 4M24.4 7.8c.7-1.6.1-3.1-1.3-3.9-.9 1.2-1 2.5-.4 3.7" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.2 29.8c2.3.8 5.3.8 7.6 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><text x="18" y="21.5" text-anchor="middle" font-family="Georgia,serif" font-size="11.5" font-weight="600" fill="currentColor">K</text></svg></span><span class="brand-text"><span class="brand-name">Khusni Academy</span><span class="brand-sub" data-i18n="brand.sub">Fisika &middot; Merdeka &times; Cambridge</span></span></a>
+        <p data-i18n="foot.desc">Ruang belajar Fisika SMA bilingual berbasis Kurikulum Nasional (Kurikulum Merdeka) dengan Pendekatan Cambridge (IGCSE 0625 &amp; AS/A Level 9702) &mdash; memadukan ketelitian konsep, inkuiri eksperimen, simulasi interaktif, hingga jembatan Olimpiade Sains.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4 data-i18n="foot.col1">Materi Tersedia</h4>
+          <a href="fundamental.html" data-i18n="foot.ch00">00 &middot; Pengukuran &amp; Dimensi</a>
+          <a href="vektor.html" data-i18n="foot.ch00b">00B &middot; Vektor &amp; Aljabar Arah</a>
+          <a href="kinematika.html" data-i18n="foot.ch01">01 &middot; Kinematika</a>
+          <a href="dinamika.html" data-i18n="foot.ch02">02 &middot; Dinamika Newton</a>
+          <a href="energi.html" data-i18n="foot.ch03">03 &middot; Usaha &amp; Energi</a>
+          <a href="momentum.html" data-i18n="foot.ch04">04 &middot; Momentum &amp; Tumbukan</a>
+          <a href="rotasi.html" data-i18n="foot.ch05">05 &middot; Rotasi &amp; Gravitasi</a>
+          <a href="fluida.html" data-i18n="foot.ch06">06 &middot; Fluida Statis &amp; Dinamis</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="foot.col2">Pengayaan &amp; Olimpiade</h4>
+          <a href="kemajuan.html" data-i18n="foot.kemajuan">Dashboard Kemajuan &amp; Tryout</a>
+          <a href="olimpiade.html" data-i18n="foot.olim">Jalur Olimpiade (OSN–IPhO)</a>
+          <a href="tokoh.html" data-i18n="foot.tokoh">Kisah &amp; Eksperimen Agung</a>
+          <a href="index.html#rujukan" data-i18n="foot.ref">Rujukan Belajar Dunia</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="foot.col3">Tentang</h4>
+          <span>Khusni Academy</span>
+          <span data-i18n="foot.free">Gratis untuk pelajar Indonesia</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Khusni Academy.</span>
+      <span data-i18n="foot.tagline">Memahami alam semesta, satu gagasan jernih dalam satu waktu.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" aria-label="Kembali ke atas" data-i18n-aria="ui.backTop">&uarr;</button>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script src="i18n/common.js?v=20261224a"></script>
+<script src="i18n/fluida.js?v=20261224a"></script>
+<script src="i18n/hints.js?v=20261224a"></script>
+<script src="script.js?v=20261224a"></script>
+</body>
+</html>

@@ -32,11 +32,12 @@
     'nav.ch03': '<strong>03 &middot; Work, Energy &amp; Conservation</strong><em>Work–energy theorem, springs, power &amp; efficiency (Phase F &middot; 9702 §5)</em>',
     'nav.ch04': '<strong>04 &middot; Momentum &amp; Collisions</strong><em>Impulse, conservation of momentum, elastic vs inelastic (Phase F &middot; 9702 §3.3)</em>',
     'nav.ch05': '<strong>05 &middot; Rigid Body Rotation &amp; Gravity</strong><em>Circular motion, torque, moment of inertia &amp; Kepler orbits (Phase F &middot; 9702 §4, §12–13)</em>',
+    'nav.ch06': '<strong>06 &middot; Fluid Statics &amp; Dynamics</strong><em>Hydrostatic pressure, Pascal, Archimedes, continuity &amp; Bernoulli (Phase F &middot; 9702 §4.3)</em>',
     'nav.soonLabel': 'Coming Soon',
     'nav.ch03Soon': '03 &middot; Work, Energy &amp; Conservation <i>Soon</i>',
     'nav.ch04Soon': '04 &middot; Momentum &amp; Collisions <i>Soon</i>',
     'nav.ch05Soon': '05 &middot; Rigid Body Rotation &amp; Gravity <i>Soon</i>',
-    'nav.ch06Soon': '06 &middot; Waves, Thermodynamics &amp; Electricity <i>Soon</i>',
+    'nav.ch06Soon': '07 &middot; Thermodynamics, Waves &amp; Electricity <i>Soon</i>',
     'nav.olim': 'Olympiad Track',
     'nav.tokoh': 'Physicists',
     'nav.kemajuan': 'Tryout &amp; Progress',
@@ -78,6 +79,7 @@
     'foot.ch03': '03 &middot; Work &amp; Energy',
     'foot.ch04': '04 &middot; Momentum &amp; Collisions',
     'foot.ch05': '05 &middot; Rotation &amp; Gravity',
+    'foot.ch06': '06 &middot; Fluid Statics &amp; Dynamics',
     'foot.ch03Soon': '03 &middot; Work &amp; Energy (Soon)',
     'foot.col2': 'Enrichment &amp; Olympiad',
     'foot.kemajuan': 'Progress Dashboard &amp; Tryout',
@@ -96,14 +98,15 @@
     'href.phet.force': 'https://phet.colorado.edu/en/simulations/forces-and-motion-basics',
     'href.phet.energy': 'https://phet.colorado.edu/en/simulations/energy-skate-park',
     'href.phet.coll': 'https://phet.colorado.edu/en/simulations/collision-lab',
-    'href.phet.grav': 'https://phet.colorado.edu/en/simulations/gravity-and-orbits'
+    'href.phet.grav': 'https://phet.colorado.edu/en/simulations/gravity-and-orbits',
+    'href.phet.fluid': 'https://phet.colorado.edu/en/simulations/under-pressure'
   });
 
   // Page titles & meta descriptions in English
   window.KA_PAGE_META_EN = {
     index: {
       title: 'Khusni Academy — Indonesian National Curriculum Physics with the Cambridge Approach (ID & EN)',
-      desc: 'Free bilingual high-school physics platform pairing Indonesia’s Kurikulum Merdeka (Phase E–F) with the Cambridge Approach (IGCSE 0625 & AS/A Level 9702): 7 full mechanics chapters including standalone Vectors, 9 interactive labs, timed mock exams, offline PWA, and Olympiad prep.'
+      desc: 'Free bilingual high-school physics platform pairing Indonesia’s Kurikulum Merdeka (Phase E–F) with the Cambridge Approach (IGCSE 0625 & AS/A Level 9702): 8 full chapters including Vectors and Fluids, 10 interactive labs, timed mock exams, offline PWA, and Olympiad prep.'
     },
     fundamental: {
       title: 'Quantities, Measurement, Uncertainties & Dimensional Analysis (Phase E · Cambridge 9702 §1.1–1.3) | Khusni Academy',
@@ -133,6 +136,10 @@
       title: 'Circular Motion, Rigid Body Rotation & Gravity — Torque, Inertia & Kepler (Phase F · Cambridge 9702 §4, §12–13) | Khusni Academy',
       desc: 'Kurikulum Merdeka Phase F Rotation & Gravitation with Cambridge 9702 Approach: centripetal force, torque & equilibrium, moment of inertia, rolling race & Kepler orbit lab, angular momentum, Newton’s gravity & geostationary satellites.'
     },
+    fluida: {
+      title: 'Fluid Statics & Dynamics — Hydrostatic Pressure, Pascal, Archimedes & Bernoulli (Phase F · Cambridge 0625 §1.8 / 9702 §4.3) | Khusni Academy',
+      desc: 'Kurikulum Merdeka Phase F Fluids with Cambridge 0625/9702 Approach: density, hydrostatic pressure, Pascal hydraulic lifts, Archimedes upthrust, surface tension, Stokes drag, continuity, Bernoulli’s principle, Buoyancy & Venturi Lab, and 8 curated videos.'
+    },
     olimpiade: {
       title: 'Physics Olympiad Preparation (OSN to IPhO) — Bridging Merdeka, Cambridge & Competition | Khusni Academy',
       desc: 'Complete roadmap from Kurikulum Merdeka & Cambridge inquiry to Physics Olympiads (OSN, APhO, IPhO): 5 core syllabus pillars, daily planner, medalist booklist, and free global resources.'
@@ -143,7 +150,7 @@
     },
     kemajuan: {
       title: 'Learning Progress Dashboard & Timed Physics Mock Exams | Khusni Academy',
-      desc: 'Track high-school physics mastery across chapters, subtopics, and 6 interactive labs, redo missed questions with 2-step hints, and take timed Cambridge Paper 1 / PAS / OSN-K mock exams.'
+      desc: 'Track high-school physics mastery across 8 chapters, 21 subtopics, and 10 interactive labs, redo missed questions with 2-step hints, and take timed Cambridge Paper 1 / PAS / OSN-K mock exams.'
     }
   };
 
@@ -396,6 +403,30 @@
     { cat: 'dinamika', id: 'Gaya Hambat Udara', en: 'Air Drag / Air Resistance', sym: 'F_d \u221d \u03c1 A v\u00b2',
       noteId: 'Gaya gesek fluida yang melawan gerak benda di udara, sebanding kuadrat kelajuan di laju tinggi.',
       noteEn: 'Fluid friction opposing motion through air; proportional to v\u00b2 at high speeds.' },
+    { cat: 'dinamika', id: 'Tekanan Hidrostatis', en: 'Hydrostatic Pressure', sym: 'P = \u03c1 g h',
+      noteId: 'Tekanan dalam zat cair diam akibat berat kolom fluida di atasnya; bergantung kedalaman h, bukan bentuk wadah.',
+      noteEn: 'Pressure inside a static liquid due to overhead fluid weight; depends only on depth h, not container shape.' },
+    { cat: 'dinamika', id: 'Hukum Pascal', en: 'Pascal\u2019s Principle', sym: 'F\u2081/A\u2081 = F\u2082/A\u2082',
+      noteId: 'Tekanan pada fluida tertutup diteruskan sama besar ke segala arah (dasar dongkrak & rem hidrolik).',
+      noteEn: 'Pressure applied to an enclosed incompressible fluid transmits undiminished everywhere (hydraulic lifts & brakes).' },
+    { cat: 'dinamika', id: 'Gaya Apung (Archimedes)', en: 'Upthrust / Buoyant Force', sym: 'F_A = \u03c1_f g V_sub',
+      noteId: 'Gaya dorong vertikal ke atas akibat selisih tekanan sisi bawah\u2013atas benda; sama dengan berat fluida dipindahkan.',
+      noteEn: 'Net upward force from fluid pressure difference; equals the weight of fluid displaced.' },
+    { cat: 'dinamika', id: 'Kapilaritas', en: 'Capillarity / Capillary Action', sym: 'h = 2\u03b3 cos \u03b8 / (\u03c1 g r)',
+      noteId: 'Naik atau turunnya permukaan cairan di dalam pipa amat sempit akibat persaingan adesi dan kohesi.',
+      noteEn: 'Rise or depression of a liquid inside a narrow tube driven by adhesion vs cohesion.' },
+    { cat: 'dinamika', id: 'Viskositas & Hukum Stokes', en: 'Viscosity & Stokes\u2019 Law', sym: 'F_s = 6\u03c0 \u03b7 r v',
+      noteId: 'Ukuran kekentalan fluida (\u03b7) dan gaya hambat laminer pada bola kecil yang bergerak di dalamnya.',
+      noteEn: 'Measure of internal fluid friction (\u03b7) and laminar drag force on a small moving sphere.' },
+    { cat: 'dinamika', id: 'Debit & Kontinuitas', en: 'Volume Flow Rate & Continuity', sym: 'Q = A\u2081v\u2081 = A\u2082v\u2082',
+      noteId: 'Volume fluida yang mengalir tiap detik; kekekalan massa membuat fluida ideal ngebut saat pipa menyempit.',
+      noteEn: 'Volume passing per second; mass conservation accelerates an incompressible fluid inside narrow pipes.' },
+    { cat: 'dinamika', id: 'Asas Bernoulli', en: 'Bernoulli\u2019s Principle', sym: 'P + \u00bd\u03c1v\u00b2 + \u03c1gy = const',
+      noteId: 'Kekekalan energi per satuan volume fluida ideal: di tempat aliran cepat, tekanan statisnya lebih rendah.',
+      noteEn: 'Energy conservation per unit volume of ideal fluid: faster flow produces lower static pressure.' },
+    { cat: 'dinamika', id: 'Teorema Torricelli', en: 'Torricelli\u2019s Theorem', sym: 'v = \u221a(2 g h)',
+      noteId: 'Kelajuan semburan fluida keluar lubang kecil di kedalaman h tangki terbuka sama dengan kelajuan jatuh bebas.',
+      noteEn: 'Efflux speed from a small hole at depth h in a wide open tank matches free fall from height h.' },
 
     // --- OLIMPIADE & UMUM ---
     { cat: 'olimpiade', id: 'Prinsip Pertama', en: 'First Principles', sym: 'Axiom \u2192 Law',
@@ -449,6 +480,7 @@
       energi: 'Bab 03 \u00b7 Usaha & Energi',
       momentum: 'Bab 04 \u00b7 Momentum',
       rotasi: 'Bab 05 \u00b7 Rotasi & Gravitasi',
+      fluida: 'Bab 06 \u00b7 Fluida',
       math: 'Alat Matematika',
       constTitle: 'Konstanta Fisika Standar (Cambridge 9702 & SI)',
       prefTitle: 'Awalan Satuan SI',
@@ -473,6 +505,7 @@
       energi: 'Ch 03 \u00b7 Work & Energy',
       momentum: 'Ch 04 \u00b7 Momentum',
       rotasi: 'Ch 05 \u00b7 Rotation & Gravity',
+      fluida: 'Ch 06 \u00b7 Fluids',
       math: 'Math Toolkit',
       constTitle: 'Standard Physical Constants (Cambridge 9702 & SI)',
       prefTitle: 'SI Unit Prefixes',
@@ -679,6 +712,29 @@
       trapId: 'Jebakan klasik: pada ketinggian h di atas permukaan Bumi berjari-jari R, jarak dari pusat adalah r = R + h!',
       trapEn: 'Classic trap: at altitude h above a planet of radius R, center-to-center distance is r = R + h!' },
 
+    // --- BAB 06: FLUIDA STATIS & DINAMIS ---
+    { cat: 'fluida', href: 'fluida.html#hidrostatis',
+      id: 'Tekanan Hidrostatis, Hukum Pascal & Pipa-U', en: 'Hydrostatic Pressure, Pascal’s Law & U-Tube',
+      tex: '$$P = P_0 + \\rho g h, \\qquad \\frac{F_1}{A_1} = \\frac{F_2}{A_2}$$$$\\rho_1 h_1 = \\rho_2 h_2$$',
+      validId: 'Fluida diam tak termampatkan; h diukur vertikal dari permukaan bebas (bukan panjang dinding miring!).',
+      validEn: 'Static incompressible fluid; h is vertical depth below the free surface (never slant wall length!).',
+      trapId: 'Jangan lupa tambahkan P\u2080 (1 atm) jika soal menanyakan tekanan MUTLAK! Pada piston lingkaran, A \u221d r\u00b2 (bukan r)!',
+      trapEn: 'Add P\u2080 (1 atm) whenever ABSOLUTE pressure is asked! For round pistons, area scales as r\u00b2 (not r)!' },
+    { cat: 'fluida', href: 'fluida.html#archimedes',
+      id: 'Gaya Apung Archimedes, Fraksi Tercelup & Stokes', en: 'Archimedes Upthrust, Submerged Fraction & Stokes',
+      tex: '$$F_A = \\rho_f g V_{\\text{tercelup}}, \\qquad \\frac{V_{\\text{tercelup}}}{V} = \\frac{\\rho_b}{\\rho_f}$$$$F_s = 6\\pi\\eta r v$$',
+      validId: 'F_A berlaku untuk semua benda tercelup; rasio \u03c1_b/\u03c1_f berlaku khusus saat benda terapung bebas.',
+      validEn: 'F_A holds for any immersed body; the \u03c1_b/\u03c1_f fraction applies specifically to freely floating bodies.',
+      trapId: 'Selalu pakai massa jenis FLUIDA (\u03c1_f) di rumus F_A! Dan cek apakah soal meminta bagian TERCELUP atau yang MUNCUL di atas air!',
+      trapEn: 'Always insert FLUID density (\u03c1_f) in F_A! Also check whether the question asks for SUBMERGED or ABOVE-WATER percentage!' },
+    { cat: 'fluida', href: 'fluida.html#dinamis',
+      id: 'Kontinuitas, Asas Bernoulli & Teorema Torricelli', en: 'Continuity, Bernoulli’s Equation & Torricelli',
+      tex: '$$Q = A_1 v_1 = A_2 v_2, \\qquad v = \\sqrt{2gh}$$$$P + \\tfrac12\\rho v^2 + \\rho g y = \\text{konstan}$$',
+      validId: 'Fluida ideal (tunak, tak termampatkan, tak kental); Torricelli untuk lubang kecil di tangki terbuka lebar.',
+      validEn: 'Ideal fluid (steady, incompressible, inviscid); Torricelli assumes a small outlet in a wide open tank.',
+      trapId: 'Di leher pipa sempit kelajuan v naik (v \u221d 1/d\u00b2) sehingga tekanan statis P justru TURUN, bukan naik!',
+      trapEn: 'Inside a narrow throat speed rises (v \u221d 1/d\u00b2) so static pressure P DROPS, rather than rising!' },
+
     // --- ALAT MATEMATIKA FISIKA ---
     { cat: 'math', href: 'vektor.html#komponen',
       id: 'Segitiga Istimewa Fisika (37\u00b0 / 53\u00b0 & 30\u00b0 / 45\u00b0 / 60\u00b0)', en: 'Physics Special Angles (37\u00b0/53\u00b0 & 30\u00b0/45\u00b0/60\u00b0)',
@@ -710,10 +766,11 @@
     { type: 'lab', href: 'energi.html#lab-energi', id: 'Lab Roller Coaster Konservasi Energi', en: 'Energy Conservation Roller Coaster Lab', subId: 'Bab 03 \u00b7 Diagram batang live Ek, Ep, E_termal & gesekan', subEn: 'Ch 03 \u00b7 Live Ek, Ep, E_thermal bars & track friction', kw: 'roller coaster energi kinetik potensial termal kekekalan usaha' },
     { type: 'lab', href: 'momentum.html#lab-tumbukan', id: 'Lab Meja Tumbukan 1D (Elastis vs Tak Elastis)', en: '1D Collision Bench Lab (Elastic vs Inelastic)', subId: 'Bab 04 \u00b7 Rel udara, restitusi e, pusat massa & neraca Ek', subEn: 'Ch 04 \u00b7 Air track, restitution e, center of mass & Ek', kw: 'tumbukan collision elastis lenting menyatu momentum impuls restitusi' },
     { type: 'lab', href: 'rotasi.html#lab-rotasi', id: 'Lab Lomba Menggelinding & Orbit Kepler', en: 'Rolling Race & Kepler Orbit Lab', subId: 'Bab 05 \u00b7 Bola/silinder/cincin menggelinding, energi rotasi & satelit geostasioner', subEn: 'Ch 05 \u00b7 Rolling race, rotational KE split & geostationary satellite orbit', kw: 'rotasi menggelinding momen inersia bola silinder cincin kepler orbit geostasioner gravitasi' },
+    { type: 'lab', href: 'fluida.html#lab-fluida', id: 'Lab Tangki Archimedes & Terowongan Venturi', en: 'Archimedes Buoyancy & Venturi Tunnel Lab', subId: 'Bab 06 \u00b7 Balok terapung/tenggelam, gunung es, raksa, aliran Venturi & manometer', subEn: 'Ch 06 \u00b7 Floating/sinking FBD, icebergs, mercury, Venturi flow & pressure columns', kw: 'fluida archimedes apung upthrust raksa venturi bernoulli kontinuitas manometer' },
 
     // --- Halaman Evaluasi & Hub ---
-    { type: 'page', href: 'kemajuan.html#tryout', id: 'Mode Tryout Berwaktu (Paper 1 / PAS / OSN-K)', en: 'Timed Mock Exam Mode (Paper 1 / Term / OSN-K)', subId: 'Simulasi ujian berwaktu lintas Bab 00\u201305 dengan diagnostik topik', subEn: 'Timed cross-chapter exam (Ch 00\u201305) with topic diagnostics', kw: 'tryout ujian mock exam paper 1 pas utbk osn timer' },
-    { type: 'page', href: 'kemajuan.html', id: 'Dashboard Kemajuan & Bank Soal Salah', en: 'Learning Progress Dashboard & Mistake Bank', subId: 'Pantau 143 soal bab, 27 misi lab & ulangi soal yang salah saja', subEn: 'Track 143 quizzes, 27 lab missions & redo missed questions', kw: 'dashboard kemajuan progres bank soal salah backup json' },
+    { type: 'page', href: 'kemajuan.html#tryout', id: 'Mode Tryout Berwaktu (Paper 1 / PAS / OSN-K)', en: 'Timed Mock Exam Mode (Paper 1 / Term / OSN-K)', subId: 'Simulasi ujian berwaktu lintas Bab 00\u201306 dengan diagnostik topik', subEn: 'Timed cross-chapter exam (Ch 00\u201306) with topic diagnostics', kw: 'tryout ujian mock exam paper 1 pas utbk osn timer' },
+    { type: 'page', href: 'kemajuan.html', id: 'Dashboard Kemajuan & Bank Soal Salah', en: 'Learning Progress Dashboard & Mistake Bank', subId: 'Pantau 162 soal bab, 30 misi lab & ulangi soal yang salah saja', subEn: 'Track 162 quizzes, 30 lab missions & redo missed questions', kw: 'dashboard kemajuan progres bank soal salah backup json' },
     { type: 'page', href: 'olimpiade.html', id: 'Jalur Ambis Olimpiade Fisika (OSN \u2013 IPhO)', en: 'Physics Olympiad Roadmap (OSN \u2013 IPhO)', subId: 'Perencana jadwal belajar, rak buku Morin/Irodov & checklist', subEn: 'Study planner, Morin/Irodov booklist & readiness checklist', kw: 'olimpiade osn osnk osnp apho ipho morin irodov kalda halliday' },
     { type: 'page', href: 'tokoh.html', id: 'Kisah 8 Fisikawan & Eksperimen Agung', en: '8 Great Physicists & Landmark Experiments', subId: 'Archimedes, Ibn al-Haytham, Galileo, Newton, Faraday, Einstein, Noether, Feynman', subEn: 'Archimedes, Ibn al-Haytham, Galileo, Newton, Faraday, Einstein, Noether, Feynman', kw: 'tokoh sejarah fisikawan galileo newton einstein feynman noether faraday archimedes' },
 
@@ -738,6 +795,9 @@
     { type: 'materi', href: 'momentum.html#pusat-massa', id: 'Bab 04 \u00b7 Kerangka Pusat Massa, Biliar 90\u00b0 & Roket Tsiolkovsky', en: 'Ch 04 \u00b7 Center-of-Mass Frame, 90\u00b0 Billiards & Tsiolkovsky Rocket', subId: 'Trik v_cm Olimpiade, tumbukan 2D & gaya dorong roket', subEn: 'Olympiad CM shortcut, 2D elastic billiards & rocket thrust', kw: 'pusat massa cm biliar 90 derajat roket tsiolkovsky thrust' },
     { type: 'materi', href: 'rotasi.html#melingkar', id: 'Bab 05 \u00b7 Gerak Melingkar Beraturan & Gaya Sentripetal', en: 'Ch 05 \u00b7 Uniform Circular Motion & Centripetal Force', subId: 'Radian, \u03c9 = 2\u03c0/T, a_c = v\u00b2/r, tikungan & lingkaran vertikal', subEn: 'Radians, \u03c9 = 2\u03c0/T, a_c = v\u00b2/r, banked curves & vertical loops', kw: 'melingkar circular sentripetal radian omega periode frekuensi' },
     { type: 'materi', href: 'rotasi.html#torsi', id: 'Bab 05 \u00b7 Torsi, Kopel, Momen Inersia & Menggelinding', en: 'Ch 05 \u00b7 Torque, Couples, Moment of Inertia & Rolling', subId: '\u03c4 = rF sin \u03b8, kesetimbangan statis, I = kmR\u00b2 & lomba menggelinding', subEn: '\u03c4 = rF sin \u03b8, static equilibrium, I = kmR\u00b2 & rolling race', kw: 'torsi kopel momen gaya kesetimbangan inersia menggelinding yo-yo' },
-    { type: 'materi', href: 'rotasi.html#gravitasi', id: 'Bab 05 \u00b7 Momentum Sudut, Gravitasi Newton & Orbit Kepler', en: 'Ch 05 \u00b7 Angular Momentum, Newton\u2019s Gravity & Kepler Orbits', subId: 'Penari es L = I\u03c9, F = GMm/r\u00b2, satelit geostasioner & Paper 2', subEn: 'Ice skater L = I\u03c9, F = GMm/r\u00b2, geostationary orbit & Paper 2', kw: 'momentum sudut gravitasi newton kepler satelit geostasioner orbit lepas' }
+    { type: 'materi', href: 'rotasi.html#gravitasi', id: 'Bab 05 \u00b7 Momentum Sudut, Gravitasi Newton & Orbit Kepler', en: 'Ch 05 \u00b7 Angular Momentum, Newton\u2019s Gravity & Kepler Orbits', subId: 'Penari es L = I\u03c9, F = GMm/r\u00b2, satelit geostasioner & Paper 2', subEn: 'Ice skater L = I\u03c9, F = GMm/r\u00b2, geostationary orbit & Paper 2', kw: 'momentum sudut gravitasi newton kepler satelit geostasioner orbit lepas' },
+    { type: 'materi', href: 'fluida.html#hidrostatis', id: 'Bab 06 \u00b7 Tekanan Hidrostatis, Paradoks Bejana & Hukum Pascal', en: 'Ch 06 \u00b7 Hydrostatic Pressure, Paradox & Pascal’s Law', subId: 'P = P0 + \u03c1gh, dongkrak hidrolik F1/A1 = F2/A2 & pipa-U dua cairan', subEn: 'P = P0 + \u03c1gh, hydraulic lifts F1/A1 = F2/A2 & two-liquid U-tubes', kw: 'tekanan hidrostatis pascal hidrolik pipa u manometer barometer paradoks' },
+    { type: 'materi', href: 'fluida.html#archimedes', id: 'Bab 06 \u00b7 Gaya Apung Archimedes, Tegangan Permukaan & Stokes', en: 'Ch 06 \u00b7 Archimedes Upthrust, Surface Tension & Stokes Drag', subId: 'Penurunan upthrust 9702, gunung es, kapilaritas & kecepatan terminal', subEn: '9702 upthrust proof, icebergs, capillarity & viscous terminal speed', kw: 'archimedes upthrust apung terapung tenggelam tegangan permukaan kapilaritas stokes viskositas' },
+    { type: 'materi', href: 'fluida.html#dinamis', id: 'Bab 06 \u00b7 Persamaan Kontinuitas, Asas Bernoulli & Torricelli', en: 'Ch 06 \u00b7 Continuity, Bernoulli’s Principle & Torricelli', subId: 'Debit Q = Av, tabung Venturi, tangki bocor, gaya angkat sayap & Paper 2', subEn: 'Flow rate Q = Av, Venturi tube, tank efflux, airfoil lift & Paper 2', kw: 'fluida dinamis kontinuitas debit bernoulli venturi torricelli sayap pesawat gaya angkat' }
   ];
 })();
