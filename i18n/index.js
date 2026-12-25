@@ -11,12 +11,12 @@
     'idx.renHeroAlt': 'Renaissance-style oil painting of a classical observatory terrace with brass armillary sphere, crystal prism, dividers, and parchment scrolls',
     'idx.eyebrow': 'Indonesian National Curriculum &times; Cambridge Approach',
     'idx.h1': 'Understanding the Universe from First Principles',
-    'idx.sub': 'Uniting <strong>Indonesia’s National Curriculum (Kurikulum Merdeka Phase E&ndash;F)</strong> with the depth of the <strong>Cambridge Approach (IGCSE 0625 &amp; AS/A Level 9702)</strong>: measurable learning objectives, measurement &amp; uncertainty inquiry, 10 visual laboratories, and structured command-word reasoning &mdash; fully bilingual (ID &amp; EN).',
+    'idx.sub': 'Uniting <strong>Indonesia’s National Curriculum (Kurikulum Merdeka Phase E&ndash;F)</strong> with the depth of the <strong>Cambridge Approach (IGCSE 0625 &amp; AS/A Level 9702)</strong>: measurable learning objectives, measurement &amp; uncertainty inquiry, 11 visual laboratories, and structured command-word reasoning &mdash; fully bilingual (ID &amp; EN).',
     'idx.cta1': 'Start Chapter 00 &rarr;',
     'idx.cta2': 'Explore Curriculum',
     'idx.b1': 'Kurikulum Merdeka Phase E–F',
     'idx.b2': 'Cambridge 0625 / 9702',
-    'idx.b3': '10 Interactive Labs',
+    'idx.b3': '11 Interactive Labs',
     'idx.b4': 'Bilingual ID &amp; EN &middot; Free',
 
     // Band 2: Framed Classical Gallery Cards
@@ -52,9 +52,9 @@
     'idx.phil.c2h': 'Practical Inquiry &amp; Uncertainties',
     'idx.phil.c2p': 'Builds authentic lab skills: Vernier calipers &amp; micrometers, accuracy vs precision, uncertainty propagation, lines of best fit, and control variables.',
     'idx.phil.c3h': 'Visual Labs &amp; Paper 2 Practice',
-    'idx.phil.c3p': 'Ten interactive simulations paired with <em>Cambridge Paper 2</em>-style structured questions complete with collapsible <em>Mark Scheme</em> rubrics.',
+    'idx.phil.c3p': 'Eleven interactive simulations paired with <em>Cambridge Paper 2</em>-style structured questions complete with collapsible <em>Mark Scheme</em> rubrics.',
     'idx.phil.c4h': 'Bilingual &amp; Olympiad Bridge',
-    'idx.phil.c4p': 'Switch ID &harr; EN anytime, bridge GLBB &harr; SUVAT notations, search an 86-term glossary, and climb smoothly toward OSN, APhO, and IPhO.',
+    'idx.phil.c4p': 'Switch ID &harr; EN anytime, bridge GLBB &harr; SUVAT notations, search a 92-term glossary, and climb smoothly toward OSN, APhO, and IPhO.',
 
     'idx.syn.k1': 'Content Framework &middot; National Curriculum',
     'idx.syn.h1': 'Indonesian National Curriculum (Kurikulum Merdeka)',
@@ -156,9 +156,11 @@
     'idx.m0b.link': 'Study Chapter 00B &rarr;',
 
     'idx.mx.num': 'TOPIC X &middot; GRADE 10',
+    'idx.mx.badge': 'Available + Lab &amp; 8 Videos',
     'idx.mx.h': 'Renewable Energy &amp; Global Warming',
     'idx.mx.curr': 'Merdeka Phase E (G10) &middot; Cambridge 0625 §1.7 &amp; §2.3',
-    'idx.mx.p': 'Energy forms &amp; transformations, efficiency of renewable sources (solar, wind, hydro), greenhouse-effect physics, and climate mitigation strategies.',
+    'idx.mx.p': 'Renewable sources &amp; Sankey diagrams, solar/wind ($v^3$)/hydro power physics, greenhouse effect &amp; albedo, <strong>Clean Power &amp; Climate Lab</strong>, Paper 2, 19 quizzes &amp; 8 curated videos.',
+    'idx.mx.link': 'Study Topic X &rarr;',
 
     // Grade 11 (Phase F)
     'idx.g11.badge': 'Grade 11 &middot; Phase F',
@@ -290,7 +292,7 @@
     'idx.faq.q4': 'Do I need to master Calculus before learning Physics here?',
     'idx.faq.a4': 'Not at all! All core lessons are explained through clear geometry, graphs, and high-school algebra. Each chapter also includes an <em>Olympiad Bridge</em> box that gently introduces the calculus perspective so ambitious learners transition smoothly.',
     'idx.faq.q5': 'Can I learn Physics in English here (for IGCSE, AS/A Level, IB, or IPhO)?',
-    'idx.faq.a5': 'Yes! Toggle <strong>ID / EN</strong> in the top bar at any time to switch every lesson, interactive lab, quiz, Paper 2 structured question, scientist story, and Olympiad guide between Indonesian and English without losing your progress. You can also open the built-in <strong>ID &harr; EN Physics Glossary</strong> from the top bar to compare 78 Merdeka &times; Cambridge physics terms side by side.',
+    'idx.faq.a5': 'Yes! Toggle <strong>ID / EN</strong> in the top bar at any time to switch every lesson, interactive lab, quiz, Paper 2 structured question, scientist story, and Olympiad guide between Indonesian and English without losing your progress. You can also open the built-in <strong>ID &harr; EN Physics Glossary</strong> from the top bar to compare 92 Merdeka &times; Cambridge physics terms side by side.',
 
     // Closing CTA
     'idx.cta.eye': 'Begin Your Journey',

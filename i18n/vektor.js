@@ -216,7 +216,7 @@
     'vek.ref.c2m': 'External Interactive Lab',
 
     'vek.pg1s': '&larr; Previous Chapter',
-    'vek.pg1b': 'Ch 00 &middot; Measurement &amp; Dimensions',
+    'vek.pg1b': 'Topic X &middot; Renewable Energy &amp; Climate',
     'vek.pg2s': 'Next Chapter &rarr;',
     'vek.pg2b': 'Ch 01 &middot; Kinematics'
   });

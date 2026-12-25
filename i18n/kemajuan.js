@@ -18,10 +18,10 @@
 
     // Dashboard section headings
     'kmj.ch.h': 'Chapter &amp; Tier Mastery',
-    'kmj.ch.p': 'Synced automatically with all 162 practice problems saved in your browser across 8 chapters (Ch 00, 00B Vectors, &amp; Ch 01&ndash;06).',
+    'kmj.ch.p': 'Synced automatically with all 181 practice problems saved in your browser across 9 chapters (Ch 00, Topic X, 00B Vectors, &amp; Ch 01&ndash;06).',
     'kmj.tp.h': 'Subtopic Weakness Diagnostics',
     'kmj.tp.p': 'See which physics concepts you have already mastered and which sections deserve a focused review before exam day.',
-    'kmj.lab.h': '10 Interactive Physics Labs (30 Guided Missions)',
+    'kmj.lab.h': '11 Interactive Physics Labs (33 Guided Missions)',
     'kmj.lab.p': 'Complete all three guided inquiry missions inside each interactive lab to earn full mastery.',
     'kmj.hist.h': 'Timed Mock Exam History',
     'kmj.hist.p': 'Your last 10 timed exam sessions are recorded locally so you can watch your speed and accuracy improve.',

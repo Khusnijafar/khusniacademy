@@ -1,7 +1,7 @@
 // ==========================================================================
 // KHUSNI ACADEMY — i18n/common.js
 // Terjemahan antarmuka bersama (ID <-> EN), metadata halaman, dan Kamus
-// Istilah Fisika Bilingual (78 istilah inti Kurikulum Merdeka x Cambridge & OSN).
+// Istilah Fisika Bilingual (92 istilah inti Kurikulum Merdeka x Cambridge & OSN).
 // ==========================================================================
 
 (function () {
@@ -26,6 +26,7 @@
     'nav.materi': 'Lessons',
     'nav.avail': 'Available &mdash; Merdeka Phase E–F &times; Cambridge',
     'nav.ch00': '<strong>00 &middot; Measurement &amp; Dimensions</strong><em>SI units, calipers, uncertainties &amp; dimensions (Phase E &middot; 9702 §1.1–1.3)</em>',
+    'nav.chX': '<strong>X &middot; Renewable Energy &amp; Climate</strong><em>Renewable sources, Sankey diagrams, greenhouse effect &amp; albedo (Phase E &middot; 0625 §1.7, §2.3)</em>',
     'nav.ch00b': '<strong>00B &middot; Vectors &amp; Algebra of Direction</strong><em>Scalars vs vectors, resolution, unit vectors, dot &amp; cross (Phase F &middot; 9702 §1.4)</em>',
     'nav.ch01': '<strong>01 &middot; Kinematics</strong><em>Linear motion, SUVAT, graphs &amp; projectiles (Phase F &middot; 9702 §2)</em>',
     'nav.ch02': '<strong>02 &middot; Newtonian Dynamics</strong><em>Newton’s laws, drag, FBD &amp; friction (Phase F &middot; 9702 §3)</em>',
@@ -73,6 +74,7 @@
     'foot.desc': 'A free bilingual Indonesian National Curriculum (Kurikulum Merdeka) physics platform taught with the Cambridge Approach (IGCSE 0625 &amp; AS/A Level 9702) &mdash; uniting conceptual rigor, practical inquiry, interactive labs, and Olympiad preparation.',
     'foot.col1': 'Available Lessons',
     'foot.ch00': '00 &middot; Measurement &amp; Dimensions',
+    'foot.chX': 'X &middot; Renewable Energy &amp; Climate',
     'foot.ch00b': '00B &middot; Vectors &amp; Algebra of Direction',
     'foot.ch01': '01 &middot; Kinematics',
     'foot.ch02': '02 &middot; Newtonian Dynamics',
@@ -99,18 +101,23 @@
     'href.phet.energy': 'https://phet.colorado.edu/en/simulations/energy-skate-park',
     'href.phet.coll': 'https://phet.colorado.edu/en/simulations/collision-lab',
     'href.phet.grav': 'https://phet.colorado.edu/en/simulations/gravity-and-orbits',
-    'href.phet.fluid': 'https://phet.colorado.edu/en/simulations/under-pressure'
+    'href.phet.fluid': 'https://phet.colorado.edu/en/simulations/under-pressure',
+    'href.phet.climate': 'https://phet.colorado.edu/en/simulations/greenhouse-effect'
   });
 
   // Page titles & meta descriptions in English
   window.KA_PAGE_META_EN = {
     index: {
       title: 'Khusni Academy — Indonesian National Curriculum Physics with the Cambridge Approach (ID & EN)',
-      desc: 'Free bilingual high-school physics platform pairing Indonesia’s Kurikulum Merdeka (Phase E–F) with the Cambridge Approach (IGCSE 0625 & AS/A Level 9702): 8 full chapters including Vectors and Fluids, 10 interactive labs, timed mock exams, offline PWA, and Olympiad prep.'
+      desc: 'Free bilingual high-school physics platform pairing Indonesia’s Kurikulum Merdeka (Phase E–F) with the Cambridge Approach (IGCSE 0625 & AS/A Level 9702): 9 full chapters including Renewable Energy & Global Warming and Fluids, 11 interactive labs, timed mock exams, offline PWA, and Olympiad prep.'
     },
     fundamental: {
       title: 'Quantities, Measurement, Uncertainties & Dimensional Analysis (Phase E · Cambridge 9702 §1.1–1.3) | Khusni Academy',
       desc: 'Kurikulum Merdeka Phase E with Cambridge 0625/9702 Approach: SI units, Vernier & micrometer gauges, accuracy vs precision, significant figures, uncertainty propagation, dimensional homogeneity & Fermi estimation.'
+    },
+    iklim: {
+      title: 'Renewable Energy & Global Warming — Sankey Diagrams, Solar/Wind/Hydro Power & Greenhouse Physics (Phase E · Cambridge 0625 §1.7, §2.3) | Khusni Academy',
+      desc: 'Kurikulum Merdeka Phase E Renewable Energy & Global Warming with Cambridge IGCSE 0625 Approach: renewable vs non-renewable sources, Sankey efficiency, solar/wind/hydro power physics, greenhouse radiation & albedo, Clean Power & Climate Lab, Paper 2 practice, and 8 curated videos.'
     },
     vektor: {
       title: 'Vectors & Algebra of Direction — Resolution, Unit Vectors, Dot & Cross Products (Phase F · Cambridge 9702 §1.4) | Khusni Academy',
@@ -150,7 +157,7 @@
     },
     kemajuan: {
       title: 'Learning Progress Dashboard & Timed Physics Mock Exams | Khusni Academy',
-      desc: 'Track high-school physics mastery across 8 chapters, 21 subtopics, and 10 interactive labs, redo missed questions with 2-step hints, and take timed Cambridge Paper 1 / PAS / OSN-K mock exams.'
+      desc: 'Track high-school physics mastery across 9 chapters, 24 subtopics, and 11 interactive labs, redo missed questions with 2-step hints, and take timed Cambridge Paper 1 / PAS / OSN-K mock exams.'
     }
   };
 
@@ -163,6 +170,7 @@
       searchPh: 'Cari istilah Indonesia, Inggris, atau simbol (mis. perpindahan, uncertainty, SUVAT)...',
       all: 'Semua',
       fundamental: 'Bab 00 \u00b7 Fundamental',
+      iklim: 'Topik X \u00b7 Energi & Iklim',
       kinematika: 'Bab 01 \u00b7 Kinematika',
       dinamika: 'Bab 02 \u00b7 Dinamika',
       olimpiade: 'Cambridge & Olimpiade',
@@ -180,6 +188,7 @@
       searchPh: 'Search Indonesian, English, or symbol (e.g. displacement, ketidakpastian, SUVAT)...',
       all: 'All',
       fundamental: 'Ch 00 \u00b7 Fundamentals',
+      iklim: 'Topic X \u00b7 Energy & Climate',
       kinematika: 'Ch 01 \u00b7 Kinematics',
       dinamika: 'Ch 02 \u00b7 Dynamics',
       olimpiade: 'Cambridge & Olympiad',
@@ -192,7 +201,7 @@
     }
   };
 
-  // Curated bilingual physics glossary (78 core terms)
+  // Curated bilingual physics glossary (92 core terms)
   window.KA_GLOSSARY = [
     // --- BAB 00: FUNDAMENTAL ---
     { cat: 'fundamental', id: 'Besaran Fisis', en: 'Physical Quantity', sym: 'Q = n \u00b7 u',
@@ -270,6 +279,26 @@
     { cat: 'fundamental', id: 'Jangka Sorong & Mikrometer Sekrup', en: 'Vernier Caliper & Micrometer Screw Gauge', sym: '0.1 mm / 0.01 mm',
       noteId: 'Alat ukur panjang presisi tinggi di Kurikulum Merdeka Fase E & praktikum Cambridge.',
       noteEn: 'High-precision length instruments in Merdeka Phase E & Cambridge practical exams.' },
+
+    // --- TOPIK X: ENERGI TERBARUKAN & PEMANASAN GLOBAL ---
+    { cat: 'iklim', id: 'Energi Terbarukan', en: 'Renewable Energy Resource', sym: 'EBT',
+      noteId: 'Sumber energi yang pulih secara alami dalam skala waktu manusia (surya, angin, PLTA, panas bumi, biomassa).',
+      noteEn: 'An energy source naturally replenished on a human timescale (solar, wind, hydro, geothermal, biomass).' },
+    { cat: 'iklim', id: 'Diagram Sankey', en: 'Sankey Diagram', sym: 'P_in = P_out + P_loss',
+      noteId: 'Diagram aliran energi dengan lebar panah sebanding terhadap besar energi berguna dan energi terbuang.',
+      noteEn: 'Energy-flow diagram whose arrow widths are drawn to scale for useful output and wasted thermal losses.' },
+    { cat: 'iklim', id: 'Efek Rumah Kaca', en: 'Greenhouse Effect', sym: 'SW in, LW IR trapped',
+      noteId: 'Mekanisme gas atmosfer (H\u2082O, CO\u2082, CH\u2084) meloloskan cahaya tampak Matahari tetapi menyerap & memancarkan balik inframerah Bumi.',
+      noteEn: 'Atmospheric gases (H\u2082O, CO\u2082, CH\u2084) transmit shortwave sunlight yet absorb and re-emit Earth’s longwave infrared.' },
+    { cat: 'iklim', id: 'Albedo', en: 'Albedo', sym: '\u03b1 = I_ref / I_in',
+      noteId: 'Fraksi radiasi Matahari yang dipantulkan permukaan (es kutub ~0,80; lautan gelap ~0,06; rata-rata Bumi ~0,30).',
+      noteEn: 'Fraction of incident sunlight reflected by a surface (polar ice ~0.80; dark ocean ~0.06; Earth mean ~0.30).' },
+    { cat: 'iklim', id: 'Konstanta Surya', en: 'Solar Constant', sym: 'S\u2080 \u2248 1361 W/m\u00b2',
+      noteId: 'Intensitas radiasi Matahari yang tiba tegak lurus di puncak atmosfer Bumi pada jarak 1 AU.',
+      noteEn: 'Mean solar irradiance arriving perpendicularly at the top of Earth’s atmosphere at 1 AU.' },
+    { cat: 'iklim', id: 'Hukum Stefan\u2013Boltzmann & Wien', en: 'Stefan\u2013Boltzmann & Wien’s Law', sym: 'P/A = \u03b5\u03c3T\u2074, \u03bb_max T = b',
+      noteId: 'Mengaitkan daya radiasi termal benda hitam dengan T\u2074 dan panjang gelombang puncaknya dengan 1/T.',
+      noteEn: 'Relates thermal radiated power per area to T\u2074 and peak emission wavelength inversely to T.' },
 
     // --- BAB 01: KINEMATIKA ---
     { cat: 'kinematika', id: 'Kinematika', en: 'Kinematics', sym: 'x(t), v(t), a(t)',
@@ -474,6 +503,7 @@
       all: 'Semua',
       constants: 'Konstanta & SI',
       fundamental: 'Bab 00 \u00b7 Pengukuran & Dimensi',
+      iklim: 'Topik X \u00b7 Energi & Iklim',
       vektor: 'Bab 00B \u00b7 Vektor',
       kinematika: 'Bab 01 \u00b7 Kinematika',
       dinamika: 'Bab 02 \u00b7 Dinamika',
@@ -499,6 +529,7 @@
       all: 'All',
       constants: 'Constants & SI',
       fundamental: 'Ch 00 \u00b7 Measurement & Dimensions',
+      iklim: 'Topic X \u00b7 Energy & Climate',
       vektor: 'Ch 00B \u00b7 Vectors',
       kinematika: 'Ch 01 \u00b7 Kinematics',
       dinamika: 'Ch 02 \u00b7 Dynamics',
@@ -528,7 +559,8 @@
     { sym: 'k_B', id: 'Konstanta Boltzmann', en: 'Boltzmann constant', val: '1.38 \u00d7 10\u207b\u00b2\u00b3 J K\u207b\u00b9', note: '' },
     { sym: 'R', id: 'Konstanta gas molar', en: 'Molar gas constant', val: '8.31 J mol\u207b\u00b9 K\u207b\u00b9', note: '' },
     { sym: 'm_e', id: 'Massa diam elektron', en: 'Electron rest mass', val: '9.11 \u00d7 10\u207b\u00b3\u00b9 kg', note: '' },
-    { sym: '1 atm', id: 'Tekanan atmosfer standar', en: 'Standard atmospheric pressure', val: '1.013 \u00d7 10\u2075 Pa', note: '' }
+    { sym: '1 atm', id: 'Tekanan atmosfer standar', en: 'Standard atmospheric pressure', val: '1.013 \u00d7 10\u2075 Pa', note: '' },
+    { sym: '\u03c3', id: 'Konstanta Stefan\u2013Boltzmann', en: 'Stefan\u2013Boltzmann constant', val: '5.67 \u00d7 10\u207b\u2078 W m\u207b\u00b2 K\u207b\u2074', note: 'Radiasi termal' }
   ];
 
   window.KA_PREFIXES = [
@@ -553,6 +585,29 @@
       validEn: 'Small independent errors (standard in Kurikulum Merdeka & Cambridge 9702 practicals).',
       trapId: 'Pada pengurangan Q = A \u2212 B, ketidakpastian TETAP dijumlahkan (\u0394A + \u0394B), bukan dikurangkan!',
       trapEn: 'Even when subtracting Q = A \u2212 B, absolute uncertainties ALWAYS add (\u0394A + \u0394B), never subtract!' },
+
+    // --- TOPIK X: ENERGI TERBARUKAN & PEMANASAN GLOBAL ---
+    { cat: 'iklim', href: 'energi-iklim.html#fisika-ebt',
+      id: 'Daya Panel Surya, Turbin Angin & PLTA', en: 'Solar PV, Wind Turbine & Hydroelectric Power',
+      tex: '$$P_{\\text{surya}} = \\eta I A, \\qquad P_{\\text{angin}} = \\tfrac12\\eta\\rho A v^3$$$$P_{\\text{PLTA}} = \\eta\\rho Q g h$$',
+      validId: 'A = \u03c0R\u00b2 adalah luas sapuan baling-baling turbin angin; Q = debit volume air (m\u00b3/s); \u03b7 dalam desimal (0\u20131).',
+      validEn: 'A = \u03c0R\u00b2 is wind-turbine swept area; Q = volume flow rate (m\u00b3/s); \u03b7 expressed as a decimal (0\u20131).',
+      trapId: 'Daya angin sebanding pangkat TIGA kelajuan (v\u00b3) dan terbatas secara teoretis pada Hukum Betz \u03b7 \u2264 59,3%!',
+      trapEn: 'Wind power scales with velocity CUBED (v\u00b3) and cannot exceed the theoretical Betz limit of 59.3%!' },
+    { cat: 'iklim', href: 'energi-iklim.html#sumber-energi',
+      id: 'Efisiensi & Neraca Diagram Sankey', en: 'Efficiency & Sankey Energy Balance',
+      tex: '$$\\eta = \\frac{P_{\\text{out}}}{P_{\\text{in}}}\\times 100\\%, \\qquad P_{\\text{in}} = P_{\\text{out}} + P_{\\text{rugi}}$$',
+      validId: 'Berlaku untuk seluruh konversi energi (panel surya, PLTA, PLTU, turbin angin, hingga lampu LED).',
+      validEn: 'Applies to all energy conversions (solar PV, hydro, thermal plants, wind turbines, and LEDs).',
+      trapId: 'Pada soal Diagram Sankey, cek apakah angka yang diberikan energi BERGUNA atau energi TERBUANG (P_out = P_in \u2212 P_rugi)!',
+      trapEn: 'In Sankey questions, check whether the given value is USEFUL output or WASTED heat (P_out = P_in \u2212 P_loss)!' },
+    { cat: 'iklim', href: 'energi-iklim.html#efek-rumah-kaca',
+      id: 'Neraca Radiasi Bumi, Albedo & Hukum Wien', en: 'Earth Radiative Balance, Albedo & Wien’s Law',
+      tex: '$$\\frac{(1-\\alpha)S_0}{4} = \\varepsilon\\sigma T^4$$$$\\lambda_{\\max} T = 2{,}90\\times 10^{-3}\\text{ m}\\cdot\\text{K}$$',
+      validId: 'Kesetimbangan radiasi global planet dengan albedo \u03b1 dan suhu mutlak T WAJIB dalam Kelvin (K)!',
+      validEn: 'Global planetary radiative equilibrium with albedo \u03b1 and absolute temperature T MUST be in Kelvin (K)!',
+      trapId: 'Jangan lupa faktor pembagi 4 (rasio \u03c0R\u00b2 / 4\u03c0R\u00b2) dan selalu ubah \u00b0C ke Kelvin (T = t + 273,15) sebelum memangkatkan T\u2074!',
+      trapEn: 'Never drop the factor of 4 (\u03c0R\u00b2 / 4\u03c0R\u00b2) and always convert \u00b0C to Kelvin before raising T to the 4th power!' },
     // --- BAB 00B: VEKTOR & ALJABAR ARAH ---
     { cat: 'vektor', href: 'vektor.html#grafis',
       id: 'Resultan, Selisih & Rentang Dua Vektor', en: 'Resultant, Difference & Two-Vector Bounds',
@@ -756,9 +811,10 @@
   // INDEKS PENCARIAN GLOBAL LINTAS BAB (Ctrl+K / Cmd+K)
   // =========================================================================
   window.KA_SEARCH_INDEX = [
-    // --- 8 Laboratorium Interaktif ---
+    // --- 11 Laboratorium Interaktif ---
     { type: 'lab', href: 'fundamental.html#lab-alat-ukur', id: 'Lab Jangka Sorong & Mikrometer Sekrup', en: 'Vernier Caliper & Micrometer Gauge Lab', subId: 'Bab 00 \u00b7 Kaca pembesar 3\u00d7, galat nol & tantangan angka penting', subEn: 'Ch 00 \u00b7 3\u00d7 magnifier, zero error & s.f. drills', kw: 'vernier caliper micrometer nst alat ukur zero error skala nonius' },
     { type: 'lab', href: 'fundamental.html#lab-dimensi', id: 'Lab Mesin Penebak Rumus (Analisis Dimensi)', en: 'Dimensional Formula-Finder Lab', subId: 'Bab 00 \u00b7 Bandul, gelombang dawai & bola api G.I. Taylor', subEn: 'Ch 00 \u00b7 Pendulum, string wave & G.I. Taylor fireball', kw: 'dimensi m l t homogenitas taylor bandul' },
+    { type: 'lab', href: 'energi-iklim.html#lab-iklim', id: 'Lab Pembangkit EBT (Sankey) & Neraca Iklim Bumi', en: 'Clean Power (Sankey) & Earth Climate Lab', subId: 'Topik X \u00b7 Panel surya, turbin angin v\u00b3, PLTA, CO\u2082 ppm & albedo es kutub', subEn: 'Topic X \u00b7 Solar PV, wind v\u00b3, hydro Sankey, CO\u2082 ppm & polar albedo', kw: 'energi terbarukan ebt sankey surya angin plta rumah kaca iklim co2 albedo stefan boltzmann' },
     { type: 'lab', href: 'vektor.html#lab-vektor', id: 'Lab Meja Penjumlahan Vektor 2D', en: '2D Vector Addition Table Lab', subId: 'Bab 00B \u00b7 Penguraian komponen Fx Fy, jajaran genjang & 3 misi', subEn: 'Ch 00B \u00b7 Component resolution Fx Fy, parallelogram & 3 missions', kw: 'vektor vector resultan kosinus sudut jajaran genjang' },
     { type: 'lab', href: 'kinematika.html#lab-gerak', id: 'Lab Grafik Gerak Lurus (x\u2013t & v\u2013t)', en: 'Linear Motion x\u2013t & v\u2013t Graph Lab', subId: 'Bab 01 \u00b7 GLB, GLBB, titik balik & penanda waktu', subEn: 'Ch 01 \u00b7 Constant velocity, SUVAT & turning point probe', kw: 'grafik glb glbb suvat percepatan kecepatan perpindahan' },
     { type: 'lab', href: 'kinematika.html#lab-parabola', id: 'Lab Gerak Parabola & Gravitasi Planet', en: 'Projectile Motion & Planetary Gravity Lab', subId: 'Bab 01 \u00b7 Sudut komplemen, Bumi/Mars/Bulan & vektor vx vy', subEn: 'Ch 01 \u00b7 Complementary angles, Earth/Mars/Moon & vx vy', kw: 'parabola peluru jangkauan elevasi gravitasi bulan mars' },
@@ -769,8 +825,8 @@
     { type: 'lab', href: 'fluida.html#lab-fluida', id: 'Lab Tangki Archimedes & Terowongan Venturi', en: 'Archimedes Buoyancy & Venturi Tunnel Lab', subId: 'Bab 06 \u00b7 Balok terapung/tenggelam, gunung es, raksa, aliran Venturi & manometer', subEn: 'Ch 06 \u00b7 Floating/sinking FBD, icebergs, mercury, Venturi flow & pressure columns', kw: 'fluida archimedes apung upthrust raksa venturi bernoulli kontinuitas manometer' },
 
     // --- Halaman Evaluasi & Hub ---
-    { type: 'page', href: 'kemajuan.html#tryout', id: 'Mode Tryout Berwaktu (Paper 1 / PAS / OSN-K)', en: 'Timed Mock Exam Mode (Paper 1 / Term / OSN-K)', subId: 'Simulasi ujian berwaktu lintas Bab 00\u201306 dengan diagnostik topik', subEn: 'Timed cross-chapter exam (Ch 00\u201306) with topic diagnostics', kw: 'tryout ujian mock exam paper 1 pas utbk osn timer' },
-    { type: 'page', href: 'kemajuan.html', id: 'Dashboard Kemajuan & Bank Soal Salah', en: 'Learning Progress Dashboard & Mistake Bank', subId: 'Pantau 162 soal bab, 30 misi lab & ulangi soal yang salah saja', subEn: 'Track 162 quizzes, 30 lab missions & redo missed questions', kw: 'dashboard kemajuan progres bank soal salah backup json' },
+    { type: 'page', href: 'kemajuan.html#tryout', id: 'Mode Tryout Berwaktu (Paper 1 / PAS / OSN-K)', en: 'Timed Mock Exam Mode (Paper 1 / Term / OSN-K)', subId: 'Simulasi ujian berwaktu lintas 9 bab (Fase E\u2013F) dengan diagnostik topik', subEn: 'Timed cross-chapter exam (9 chapters, Phase E\u2013F) with topic diagnostics', kw: 'tryout ujian mock exam paper 1 pas utbk osn timer' },
+    { type: 'page', href: 'kemajuan.html', id: 'Dashboard Kemajuan & Bank Soal Salah', en: 'Learning Progress Dashboard & Mistake Bank', subId: 'Pantau 181 soal bab, 33 misi lab & ulangi soal yang salah saja', subEn: 'Track 181 quizzes, 33 lab missions & redo missed questions', kw: 'dashboard kemajuan progres bank soal salah backup json' },
     { type: 'page', href: 'olimpiade.html', id: 'Jalur Ambis Olimpiade Fisika (OSN \u2013 IPhO)', en: 'Physics Olympiad Roadmap (OSN \u2013 IPhO)', subId: 'Perencana jadwal belajar, rak buku Morin/Irodov & checklist', subEn: 'Study planner, Morin/Irodov booklist & readiness checklist', kw: 'olimpiade osn osnk osnp apho ipho morin irodov kalda halliday' },
     { type: 'page', href: 'tokoh.html', id: 'Kisah 8 Fisikawan & Eksperimen Agung', en: '8 Great Physicists & Landmark Experiments', subId: 'Archimedes, Ibn al-Haytham, Galileo, Newton, Faraday, Einstein, Noether, Feynman', subEn: 'Archimedes, Ibn al-Haytham, Galileo, Newton, Faraday, Einstein, Noether, Feynman', kw: 'tokoh sejarah fisikawan galileo newton einstein feynman noether faraday archimedes' },
 
@@ -778,6 +834,9 @@
     { type: 'materi', href: 'fundamental.html#satuan', id: 'Bab 00 \u00b7 Tujuh Besaran Pokok SI & Dimensi', en: 'Ch 00 \u00b7 Seven SI Base Quantities & Dimensions', subId: 'Panjang, massa, waktu, ampere, kelvin, mol & kandela', subEn: 'Length, mass, time, ampere, kelvin, mole & candela', kw: 'satuan pokok si dimensi mars climate orbiter' },
     { type: 'materi', href: 'fundamental.html#pengukuran-cambridge', id: 'Bab 00 \u00b7 Akurasi vs Presisi, Galat & Rambat Ketidakpastian', en: 'Ch 00 \u00b7 Accuracy vs Precision, Errors & Uncertainty Propagation', subId: 'Galat acak vs sistematis, angka penting (s.f.) & Cambridge Paper 2', subEn: 'Random vs systematic errors, significant figures & Paper 2', kw: 'akurasi presisi galat ketidakpastian rambat angka penting sf' },
     { type: 'materi', href: 'fundamental.html#analisis-dimensi', id: 'Bab 00 \u00b7 Analisis Dimensi & Estimasi Fermi', en: 'Ch 00 \u00b7 Dimensional Analysis & Fermi Estimation', subId: 'Homogenitas dimensi, penurunan periode bandul & taksiran orde', subEn: 'Dimensional homogeneity, pendulum derivation & order estimation', kw: 'analisis dimensi fermi bandul taylor bom atom' },
+    { type: 'materi', href: 'energi-iklim.html#sumber-energi', id: 'Topik X \u00b7 Sumber Energi Terbarukan & Diagram Sankey', en: 'Topic X \u00b7 Renewable Energy Resources & Sankey Diagrams', subId: 'Terbarukan vs fosil, asal energi Matahari vs 3 pengecualian & efisiensi', subEn: 'Renewables vs fossil, Sun-origin chain vs 3 exceptions & efficiency', kw: 'energi terbarukan ebt fosil panas bumi geotermal nuklir pasang surut sankey efisiensi' },
+    { type: 'materi', href: 'energi-iklim.html#fisika-ebt', id: 'Topik X \u00b7 Fisika Daya Surya, Turbin Angin (v\u00b3) & PLTA', en: 'Topic X \u00b7 Physics of Solar PV, Wind Power (v\u00b3) & Hydro', subId: 'P = \u03b7IA, hukum kubik angin \u00bd\u03b7\u03c1Av\u00b3, batas Betz 59,3% & \u03b7\u03c1Qgh', subEn: 'P = \u03b7IA, cubic wind law \u00bd\u03b7\u03c1Av\u00b3, 59.3% Betz limit & \u03b7\u03c1Qgh', kw: 'plts panel surya pltb turbin angin betz plta debit daya listrik' },
+    { type: 'materi', href: 'energi-iklim.html#efek-rumah-kaca', id: 'Topik X \u00b7 Fisika Efek Rumah Kaca, Albedo & Pemanasan Global', en: 'Topic X \u00b7 Greenhouse Effect Physics, Albedo & Global Warming', subId: 'Radiasi gelombang pendek vs inframerah, umpan balik es\u2013albedo & mitigasi', subEn: 'Shortwave vs longwave IR, ice\u2013albedo feedback & climate mitigation', kw: 'efek rumah kaca greenhouse pemanasan global co2 metana albedo wien stefan boltzmann iklim' },
     { type: 'materi', href: 'vektor.html#grafis', id: 'Bab 00B \u00b7 Skalar vs Vektor, Metode Poligon & Jajaran Genjang', en: 'Ch 00B \u00b7 Scalars vs Vectors, Polygon & Parallelogram Rules', subId: 'Penjumlahan grafis, pengurangan A\u2212B, rentang resultan & aturan sinus', subEn: 'Graphical addition, subtraction A\u2212B, bounds & sine rule', kw: 'skalar vektor poligon segitiga jajaran genjang selisih resultan' },
     { type: 'materi', href: 'vektor.html#komponen', id: 'Bab 00B \u00b7 Penguraian Komponen, Vektor Satuan 3D & Kesetimbangan', en: 'Ch 00B \u00b7 Component Resolution, 3D Unit Vectors & Equilibrium', subId: 'Komponen Fx Fy, i j k, perahu sungai & segitiga 3 gaya Cambridge', subEn: 'Fx Fy components, i j k, river crossing & 3-force triangle', kw: 'komponen penguraian vektor satuan i j k kesetimbangan segitiga sungai' },
     { type: 'materi', href: 'vektor.html#perkalian', id: 'Bab 00B \u00b7 Perkalian Titik (Dot), Silang (Cross) & Paper 2', en: 'Ch 00B \u00b7 Dot Product, Cross Product & Cambridge Paper 2', subId: 'A\u00b7B = AB cos \u03b1, A\u00d7B = AB sin \u03b1, aturan tangan kanan & Teorema Lami', subEn: 'A\u00b7B = AB cos \u03b1, A\u00d7B = AB sin \u03b1, right-hand rule & Lami’s Theorem', kw: 'dot product cross product perkalian titik silang determinan lami torsi' },

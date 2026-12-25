@@ -679,6 +679,7 @@ footer {
   margin-bottom: 0.6rem;
   display: block;
 }
+.box-label .katex { text-transform: none; letter-spacing: 0; }
 .box.example { border-left-color: var(--tier-sedang); }
 .box.example .box-label { color: var(--tier-sedang); }
 .box.formula { text-align: center; border-left-color: var(--medal); }
@@ -6862,31 +6863,31 @@ footer .brand {
 }
 
 /* Lab Rotasi Benda Tegar & Orbit Gravitasi (#widget-rotasi) */
-:is(#widget-rotasi, #widget-fluida) .widget-body {
+:is(#widget-rotasi, #widget-fluida, #widget-iklim) .widget-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
   gap: 0.95rem;
 }
-:is(#widget-rotasi, #widget-fluida) [hidden] { display: none !important; }
-:is(#widget-rotasi, #widget-fluida) .flu-ctrl-wrap {
+:is(#widget-rotasi, #widget-fluida, #widget-iklim) [hidden] { display: none !important; }
+:is(#widget-rotasi, #widget-fluida, #widget-iklim) .flu-ctrl-wrap {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
 }
-:is(#widget-rotasi, #widget-fluida) .w-svg-wrap {
+:is(#widget-rotasi, #widget-fluida, #widget-iklim) .w-svg-wrap {
   width: 100%;
   border: 1px solid var(--ink-line);
   border-radius: 5px;
   overflow: hidden;
   background: var(--ink-raised);
 }
-:is(#widget-rotasi, #widget-fluida) .w-controls {
+:is(#widget-rotasi, #widget-fluida, #widget-iklim) .w-controls {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
   gap: 0.75rem;
 }
-:is(#widget-rotasi, #widget-fluida) .w-field {
+:is(#widget-rotasi, #widget-fluida, #widget-iklim) .w-field {
   background: var(--ink-parchment);
   border: 1px solid var(--ink-line-soft);
   border-radius: 4px;
@@ -6895,7 +6896,7 @@ footer .brand {
   flex-direction: column;
   gap: 0.42rem;
 }
-:is(#widget-rotasi, #widget-fluida) .w-field label {
+:is(#widget-rotasi, #widget-fluida, #widget-iklim) .w-field label {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -6904,29 +6905,29 @@ footer .brand {
   font-size: 0.8rem;
   color: var(--chalk-dim);
 }
-:is(#widget-rotasi, #widget-fluida) .w-field label strong {
+:is(#widget-rotasi, #widget-fluida, #widget-iklim) .w-field label strong {
   font-family: var(--font-mono);
   font-size: 0.82rem;
   color: var(--signal);
   white-space: nowrap;
 }
-:is(#widget-rotasi, #widget-fluida) .w-field input[type="range"] {
+:is(#widget-rotasi, #widget-fluida, #widget-iklim) .w-field input[type="range"] {
   width: 100%;
   accent-color: var(--signal);
   cursor: pointer;
 }
-:is(#widget-rotasi, #widget-fluida) .w-actions {
+:is(#widget-rotasi, #widget-fluida, #widget-iklim) .w-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
 }
-:is(#widget-rotasi, #widget-fluida) .w-stats {
+:is(#widget-rotasi, #widget-fluida, #widget-iklim) .w-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 0.6rem;
 }
-:is(#widget-rotasi, #widget-fluida) .w-stat {
+:is(#widget-rotasi, #widget-fluida, #widget-iklim) .w-stat {
   background: var(--ink-parchment);
   border: 1px solid var(--ink-line-soft);
   border-radius: 4px;
@@ -6935,19 +6936,19 @@ footer .brand {
   flex-direction: column;
   gap: 0.18rem;
 }
-:is(#widget-rotasi, #widget-fluida) .w-stat span {
+:is(#widget-rotasi, #widget-fluida, #widget-iklim) .w-stat span {
   font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--chalk-mute);
 }
-:is(#widget-rotasi, #widget-fluida) .w-stat strong {
+:is(#widget-rotasi, #widget-fluida, #widget-iklim) .w-stat strong {
   font-family: var(--font-mono);
   font-size: 0.98rem;
   color: var(--chalk);
 }
-:is(#widget-rotasi, #widget-fluida) .w-note {
+:is(#widget-rotasi, #widget-fluida, #widget-iklim) .w-note {
   padding: 0.78rem 1rem;
   background: var(--ink-parchment);
   border: 1px solid var(--ink-line-soft);

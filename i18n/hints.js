@@ -1,8 +1,8 @@
 // ==========================================================================
 // KHUSNI ACADEMY — i18n/hints.js
 // Petunjuk bertahap (Petunjuk 1: Konsep Kunci -> Petunjuk 2: Langkah Awal)
-// dalam Bahasa Indonesia & Inggris untuk seluruh 162 soal bab + 8 bonus Tryout
-// + 1 pemanasan beranda & 8 soal terstruktur Cambridge Paper 2.
+// dalam Bahasa Indonesia & Inggris untuk seluruh 181 soal bab + 8 bonus Tryout
+// + 1 pemanasan beranda & 9 soal terstruktur Cambridge Paper 2.
 // ==========================================================================
 
 (function () {
@@ -211,6 +211,84 @@
         'Estimate the thickness of one sheet: a 500-sheet ream is about $5\\text{ cm}$ thick, so 1 sheet $\\approx 0.1\\text{ mm} = 10^{-4}\\text{ m}$.',
         'Divide the Earth–Moon distance ($\\approx 3.8\\times 10^8\\text{ m}$) by $10^{-4}\\text{ m}$ to find the order of magnitude.'
       ]
+    },
+
+    // --- TOPIK X: ENERGI TERBARUKAN & PEMANASAN GLOBAL (19 soal) ---
+    'ikl-m1': {
+      id: ['Energi terbarukan pulih secara alami dalam skala waktu manusia — singkirkan pilihan yang memuat bahan bakar fosil (batu bara, minyak, gas alam) atau uranium!', 'Cek pilihan yang seluruhnya berisi surya, angin, panas bumi, atau air (PLTA).'],
+      en: ['Renewable energy replenishes naturally on human timescales — eliminate any choice containing fossil fuels (coal, oil, gas) or uranium!', 'Pick the option listing exclusively solar, wind, geothermal, and hydroelectric power.']
+    },
+    'ikl-m2': {
+      id: ['Hati-hati! Angka $1300\\text{ MJ}$ adalah energi yang TERBUANG, bukan energi berguna!', 'Hitung dulu energi listrik berguna $E_{\\text{out}} = 2000 - 1300 = 700\\text{ MJ}$, lalu bagi dengan $2000\\text{ MJ}$ dan kalikan $100\\%$.'],
+      en: ['Careful! $1300\\text{ MJ}$ is the WASTED heat, not the useful electrical output!', 'Find useful energy $E_{\\text{out}} = 2000 - 1300 = 700\\text{ MJ}$, then divide by $2000\\text{ MJ}$ and multiply by $100\\%$.']
+    },
+    'ikl-m3': {
+      id: ['Gas penyusun terbesar udara ($\\text{N}_2$ dan $\\text{O}_2$) adalah molekul diatomik simetris yang TIDAK menyerap inframerah Bumi.', 'Cari kelompok gas poliatomik penyerap IR utama: uap air, karbon dioksida, dan metana!'],
+      en: ['The most abundant air gases ($\\text{N}_2$ and $\\text{O}_2$) are symmetric diatomic molecules that do NOT absorb Earth’s infrared.', 'Select the polyatomic IR absorbers: water vapor, carbon dioxide, and methane!']
+    },
+    'ikl-m4': {
+      id: ['Ingat tiga pengecualian sumber energi yang TIDAK berasal dari Matahari: nuklir, pasang surut (gravitasi Bulan), dan panas bumi!', 'Manakah dari keempat pilihan yang memanfaatkan panas peluruhan radioaktif di dalam kerak/mantel Bumi?'],
+      en: ['Recall the three energy sources NOT derived from the Sun: nuclear, tidal (Moon’s gravity), and geothermal!', 'Which option taps heat from radioactive decay deep inside Earth’s crust and mantle?']
+    },
+    'ikl-s1': {
+      id: ['Gunakan rumus daya panel surya $P_{\\text{out}} = \\eta I A$ dengan efisiensi dalam desimal ($\\eta = 0{,}20$).', 'Kalikan $0{,}20 \\times 900\\text{ W/m}^2 \\times 10\\text{ m}^2$.'],
+      en: ['Apply solar PV power $P_{\\text{out}} = \\eta I A$ with efficiency as a decimal ($\\eta = 0.20$).', 'Multiply $0.20 \\times 900\\text{ W/m}^2 \\times 10\\text{ m}^2$.']
+    },
+    'ikl-s2': {
+      id: ['Daya gravitasi air jatuh adalah $P_{\\text{in}} = \\rho Q g h$, lalu kalikan efisiensi turbin $\\eta = 0{,}80$.', 'Substitusikan $0{,}80 \\times 1000 \\times 0{,}5 \\times 10 \\times 20$ lalu ubah Watt ke $\\text{kW}$ ($\\div 1000$).'],
+      en: ['Gravitational power of falling water is $P_{\\text{in}} = \\rho Q g h$, then multiply by turbine efficiency $\\eta = 0.80$.', 'Compute $0.80 \\times 1000 \\times 0.5 \\times 10 \\times 20$ and convert Watts to $\\text{kW}$.']
+    },
+    'ikl-s3': {
+      id: ['Lihat ketergantungan daya turbin angin terhadap kecepatan $v$: laju massa $\\propto v$ DAN energi kinetik per massa $\\propto v^2$!', 'Gabungannya adalah hukum pangkat tiga $P \\propto v^3$. Jika $v$ menjadi $2v$, hitung $2^3$!'],
+      en: ['Check how wind power depends on wind speed $v$: mass flow rate $\\propto v$ AND kinetic energy per kg $\\propto v^2$!', 'Together that gives the cubic law $P \\propto v^3$. Doubling $v$ multiplies power by $2^3$!']
+    },
+    'ikl-s4': {
+      id: ['Bandingkan daya pantul (albedo $\\alpha$) es/salju putih yang amat terang dengan permukaan air laut yang gelap!', 'Saat es putih digantikan laut gelap, lebih sedikit cahaya yang dipantulkan ($\\alpha$ turun) sehingga lebih banyak panas Matahari terserap!'],
+      en: ['Compare the reflectivity (albedo $\\alpha$) of bright white sea ice against dark open ocean water!', 'Replacing white ice with dark ocean reflects less sunlight (lower $\\alpha$), so the ocean absorbs MORE heat!']
+    },
+    'ikl-x1': {
+      id: ['Luas cakram sapuan baling-baling adalah $A = \\pi R^2$, sehingga daya turbin angin memenuhi $P \\propto R^2 v^3$!', 'Kalikan faktor jari-jari ($2^2 = 4$) dengan faktor kelajuan angin ($2^3 = 8$).'],
+      en: ['The rotor swept area is $A = \\pi R^2$, so wind turbine power scales as $P \\propto R^2 v^3$!', 'Multiply the radius factor ($2^2 = 4$) by the wind-speed factor ($2^3 = 8$).']
+    },
+    'ikl-x2': {
+      id: ['Cari dulu daya listrik rata-rata yang harus diproduksi selama $5\\text{ jam}$ puncak: $P = E / t = 12\\text{ kWh} / 5\\text{ jam} = 2{,}4\\text{ kW}$.', 'Ubah ke Watt ($2400\\text{ W}$), lalu selesaikan $A = \\dfrac{P}{\\eta I} = \\dfrac{2400}{0{,}20 \\times 1000}$.'],
+      en: ['First find the required electrical power during the $5$ peak hours: $P = 12\\text{ kWh} / 5\\text{ h} = 2.4\\text{ kW}$.', 'Convert to Watts ($2400\\text{ W}$) and solve $A = P / (\\eta I) = 2400 / (0.20 \\times 1000)$.']
+    },
+    'ikl-x3': {
+      id: ['Bumi mencegat cahaya lewat penampang cakram $\\pi R^2$, tetapi menyebarkannya ke seluruh luas permukaan bola $4\\pi R^2$ — bagi $S_0$ dengan $4$ dulu!', 'Dari $S_0/4 = 340\\text{ W/m}^2$, fraksi yang diserap adalah $(1 - \\alpha) = 0{,}70$: hitung $0{,}70 \\times 340$.'],
+      en: ['Earth intercepts sunlight over disk area $\\pi R^2$ but spreads it over spherical surface $4\\pi R^2$ — divide $S_0$ by $4$ first!', 'Of $S_0/4 = 340\\text{ W/m}^2$, the absorbed fraction is $(1 - \\alpha) = 0.70$: compute $0.70 \\times 340$.']
+    },
+    'ikl-x4': {
+      id: ['Hitung total listrik bersih dalam $100\\text{ hari}$: $10\\,000\\text{ kWh/hari} \\times 100 = 1\\,000\\,000\\text{ kWh}$.', 'Kalikan dengan $0{,}90\\text{ kg/kWh}$ lalu ubah kilogram ke ton ($1\\text{ ton} = 1000\\text{ kg}$).'],
+      en: ['Compute total clean electricity over $100\\text{ days}$: $10\\,000 \\times 100 = 1\\,000\\,000\\text{ kWh}$.', 'Multiply by $0.90\\text{ kg/kWh}$ and convert kilograms to metric tonnes ($\\div 1000$).']
+    },
+    'ikl-o1': {
+      id: ['Fluks radiasi bintang menyebar ke permukaan bola berjari-jari $d$, sehingga $S \\propto 1/d^2$. Di kesetimbangan, $\\sigma T^4 \\propto S$.', 'Gabungkan menjadi $T^4 \\propto d^{-2} \\implies T \\propto d^{-1/2}$. Substitusikan rasio jarak $d_2/d_1 = 4$!'],
+      en: ['Stellar flux spreads over a sphere of radius $d$, so $S \\propto 1/d^2$. Radiative equilibrium sets $\\sigma T^4 \\propto S$.', 'Combine to get $T^4 \\propto d^{-2} \\implies T \\propto d^{-1/2}$, then plug in $d_2/d_1 = 4$!']
+    },
+    'ikl-o2': {
+      id: ['Tulis dua neraca energi: (1) puncak atmosfer memancarkan $\\sigma T_a^4 = \\sigma T_e^4$ ke angkasa; (2) permukaan Bumi menerima surya ($\\sigma T_e^4$) PLUS pancaran balik atmosfer ($\\sigma T_a^4$)!', 'Total daya masuk di permukaan $= 2\\sigma T_e^4 = \\sigma T_s^4$, sehingga ambil akar pangkat empat dari $2$!'],
+      en: ['Write two energy balances: (1) top of atmosphere emits $\\sigma T_a^4 = \\sigma T_e^4$ to space; (2) Earth’s surface receives sunlight ($\\sigma T_e^4$) PLUS downward atmospheric IR ($\\sigma T_a^4$)!', 'Equating $\\sigma T_s^4 = 2\\sigma T_e^4$ gives $T_s / T_e = 2^{1/4}$!']
+    },
+    'ikl-o3': {
+      id: ['Dari Hukum Pergeseran Wien $\\lambda_{\\max} T = \\text{konstan}$, panjang gelombang puncak berbanding TERBALIK dengan suhu mutlak $T$!', 'Hitung rasio $\\dfrac{\\lambda_{\\oplus}}{\\lambda_{\\odot}} = \\dfrac{T_{\\odot}}{T_{\\oplus}} = \\dfrac{5800}{290}$.'],
+      en: ['By Wien’s Displacement Law $\\lambda_{\\max} T = \\text{const}$, peak wavelength is INVERSELY proportional to Kelvin temperature $T$!', 'Evaluate $\\dfrac{\\lambda_{\\oplus}}{\\lambda_{\\odot}} = \\dfrac{T_{\\odot}}{T_{\\oplus}} = \\dfrac{5800}{290}$.']
+    },
+    'ikl-o4': {
+      id: ['Bayangkan apa yang terjadi pada udara tepat di belakang baling-baling jika turbin mengambil $100\\%$ energi kinetiknya ($v_{\\text{akhir}} = 0$)!', 'Udara yang berhenti total akan menumpuk dan menyumbat aliran angin baru — kekekalan massa (kontinuitas) membatasi ekstraksi optimal di $16/27 \\approx 59{,}3\\%$!'],
+      en: ['Picture what happens to air right behind the blades if a turbine extracted $100\\%$ of its kinetic energy ($v_{\\text{out}} = 0$)!', 'Stopped air piles up and blocks fresh wind from entering — mass continuity caps extraction at $16/27 \\approx 59.3\\%$!']
+    },
+    'ikl-tt1': {
+      id: ['Gunakan Hukum Archimedes untuk es laut yang sudah terapung di samudra vs gletser yang duduk di atas benua daratan!', 'Es laut terapung sudah mendesak air seberat massanya sendiri, sedangkan es DARATAN menambahkan massa air baru ke laut (+ pemuaian termal air laut yang menghangat)!'],
+      en: ['Apply Archimedes’ principle to floating sea ice vs continental glaciers resting on land!', 'Floating sea ice already displaces its weight in water, whereas LAND ice adds brand-new water mass to the oceans (plus thermal expansion)!']
+    },
+    'ikl-tt2': {
+      id: ['Tinjau kamar terisolasi sebagai satu sistem termodinamika tertutup — ada energi listrik yang terus MASUK lewat kabel kipas!', 'Kipas tidak membuang kalor ke luar kamar; seluruh energi listrik yang masuk akhirnya berubah jadi panas motor dan gesekan udara, sehingga suhu kamar...'],
+      en: ['Treat the sealed insulated room as a closed system — electrical energy keeps ENTERING via the power cord!', 'The fan exports zero heat outside; every Joule of electrical energy degrades into motor heat and air friction, raising room temperature!']
+    },
+    'ikl-tt3': {
+      id: ['Ada DUA mekanisme yang bekerja bersamaan di dalam mobil tertutup: radiasi melalui kaca DAN aliran udara (konveksi)!', 'Cahaya tampak masuk memanaskan jok, kaca memerangkap sebagian inframerah keluar, sekaligus jendela tertutup menghentikan pertukaran udara hangat lewat konveksi!'],
+      en: ['TWO mechanisms act together inside a parked closed car: radiation through glass AND air circulation (convection)!', 'Visible light heats the dark interior, glass impedes outgoing IR, AND closed windows stop warm air from escaping by convection!']
     },
 
     // --- BAB 00B: VEKTOR & ALJABAR ARAH (19 soal) ---
@@ -1283,7 +1361,7 @@
     }
   };
 
-  // Petunjuk bertahap untuk 8 kotak latihan terstruktur Cambridge Paper 2
+  // Petunjuk bertahap untuk 9 kotak latihan terstruktur Cambridge Paper 2
   window.KA_P2_HINTS = {
     fundamental: {
       id: [
@@ -1293,6 +1371,16 @@
       en: [
         '<strong>Step 1 (Command Words):</strong> For <em>State</em> (a), separate reducing random error (repeat & average) from eliminating systematic error (check zero error). For (b), percentage uncertainty is $(\\Delta d / d)\\times 100\\%$.',
         '<strong>Step 2 (Propagation & s.f.):</strong> Since $A = \\tfrac14 \\pi d^2 \\propto d^2$, apply $\\dfrac{\\Delta A}{A} = 2\\,\\dfrac{\\Delta d}{d}$. Round $\\Delta A$ to 1 s.f. first, then match $A$ to the same decimal place.'
+      ]
+    },
+    iklim: {
+      id: [
+        '<strong>Langkah 1 (Definisi & Daya Surya):</strong> Untuk <em>State</em> (a), sebutkan definisi terbarukan (pulih alami) plus satu dari 3 sumber non-Matahari (panas bumi, nuklir, atau pasang surut). Untuk (b), hitung dulu $P_{\\text{in}} = I \\cdot A = 800 \\times 25$ lalu ubah ke $\\text{kW}$ agar setara dengan $P_{\\text{out}} = 3{,}6\\text{ kW}$!',
+        '<strong>Langkah 2 (Efisiensi & Panjang Gelombang IR):</strong> Efisiensi $\\eta = (P_{\\text{out}} / P_{\\text{in}}) \\times 100\\%$ dan $P_{\\text{rugi}} = P_{\\text{in}} - P_{\\text{out}}$. Untuk <em>Explain</em> (c), wajib sebutkan kontras <strong>gelombang pendek</strong> Matahari (lolos) vs <strong>inframerah gelombang panjang</strong> Bumi (diserap & dipancarkan balik oleh $\\text{CO}_2$)!'
+      ],
+      en: [
+        '<strong>Step 1 (Definition & Solar Power):</strong> For <em>State</em> (a), define renewable (naturally replenished) plus one non-Sun source (geothermal, nuclear, or tidal). For (b), find $P_{\\text{in}} = I \\cdot A = 800 \\times 25$ and convert to $\\text{kW}$ to match $P_{\\text{out}} = 3.6\\text{ kW}$!',
+        '<strong>Step 2 (Efficiency & IR Wavelengths):</strong> Compute $\\eta = (P_{\\text{out}} / P_{\\text{in}}) \\times 100\\%$ and $P_{\\text{loss}} = P_{\\text{in}} - P_{\\text{out}}$. For <em>Explain</em> (c), explicitly contrast <strong>shortwave</strong> sunlight (transmitted) vs <strong>longwave infrared</strong> from Earth (absorbed & re-emitted by $\\text{CO}_2$)!'
       ]
     },
     vektor: {

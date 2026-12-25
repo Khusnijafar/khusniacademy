@@ -302,7 +302,7 @@
     'fnd.pg1s': '&larr; Back',
     'fnd.pg1b': 'Khusni Academy Home',
     'fnd.pg2s': 'Next Chapter &rarr;',
-    'fnd.pg2b': 'Ch 00B &middot; Vectors &amp; Algebra of Direction',
+    'fnd.pg2b': 'Topic X &middot; Renewable Energy &amp; Climate',
     // Video Pembelajaran (English) - kurasi YouTube selaras Cambridge
     'fnd.navVid': 'English Video Lessons',
     'fnd.vid.h': 'Video Lessons (English)',

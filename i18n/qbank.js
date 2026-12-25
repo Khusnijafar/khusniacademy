@@ -1,8 +1,8 @@
 // ==========================================================================
 // KHUSNI ACADEMY — i18n/qbank.js
-// Bank soal Fisika SMA bilingual (ID <-> EN): 162 soal latihan lintas 8 bab
-// (Bab 00, Bab 00B Vektor, & Bab 01–06 Fluida) tersinkronisasi dengan ka:quiz:<qid>
-// + 8 soal eksklusif Tryout Paper 1.
+// Bank soal Fisika SMA bilingual (ID <-> EN): 181 soal latihan lintas 9 bab
+// (Bab 00, Topik X Energi & Iklim, Bab 00B Vektor, & Bab 01–06 Fluida)
+// tersinkronisasi dengan ka:quiz:<qid> + 8 soal eksklusif Tryout Paper 1.
 // Dipakai oleh Dashboard Kemajuan, Bank Soal Salah, dan Mode Tryout Berwaktu.
 // ==========================================================================
 
@@ -23,6 +23,27 @@
     "href": "fundamental.html#analisis-dimensi",
     "id": "Analisis Dimensi & Scaling",
     "en": "Dimensional Analysis & Scaling"
+  },
+  {
+    "key": "ebt-sankey",
+    "chapter": "iklim",
+    "href": "energi-iklim.html#sumber-energi",
+    "id": "Sumber EBT, Asal Matahari & Diagram Sankey",
+    "en": "Renewable Resources, Sun Origins & Sankey"
+  },
+  {
+    "key": "daya-ebt",
+    "chapter": "iklim",
+    "href": "energi-iklim.html#fisika-ebt",
+    "id": "Fisika Daya Surya, Turbin Angin (v³) & PLTA",
+    "en": "Solar PV, Cubic Wind Power & Hydro Physics"
+  },
+  {
+    "key": "efek-rumah-kaca",
+    "chapter": "iklim",
+    "href": "energi-iklim.html#efek-rumah-kaca",
+    "id": "Efek Rumah Kaca, Albedo & Radiasi Iklim",
+    "en": "Greenhouse Effect, Albedo & Climate Radiation"
   },
   {
     "key": "vektor-grafis",
@@ -671,6 +692,519 @@
         "D": "$\\sim 10^7$ sheets"
       },
       "exp": "One ream ($500$ sheets) is about $5\\text{ cm}$ thick, so $1$ sheet is $\\approx 0.1\\text{ mm} = 10^{-4}\\text{ m}$. Earth–Moon distance $\\approx 3.84 \\times 10^8\\text{ m}$. Divide: $\\dfrac{3.84 \\times 10^8}{10^{-4}} \\approx 3.84 \\times 10^{12}$ sheets (equivalent to folding a giant sheet just $42$ times since $2^{42} \\approx 4.4 \\times 10^{12}$!)."
+    }
+  },
+  {
+    "qid": "ikl-m1",
+    "chapter": "iklim",
+    "tier": "mudah",
+    "topic": "ebt-sankey",
+    "answer": "C",
+    "id": {
+      "q": "Manakah kelompok berikut yang seluruhnya merupakan sumber <strong>energi terbarukan</strong> (<em>renewable</em>)?",
+      "opts": {
+        "A": "Batu bara, angin, dan sinar Matahari",
+        "B": "Gas alam, panas bumi, dan PLTA",
+        "C": "Surya, angin, panas bumi, dan hidroelektrik (PLTA)",
+        "D": "Uranium nuklir, minyak bumi, dan biomassa"
+      },
+      "exp": "Surya, angin, panas bumi, dan PLTA terus pulih secara alami. Batu bara, minyak bumi, gas alam, dan bijih uranium adalah sumber tak terbarukan."
+    },
+    "en": {
+      "q": "Which group below consists <strong>entirely</strong> of <strong>renewable</strong> energy resources?",
+      "opts": {
+        "A": "Coal, wind, and sunlight",
+        "B": "Natural gas, geothermal, and hydroelectricity",
+        "C": "Solar, wind, geothermal, and hydroelectricity",
+        "D": "Nuclear uranium, crude oil, and biomass"
+      },
+      "exp": "Solar, wind, geothermal, and hydroelectric power all replenish naturally; coal, oil, natural gas, and uranium ore are finite non-renewables."
+    }
+  },
+  {
+    "qid": "ikl-m2",
+    "chapter": "iklim",
+    "tier": "mudah",
+    "topic": "ebt-sankey",
+    "answer": "B",
+    "id": {
+      "q": "Pada Diagram Sankey sebuah pembangkit listrik, energi masukan bahan bakar adalah $2000\\text{ MJ}$ dan energi panas yang terbuang ke lingkungan $1300\\text{ MJ}$. Berapakah efisiensi pembangkit tersebut?",
+      "opts": {
+        "A": "$65\\%$",
+        "B": "$35\\%$",
+        "C": "$70\\%$",
+        "D": "$25\\%$"
+      },
+      "exp": "Energi listrik berguna $= 2000 - 1300 = 700\\text{ MJ}$. Efisiensi $\\eta = \\dfrac{700}{2000}\\times 100\\% = \\mathbf{35\\%}$!"
+    },
+    "en": {
+      "q": "On a power station’s Sankey diagram, fuel energy input is $2000\\text{ MJ}$ and wasted heat released to the surroundings is $1300\\text{ MJ}$. What is the station’s efficiency?",
+      "opts": {
+        "A": "$65\\%$",
+        "B": "$35\\%$",
+        "C": "$70\\%$",
+        "D": "$25\\%$"
+      },
+      "exp": "Useful electrical output $= 2000 - 1300 = 700\\text{ MJ}$. Efficiency $\\eta = \\dfrac{700}{2000}\\times 100\\% = \\mathbf{35\\%}$!"
+    }
+  },
+  {
+    "qid": "ikl-m3",
+    "chapter": "iklim",
+    "tier": "mudah",
+    "topic": "efek-rumah-kaca",
+    "answer": "A",
+    "id": {
+      "q": "Kelompok gas atmosfer manakah yang merupakan <strong>gas rumah kaca</strong> utama penyerap radiasi inframerah?",
+      "opts": {
+        "A": "Uap air ($\\text{H}_2\\text{O}$), karbon dioksida ($\\text{CO}_2$), dan metana ($\\text{CH}_4$)",
+        "B": "Nitrogen ($\\text{N}_2$), oksigen ($\\text{O}_2$), dan argon ($\\text{Ar}$)",
+        "C": "Helium ($\\text{He}$), neon ($\\text{Ne}$), dan hidrogen ($\\text{H}_2$)",
+        "D": "Oksigen ($\\text{O}_2$) dan nitrogen ($\\text{N}_2$) saja"
+      },
+      "exp": "Meski $\\text{N}_2$ dan $\\text{O}_2$ menyusun $99\\%$ udara, molekul diatomik simetrisnya tidak menyerap inframerah Bumi. Penyerap IR utama adalah $\\text{H}_2\\text{O}$, $\\text{CO}_2$, $\\text{CH}_4$, dan $\\text{N}_2\\text{O}$!"
+    },
+    "en": {
+      "q": "Which atmospheric gases are the primary <strong>greenhouse gases</strong> absorbing Earth’s outgoing infrared radiation?",
+      "opts": {
+        "A": "Water vapour ($\\text{H}_2\\text{O}$), carbon dioxide ($\\text{CO}_2$), and methane ($\\text{CH}_4$)",
+        "B": "Nitrogen ($\\text{N}_2$), oxygen ($\\text{O}_2$), and argon ($\\text{Ar}$)",
+        "C": "Helium ($\\text{He}$), neon ($\\text{Ne}$), and hydrogen ($\\text{H}_2$)",
+        "D": "Oxygen ($\\text{O}_2$) and nitrogen ($\\text{N}_2$) only"
+      },
+      "exp": "Although $\\text{N}_2$ and $\\text{O}_2$ make up $99\\%$ of air, their symmetric diatomic molecules do not absorb terrestrial IR. Key IR absorbers are $\\text{H}_2\\text{O}$, $\\text{CO}_2$, $\\text{CH}_4$, and $\\text{N}_2\\text{O}$!"
+    }
+  },
+  {
+    "qid": "ikl-m4",
+    "chapter": "iklim",
+    "tier": "mudah",
+    "topic": "ebt-sankey",
+    "answer": "D",
+    "id": {
+      "q": "Manakah sumber energi berikut yang asal utamanya adalah <strong>peluruhan radioaktif di dalam kerak dan mantel Bumi</strong> (bukan Matahari)?",
+      "opts": {
+        "A": "Biomassa kayu",
+        "B": "Gelombang laut (ombak)",
+        "C": "Batu bara",
+        "D": "Panas bumi (geotermal)"
+      },
+      "exp": "Panas bumi (PLTP) memanfaatkan panas dari peluruhan radioaktif batuan di dalam Bumi — salah satu dari 3 sumber energi yang independen dari Matahari!"
+    },
+    "en": {
+      "q": "Which energy resource originates from <strong>radioactive decay inside Earth’s crust and mantle</strong> rather than from the Sun?",
+      "opts": {
+        "A": "Wood biomass",
+        "B": "Ocean waves",
+        "C": "Coal",
+        "D": "Geothermal energy"
+      },
+      "exp": "Geothermal energy taps internal heat from radioactive decay deep underground — one of the 3 non-solar energy resources!"
+    }
+  },
+  {
+    "qid": "ikl-s1",
+    "chapter": "iklim",
+    "tier": "sedang",
+    "topic": "daya-ebt",
+    "answer": "B",
+    "id": {
+      "q": "Panel surya seluas $10\\text{ m}^2$ dengan efisiensi $20\\%$ menerima intensitas sinar Matahari $900\\text{ W/m}^2$. Berapakah daya listrik yang dihasilkan panel tersebut?",
+      "opts": {
+        "A": "$900\\text{ W}$",
+        "B": "$1800\\text{ W}$",
+        "C": "$9000\\text{ W}$",
+        "D": "$4500\\text{ W}$"
+      },
+      "exp": "$P_{\\text{out}} = \\eta\\,I\\,A = 0{,}20 \\times 900 \\times 10 = \\mathbf{1800\\text{ W} = 1{,}8\\text{ kW}}$."
+    },
+    "en": {
+      "q": "A solar panel of area $10\\text{ m}^2$ and efficiency $20\\%$ receives sunlight at intensity $900\\text{ W/m}^2$. What electrical power does it generate?",
+      "opts": {
+        "A": "$900\\text{ W}$",
+        "B": "$1800\\text{ W}$",
+        "C": "$9000\\text{ W}$",
+        "D": "$4500\\text{ W}$"
+      },
+      "exp": "$P_{\\text{out}} = \\eta\\,I\\,A = 0.20 \\times 900 \\times 10 = \\mathbf{1800\\text{ W} = 1.8\\text{ kW}}$."
+    }
+  },
+  {
+    "qid": "ikl-s2",
+    "chapter": "iklim",
+    "tier": "sedang",
+    "topic": "daya-ebt",
+    "answer": "C",
+    "id": {
+      "q": "Sebuah PLTA mikro memiliki debit air $Q = 0{,}5\\text{ m}^3/\\text{s}$, tinggi jatuh $h = 20\\text{ m}$, efisiensi $80\\%$ ($\\rho = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$). Berapakah daya listrik keluarannya?",
+      "opts": {
+        "A": "$100\\text{ kW}$",
+        "B": "$50\\text{ kW}$",
+        "C": "$80\\text{ kW}$",
+        "D": "$16\\text{ kW}$"
+      },
+      "exp": "$P = \\eta\\,\\rho\\,Q\\,g\\,h = 0{,}80 \\times 1000 \\times 0{,}5 \\times 10 \\times 20 = \\mathbf{80\\,000\\text{ W} = 80\\text{ kW}}$."
+    },
+    "en": {
+      "q": "A micro-hydro plant operates with flow rate $Q = 0.5\\text{ m}^3/\\text{s}$, drop height $h = 20\\text{ m}$, and efficiency $80\\%$ ($\\rho = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$). What is its electrical power output?",
+      "opts": {
+        "A": "$100\\text{ kW}$",
+        "B": "$50\\text{ kW}$",
+        "C": "$80\\text{ kW}$",
+        "D": "$16\\text{ kW}$"
+      },
+      "exp": "$P = \\eta\\,\\rho\\,Q\\,g\\,h = 0.80 \\times 1000 \\times 0.5 \\times 10 \\times 20 = \\mathbf{80\\,000\\text{ W} = 80\\text{ kW}}$."
+    }
+  },
+  {
+    "qid": "ikl-s3",
+    "chapter": "iklim",
+    "tier": "sedang",
+    "topic": "daya-ebt",
+    "answer": "D",
+    "id": {
+      "q": "Jika kecepatan angin yang menerpa sebuah turbin angin meningkat menjadi <strong>$2$ kali lipat</strong> semula (dengan efisiensi konstan), daya listrik yang tersedia pada turbin naik menjadi&hellip;",
+      "opts": {
+        "A": "$2\\times$ semula",
+        "B": "$4\\times$ semula",
+        "C": "$6\\times$ semula",
+        "D": "$8\\times$ semula"
+      },
+      "exp": "Daya angin memenuhi hukum pangkat tiga $P = \\tfrac12\\eta\\rho A v^3 \\propto v^3$. Saat $v$ menjadi $2v$, daya melonjak $2^3 = \\mathbf{8\\times}$ semula!"
+    },
+    "en": {
+      "q": "If wind speed hitting a wind turbine <strong>doubles</strong> (at constant efficiency), how does the available electrical power change?",
+      "opts": {
+        "A": "$2\\times$ semula",
+        "B": "$4\\times$ semula",
+        "C": "$6\\times$ semula",
+        "D": "$8\\times$ semula"
+      },
+      "exp": "Wind power obeys the cubic law $P = \\tfrac12\\eta\\rho A v^3 \\propto v^3$. Doubling $v$ multiplies power by $2^3 = \\mathbf{8\\times}$!"
+    }
+  },
+  {
+    "qid": "ikl-s4",
+    "chapter": "iklim",
+    "tier": "sedang",
+    "topic": "efek-rumah-kaca",
+    "answer": "A",
+    "id": {
+      "q": "Ketika es putih di Kutub Utara mencair dan digantikan oleh air laut yang gelap, <strong>albedo ($\\alpha$) permukaan</strong> berubah dan memicu umpan balik pemanasan. Bagaimana perubahan albedo tersebut?",
+      "opts": {
+        "A": "Albedo MENURUN, sehingga lautan menyerap lebih banyak energi Matahari dan mempercepat pemanasan",
+        "B": "Albedo MENINGKAT, sehingga Bumi menjadi lebih dingin",
+        "C": "Albedo tidak berubah karena keduanya terbuat dari $\\text{H}_2\\text{O}$",
+        "D": "Albedo menjadi nol sehingga tidak ada radiasi inframerah"
+      },
+      "exp": "Es/salju putih memantulkan $60\\%\\text{–}85\\%$ cahaya ($\\alpha$ tinggi), sedangkan air laut gelap hanya memantulkan $\\sim 6\\%$ ($\\alpha$ sangat rendah). Berkurangnya es menurunkan albedo dan menciptakan <em>umpan balik positif es&ndash;albedo</em>!"
+    },
+    "en": {
+      "q": "When bright Arctic sea ice melts and exposes dark ocean water beneath, how does the surface <strong>albedo ($\\alpha$)</strong> change and affect global warming?",
+      "opts": {
+        "A": "Albedo DECREASES, so the ocean absorbs more solar energy and accelerates warming",
+        "B": "Albedo INCREASES, cooling the planet back down",
+        "C": "Albedo stays unchanged because both are $\\text{H}_2\\text{O}$",
+        "D": "Albedo drops to zero so infrared emission stops"
+      },
+      "exp": "Bright snow/ice reflects $60\\%\\text{–}85\\%$ of sunlight (high $\\alpha$), while dark ocean water reflects only $\\sim 6\\%$. Losing ice lowers albedo and drives <em>positive ice&ndash;albedo feedback</em>!"
+    }
+  },
+  {
+    "qid": "ikl-x1",
+    "chapter": "iklim",
+    "tier": "sulit",
+    "topic": "daya-ebt",
+    "answer": "D",
+    "id": {
+      "q": "Turbin angin generasi baru memiliki panjang baling-baling (jari-jari $R$) <strong>$2\\times$ lebih panjang</strong> dan dipasang di lepas pantai yang kelajuan anginnya <strong>$2\\times$ lebih cepat</strong>. Berapa kali lipat daya keluarannya dibanding turbin lama?",
+      "opts": {
+        "A": "$8\\times$",
+        "B": "$16\\times$",
+        "C": "$24\\times$",
+        "D": "$32\\times$"
+      },
+      "exp": "$P \\propto A\\,v^3 \\propto R^2 v^3$. Menggandakan $R$ menaikkan luas $2^2 = 4\\times$, menggandakan $v$ menaikkan daya $2^3 = 8\\times$. Gabungannya: $4 \\times 8 = \\mathbf{32\\times}$!"
+    },
+    "en": {
+      "q": "A next-generation offshore wind turbine has blades <strong>$2\\times$ longer</strong> (radius $2R$) operating where wind speed is <strong>$2\\times$ faster</strong> ($2v$). By what factor does its power output increase?",
+      "opts": {
+        "A": "$8\\times$",
+        "B": "$16\\times$",
+        "C": "$24\\times$",
+        "D": "$32\\times$"
+      },
+      "exp": "$P \\propto A\\,v^3 \\propto R^2 v^3$. Doubling $R$ multiplies area by $2^2 = 4$, and doubling $v$ multiplies power by $2^3 = 8$, giving $4 \\times 8 = \\mathbf{32\\times}$!"
+    }
+  },
+  {
+    "qid": "ikl-x2",
+    "chapter": "iklim",
+    "tier": "sulit",
+    "topic": "daya-ebt",
+    "answer": "B",
+    "id": {
+      "q": "Sebuah rumah membutuhkan energi listrik $12\\text{ kWh}$ per hari. Jika lokasi tersebut mendapat rata-rata $5\\text{ jam}$ sinar puncak ($I = 1000\\text{ W/m}^2$) setiap hari dan panel surya berefisiensi $20\\%$, berapa luas panel minimum yang dibutuhkan?",
+      "opts": {
+        "A": "$6\\text{ m}^2$",
+        "B": "$12\\text{ m}^2$",
+        "C": "$24\\text{ m}^2$",
+        "D": "$60\\text{ m}^2$"
+      },
+      "exp": "Daya rata-rata yang harus dihasilkan selama $5\\text{ jam}$ adalah $P = \\dfrac{12\\text{ kWh}}{5\\text{ jam}} = 2{,}4\\text{ kW} = 2400\\text{ W}$. Dari $P = \\eta I A$: $A = \\dfrac{2400}{0{,}20 \\times 1000} = \\mathbf{12\\text{ m}^2}$!"
+    },
+    "en": {
+      "q": "A household consumes $12\\text{ kWh}$ of electricity per day. With an average of $5\\text{ peak sun hours}$ daily ($I = 1000\\text{ W/m}^2$) and $20\\%$ panel efficiency, what minimum solar panel area is needed?",
+      "opts": {
+        "A": "$6\\text{ m}^2$",
+        "B": "$12\\text{ m}^2$",
+        "C": "$24\\text{ m}^2$",
+        "D": "$60\\text{ m}^2$"
+      },
+      "exp": "Required peak power over $5\\text{ h}$ is $P = 12\\text{ kWh}/5\\text{ h} = 2.4\\text{ kW} = 2400\\text{ W}$. From $P = \\eta I A$: $A = 2400 / (0.20 \\times 1000) = \\mathbf{12\\text{ m}^2}$!"
+    }
+  },
+  {
+    "qid": "ikl-x3",
+    "chapter": "iklim",
+    "tier": "sulit",
+    "topic": "efek-rumah-kaca",
+    "answer": "A",
+    "id": {
+      "q": "Konstanta surya di puncak atmosfer Bumi adalah $S_0 = 1360\\text{ W/m}^2$ dan albedo rata-rata Bumi $\\alpha = 0{,}30$. Berapakah intensitas energi Matahari rata-rata yang <strong>diserap</strong> per meter persegi permukaan bola Bumi?",
+      "opts": {
+        "A": "$238\\text{ W/m}^2$",
+        "B": "$340\\text{ W/m}^2$",
+        "C": "$952\\text{ W/m}^2$",
+        "D": "$102\\text{ W/m}^2$"
+      },
+      "exp": "Fluks rata-rata yang jatuh ke seluruh permukaan bola adalah $S_0/4 = 1360/4 = 340\\text{ W/m}^2$ (rasio penampang $\\pi R^2$ terhadap luas bola $4\\pi R^2$). Karena $30\\%$ dipantulkan, yang diserap $(1 - 0{,}30)\\times 340 = \\mathbf{238\\text{ W/m}^2}$!"
+    },
+    "en": {
+      "q": "The solar constant at the top of Earth’s atmosphere is $S_0 = 1360\\text{ W/m}^2$ and Earth’s mean albedo is $\\alpha = 0.30$. What average solar intensity is <strong>absorbed</strong> per square meter of Earth’s spherical surface?",
+      "opts": {
+        "A": "$238\\text{ W/m}^2$",
+        "B": "$340\\text{ W/m}^2$",
+        "C": "$952\\text{ W/m}^2$",
+        "D": "$102\\text{ W/m}^2$"
+      },
+      "exp": "Averaged over the whole sphere, incoming flux is $S_0/4 = 340\\text{ W/m}^2$. Since $30\\%$ reflects back to space, absorbed flux is $(1 - 0.30)\\times 340 = \\mathbf{238\\text{ W/m}^2}$!"
+    }
+  },
+  {
+    "qid": "ikl-x4",
+    "chapter": "iklim",
+    "tier": "sulit",
+    "topic": "ebt-sankey",
+    "answer": "C",
+    "id": {
+      "q": "Jika sebuah kota mengganti PLTU batu bara (emisi $0{,}90\\text{ kg CO}_2/\\text{kWh}$) dengan PLTS berkapasitas produksi $10\\,000\\text{ kWh}$ per hari (emisi operasi $0$), berapa ton $\\text{CO}_2$ yang dicegah dalam $100\\text{ hari}$?",
+      "opts": {
+        "A": "$9\\text{ ton}$",
+        "B": "$90\\text{ ton}$",
+        "C": "$900\\text{ ton}$",
+        "D": "$9000\\text{ ton}$"
+      },
+      "exp": "Total listrik bersih $100\\text{ hari} = 1{,}0\\times 10^6\\text{ kWh}$. Emisi yang dihindari $= 10^6 \\times 0{,}90\\text{ kg} = 900\\,000\\text{ kg} = \\mathbf{900\\text{ ton CO}_2}$!"
+    },
+    "en": {
+      "q": "If a city replaces coal power (emitting $0.90\\text{ kg CO}_2/\\text{kWh}$) with a solar farm producing $10\\,000\\text{ kWh}$ per day (zero operating emissions), how many metric tons of $\\text{CO}_2$ are avoided in $100\\text{ days}$?",
+      "opts": {
+        "A": "$9\\text{ ton}$",
+        "B": "$90\\text{ ton}$",
+        "C": "$900\\text{ ton}$",
+        "D": "$9000\\text{ ton}$"
+      },
+      "exp": "Total clean energy in $100\\text{ days} = 1.0\\times 10^6\\text{ kWh}$. Avoided emissions $= 10^6 \\times 0.90\\text{ kg} = 900\\,000\\text{ kg} = \\mathbf{900\\text{ tons CO}_2}$!"
+    }
+  },
+  {
+    "qid": "ikl-o1",
+    "chapter": "iklim",
+    "tier": "olimpiade",
+    "topic": "efek-rumah-kaca",
+    "answer": "B",
+    "id": {
+      "q": "Dua eksoplanet identik tanpa atmosfer (albedo sama) mengorbit bintang yang sama pada jarak $d_1 = 1\\text{ AU}$ dan $d_2 = 4\\text{ AU}$. Berapakah perbandingan suhu kesetimbangan mutlak $T_2 / T_1$?",
+      "opts": {
+        "A": "$1/4$",
+        "B": "$1/2$",
+        "C": "$1/16$",
+        "D": "$1/\\sqrt{2}$"
+      },
+      "exp": "Fluks bintang turun sebagai $S \\propto d^{-2}$ dan kesetimbangan radiasi $\\sigma T^4 \\propto S \\propto d^{-2} \\Rightarrow T \\propto d^{-1/2}$! Maka $T_2/T_1 = 4^{-1/2} = \\mathbf{1/2}$!"
+    },
+    "en": {
+      "q": "Two identical airless exoplanets (same albedo) orbit the same star at distances $d_1 = 1\\text{ AU}$ and $d_2 = 4\\text{ AU}$. What is the ratio of their absolute radiative equilibrium temperatures $T_2 / T_1$?",
+      "opts": {
+        "A": "$1/4$",
+        "B": "$1/2$",
+        "C": "$1/16$",
+        "D": "$1/\\sqrt{2}$"
+      },
+      "exp": "Stellar flux falls as $S \\propto d^{-2}$ and $\\sigma T^4 \\propto S \\Rightarrow T \\propto d^{-1/2}$! Thus $T_2/T_1 = 4^{-1/2} = \\mathbf{1/2}$!"
+    }
+  },
+  {
+    "qid": "ikl-o2",
+    "chapter": "iklim",
+    "tier": "olimpiade",
+    "topic": "efek-rumah-kaca",
+    "answer": "C",
+    "id": {
+      "q": "Pada model atmosfer 1-lapis ideal yang transparan sempurna terhadap cahaya Matahari tetapi menyerap $100\\%$ inframerah Bumi lalu memancarkannya sama rata ke atas dan ke bawah, berapakah rasio suhu permukaan $T_s$ terhadap suhu efektif tanpa atmosfer $T_e$?",
+      "opts": {
+        "A": "$\\sqrt{2} \\approx 1{,}41$",
+        "B": "$2{,}00$",
+        "C": "$2^{1/4} \\approx 1{,}19$",
+        "D": "$4^{1/3} \\approx 1{,}59$"
+      },
+      "exp": "Model klasik fisika iklim! Di puncak atmosfer: $\\sigma T_a^4 = \\sigma T_e^4 \\Rightarrow T_a = T_e$. Di permukaan Bumi, energi masuk = surya ($\\sigma T_e^4$) + pancaran balik atmosfer ($\\sigma T_a^4$), sehingga $\\sigma T_s^4 = 2\\sigma T_e^4 \\Rightarrow T_s = \\mathbf{2^{1/4}\\,T_e \\approx 1{,}19\\,T_e}$!"
+    },
+    "en": {
+      "q": "In an ideal 1-layer atmosphere that transmits $100\\%$ of sunlight but absorbs $100\\%$ of Earth’s infrared and re-radiates equally up and down, what is the ratio of surface temperature $T_s$ to bare-planet temperature $T_e$?",
+      "opts": {
+        "A": "$\\sqrt{2} \\approx 1{,}41$",
+        "B": "$2{,}00$",
+        "C": "$2^{1/4} \\approx 1{,}19$",
+        "D": "$4^{1/3} \\approx 1{,}59$"
+      },
+      "exp": "Classic climate physics! Top-of-atmosphere balance gives $T_a = T_e$; surface receives both sunlight ($\\sigma T_e^4$) and downward atmospheric IR ($\\sigma T_e^4$), so $\\sigma T_s^4 = 2\\sigma T_e^4 \\Rightarrow T_s = \\mathbf{2^{1/4} T_e \\approx 1.19 T_e}$!"
+    }
+  },
+  {
+    "qid": "ikl-o3",
+    "chapter": "iklim",
+    "tier": "olimpiade",
+    "topic": "efek-rumah-kaca",
+    "answer": "A",
+    "id": {
+      "q": "Menurut Hukum Pergeseran Wien ($\\lambda_{\\max} T = \\text{konstan}$), jika suhu permukaan Matahari $T_{\\odot} = 5800\\text{ K}$ dan suhu permukaan Bumi $T_{\\oplus} = 290\\text{ K}$, berapakah perbandingan panjang gelombang puncak radiasi Bumi terhadap Matahari ($\\lambda_{\\oplus}/\\lambda_{\\odot}$)?",
+      "opts": {
+        "A": "$20$ kali lebih panjang",
+        "B": "$20$ kali lebih pendek",
+        "C": "$400$ kali lebih panjang",
+        "D": "$4{,}5$ kali lebih panjang"
+      },
+      "exp": "$\\dfrac{\\lambda_{\\oplus}}{\\lambda_{\\odot}} = \\dfrac{T_{\\odot}}{T_{\\oplus}} = \\dfrac{5800}{290} = \\mathbf{20}$! Itulah alasan matematis mengapa spektrum Matahari ($\\sim 0{,}5\\ \\mu\\text{m}$ tampak) dan spektrum Bumi ($\\sim 10\\ \\mu\\text{m}$ inframerah) terpisah bersih!"
+    },
+    "en": {
+      "q": "By Wien’s Displacement Law ($\\lambda_{\\max} T = \\text{constant}$), if the Sun’s surface is $T_{\\odot} = 5800\\text{ K}$ and Earth’s surface is $T_{\\oplus} = 290\\text{ K}$, how does Earth’s peak emission wavelength compare to the Sun’s ($\\lambda_{\\oplus}/\\lambda_{\\odot}$)?",
+      "opts": {
+        "A": "$20$ kali lebih panjang",
+        "B": "$20$ kali lebih pendek",
+        "C": "$400$ kali lebih panjang",
+        "D": "$4{,}5$ kali lebih panjang"
+      },
+      "exp": "$\\dfrac{\\lambda_{\\oplus}}{\\lambda_{\\odot}} = \\dfrac{T_{\\odot}}{T_{\\oplus}} = \\dfrac{5800}{290} = \\mathbf{20}$ times longer — cleanly separating solar visible light ($\\sim 0.5\\ \\mu\\text{m}$) from terrestrial IR ($\\sim 10\\ \\mu\\text{m}$)!"
+    }
+  },
+  {
+    "qid": "ikl-o4",
+    "chapter": "iklim",
+    "tier": "olimpiade",
+    "topic": "daya-ebt",
+    "answer": "D",
+    "id": {
+      "q": "Mengapa menurut <strong>Hukum Betz</strong>, efisiensi teoretis turbin angin ideal sekalipun dibatasi maksimum pada $16/27 \\approx 59{,}3\\%$ dan tidak mungkin $100\\%$?",
+      "opts": {
+        "A": "Karena gesekan poros generator selalu membuang $40{,}7\\%$ energi",
+        "B": "Karena massa jenis udara berkurang saat malam hari",
+        "C": "Karena gaya gravitasi menarik baling-baling ke bawah",
+        "D": "Karena jika $100\\%$ energi angin diambil, udara di belakang turbin berhenti total dan menyumbat aliran angin baru"
+      },
+      "exp": "Persis! Agar aliran udara tetap lewat menembus cakram baling-baling (kontinuitas!), udara keluar harus tetap membawa sebagian kelajuan ($v_{\\text{akhir}} = \\tfrac13 v_{\\text{awal}}$ pada kondisi optimal Betz $16/27$)!"
+    },
+    "en": {
+      "q": "Why does <strong>Betz’s Law</strong> cap even an ideal frictionless wind turbine’s efficiency at $16/27 \\approx 59.3\\%$ instead of $100\\%$?",
+      "opts": {
+        "A": "Because generator axle friction always wastes $40.7\\%$ of energy",
+        "B": "Because air density drops at night",
+        "C": "Because gravity pulls the spinning blades downward",
+        "D": "Because extracting $100\\%$ of wind energy would bring downwind air to a complete stop, blocking incoming wind"
+      },
+      "exp": "Exactly! Continuity requires air to keep moving past the blades ($v_{\\text{out}} = \\tfrac13 v_{\\text{in}}$ at optimal Betz extraction $16/27$)!"
+    }
+  },
+  {
+    "qid": "ikl-tt1",
+    "chapter": "iklim",
+    "tier": "teka-teki",
+    "topic": "efek-rumah-kaca",
+    "answer": "B",
+    "id": {
+      "q": "Manakah pencairan es berikut yang secara langsung menyebabkan <strong>kenaikan permukaan air laut global</strong> paling besar?",
+      "opts": {
+        "A": "Gunung es (<em>sea ice</em>) yang sudah terapung di Laut Arktik",
+        "B": "Lapisan es dan gletser yang berada di atas <strong>daratan</strong> (Greenland &amp; Antarktika), ditambah pemuaian termal air laut",
+        "C": "Keduanya memberi dampak kenaikan air yang identik",
+        "D": "Tidak satu pun karena air es menyusut saat mencair"
+      },
+      "exp": "Sesuai Hukum Archimedes, es laut yang sudah terapung telah mendesak air seberat massanya sendiri (efek langsungnya amat kecil). Sebaliknya, <strong>es daratan Greenland &amp; Antarktika</strong> menambah massa air baru ke samudra, ditambah <strong>pemuaian termal</strong> air laut yang menghangat!"
+    },
+    "en": {
+      "q": "Which melting ice directly causes the largest <strong>rise in global sea level</strong>?",
+      "opts": {
+        "A": "Floating Arctic sea ice already resting in the ocean",
+        "B": "Ice sheets and glaciers resting on <strong>land</strong> (Greenland &amp; Antarctica), plus thermal expansion of warming seawater",
+        "C": "Both raise sea level identically",
+        "D": "Neither, because ice shrinks when melting"
+      },
+      "exp": "By Archimedes’ principle, floating sea ice already displaces its own weight in seawater. <strong>Land ice</strong> (Greenland &amp; Antarctica) adds new water mass into the oceans, alongside <strong>thermal expansion</strong> of warming water!"
+    }
+  },
+  {
+    "qid": "ikl-tt2",
+    "chapter": "iklim",
+    "tier": "teka-teki",
+    "topic": "ebt-sankey",
+    "answer": "C",
+    "id": {
+      "q": "Kamu menutup rapat sebuah kamar berinsulasi sempurna tanpa orang di dalamnya, lalu menyalakan sebuah <strong>kipas angin listrik</strong> di dalam kamar selama $2\\text{ jam}$. Apa yang terjadi pada suhu udara kamar?",
+      "opts": {
+        "A": "Suhu turun drastis karena angin mendinginkan ruangan",
+        "B": "Suhu tetap persis sama",
+        "C": "Suhu justru NAIK pelan-pelan karena seluruh energi listrik motor akhirnya berubah menjadi kalor",
+        "D": "Suhu turun dulu lalu naik"
+      },
+      "exp": "Hukum Kekekalan Energi! Kipas angin terasa sejuk di kulit manusia karena mempercepat penguapan keringat — bukan karena menurunkan suhu udara! Di kamar tertutup, listrik yang masuk ke motor kipas akhirnya seluruhnya menjadi panas gesekan motor &amp; molekul udara sehingga suhu kamar <strong>naik</strong>!"
+    },
+    "en": {
+      "q": "You seal an empty, perfectly insulated bedroom and leave an electric <strong>cooling fan</strong> running inside for $2\\text{ hours}$. What happens to the room’s air temperature?",
+      "opts": {
+        "A": "It drops sharply because the breeze cools the air",
+        "B": "It stays completely constant",
+        "C": "It slowly RISES because all electrical energy fed into the fan motor eventually dissipates as heat",
+        "D": "It drops first then rises"
+      },
+      "exp": "Conservation of Energy! Fans feel cool on human skin only by accelerating sweat evaporation — never by cooling air. In a sealed room, the motor’s electrical input ends up 100% as thermal energy, so the room gets <strong>warmer</strong>!"
+    }
+  },
+  {
+    "qid": "ikl-tt3",
+    "chapter": "iklim",
+    "tier": "teka-teki",
+    "topic": "efek-rumah-kaca",
+    "answer": "A",
+    "id": {
+      "q": "Mengapa kabin mobil yang diparkir di bawah terik Matahari dengan seluruh kaca tertutup bisa jauh lebih panas ($> 55^\\circ\\text{C}$) dibanding udara luar ($33^\\circ\\text{C}$)?",
+      "opts": {
+        "A": "Cahaya tampak menembus kaca menghangatkan jok, sementara kaca menghambat radiasi IR keluar DAN mencegah udara panas kabur lewat konveksi",
+        "B": "Karena kaca mobil bertindak sebagai lensa pembakar",
+        "C": "Karena mesin mobil tetap membakar bensin saat diparkir",
+        "D": "Karena warna kaca memantulkan suhu dingin"
+      },
+      "exp": "Kombinasi ganda! Kaca transparan bagi cahaya tampak Matahari yang memanaskan dasbor/jok gelap, lalu dasbor memancarkan inframerah panjang yang tertahan kaca sekaligus jendela tertutup mengunci udara panas agar tidak bertukar lewat <strong>konveksi</strong>!"
+    },
+    "en": {
+      "q": "Why does the interior of a car parked in bright sunlight with all windows closed climb far hotter ($> 55^\\circ\\text{C}$) than the outside air ($33^\\circ\\text{C}$)?",
+      "opts": {
+        "A": "Visible sunlight passes through glass to heat the seats, while the glass blocks outgoing IR AND prevents hot air escaping via convection",
+        "B": "Because car windshields act as burning magnifying lenses",
+        "C": "Because the engine keeps burning fuel while parked",
+        "D": "Because tinted glass reflects cold air away"
+      },
+      "exp": "A double trap! Glass transmits visible sunlight that warms dark upholstery, then both absorbs outgoing infrared AND stops warm interior air from mixing outward by <strong>convection</strong>!"
     }
   },
   {

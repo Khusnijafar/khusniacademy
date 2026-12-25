@@ -71,6 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTumbukanLab();
   initRotasiLab();
   initFluidaLab();
+  initIklimLab();
   initOlimpiadePlanner();
   initKemajuanHub();
   initGradeFilter();
@@ -993,7 +994,7 @@ function initGlosarium() {
     const cats = [
       ['all', u.all],
       ['fundamental', u.fundamental],
-      ['vektor', u.vektor],
+      ['iklim', u.iklim],
       ['kinematika', u.kinematika],
       ['dinamika', u.dinamika],
       ['olimpiade', u.olimpiade]
@@ -4196,6 +4197,7 @@ function initFormulaBooklet() {
       ['all', u.all],
       ['constants', u.constants],
       ['fundamental', u.fundamental],
+      ['iklim', u.iklim],
       ['vektor', u.vektor],
       ['kinematika', u.kinematika],
       ['dinamika', u.dinamika],
@@ -4449,8 +4451,9 @@ function initKemajuanHub() {
   qbank.forEach(q => { qById[q.qid] = q; });
 
   const CHAPTERS = [
-    { key: 'fundamental', code: '00',  href: 'fundamental.html', id: 'Pengukuran & Dimensi',  en: 'Measurement & Dimensions' },
-    { key: 'vektor',      code: '00B', href: 'vektor.html',      id: 'Vektor & Aljabar Arah', en: 'Vectors & Direction' },
+    { key: 'fundamental', code: '00',  href: 'fundamental.html',  id: 'Pengukuran & Dimensi',      en: 'Measurement & Dimensions' },
+    { key: 'iklim',       code: 'X',   href: 'energi-iklim.html', id: 'Energi Terbarukan & Iklim', en: 'Renewables & Climate' },
+    { key: 'vektor',      code: '00B', href: 'vektor.html',       id: 'Vektor & Aljabar Arah',     en: 'Vectors & Direction' },
     { key: 'kinematika',  code: '01',  href: 'kinematika.html',  id: 'Kinematika Gerak',      en: 'Kinematics' },
     { key: 'dinamika',    code: '02',  href: 'dinamika.html',    id: 'Dinamika Newton',       en: 'Newtonian Dynamics' },
     { key: 'energi',      code: '03',  href: 'energi.html',      id: 'Usaha & Energi',        en: 'Work & Energy' },
@@ -4470,6 +4473,7 @@ function initKemajuanHub() {
   const LABS = [
     { key: 'alat-ukur',     href: 'fundamental.html#lab-alat-ukur',  ch: '00', id: 'Jangka Sorong & Mikrometer', en: 'Caliper & Micrometer Gauge' },
     { key: 'dimensi',       href: 'fundamental.html#lab-dimensi',    ch: '00', id: 'Mesin Penebak Rumus',        en: 'Dimensional Formula-Finder' },
+    { key: 'iklim',         href: 'energi-iklim.html#lab-iklim',     ch: 'X',  id: 'Pembangkit EBT & Iklim',     en: 'Clean Power & Climate Lab' },
     { key: 'vektor',        href: 'vektor.html#lab-vektor',          ch: '00B', id: 'Meja Vektor 2D',             en: '2D Vector Addition Table' },
     { key: 'gerak-lurus',   href: 'kinematika.html#lab-gerak',       ch: '01', id: 'Grafik x\u2013t & v\u2013t Gerak Lurus', en: 'Linear Motion x\u2013t & v\u2013t Graphs' },
     { key: 'parabola',      href: 'kinematika.html#lab-parabola',    ch: '01', id: 'Gerak Parabola & Planet',    en: 'Projectile & Planetary Gravity' },
@@ -4503,7 +4507,7 @@ function initKemajuanHub() {
       titleId: 'Simulasi Cambridge Paper 1', titleEn: 'Cambridge Paper 1 Style Mock',
       descId: '15 soal bergaya Paper 1 (mengutamakan alat ukur presisi, vektor, grafik, daya, momentum, orbit & tekanan fluida).',
       descEn: '15 Paper 1–style items prioritizing precision gauges, vectors, graphs, power, momentum, orbits & fluid pressure.',
-      prioritize: q => !!q.tryoutOnly || q.topic === 'ukur' || q.topic === 'vektor-komponen' || q.topic === 'gerak-grafik' || q.topic === 'newton-dbb' || q.topic === 'kekekalan-energi' || q.topic === 'tumbukan' || q.topic === 'melingkar' || q.topic === 'gravitasi' || q.topic === 'hidrostatis' || q.topic === 'archimedes'
+      prioritize: q => !!q.tryoutOnly || q.topic === 'ukur' || q.topic === 'ebt-sankey' || q.topic === 'efek-rumah-kaca' || q.topic === 'vektor-komponen' || q.topic === 'gerak-grafik' || q.topic === 'newton-dbb' || q.topic === 'kekekalan-energi' || q.topic === 'tumbukan' || q.topic === 'melingkar' || q.topic === 'gravitasi' || q.topic === 'hidrostatis' || q.topic === 'archimedes'
     },
     {
       id: 'osnk', count: 12, mins: 25,
@@ -5012,6 +5016,7 @@ function initKemajuanHub() {
     const filterBtns = [
       ['all', (en ? 'All' : 'Semua') + ' (' + st.wrongList.length + ')'],
       ['fundamental', (en ? 'Ch 00' : 'Bab 00') + ' (' + st.wrongList.filter(x => x.q.chapter === 'fundamental').length + ')'],
+      ['iklim',       (en ? 'Topic X' : 'Topik X') + ' (' + st.wrongList.filter(x => x.q.chapter === 'iklim').length + ')'],
       ['vektor',      (en ? 'Ch 00B' : 'Bab 00B') + ' (' + st.wrongList.filter(x => x.q.chapter === 'vektor').length + ')'],
       ['kinematika',  (en ? 'Ch 01' : 'Bab 01') + ' (' + st.wrongList.filter(x => x.q.chapter === 'kinematika').length + ')'],
       ['dinamika',    (en ? 'Ch 02' : 'Bab 02') + ' (' + st.wrongList.filter(x => x.q.chapter === 'dinamika').length + ')'],
@@ -5338,8 +5343,9 @@ function initKemajuanHub() {
       '<div class="tr-custom-grid">' +
         '<label><span>' + (en ? 'Chapter scope' : 'Cakupan Bab') + '</span>' +
           '<select id="tr-c-ch">' +
-            '<option value="all">' + (en ? 'All 8 Chapters (00\u201306)' : 'Semua 8 Bab (00\u201306)') + '</option>' +
+            '<option value="all">' + (en ? 'All 9 Chapters (Phase E\u2013F)' : 'Semua 9 Bab (Fase E\u2013F)') + '</option>' +
             '<option value="fundamental">' + (en ? 'Ch 00 \u00b7 Measurement &amp; Dimensions' : 'Bab 00 \u00b7 Pengukuran &amp; Dimensi') + '</option>' +
+            '<option value="iklim">' + (en ? 'Topic X \u00b7 Renewable Energy &amp; Climate' : 'Topik X \u00b7 Energi Terbarukan &amp; Iklim') + '</option>' +
             '<option value="vektor">' + (en ? 'Ch 00B \u00b7 Vectors &amp; Directional Algebra' : 'Bab 00B \u00b7 Vektor &amp; Aljabar Arah') + '</option>' +
             '<option value="kinematika">' + (en ? 'Ch 01 \u00b7 Kinematics' : 'Bab 01 \u00b7 Kinematika') + '</option>' +
             '<option value="dinamika">' + (en ? 'Ch 02 \u00b7 Newtonian Dynamics' : 'Bab 02 \u00b7 Dinamika Newton') + '</option>' +
@@ -7897,6 +7903,437 @@ function initFluidaLab() {
       hintId: 'Klik tab "2. Terowongan Venturi & Bernoulli" lalu klik tombol "Preset: Rasio 2:1 (4\u00d7 Cepat)" (atau atur d\u2081 = 12 cm, d\u2082 = 6 cm).',
       hintEn: 'Open "2. Venturi & Bernoulli Tunnel" and click "Preset: 2:1 Ratio (4\u00d7 Speed)" (or set d\u2081 = 12 cm, d\u2082 = 6 cm).',
       test: s => s.mode === 'venturi' && s.ratio >= 1.98 && s.v1 >= 1.0
+    }
+  ]);
+
+  render();
+  window.addEventListener('ka:langchange', render);
+}
+
+/* ==========================================================================
+   SIMULASI FISIKA 11 — Pembangkit EBT (Sankey) & Neraca Iklim Bumi
+   (energi-iklim.html)
+   Dual-mode interactive SVG lab:
+   1. Clean Power & Sankey Designer: Solar PV, Wind Turbine (v^3 law), Hydro
+      with live proportional Sankey energy flow, homes powered & CO2 avoided.
+   2. Earth Radiative Balance & Greenhouse Effect: CO2 ppm, Albedo alpha, and
+      Solar Constant S0 with 1-layer greenhouse Stefan-Boltzmann physics!
+   ========================================================================== */
+function initIklimLab() {
+  const host = document.getElementById('widget-iklim');
+  if (!host) return;
+  const mount = host.querySelector('.widget-mount');
+  if (!mount) return;
+
+  const isEn = () => window.KA_getLang && window.KA_getLang() === 'en';
+  const fmt = (v, d = 1) => {
+    const s = Number(v).toFixed(d);
+    return isEn() ? s : s.replace('.', ',');
+  };
+
+  const SIGMA = 5.67e-8;
+  const PRE_IND_C = 14.09; // exact baseline at S0=1361, alpha=0.30, CO2=280 ppm
+
+  // State
+  let mode = 'ebt';     // 'ebt' | 'iklim'
+  let src = 'solar';    // 'solar' | 'wind' | 'hydro'
+  // Solar params
+  let solA = 100, solI = 850, solEff = 20;
+  // Wind params
+  let wndR = 20, wndV = 8, wndEff = 38;
+  // Hydro params
+  let hydQ = 6, hydH = 45, hydEff = 85;
+  // Climate params
+  let co2 = 425;        // ppm
+  let albedo = 0.30;    // 0.10..0.60
+  let s0 = 1361;        // W/m^2
+
+  mount.innerHTML = '';
+  const body = elDiv('widget-body');
+  mount.appendChild(body);
+
+  // Mode tabs
+  const tabs = elDiv('rot-tabs');
+  const tabEbt = document.createElement('button');
+  tabEbt.type = 'button'; tabEbt.className = 'rot-tab active';
+  const tabIkl = document.createElement('button');
+  tabIkl.type = 'button'; tabIkl.className = 'rot-tab';
+  tabs.append(tabEbt, tabIkl);
+
+  const svgWrap = elDiv('w-svg-wrap');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 640 300');
+  svg.setAttribute('role', 'img');
+  svg.style.width = '100%';
+  svg.style.height = 'auto';
+  svg.style.display = 'block';
+  svgWrap.appendChild(svg);
+
+  function makeRange(parent, min, max, step, val, onInput) {
+    const g = elDiv('w-field');
+    const lbl = document.createElement('label');
+    const nameEl = elSpan('');
+    const valEl = document.createElement('strong');
+    lbl.append(nameEl, valEl);
+    const inp = document.createElement('input');
+    inp.type = 'range';
+    inp.min = String(min);
+    inp.max = String(max);
+    inp.step = String(step);
+    inp.value = String(val);
+    inp.addEventListener('input', () => onInput(parseFloat(inp.value)));
+    g.append(lbl, inp);
+    parent.appendChild(g);
+    return { g, nameEl, valEl, inp };
+  }
+
+  // --- Tab 1: EBT Controls ---
+  const ebtWrap = elDiv('flu-ctrl-wrap');
+  const srcRow = elDiv('chips');
+  const SRC_ITEMS = [
+    { key: 'solar', id: 'Panel Surya (PLTS)', en: 'Solar PV' },
+    { key: 'wind',  id: 'Turbin Angin (PLTB)', en: 'Wind Turbine' },
+    { key: 'hydro', id: 'Bendungan (PLTA)', en: 'Hydroelectric' }
+  ];
+  const srcBtns = SRC_ITEMS.map(item => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (item.key === src ? ' active' : '');
+    b.addEventListener('click', () => { src = item.key; render(); });
+    srcRow.appendChild(b);
+    return { item, btn: b };
+  });
+
+  const solCtrl = elDiv('w-controls');
+  const fSolA   = makeRange(solCtrl, 10, 250, 5, solA, v => { solA = v; render(); });
+  const fSolI   = makeRange(solCtrl, 200, 1000, 25, solI, v => { solI = v; render(); });
+  const fSolEff = makeRange(solCtrl, 10, 30, 1, solEff, v => { solEff = v; render(); });
+
+  const wndCtrl = elDiv('w-controls');
+  wndCtrl.hidden = true;
+  const fWndR   = makeRange(wndCtrl, 5, 45, 1, wndR, v => { wndR = v; render(); });
+  const fWndV   = makeRange(wndCtrl, 3, 15, 0.5, wndV, v => { wndV = v; render(); });
+  const fWndEff = makeRange(wndCtrl, 20, 55, 1, wndEff, v => { wndEff = v; render(); });
+
+  const hydCtrl = elDiv('w-controls');
+  hydCtrl.hidden = true;
+  const fHydQ   = makeRange(hydCtrl, 1, 20, 0.5, hydQ, v => { hydQ = v; render(); });
+  const fHydH   = makeRange(hydCtrl, 10, 100, 5, hydH, v => { hydH = v; render(); });
+  const fHydEff = makeRange(hydCtrl, 60, 92, 1, hydEff, v => { hydEff = v; render(); });
+
+  ebtWrap.append(srcRow, solCtrl, wndCtrl, hydCtrl);
+
+  // --- Tab 2: Climate Controls ---
+  const iklWrap = elDiv('flu-ctrl-wrap');
+  iklWrap.hidden = true;
+  const scenRow = elDiv('chips');
+  const SCENS = [
+    { co2: 0,   alb: 0.30, id: 'Tanpa Atmosfer (0 ppm)', en: 'No Atmosphere (0 ppm)' },
+    { co2: 280, alb: 0.30, id: 'Pra-Industri (280 ppm)', en: 'Pre-Industrial (280 ppm)' },
+    { co2: 425, alb: 0.30, id: 'Saat Ini (425 ppm)',     en: 'Today (425 ppm)' },
+    { co2: 700, alb: 0.24, id: 'Emisi Tinggi + Es Cair', en: 'High CO₂ + Ice Melt' }
+  ];
+  const scenBtns = SCENS.map(sc => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.addEventListener('click', () => {
+      co2 = sc.co2;
+      albedo = sc.alb;
+      fCo2.inp.value = String(co2);
+      fAlb.inp.value = String(albedo);
+      render();
+    });
+    scenRow.appendChild(b);
+    return { sc, btn: b };
+  });
+
+  const iklCtrl = elDiv('w-controls');
+  const fCo2 = makeRange(iklCtrl, 0, 800, 5, co2, v => { co2 = v; render(); });
+  const fAlb = makeRange(iklCtrl, 0.10, 0.60, 0.01, albedo, v => { albedo = v; render(); });
+  const fS0  = makeRange(iklCtrl, 1250, 1450, 5, s0, v => { s0 = v; render(); });
+  iklWrap.append(scenRow, iklCtrl);
+
+  const stats = elDiv('w-stats');
+  const note = elDiv('w-note');
+
+  body.append(tabs, svgWrap, ebtWrap, iklWrap, stats, note);
+
+  function calcEbt() {
+    let pInW = 0, eff = 0.2, capFactor = 0.22;
+    if (src === 'solar') {
+      pInW = solI * solA;
+      eff = solEff / 100;
+      capFactor = 0.22; // ~5.3 peak sun hours/day
+    } else if (src === 'wind') {
+      const area = Math.PI * wndR * wndR;
+      pInW = 0.5 * 1.225 * area * Math.pow(wndV, 3);
+      eff = wndEff / 100;
+      capFactor = 0.35;
+    } else {
+      pInW = 1000 * hydQ * 10 * hydH;
+      eff = hydEff / 100;
+      capFactor = 0.65;
+    }
+    const pOutW = pInW * eff;
+    const pLossW = pInW - pOutW;
+    const pInKW = pInW / 1000;
+    const pOutKW = pOutW / 1000;
+    const pLossKW = pLossW / 1000;
+    const homes = Math.round(pOutKW / 1.3);
+    const kwhYear = pOutKW * 8760 * capFactor;
+    const co2Tons = (kwhYear * 0.90) / 1000;
+    return { pInKW, pOutKW, pLossKW, effPct: eff * 100, homes, co2Tons };
+  }
+
+  function calcClimate() {
+    const fIn = ((1 - albedo) * s0) / 4; // W/m^2 absorbed
+    const tBareK = Math.pow(fIn / SIGMA, 0.25);
+    let fTrap = 0;
+    if (co2 > 0) {
+      fTrap = Math.max(0, Math.min(0.94, 0.766 + 0.056 * Math.log(Math.max(10, co2) / 280)));
+    }
+    const tSurfK = Math.pow(fIn / (SIGMA * (1 - fTrap / 2)), 0.25);
+    const tSurfC = tSurfK - 273.15;
+    const tBareC = tBareK - 273.15;
+    const anomalyC = tSurfC - PRE_IND_C;
+    const backIR = 0.5 * fTrap * SIGMA * Math.pow(tSurfK, 4);
+    return { fIn, tSurfK, tSurfC, tBareC, anomalyC, fTrap, backIR };
+  }
+
+  function drawEbtSVG(em) {
+    const en = isEn();
+    const totalH = 92;
+    const outH = Math.max(10, totalH * (em.effPct / 100));
+    const lossH = totalH - outH;
+    const y0 = 96;
+
+    // Left-side power plant illustration
+    let plantG = '';
+    if (src === 'solar') {
+      plantG =
+        '<circle cx="72" cy="74" r="18" fill="rgba(214,154,46,0.35)" stroke="#b87e1b" stroke-width="2"/>' +
+        '<line x1="94" y1="88" x2="122" y2="118" stroke="#d4931d" stroke-width="2" stroke-dasharray="4 2"/>' +
+        '<polygon points="62,174 168,144 196,178 90,208" fill="rgba(46,114,168,0.32)" stroke="#2e72a8" stroke-width="2"/>' +
+        '<line x1="115" y1="159" x2="143" y2="193" stroke="#2e72a8" stroke-width="1"/>' +
+        '<line x1="76" y1="191" x2="182" y2="161" stroke="#2e72a8" stroke-width="1"/>' +
+        '<line x1="128" y1="198" x2="128" y2="238" stroke="var(--chalk)" stroke-width="3"/>' +
+        '<line x1="98" y1="238" x2="158" y2="238" stroke="var(--chalk)" stroke-width="2.5"/>' +
+        '<text x="128" y="258" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--chalk-mute)">A = ' + solA + ' m\u00b2 \u00b7 I = ' + solI + ' W/m\u00b2</text>';
+    } else if (src === 'wind') {
+      const rPx = Math.min(54, 24 + wndR * 0.65);
+      const cx = 128, cy = 124;
+      plantG =
+        '<line x1="' + cx + '" y1="' + cy + '" x2="' + cx + '" y2="238" stroke="var(--chalk)" stroke-width="4.5"/>' +
+        '<line x1="96" y1="238" x2="160" y2="238" stroke="var(--chalk)" stroke-width="2.5"/>' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="' + rPx.toFixed(1) + '" fill="rgba(46,114,168,0.08)" stroke="var(--ink-line)" stroke-width="1.2" stroke-dasharray="4 3"/>' +
+        '<line x1="' + cx + '" y1="' + cy + '" x2="' + cx + '" y2="' + (cy - rPx).toFixed(1) + '" stroke="var(--signal)" stroke-width="3.6" stroke-linecap="round"/>' +
+        '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + rPx * 0.866).toFixed(1) + '" y2="' + (cy + rPx * 0.5).toFixed(1) + '" stroke="var(--signal)" stroke-width="3.6" stroke-linecap="round"/>' +
+        '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx - rPx * 0.866).toFixed(1) + '" y2="' + (cy + rPx * 0.5).toFixed(1) + '" stroke="var(--signal)" stroke-width="3.6" stroke-linecap="round"/>' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="var(--chalk)"/>' +
+        '<text x="128" y="258" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--chalk-mute)">R = ' + wndR + ' m \u00b7 v = ' + fmt(wndV, 1) + ' m/s</text>';
+    } else {
+      plantG =
+        '<rect x="44" y="96" width="76" height="128" fill="rgba(46,114,168,0.28)" stroke="#2e72a8" stroke-width="1.8"/>' +
+        '<polygon points="120,90 144,90 162,224 120,224" fill="var(--chalk-dim)" stroke="var(--chalk)" stroke-width="1.5"/>' +
+        '<path d="M 120 184 L 182 214" stroke="#2e72a8" stroke-width="7" stroke-linecap="round"/>' +
+        '<circle cx="184" cy="214" r="14" fill="rgba(44,122,75,0.28)" stroke="#2c7a4b" stroke-width="2"/>' +
+        '<text x="184" y="217.5" text-anchor="middle" font-family="var(--font-mono)" font-size="9" font-weight="700" fill="#2c7a4b">G</text>' +
+        '<text x="122" y="258" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--chalk-mute)">Q = ' + fmt(hydQ, 1) + ' m\u00b3/s \u00b7 h = ' + hydH + ' m</text>';
+    }
+
+    const fmtP = kw => kw >= 1000 ? fmt(kw / 1000, 2) + ' MW' : fmt(kw, 1) + ' kW';
+
+    svg.innerHTML =
+      '<rect x="0" y="0" width="640" height="300" rx="6" fill="var(--ink-parchment)"/>' +
+      '<text x="20" y="26" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--signal)">' +
+        (en ? 'CLEAN POWER PLANT & LIVE SANKEY DIAGRAM' : 'PEMBANGKIT EBT & DIAGRAM SANKEY LIVE') + '</text>' +
+      '<text x="620" y="26" text-anchor="end" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="#2c7a4b">\u03b7 = ' + fmt(em.effPct, 0) + '%</text>' +
+      // Left plant card
+      '<rect x="20" y="42" width="216" height="236" rx="5" fill="var(--ink-raised)" stroke="var(--ink-line)" stroke-width="1"/>' +
+      plantG +
+      // Right Sankey Panel
+      '<rect x="248" y="42" width="372" height="236" rx="5" fill="var(--ink-raised)" stroke="var(--ink-line)" stroke-width="1"/>' +
+      '<text x="264" y="64" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="var(--chalk-mute)">' +
+        (en ? 'PROPORTIONAL ENERGY FLOW (SANKEY)' : 'ALIRAN ENERGI PROPORSIONAL (SANKEY)') + '</text>' +
+      // Input bar
+      '<rect x="266" y="' + y0 + '" width="88" height="' + totalH + '" fill="rgba(116,83,45,0.24)" stroke="var(--signal)" stroke-width="1.5"/>' +
+      '<text x="310" y="' + (y0 + totalH / 2 - 4) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="var(--chalk)">P_in</text>' +
+      '<text x="310" y="' + (y0 + totalH / 2 + 12) + '" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--signal)">' + fmtP(em.pInKW) + '</text>' +
+      // Useful electricity branch (straight right)
+      '<path d="M 354 ' + y0 + ' L 478 ' + y0 + ' L 478 ' + (y0 - 6) + ' L 496 ' + (y0 + outH / 2) + ' L 478 ' + (y0 + outH + 6) + ' L 478 ' + (y0 + outH) + ' L 354 ' + (y0 + outH) + ' Z" fill="rgba(44,122,75,0.44)" stroke="#2c7a4b" stroke-width="1.3"/>' +
+      '<text x="504" y="' + (y0 + outH / 2 - 3) + '" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="#2c7a4b">' + fmtP(em.pOutKW) + '</text>' +
+      '<text x="504" y="' + (y0 + outH / 2 + 11) + '" font-family="var(--font-mono)" font-size="8.8" fill="var(--chalk-mute)">' + (en ? 'Useful (' : 'Listrik (') + fmt(em.effPct, 0) + '%)</text>' +
+      // Wasted heat branch (curving down)
+      '<path d="M 354 ' + (y0 + outH) + ' L 392 ' + (y0 + outH) + ' C 422 ' + (y0 + outH) + ' 432 ' + (y0 + totalH + 22) + ' 454 ' + (y0 + totalH + 38) + ' L 454 ' + (y0 + totalH + 38 + Math.min(24, lossH * 0.45)) + ' L 414 ' + (y0 + totalH + 38 + Math.min(24, lossH * 0.45)) + ' C 398 ' + (y0 + totalH + 14) + ' 388 ' + (y0 + totalH) + ' 354 ' + (y0 + totalH) + ' Z" fill="rgba(185,56,44,0.34)" stroke="#b9382c" stroke-width="1.2"/>' +
+      '<text x="464" y="' + (y0 + totalH + 46) + '" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="#b9382c">' + fmtP(em.pLossKW) + ' ' + (en ? 'Wasted' : 'Terbuang') + '</text>' +
+      '<text x="464" y="' + (y0 + totalH + 60) + '" font-family="var(--font-mono)" font-size="8.8" fill="var(--chalk-mute)">(' + fmt(100 - em.effPct, 0) + '% ' + (en ? 'heat / losses' : 'kalor / gesekan') + ')</text>';
+  }
+
+  function drawClimateSVG(cm) {
+    const en = isEn();
+    const ghAlpha = co2 === 0 ? 0.04 : Math.min(0.46, 0.10 + (co2 / 800) * 0.36);
+    const iceW = Math.max(16, Math.min(210, albedo * 320));
+    let tempCol = '#2c7a4b';
+    if (cm.tSurfC < 0) tempCol = '#2e72a8';
+    else if (cm.anomalyC >= 2.0) tempCol = '#b9382c';
+    else if (cm.anomalyC >= 1.2) tempCol = '#b87616';
+
+    const backArrows = co2 > 0
+      ? '<path d="M 412 198 Q 402 152 412 110" stroke="#b9382c" stroke-width="2.6" fill="none"/>' +
+        '<polygon points="412,104 407,114 417,114" fill="#b9382c"/>' +
+        '<path d="M 448 106 Q 460 152 450 194" stroke="#c85328" stroke-width="' + (1.6 + cm.fTrap * 2.4).toFixed(1) + '" fill="none"/>' +
+        '<polygon points="449,200 444,190 455,191" fill="#c85328"/>' +
+        '<text x="468" y="148" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="#c85328">' + (en ? 'Back IR: ' : 'IR Balik: ') + fmt(cm.backIR, 0) + ' W/m\u00b2</text>' +
+        '<text x="468" y="163" font-family="var(--font-mono)" font-size="8.8" fill="var(--chalk-mute)">CO\u2082 = ' + co2 + ' ppm</text>'
+      : '<path d="M 412 198 Q 402 120 412 48" stroke="#b9382c" stroke-width="2.4" fill="none"/>' +
+        '<polygon points="412,42 407,52 417,52" fill="#b9382c"/>' +
+        '<text x="426" y="138" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="#2e72a8">' + (en ? 'ALL IR escapes directly!' : 'Semua IR lolos ke angkasa!') + '</text>' +
+        '<text x="426" y="153" font-family="var(--font-mono)" font-size="8.8" fill="var(--chalk-mute)">' + (en ? 'No GHG trapping (f = 0)' : 'Tanpa selimut GRK (f = 0)') + '</text>';
+
+    const statusTag = cm.tSurfC < 0
+      ? (en ? 'SNOWBALL EARTH (FROZEN)' : 'BUMI MEMBEKU (TANPA GRK)')
+      : cm.anomalyC >= 2.0
+        ? (en ? 'SEVERE WARMING (\u2265 +2.0 \u00b0C)' : 'PEMANASAN TINGGI (\u2265 +2,0 \u00b0C)')
+        : (en ? 'HABITABLE CLIMATE' : 'IKLIM LAYAK HUNI');
+
+    svg.innerHTML =
+      '<rect x="0" y="0" width="640" height="300" rx="6" fill="var(--ink-parchment)"/>' +
+      '<text x="20" y="24" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="' + tempCol + '">' + statusTag + '</text>' +
+      '<text x="620" y="24" text-anchor="end" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="' + tempCol + '">T = ' + (cm.tSurfC >= 0 ? '+' : '') + fmt(cm.tSurfC, 1) + ' \u00b0C (' + fmt(cm.tSurfK, 1) + ' K)</text>' +
+      // Atmospheric GHG Layer
+      '<rect x="20" y="66" width="600" height="44" rx="4" fill="rgba(185,118,44,' + ghAlpha.toFixed(2) + ')" stroke="var(--medal)" stroke-width="1.2" stroke-dasharray="5 3"/>' +
+      '<text x="608" y="84" text-anchor="end" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="var(--medal)">' + (en ? 'ATMOSPHERE · CO\u2082 = ' : 'ATMOSFER · CO\u2082 = ') + co2 + ' ppm</text>' +
+      '<text x="608" y="99" text-anchor="end" font-family="var(--font-mono)" font-size="8.8" fill="var(--chalk-mute)">' + (en ? 'IR trapping f = ' : 'Serapan IR f = ') + fmt(cm.fTrap * 100, 1) + '%</text>' +
+      // Earth Surface + Dynamic Polar Ice Cap (proportional to albedo!)
+      '<rect x="20" y="202" width="600" height="74" rx="4" fill="rgba(34,102,138,0.28)" stroke="#235c7c" stroke-width="1.5"/>' +
+      '<rect x="21" y="203" width="' + iceW.toFixed(1) + '" height="30" rx="3" fill="#edf4f8" stroke="#9ab6c7" stroke-width="1"/>' +
+      '<text x="' + (21 + iceW / 2).toFixed(1) + '" y="221" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="#2e5670">' + (en ? 'ICE' : 'ES') + ' (\u03b1=' + fmt(albedo, 2) + ')</text>' +
+      '<text x="360" y="254" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--chalk)">' +
+        (en ? 'EARTH SURFACE · Anomaly vs 1850: ' : 'PERMUKAAN BUMI · Anomali vs 1850: ') + (cm.anomalyC >= 0 ? '+' : '') + fmt(cm.anomalyC, 2) + ' \u00b0C' +
+      '</text>' +
+      // Incoming Solar Short-wave
+      '<line x1="122" y1="36" x2="164" y2="196" stroke="#d4931d" stroke-width="3.2"/>' +
+      '<polygon points="166,202 157,192 167,189" fill="#d4931d"/>' +
+      '<text x="20" y="52" font-family="var(--font-mono)" font-size="9.2" font-weight="700" fill="#a86f0b">S\u2080/4 = ' + fmt(s0 / 4, 0) + ' W/m\u00b2</text>' +
+      // Reflected Albedo Ray
+      '<line x1="146" y1="132" x2="212" y2="44" stroke="#2e72a8" stroke-width="' + (1.2 + albedo * 4.5).toFixed(1) + '" stroke-dasharray="4 2"/>' +
+      '<polygon points="215,39 205,45 213,51" fill="#2e72a8"/>' +
+      '<text x="222" y="52" font-family="var(--font-mono)" font-size="9.2" font-weight="700" fill="#2e72a8">' + (en ? 'Reflected: ' : 'Pantul: ') + fmt(albedo * (s0 / 4), 0) + ' W/m\u00b2</text>' +
+      // Absorbed Flux Tag
+      '<text x="176" y="190" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="#2c7a4b">' + (en ? 'Absorbed: ' : 'Diserap: ') + fmt(cm.fIn, 0) + ' W/m\u00b2</text>' +
+      backArrows;
+  }
+
+  function render() {
+    const en = isEn();
+    tabEbt.textContent = en ? '1. Clean Power & Sankey Diagram' : '1. Pembangkit EBT & Diagram Sankey';
+    tabIkl.textContent = en ? '2. Earth Radiative Balance (CO\u2082 & Albedo)' : '2. Neraca Radiasi Bumi (CO\u2082 & Albedo)';
+    tabEbt.classList.toggle('active', mode === 'ebt');
+    tabIkl.classList.toggle('active', mode === 'iklim');
+
+    ebtWrap.hidden = mode !== 'ebt';
+    iklWrap.hidden = mode !== 'iklim';
+
+    srcBtns.forEach(sb => {
+      sb.btn.textContent = en ? sb.item.en : sb.item.id;
+      sb.btn.classList.toggle('active', sb.item.key === src);
+    });
+    solCtrl.hidden = src !== 'solar';
+    wndCtrl.hidden = src !== 'wind';
+    hydCtrl.hidden = src !== 'hydro';
+
+    fSolA.nameEl.textContent = en ? 'Panel Area A' : 'Luas Panel A';
+    fSolA.valEl.textContent = solA + ' m\u00b2';
+    fSolI.nameEl.textContent = en ? 'Sunlight Intensity I' : 'Intensitas Surya I';
+    fSolI.valEl.textContent = solI + ' W/m\u00b2';
+    fSolEff.nameEl.textContent = en ? 'PV Efficiency \u03b7' : 'Efisiensi Panel \u03b7';
+    fSolEff.valEl.textContent = solEff + '%';
+
+    fWndR.nameEl.textContent = en ? 'Blade Radius R' : 'Jari-jari Baling R';
+    fWndR.valEl.textContent = wndR + ' m';
+    fWndV.nameEl.textContent = en ? 'Wind Speed v' : 'Kelajuan Angin v';
+    fWndV.valEl.textContent = fmt(wndV, 1) + ' m/s';
+    fWndEff.nameEl.textContent = en ? 'Turbine Efficiency \u03b7' : 'Efisiensi Turbin \u03b7';
+    fWndEff.valEl.textContent = wndEff + '%';
+
+    fHydQ.nameEl.textContent = en ? 'Flow Rate Q' : 'Debit Air Q';
+    fHydQ.valEl.textContent = fmt(hydQ, 1) + ' m\u00b3/s';
+    fHydH.nameEl.textContent = en ? 'Drop Height h' : 'Tinggi Jatuh h';
+    fHydH.valEl.textContent = hydH + ' m';
+    fHydEff.nameEl.textContent = en ? 'Hydro Efficiency \u03b7' : 'Efisiensi PLTA \u03b7';
+    fHydEff.valEl.textContent = hydEff + '%';
+
+    scenBtns.forEach(sb => {
+      sb.btn.textContent = en ? sb.sc.en : sb.sc.id;
+      sb.btn.classList.toggle('active', co2 === sb.sc.co2 && Math.abs(albedo - sb.sc.alb) < 0.01);
+    });
+    fCo2.nameEl.textContent = en ? 'Atmospheric CO\u2082' : 'Konsentrasi CO\u2082';
+    fCo2.valEl.textContent = co2 + ' ppm';
+    fAlb.nameEl.textContent = en ? 'Surface Albedo \u03b1' : 'Albedo Permukaan \u03b1';
+    fAlb.valEl.textContent = fmt(albedo, 2);
+    fS0.nameEl.textContent = en ? 'Solar Constant S\u2080' : 'Konstanta Surya S\u2080';
+    fS0.valEl.textContent = s0 + ' W/m\u00b2';
+
+    const em = calcEbt();
+    const cm = calcClimate();
+    const fmtP = kw => kw >= 1000 ? fmt(kw / 1000, 2) + ' MW' : fmt(kw, 1) + ' kW';
+
+    if (mode === 'ebt') {
+      drawEbtSVG(em);
+      stats.innerHTML =
+        '<div class="w-stat"><span>' + (en ? 'Input Power P_in' : 'Daya Masukan P_in') + '</span><strong>' + fmtP(em.pInKW) + '</strong></div>' +
+        '<div class="w-stat"><span>' + (en ? 'Clean Output P_out' : 'Daya Listrik P_out') + '</span><strong>' + fmtP(em.pOutKW) + '</strong></div>' +
+        '<div class="w-stat"><span>' + (en ? 'Homes Powered' : 'Rumah Terlayani') + '</span><strong>' + em.homes.toLocaleString() + '</strong></div>' +
+        '<div class="w-stat"><span>' + (en ? 'CO\u2082 Avoided / Yr' : 'CO\u2082 Dihemat / Thn') + '</span><strong>' + fmt(em.co2Tons, 0) + ' t</strong></div>';
+      note.innerHTML = en
+        ? '<strong>Clean Energy Insight:</strong> Switch to <em>Wind Turbine</em> and double wind speed <code>v</code> from <code>5</code> to <code>10 m/s</code> &mdash; watch electrical power jump <strong>8\u00d7</strong> (<code>P \u221d v\u00b3</code>)! Compare its Sankey arrow width against Hydroelectric (<code>85%</code>) and Solar PV (<code>20%</code>).'
+        : '<strong>Intuisi Energi Bersih:</strong> Coba pindah ke <em>Turbin Angin</em> lalu gandakan kelajuan angin <code>v</code> dari <code>5</code> ke <code>10 m/s</code> &mdash; lihat daya listrik melonjak tepat <strong>8\u00d7 lipat</strong> (<code>P \u221d v\u00b3</code>)! Bandingkan pula lebar panah Sankey-nya dengan PLTA (<code>85%</code>) dan Panel Surya (<code>20%</code>).';
+    } else {
+      drawClimateSVG(cm);
+      stats.innerHTML =
+        '<div class="w-stat"><span>' + (en ? 'Absorbed Solar' : 'Fluks Surya Diserap') + '</span><strong>' + fmt(cm.fIn, 1) + ' W/m\u00b2</strong></div>' +
+        '<div class="w-stat"><span>' + (en ? 'Surface Temp T' : 'Suhu Permukaan T') + '</span><strong>' + (cm.tSurfC >= 0 ? '+' : '') + fmt(cm.tSurfC, 1) + ' \u00b0C</strong></div>' +
+        '<div class="w-stat"><span>' + (en ? 'Anomaly vs 1850' : 'Anomali vs 1850') + '</span><strong>' + (cm.anomalyC >= 0 ? '+' : '') + fmt(cm.anomalyC, 2) + ' \u00b0C</strong></div>' +
+        '<div class="w-stat"><span>' + (en ? 'Downward Back-IR' : 'Radiasi Balik IR') + '</span><strong>' + fmt(cm.backIR, 0) + ' W/m\u00b2</strong></div>';
+      note.innerHTML = en
+        ? '<strong>Climate Physics Model:</strong> Without greenhouse gases (<code>CO\u2082 = 0 ppm</code>), Stefan\u2013Boltzmann equilibrium sits at <code>' + fmt(cm.tBareC, 1) + ' \u00b0C</code>! Raising CO\u2082 traps more outgoing IR, and if polar ice melts (lowering albedo <code>\u03b1</code> from <code>0.30</code> toward <code>0.22</code>), warming accelerates sharply!'
+        : '<strong>Model Fisika Iklim:</strong> Tanpa gas rumah kaca (<code>CO\u2082 = 0 ppm</code>), kesetimbangan Stefan\u2013Boltzmann membuat Bumi beku di <code>' + fmt(cm.tBareC, 1) + ' \u00b0C</code>! Naiknya CO\u2082 menjebak lebih banyak IR, dan jika es kutub mencair (albedo <code>\u03b1</code> turun dari <code>0,30</code> ke <code>0,22</code>), pemanasan melesat jauh lebih cepat!';
+    }
+
+    missions.check({
+      mode, src, wndV, wndR, pOutKW: em.pOutKW,
+      co2, albedo, tSurfC: cm.tSurfC, anomalyC: cm.anomalyC
+    });
+  }
+
+  tabEbt.addEventListener('click', () => { mode = 'ebt'; render(); });
+  tabIkl.addEventListener('click', () => { mode = 'iklim'; render(); });
+
+  const missions = createLabMissions(host, 'iklim', [
+    {
+      id: 'm1',
+      idTxt: 'Misi 1 (Hukum Pangkat Tiga Angin): Di Tab 1 pilih Turbin Angin, atur R \u2265 25 m dan v \u2265 10 m/s hingga daya listrik P_out \u2265 400 kW!',
+      en: 'Mission 1 (Cubic Wind Power): In Tab 1 select Wind Turbine, set R \u2265 25 m and v \u2265 10 m/s until electrical power P_out \u2265 400 kW!',
+      hintId: 'Klik chip "Turbin Angin (PLTB)", lalu geser Jari-jari R \u2265 25 m dan Kelajuan Angin v \u2265 10 m/s.',
+      hintEn: 'Click "Wind Turbine", then slide Radius R \u2265 25 m and Wind Speed v \u2265 10 m/s.',
+      test: s => s.mode === 'ebt' && s.src === 'wind' && s.wndR >= 25 && s.wndV >= 10 && s.pOutKW >= 400
+    },
+    {
+      id: 'm2',
+      idTxt: 'Misi 2 (Bumi Tanpa Atmosfer): Pindah ke Tab 2 (Neraca Radiasi), turunkan CO\u2082 ke 0 ppm (\u03b1 = 0,30) dan saksikan Bumi membeku di bawah \u221215 \u00b0C!',
+      en: 'Mission 2 (Airless Frozen Earth): Switch to Tab 2 (Radiative Balance), drop CO\u2082 to 0 ppm (\u03b1 = 0.30) and watch Earth freeze below \u221215 \u00b0C!',
+      hintId: 'Buka tab "2. Neraca Radiasi Bumi" lalu klik preset "Tanpa Atmosfer (0 ppm)".',
+      hintEn: 'Open "2. Earth Radiative Balance" and click "No Atmosphere (0 ppm)".',
+      test: s => s.mode === 'iklim' && s.co2 === 0 && s.tSurfC < -15
+    },
+    {
+      id: 'm3',
+      idTxt: 'Misi 3 (Umpan Balik Es\u2013Albedo): Di Tab 2 dengan CO\u2082 \u2265 425 ppm, turunkan albedo \u03b1 \u2264 0,24 (simulasi es mencair) hingga pemanasan melampaui \u0394T \u2265 +3,0 \u00b0C!',
+      en: 'Mission 3 (Ice\u2013Albedo Feedback): In Tab 2 with CO\u2082 \u2265 425 ppm, lower albedo \u03b1 \u2264 0.24 (melting ice) until warming exceeds \u0394T \u2265 +3.0 \u00b0C!',
+      hintId: 'Di Tab 2, klik preset "Emisi Tinggi + Es Cair" (atau atur CO\u2082 \u2265 425 ppm dan geser Albedo \u03b1 \u2264 0,24).',
+      hintEn: 'In Tab 2, click "High CO\u2082 + Ice Melt" (or set CO\u2082 \u2265 425 ppm and slide Albedo \u03b1 \u2264 0.24).',
+      test: s => s.mode === 'iklim' && s.co2 >= 425 && s.albedo <= 0.24 && s.anomalyC >= 3.0
     }
   ]);
 
